@@ -13,4 +13,9 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - Capacity: 10.8 lakh pieces a year on 600 sewing machines (RHP objects p.71-72; PPT 1HFY27). About 1,800 pieces per machine, the same complexity as the old plant (~1,875 per machine on ~240 machines, which is an analyst count).
 - Start: commercial output from July 2027, so FY28E has 9 months of operation.
 - Fill, as % of full-year capacity: 30% FY28E, 50% FY29E, 80% FY30E. That is 3.24 / 5.40 / 8.64 lakh pieces. FY28's 30% of full-year capacity is about 40% of capacity over the 9 operating months. (Management: 30-35% / 60% / 90%.)
-- Price per piece: (in discussion)
+- Price per piece: Rs.1,600 in FY28E, then +2.5% a year (Rs.1,640 FY29E, Rs.1,681 FY30E). This assumes a mix of brand outer layers (track and softshell, padded jackets) and some technical overflow (SBB, US UPF), and sits between peers' Rs.640-830 and management's implied Rs.1,960. To be validated with management (see questions_for_management.md).
+- New-factory revenue that results: Rs.51.8 cr FY28E, Rs.88.6 cr FY29E, Rs.145.2 cr FY30E (before 0.8% export incentives).
+- Total revenue that results (both plants, incl. incentives): about Rs.69.4 / 123.4 / 162.2 / 221.1 cr in FY27E-FY30E.
+
+## 3. Costs
+(in discussion)
