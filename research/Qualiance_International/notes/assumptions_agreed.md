@@ -32,4 +32,11 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - Tax: 25.17% (section 115BAA).
 
 ## 5. Working capital and capex
+- Inventory: 110 / 100 / 90 / 85 days of revenue (FY27E-FY30E); FY26 115, Sep-26 ~111; management target 81-85 by Mar-27.
+- Receivables: 65 / 60 / 55 / 55 days of revenue (FY26 76, Sep-26 ~66).
+- Payables: 10 days of material cost. Loans and advances: 26 days of revenue. Other current liabilities: 7 days of revenue (FY26 levels).
+- Capex: new factory Rs.39.1 cr in total (Rs.2.4 cr spent by Sep-26): about Rs.30 cr FY27E and about Rs.7 cr FY28E. Maintenance Rs.1.5 / 1.5 / 2.0 / 2.0 cr. No further expansion to FY30E.
+- Question for management: the Rs.40 cr capex, and the Rs.25 cr + 15 cr split mentioned in the meeting vs the RHP line items.
+
+## 6. Valuation
 (in discussion)
