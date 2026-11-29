@@ -24,4 +24,12 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - Resulting EBITDA margin (rough): 17.8% FY27E, 16.6% FY28E (ramp-up year), 17.0% FY29E, 18.4% FY30E. FY26 actual 21.9%; management "same as FY26".
 
 ## 4. Below EBITDA
+- Currency gain: 1% of export sales (FY24-26: 2.7% / 3.9% / 4.3%; unhedged).
+- Interest on cash: 6.5% on cash and deposits; IPO cash mostly spent on the plant by about Mar-2027.
+- Other other income: zero (the promoter-loan interest stops after repayment).
+- Depreciation: old plant about Rs.1.2-1.5 cr a year; new factory about Rs.2.5 cr a year from July 2027 (building Rs.26 cr at ~3.3%, machinery Rs.13 cr at ~13%).
+- Interest cost: about 10% on debt (packing credit and term loans); new borrowing only if working capital needs it.
+- Tax: 25.17% (section 115BAA).
+
+## 5. Working capital and capex
 (in discussion)
