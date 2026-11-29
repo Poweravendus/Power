@@ -39,4 +39,5 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - Question for management: the Rs.40 cr capex, and the Rs.25 cr + 15 cr split mentioned in the meeting vs the RHP line items.
 
 ## 6. Valuation
-(in discussion)
+- 20x P/E on FY29E EPS (investor's choice, 29-Nov-2026). Peers for reference (Screener, 27-Nov-2026, consolidated trailing): Gokaldas 42.7x (on depressed earnings, ROE ~5%), S P Apparels 21.6x, KPR Mill 40.0x, Pearl Global 36.3x.
+- Shares 1.345 crore post-IPO. CMP to be replaced with Bloomberg (8-Nov close Rs.137.10; 27-Nov close Rs.126.00).
