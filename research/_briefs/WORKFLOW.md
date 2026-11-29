@@ -38,7 +38,7 @@ Follow these steps in order, one company at a time. Don't run ahead of the inves
 - Value on FY29E (for a December year-end company, the year to Dec-2028).
 
 ## 4. Report: format in REPORT_FORMAT.md, built with report_style.py
-- 12-section outline. Simple headings with no rules; pointers.
+- 13-section outline (incl. Moat). Simple headings with no rules; pointers.
 - Key-information table at the top.
 - Every number comes from the model.
 - About 4-5 pages.

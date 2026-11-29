@@ -15,11 +15,12 @@
 5. Segments and segmental analysis
 6. Historical numbers and commentary
 7. Value chain
-8. Growth drivers: across the industry, and company-specific
-9. Our assumptions and future numbers
-10. Peer comparison
-11. Our outlook (investment thesis), valuation and target price
-12. Risks
+8. Moat (sources, limits, evidence in the numbers, verdict; added 29-Nov-2026 at the investor's request)
+9. Growth drivers: across the industry, and company-specific
+10. Our assumptions and future numbers
+11. Peer comparison
+12. Our outlook (investment thesis), valuation and target price
+13. Risks
 
 ## Format (taken from the PGInvIT note)
 **Page and fonts**

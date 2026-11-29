@@ -62,3 +62,4 @@
 - Sensitivities (notes/qfm_sensitivities.json): guidance growth Rs.967; slow growth Rs.824; royalty 6% Rs.802; materials 63.3% Rs.835; GE loss Rs.860. Each 1x of P/E = Rs.19.
 - Note: Bonfiglioli_Transmissions_Note_v2.docx (5 pages, the investor's format), built by scripts/build_note_v2.py; price chart in exhibits/. Questions: notes/questions_for_management.md.
 - The v2 model and v1 note are kept unchanged; the v1/v2 scenario results (Rs.843 HOLD on the v2 base) are superseded once the investor agrees the v3 assumptions.
+- 29-Nov-2026: note v3 = v2 + a Moat section (scripts/build_note_v3.py). Verdict: a wide moat in wind and off-highway (design-in, share), held on licence from the parent; supports a full peer multiple, not a premium. Numbers unchanged.
