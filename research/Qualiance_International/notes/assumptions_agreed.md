@@ -10,4 +10,7 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - Export incentives (duty drawback, RoSCTL): 0.8% of garment sales (FY26 actual).
 
 ## 2. New Avinashi factory
-(in discussion)
+- Capacity: 10.8 lakh pieces a year on 600 sewing machines (RHP objects p.71-72; PPT 1HFY27). About 1,800 pieces per machine, the same complexity as the old plant (~1,875 per machine on ~240 machines, which is an analyst count).
+- Start: commercial output from July 2027, so FY28E has 9 months of operation.
+- Fill, as % of full-year capacity: 30% FY28E, 50% FY29E, 80% FY30E. That is 3.24 / 5.40 / 8.64 lakh pieces. FY28's 30% of full-year capacity is about 40% of capacity over the 9 operating months. (Management: 30-35% / 60% / 90%.)
+- Price per piece: (in discussion)
