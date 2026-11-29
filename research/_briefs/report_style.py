@@ -98,10 +98,8 @@ class Report:
                     shade(c, 'DDEBF7')
                 elif i in bold_rows:
                     shade(c, 'F2F2F2')
-                f.keep_with_next = True
+                f.keep_with_next = i < len(rows) - 1
             t.rows[i]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
-            if i == 0:  # repeat header row on a new page
-                t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
         return t
 
     def save(self, path):

@@ -48,3 +48,17 @@
 - Pack: scratchpad packs/bonfiglioli/out/Bonfiglioli-Investor-Docs.zip (README.txt, FINANCIAL_SOURCES.md inside).
 - Scripts: scripts/bft_data.py (inputs), bft_build_model.py (v1/v2), brun.py (scenario runner and paste; superseded 29-Nov-2026), bft_note_v1.py (note), fetch_company_docs.sh, pg.py, fp.py.
 - 29-Nov-2026 restructure: rs_restructure_2026-11-29.py (tabs + engine rewire), rs_snapshot_2026-11-29.py (before/after proof), rs_valuation_2026-11-29.py (peer basis, Valuation_Matrix, Valuations), rs_run_2026-11-29.py (scenario runner, paste, checks); run_results_29Nov2026.json; screener_peers_27Nov2026.json.
+
+## 29-Nov-2026: v3 single-case model and note v2 (new workflow; assumptions proposed, not yet agreed)
+- The investor asked us to build the model and report on our own while he was away, the Qualiance way. Assumptions are in notes/assumptions_proposed.md: most likely, below guidance.
+- Model: BONFIG_Model_v3.xlsx, in the JSW format (FinSumm, Assumptions, Financials, Qtrly, Valuation), built by scripts/build_v3_model.py.
+  - History is read from v2 (restated, final-checked) in Rs. mn.
+  - Recalculated with 0 errors; balance sheet, cash and quarterly checks all 0.
+- Result:
+  - revenue Rs.2,419 / 2,691 / 2,984 crore in FY26E-FY28E;
+  - EBITDA margin 19.6% / 18.4% / 18.2%;
+  - EPS Rs.16.8 / 17.3 / 19.0.
+- Valuation: 47x FY28E (Dec-2028; plain peer average) = Rs.892, +11% on Rs.803.25, HOLD. Cross-checks: 28x EV/EBITDA Rs.825; 7x book Rs.605.
+- Sensitivities (notes/qfm_sensitivities.json): guidance growth Rs.967; slow growth Rs.824; royalty 6% Rs.802; materials 63.3% Rs.835; GE loss Rs.860. Each 1x of P/E = Rs.19.
+- Note: Bonfiglioli_Transmissions_Note_v2.docx (5 pages, the investor's format), built by scripts/build_note_v2.py; price chart in exhibits/. Questions: notes/questions_for_management.md.
+- The v2 model and v1 note are kept unchanged; the v1/v2 scenario results (Rs.843 HOLD on the v2 base) are superseded once the investor agrees the v3 assumptions.
