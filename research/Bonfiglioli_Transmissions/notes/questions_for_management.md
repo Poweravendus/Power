@@ -3,7 +3,7 @@
 Each question shows what we assume and what the answer is worth: target at 47x FY28E, base Rs.892, changing one input at a time (scripts/qfm_sens.py). Each 1x of P/E is worth Rs.19 a share, more than most operating answers.
 
 **Q1. Growth: FY27 pipeline.** What is the programme pipeline for FY27 by business (Industry & Automation, off-highway, wind)? How much comes from new programmes already won (such as John Deere) and how much from existing customers?
-- We assume: We assume about 11% a year after FY26; guidance is about 15%.
+- We assume: about 11% a year after FY26; guidance is about 15%.
 - What it is worth: Guidance growth (15% in FY27-FY28): Rs.967 (+75). Slow (8-9%, wind 3%): Rs.824 (-68).
 
 **Q2. Growth: "15% CAGR" base.** Is the 15% a year for "the next two years" from a CY25 or a CY26 base?
