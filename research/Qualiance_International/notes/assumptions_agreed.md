@@ -17,5 +17,11 @@ Started 29-Nov-2026. Each line is the investor's decision in the discussion.
 - New-factory revenue that results: Rs.51.8 cr FY28E, Rs.88.6 cr FY29E, Rs.145.2 cr FY30E (before 0.8% export incentives).
 - Total revenue that results (both plants, incl. incentives): about Rs.69.4 / 123.4 / 162.2 / 221.1 cr in FY27E-FY30E.
 
-## 3. Costs
+## 3. Costs (EBITDA margin "in and around 18%")
+- Materials: old plant 46% of its revenue; new factory 50% of its revenue.
+- Labour: old plant Rs.420 a piece in FY27E, +4% a year (Rs.437 / 454 / 472); new factory 24% of its revenue.
+- Other expenses: old plant Rs.7.0 cr fixed in FY27E (+5% a year) plus 3% of revenue; new factory Rs.5.0 cr a year fixed from July 2027 (Rs.3.75 cr in FY28E) plus 3% of revenue.
+- Resulting EBITDA margin (rough): 17.8% FY27E, 16.6% FY28E (ramp-up year), 17.0% FY29E, 18.4% FY30E. FY26 actual 21.9%; management "same as FY26".
+
+## 4. Below EBITDA
 (in discussion)
