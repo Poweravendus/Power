@@ -74,3 +74,9 @@
 - Not discussed, set by me: export share 92% FY27 then 88% (only drives FX gain); IPO cash earning interest 0.4 of FY27; minimum cash Rs.30 mn with a revolver; LT debt amortising Rs.10 mn a year; packing credit Rs.128 mn flat.
 - Result: revenue Rs.694 / 1,234 / 1,622 / 2,211 mn; EBITDA margin 17.8 / 16.6 / 17.0 / 18.4%; PAT Rs.79 / 132 / 176 / 281 mn approx; FY29E EPS ~Rs.13.1; target 20x = ~Rs.262 (+91% vs Rs.137.10), BUY. Cross-checks: 12x EV/EBITDA ~Rs.234, 2x P/BV ~Rs.164.
 - Checks: 0 formula errors; balance sheet and cash checks 0 in all years; FY26 half-year PAT ties to audited Rs.106.69 mn.
+
+## 29-Nov-2026: note v5 in the investor's report format
+- Investor rejected the v4 look ("looks Claude built": rules under headings). Saved his 12-section outline and the PGInvIT format in research/_briefs/REPORT_FORMAT.md; research/_briefs/report_template.docx is his PGInvIT file with the body emptied (styles, numbering, double page border, page numbers kept).
+- Qualiance_International_Note_v5.docx (5 pages) built on that template by scripts/build_note_v5.py: key-information table; then Company overview, Business model, Industry, Products, Segments, Historical numbers, Value chain, Growth drivers, Assumptions and forecast, Peer comparison, Outlook and valuation (with why the stock fell and a price chart since listing), Risks (including red flags) and 4 questions for management.
+- All numbers come from QUALIANCE_Model_v3.xlsx: TP Rs.262 (20x FY29E EPS Rs.13.1), BUY, +91% on CMP Rs.137.10 (8-Nov); +108% on Rs.126 (27-Nov).
+- New industry/trade points added: Swiss industrial tariffs removed from Jan-2024; India-EFTA TEPA in force Oct-2025; India-UK agreement; US tariff risk on the US buyer (16.6% of FY26 sales).
