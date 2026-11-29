@@ -1,4 +1,5 @@
-"""Scenario runner for BONFIG_Model_v2.xlsx.
+"""SUPERSEDED 29-Nov-2026 by rs_run_2026-11-29.py (FY28E basis, floor = selector 4 on Drivers_Floor). Do not use on the restructured model.
+Scenario runner for BONFIG_Model_v2.xlsx.
 Usage: python3 brun.py <model.xlsx> <out.json> [--paste]
 Switches Drivers!C3 to 1/2/3, recalculates with LibreOffice, reads results and checks; with --paste writes the
 bear/base/bull table and the floor memo (floor = base rows overridden with committed-only values, run on a temp copy)

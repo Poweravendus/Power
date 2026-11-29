@@ -28,9 +28,23 @@
 - Whether "15% CAGR over CY26-CY28" is from a CY25 or CY26 base (call says "next two years"; we use CY26 base, which is the more demanding reading).
 - Subscription data, anchor book, basis of allotment (not in the pack).
 
+## 29-Nov-2026: model restructure (investor brief _briefs/MODEL_RESTRUCTURE_BRIEF.md)
+- Saved model edited in place (BONFIG_Model_v2.xlsx; a rebuild with bft_build_model.py would undo the 28-Nov final-check fixes). Pre-restructure copy in scratchpad rs/bak; git has the old version. Note NOT edited.
+- New tabs after the engine: Drivers_Bear, Drivers_Base, Drivers_Bull, Drivers_Floor. Each: what the scenario assumes; history FY23A-FY25A, H1FY26A, 9MFY26A of the same driver (end-market revenue, group vs third-party sales, royalty + fees %, materials %, employee %, other expenses %, EBITDA margin, utilisation, revenue per hour and per employee, receivable / group receivable / inventory / payable days, capex, depreciation) next to FY26E-FY30E; scenario inputs blue on their tab, common inputs blue on Drivers_Base only (green links elsewhere); a tab-vs-engine check; snapshot of results (run 29-Nov-2026).
+- Engine 'Drivers' (name unchanged): bear/base/bull rows are green links to the tabs, grouped and hidden; common inputs link to Drivers_Base; LIVE rows keep CHOOSE with a 4th option. Floor is now selector 4 (Drivers_Floor) instead of brun.py overriding the base rows; brun.py superseded by scripts/rs_run_2026-11-29.py.
+- Proof of no change (scripts/rs_snapshot_2026-11-29.py, before the valuation change): every numeric cell of every original sheet, scenarios 1/2/3, identical (1,978 cells each, 0 differences); floor via selector 4 identical to the old override in every output cell (only the selector and the overridden input cells differ).
+- Valuation basis changed: plain average of the Prospectus peers' latest trailing P/E, no roll-forward, no discount (was 45x = 51.6x / 1.15 on FY27E). Valuation year FY28E = Jan-Dec 2028 (closest 12 months to FY29E of March-year companies; 9 of 12 months overlap). EV targets use net debt at the previous year end.
+- Peers (Screener, close 27-Nov-2026; consolidated pages as the Prospectus used consolidated EPS; Shanthi standalone, no subsidiaries): P/E Elecon 31.8x, Shanthi Gears 60.8x, Schaeffler India 43.6x, Timken India 51.2x -> average 46.85x, used 47x (median 47.4x; standalone-page average 47.5x; Prospectus 28-Sep-2026 average 51.6x). EV/EBITDA 16.5 / 37.9 (Shanthi computed from Screener figures) / 25.9 / 31.4 -> 27.9x, used 28x. P/BV 3.9 / 8.3 / 9.3 / 7.4 -> 7.2x, used 7x. Shanthi EV/EBITDA and P/BV to be checked on Bloomberg.
+- New sheet Valuation_Matrix (investor's JSW layout): P/E 35/47/59x, EV/EBITDA 21/28/35x, P/BV 5/7/9x, FY24A-FY30E, FY28E at the peer average in yellow; live off the selector. Valuations primary method now FY28E EPS x 47x; scenario table and floor memo re-pasted.
+- New targets (FY28E EPS x 47x, CMP Rs.803.25 26-Nov-2026): floor Rs.728 (EPS 15.50, -9.3%), bear Rs.590 (12.56, -26.5%), base Rs.843 (17.95, +5.0%), bull Rs.958 (20.38, +19.2%). Cross-checks on base: 28x EV/EBITDA Rs.794, 7x P/BV Rs.594.
+- Rating on base: HOLD (+5.0%; 10.0 points from both the BUY and SELL lines). At the latest Screener close Rs.803.00 (27-Nov-2026, memo): +5.0%. Chance of management's plan already in the price = (803.25 - 843) / (958 - 843) = -35%: the price is below our base.
+- Checks: 0 formula errors (2,922 formulas). All CHECK rows ~0 in all four scenarios (max 0.001 = the known H1FY25 channel rounding on Segments). Selector left at 2 (base).
+- Open for the lead: bear (Rs.590) still sits below the floor (Rs.728) by design. The note still carries the old 45x FY27E basis (SELL, Rs.757) until the investor finalises the multiple.
+
 ## Files and versions
 - BONFIG_Model_v1.xlsx (26-Nov-2026): historicals FY23-FY25, H1, quarters, segments, group vs third-party, sources.
 - BONFIG_Model_v2.xlsx (26-Nov-2026): + Drivers, TAM, Unit_Economics, forecasts FY26E-FY30E, Valuations (pasted scenarios by scripts/brun.py).
 - Bonfiglioli_Transmissions_Note_v1.docx (26-Nov-2026).
 - Pack: scratchpad packs/bonfiglioli/out/Bonfiglioli-Investor-Docs.zip (README.txt, FINANCIAL_SOURCES.md inside).
-- Scripts: scripts/bft_data.py (inputs), bft_build_model.py (v1/v2), brun.py (scenario runner and paste), bft_note_v1.py (note), fetch_company_docs.sh, pg.py, fp.py.
+- Scripts: scripts/bft_data.py (inputs), bft_build_model.py (v1/v2), brun.py (scenario runner and paste; superseded 29-Nov-2026), bft_note_v1.py (note), fetch_company_docs.sh, pg.py, fp.py.
+- 29-Nov-2026 restructure: rs_restructure_2026-11-29.py (tabs + engine rewire), rs_snapshot_2026-11-29.py (before/after proof), rs_valuation_2026-11-29.py (peer basis, Valuation_Matrix, Valuations), rs_run_2026-11-29.py (scenario runner, paste, checks); run_results_29Nov2026.json; screener_peers_27Nov2026.json.

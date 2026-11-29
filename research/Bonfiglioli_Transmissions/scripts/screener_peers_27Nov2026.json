@@ -1,0 +1,838 @@
+{
+ "ELECON": {
+  "true|Price": [
+   [
+    "2026-11-27",
+    "440.95"
+   ],
+   "Price"
+  ],
+  "true|DMA50": [
+   [
+    "2026-11-27",
+    "441.15"
+   ],
+   "50 DMA"
+  ],
+  "true|DMA200": [
+   [
+    "2026-11-27",
+    "461.10"
+   ],
+   "200 DMA"
+  ],
+  "true|Volume": [
+   [
+    "2026-11-27",
+    201134,
+    {
+     "delivery": 49
+    }
+   ],
+   "Volume"
+  ],
+  "true|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "true|Price to Earning": [
+   [
+    "2026-11-27",
+    31.8
+   ],
+   "PE"
+  ],
+  "true|Median PE": [
+   [
+    "2026-11-27",
+    "31.7"
+   ],
+   "Median PE = 31.7"
+  ],
+  "true|EV Multiple": [
+   [
+    "2026-11-27",
+    16.5
+   ],
+   "EV / EBITDA"
+  ],
+  "true|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "16.5"
+   ],
+   "Median EV Multiple = 16.5"
+  ],
+  "true|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "true|Price to book value": [
+   [
+    "2026-11-27",
+    3.9
+   ],
+   "Price to BV"
+  ],
+  "true|Book value": [
+   null,
+   "Book Value"
+  ],
+  "true|Median PBV": [
+   [
+    "2026-11-27",
+    "3.9"
+   ],
+   "Median PBV = 3.9"
+  ],
+  "false|Price": [
+   [
+    "2026-11-27",
+    "440.95"
+   ],
+   "Price"
+  ],
+  "false|DMA50": [
+   [
+    "2026-11-27",
+    "441.15"
+   ],
+   "50 DMA"
+  ],
+  "false|DMA200": [
+   [
+    "2026-11-27",
+    "461.10"
+   ],
+   "200 DMA"
+  ],
+  "false|Volume": [
+   [
+    "2026-11-27",
+    201134,
+    {
+     "delivery": 49
+    }
+   ],
+   "Volume"
+  ],
+  "false|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "false|Price to Earning": [
+   [
+    "2026-11-27",
+    31.8
+   ],
+   "PE"
+  ],
+  "false|Median PE": [
+   [
+    "2026-11-27",
+    "31.7"
+   ],
+   "Median PE = 31.7"
+  ],
+  "false|EV Multiple": [
+   [
+    "2026-11-27",
+    16.5
+   ],
+   "EV / EBITDA"
+  ],
+  "false|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "16.5"
+   ],
+   "Median EV Multiple = 16.5"
+  ],
+  "false|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "false|Price to book value": [
+   [
+    "2026-11-27",
+    3.9
+   ],
+   "Price to BV"
+  ],
+  "false|Book value": [
+   null,
+   "Book Value"
+  ],
+  "false|Median PBV": [
+   [
+    "2026-11-27",
+    "3.9"
+   ],
+   "Median PBV = 3.9"
+  ]
+ },
+ "SHANTIGEAR": {
+  "true|Price": [
+   [
+    "2026-11-27",
+    "487.85"
+   ],
+   "Price"
+  ],
+  "true|DMA50": [
+   [
+    "2026-11-27",
+    "519.58"
+   ],
+   "50 DMA"
+  ],
+  "true|DMA200": [
+   [
+    "2026-11-27",
+    "500.42"
+   ],
+   "200 DMA"
+  ],
+  "true|Volume": [
+   [
+    "2026-11-27",
+    9649,
+    {
+     "delivery": 61
+    }
+   ],
+   "Volume"
+  ],
+  "true|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "true|Price to Earning": [
+   null,
+   "PE"
+  ],
+  "true|Median PE": [
+   null,
+   "Median PE = "
+  ],
+  "true|EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "EV / EBITDA"
+  ],
+  "true|Median EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median EV Multiple = None"
+  ],
+  "true|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "true|Price to book value": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Price to BV"
+  ],
+  "true|Book value": [
+   null,
+   "Book Value"
+  ],
+  "true|Median PBV": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median PBV = None"
+  ],
+  "false|Price": [
+   [
+    "2026-11-27",
+    "487.85"
+   ],
+   "Price"
+  ],
+  "false|DMA50": [
+   [
+    "2026-11-27",
+    "519.58"
+   ],
+   "50 DMA"
+  ],
+  "false|DMA200": [
+   [
+    "2026-11-27",
+    "500.42"
+   ],
+   "200 DMA"
+  ],
+  "false|Volume": [
+   [
+    "2026-11-27",
+    9649,
+    {
+     "delivery": 61
+    }
+   ],
+   "Volume"
+  ],
+  "false|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "false|Price to Earning": [
+   null,
+   "PE"
+  ],
+  "false|Median PE": [
+   null,
+   "Median PE = "
+  ],
+  "false|EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "EV / EBITDA"
+  ],
+  "false|Median EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median EV Multiple = None"
+  ],
+  "false|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "false|Price to book value": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Price to BV"
+  ],
+  "false|Book value": [
+   null,
+   "Book Value"
+  ],
+  "false|Median PBV": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median PBV = None"
+  ]
+ },
+ "SCHAEFFLER": {
+  "true|Price": [
+   [
+    "2026-11-27",
+    "3658.90"
+   ],
+   "Price"
+  ],
+  "true|DMA50": [
+   [
+    "2026-11-27",
+    "3695.75"
+   ],
+   "50 DMA"
+  ],
+  "true|DMA200": [
+   [
+    "2026-11-27",
+    "3887.65"
+   ],
+   "200 DMA"
+  ],
+  "true|Volume": [
+   [
+    "2026-11-27",
+    165728,
+    {
+     "delivery": 57
+    }
+   ],
+   "Volume"
+  ],
+  "true|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "true|Price to Earning": [
+   [
+    "2026-11-27",
+    43.5
+   ],
+   "PE"
+  ],
+  "true|Median PE": [
+   [
+    "2026-11-27",
+    "42.6"
+   ],
+   "Median PE = 42.6"
+  ],
+  "true|EV Multiple": [
+   [
+    "2026-11-27",
+    25.9
+   ],
+   "EV / EBITDA"
+  ],
+  "true|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "25.4"
+   ],
+   "Median EV Multiple = 25.4"
+  ],
+  "true|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "true|Price to book value": [
+   [
+    "2026-11-27",
+    9.3
+   ],
+   "Price to BV"
+  ],
+  "true|Book value": [
+   null,
+   "Book Value"
+  ],
+  "true|Median PBV": [
+   [
+    "2026-11-27",
+    "9.1"
+   ],
+   "Median PBV = 9.1"
+  ],
+  "false|Price": [
+   [
+    "2026-11-27",
+    "3658.90"
+   ],
+   "Price"
+  ],
+  "false|DMA50": [
+   [
+    "2026-11-27",
+    "3695.75"
+   ],
+   "50 DMA"
+  ],
+  "false|DMA200": [
+   [
+    "2026-11-27",
+    "3887.65"
+   ],
+   "200 DMA"
+  ],
+  "false|Volume": [
+   [
+    "2026-11-27",
+    165728,
+    {
+     "delivery": 57
+    }
+   ],
+   "Volume"
+  ],
+  "false|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "false|Price to Earning": [
+   [
+    "2026-11-27",
+    43.5
+   ],
+   "PE"
+  ],
+  "false|Median PE": [
+   [
+    "2026-11-27",
+    "42.6"
+   ],
+   "Median PE = 42.6"
+  ],
+  "false|EV Multiple": [
+   [
+    "2026-11-27",
+    25.9
+   ],
+   "EV / EBITDA"
+  ],
+  "false|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "25.4"
+   ],
+   "Median EV Multiple = 25.4"
+  ],
+  "false|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "false|Price to book value": [
+   [
+    "2026-11-27",
+    9.3
+   ],
+   "Price to BV"
+  ],
+  "false|Book value": [
+   null,
+   "Book Value"
+  ],
+  "false|Median PBV": [
+   [
+    "2026-11-27",
+    "9.1"
+   ],
+   "Median PBV = 9.1"
+  ]
+ },
+ "TIMKEN": {
+  "true|Price": [
+   [
+    "2026-11-27",
+    "3084.50"
+   ],
+   "Price"
+  ],
+  "true|DMA50": [
+   [
+    "2026-11-27",
+    "3059.21"
+   ],
+   "50 DMA"
+  ],
+  "true|DMA200": [
+   [
+    "2026-11-27",
+    "3174.54"
+   ],
+   "200 DMA"
+  ],
+  "true|Volume": [
+   [
+    "2026-11-27",
+    31949,
+    {
+     "delivery": 55
+    }
+   ],
+   "Volume"
+  ],
+  "true|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "true|Price to Earning": [
+   [
+    "2026-11-27",
+    51.2
+   ],
+   "PE"
+  ],
+  "true|Median PE": [
+   [
+    "2026-11-27",
+    "51.0"
+   ],
+   "Median PE = 51.0"
+  ],
+  "true|EV Multiple": [
+   [
+    "2026-11-27",
+    31.4
+   ],
+   "EV / EBITDA"
+  ],
+  "true|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "31.2"
+   ],
+   "Median EV Multiple = 31.2"
+  ],
+  "true|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "true|Price to book value": [
+   [
+    "2026-11-27",
+    7.4
+   ],
+   "Price to BV"
+  ],
+  "true|Book value": [
+   null,
+   "Book Value"
+  ],
+  "true|Median PBV": [
+   [
+    "2026-11-27",
+    "7.4"
+   ],
+   "Median PBV = 7.4"
+  ],
+  "false|Price": [
+   [
+    "2026-11-27",
+    "3084.50"
+   ],
+   "Price"
+  ],
+  "false|DMA50": [
+   [
+    "2026-11-27",
+    "3059.21"
+   ],
+   "50 DMA"
+  ],
+  "false|DMA200": [
+   [
+    "2026-11-27",
+    "3174.54"
+   ],
+   "200 DMA"
+  ],
+  "false|Volume": [
+   [
+    "2026-11-27",
+    31949,
+    {
+     "delivery": 55
+    }
+   ],
+   "Volume"
+  ],
+  "false|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "false|Price to Earning": [
+   [
+    "2026-11-27",
+    51.2
+   ],
+   "PE"
+  ],
+  "false|Median PE": [
+   [
+    "2026-11-27",
+    "51.0"
+   ],
+   "Median PE = 51.0"
+  ],
+  "false|EV Multiple": [
+   [
+    "2026-11-27",
+    31.4
+   ],
+   "EV / EBITDA"
+  ],
+  "false|Median EV Multiple": [
+   [
+    "2026-11-27",
+    "31.2"
+   ],
+   "Median EV Multiple = 31.2"
+  ],
+  "false|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "false|Price to book value": [
+   [
+    "2026-11-27",
+    7.4
+   ],
+   "Price to BV"
+  ],
+  "false|Book value": [
+   null,
+   "Book Value"
+  ],
+  "false|Median PBV": [
+   [
+    "2026-11-27",
+    "7.4"
+   ],
+   "Median PBV = 7.4"
+  ]
+ },
+ "BONFIG": {
+  "true|Price": [
+   [
+    "2026-11-27",
+    "803.00"
+   ],
+   "Price"
+  ],
+  "true|DMA50": [
+   [
+    "2026-11-27",
+    "675.21"
+   ],
+   "50 DMA"
+  ],
+  "true|DMA200": [
+   [
+    "2026-11-27",
+    "606.23"
+   ],
+   "200 DMA"
+  ],
+  "true|Volume": [
+   [
+    "2026-11-27",
+    708199,
+    {
+     "delivery": 38
+    }
+   ],
+   "Volume"
+  ],
+  "true|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "true|Price to Earning": [
+   null,
+   "PE"
+  ],
+  "true|Median PE": [
+   null,
+   "Median PE = "
+  ],
+  "true|EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "EV / EBITDA"
+  ],
+  "true|Median EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median EV Multiple = None"
+  ],
+  "true|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "true|Price to book value": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Price to BV"
+  ],
+  "true|Book value": [
+   null,
+   "Book Value"
+  ],
+  "true|Median PBV": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median PBV = None"
+  ],
+  "false|Price": [
+   [
+    "2026-11-27",
+    "803.00"
+   ],
+   "Price"
+  ],
+  "false|DMA50": [
+   [
+    "2026-11-27",
+    "675.21"
+   ],
+   "50 DMA"
+  ],
+  "false|DMA200": [
+   [
+    "2026-11-27",
+    "606.23"
+   ],
+   "200 DMA"
+  ],
+  "false|Volume": [
+   [
+    "2026-11-27",
+    708199,
+    {
+     "delivery": 38
+    }
+   ],
+   "Volume"
+  ],
+  "false|EPS": [
+   null,
+   "TTM EPS"
+  ],
+  "false|Price to Earning": [
+   null,
+   "PE"
+  ],
+  "false|Median PE": [
+   null,
+   "Median PE = "
+  ],
+  "false|EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "EV / EBITDA"
+  ],
+  "false|Median EV Multiple": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median EV Multiple = None"
+  ],
+  "false|EBITDA": [
+   null,
+   "EBITDA"
+  ],
+  "false|Price to book value": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Price to BV"
+  ],
+  "false|Book value": [
+   null,
+   "Book Value"
+  ],
+  "false|Median PBV": [
+   [
+    "2026-11-27",
+    null
+   ],
+   "Median PBV = None"
+  ]
+ }
+}
