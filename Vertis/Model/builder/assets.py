@@ -25,7 +25,7 @@ BLOCK = 38
 START = 13
 # row offsets inside a block
 R = dict(hdr=0, traffic=1, tg=2, rg=3, toll_rev=4, fin_inc=5, om_inc=6, rev=7, opex=8, ebitda=9, margin=10, mmr=11, prem=12, capex=13,
-         principal=14, wc=15, tax=16, fcff=17, caf=18, pvf=19, pv=20, mult=21,
+         principal=14, wc=15, tax=16, fcff=17, caf=18, pvf=19, pv=20, ev_fy=21,
          pv_expl=23, wc_rel=24, ev=25, interest=26, ev_attr=27, ev_vr=28, diff=29, wacc=30, cash=31, adj_ev=32, drhp=33, vr_toll=34, vr_prem=35, vr_tax=36)
 
 
@@ -80,6 +80,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             'caf': ('Cash accrual factor (CAF, yrs)', src + (' – average of the two half-yearly CAFs' if cls == 'HAM' else '')),
             'pvf': ('Present value factor', '(1+WACC)^−CAF'),
             'pv': ('PV of cash flows', 'FCFF × PV factor'),
+            'ev_fy': ('EV at FY end (NPV of remaining FCFF)', 'NPV of later years’ FCFF at WACC, mid-year (× (1 + WACC)^0.5) → AUM in Consolidated'),
         }
         for k, (t, note) in lab.items():
             label(ws, block_row(i, k), t, bold=k in ('rev', 'ebitda', 'fcff'), note=note, italic=k == 'margin')
@@ -123,8 +124,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                 elif T and k == 'prem':
                     put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
                 elif T and k == 'tax':
-                    put(ws, f'{c}{rr(k)}', (f'=MAX(0,{c}{rr("vr_tax")}{MULX}+({c}{rr("toll_rev")}-{c}{rr("vr_toll")}{MULX})'
-                                            f'*(1-IFERROR({c}{rr("vr_prem")}/{c}{rr("vr_toll")},0))*Assumptions!{ATC[fy]}{tinp["tax_row"]})'), fmt=NUM)
+                    put(ws, f'{c}{rr(k)}', f'=IFERROR({c}{rr("vr_tax")}*{c}{rr("ebitda")}/({c}{rr("vr_toll")}-{c}{rr("opex")}),0)', fmt=NUM)
                 elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
                     put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*{MUL}', fmt=NUM)
                 else:
@@ -140,6 +140,8 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             put(ws, f'{c}{rr("caf")}', caf if g else 0, fmt=NUM2)
             put(ws, f'{c}{rr("pvf")}', f'=IF({c}{rr("caf")}=0,0,(1+{wacc_ref})^-{c}{rr("caf")})', fmt='0.000')
             put(ws, f'{c}{rr("pv")}', f'={c}{rr("fcff")}*{c}{rr("pvf")}', fmt=NUM)
+            nxt = COL.get(fy + 1)
+            put(ws, f'{c}{rr("ev_fy")}', (f'=NPV({wacc_ref},{nxt}{rr("fcff")}:${LAST}{rr("fcff")})*(1+{wacc_ref})^0.5' if nxt else '=0'), fmt=NUM)
         # summary
         summ = [('pv_expl', 'PV of explicit period cash flows', f'=SUM(C{rr("pv")}:{LAST}{rr("pv")})', None, True),
                 ('wc_rel', 'PV of working capital released', round(b.get('pv_wc_release') or 0, 2), src, False),
@@ -155,7 +157,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
         if (trows or {}).get(code):
             label(ws, rr('vr_toll'), 'Memo: toll revenue – valuation report', note=src, italic=True)
             label(ws, rr('vr_prem'), 'Memo: premium – valuation report', note=src, italic=True)
-            label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × operating multiplier + Δ revenue × (1 − premium %) × tax rate', italic=True)
+            label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × model EBITDA ÷ VR EBITDA', italic=True)
             label(ws, rr('traffic'), 'Traffic – avg daily PCU (000)', note='FY26 actual (Assumptions) grown at traffic growth')
             label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2')
             label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3')

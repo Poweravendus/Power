@@ -20,7 +20,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     allc = list(HCOL.values()) + list(TC.values())
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
-    label(ws, 3, 'Blue = input. Inflation / tax rows and sections 2, 3 and 5 drive toll revenue on Asset Level – Estimate: '
+    label(ws, 3, 'Blue = input. Inflation rows and sections 2, 3 and 5 drive toll revenue on Asset Level – Estimate: '
                  'revenue = prior full-year revenue × (1 + traffic growth) × (1 + toll-rate growth) × months of operation ÷ 12.', italic=True, fill=None)
     G = {}
     r = 3
@@ -37,21 +37,19 @@ def build_assumptions(ws, vr, hist, al_rev=None):
 
     r += 2
     y0 = r
-    yhdr(r, 'Inflation and tax, % p.a.')
+    yhdr(r, 'Inflation, % p.a.')
     for k_, (t, v, note) in enumerate([('WPI', 0.05, 'FY27E input (valuation report: WPI 3.9%–6.1% p.a.); later years = prior year'),
-                                       ('CPI', 0.05, 'FY27E input (GRICL toll rates indexed to city CPI); later years = prior year'),
-                                       ('Tax rate on change in toll EBITDA vs valuation report', 0.286, 'FY27E input (valuation report new-regime rate 28.6%); later years = prior year')]):
+                                       ('CPI', 0.05, 'FY27E input (GRICL toll rates indexed to city CPI); later years = prior year')]):
         rr_ = r + 1 + k_
         label(ws, rr_, t, note=note)
         for fy, c in TC.items():
             p = TC.get(fy - 1)
             put(ws, f'{c}{rr_}', v if p is None else f'={p}{rr_}', fmt=PCT1)
     IW, IC = r + 1, r + 2
-    G['tax_row'] = r + 3
-    secs = [(y0, r + 3)]
+    secs = [(y0, r + 2)]
     r += 1
     n = len(TOLL)
-    s1 = r + 4
+    s1 = r + 3
     s2, s3, s4, s5 = (s1 + k * (n + 2) for k in (1, 2, 3, 4))
     yhdr(s1, '1. Traffic – average daily PCU (000)')
     yhdr(s2, '2. Traffic growth, %')
