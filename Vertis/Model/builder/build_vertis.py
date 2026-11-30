@@ -73,10 +73,11 @@ _vrmap = {k: {r['fy']: (r.get('revenue', 0.0), r.get('premium', 0.0)) for r in v
 _th = json.load(open(f'{SP}/traffic/traffic_model.json')) if os.path.exists(f'{SP}/traffic/traffic_model.json') else {}
 _grid = json.load(open(f'{SP}/sens/grid2.json')) if os.path.exists(f'{SP}/sens/grid2.json') else None
 trows, tinp = build_assumptions(wt, vr, _th)
-for _c in ('JPEPL', 'BNHPL'):
-    trows[_c]['ext'] = True
 build_sensitivity(wsn, _grid, tinp)
-info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp)
+_alrev = {}
+info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp, _alrev)
+from assumptions import link_revenue
+link_revenue(wt, trows, _alrev)
 build_consolidated(wc, hist, h1, info, units, a, wh)
 rng = build_consolidated_rest(wc, hist, h1, info, a, qx)
 wc.freeze_panes = 'C4'

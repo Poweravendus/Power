@@ -15,81 +15,30 @@ TC = {fy: L(TC0 + fy - FY0) for fy in range(FY0, FYN + 1)}           # K..AB
 FY26C = HCOL['FY26']
 
 
-def build_assumptions(ws, vr, hist):
+def build_assumptions(ws, vr, hist, al_rev=None):
+    """al_rev: {code: {fy: 'Asset Level cell ref'}} for the section-4 forecast links (filled after Asset Level is built)."""
     allc = list(HCOL.values()) + list(TC.values())
-    sheet_setup(ws, {'A': 2.7, 'B': 52, **{c: 9.4 for c in allc}})
+    sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
-    label(ws, 3, 'Blue = input. Traffic growth and toll-rate growth by asset flow to Asset Level – Estimate, where toll revenue is calculated '
-                 '(revenue = prior year × (1 + traffic growth) × (1 + toll-rate growth), from FY26 actual).', italic=True, fill=None)
-    # ---------- global inputs ----------
+    label(ws, 3, 'Blue = input. Sections 2, 3 and 5 drive toll revenue on Asset Level – Estimate: '
+                 'revenue = prior full-year revenue × (1 + traffic growth) × (1 + toll-rate growth) × months of operation ÷ 12.', italic=True, fill=None)
     r = 5
     label(ws, r, 'Global inputs', bold=True)
     put(ws, f'C{r}', 'Input', bold=True, color=BLACK)
     G = {}
-    for k, t, v, fmt, note in [('fy27m', 'Months of FY27 after the valuation date (30-Sep-26)', 6, '0.0', 'Oct-26 to Mar-27'),
-                               ('wpi', 'WPI inflation, % p.a.', 0.05, PCT1, 'Valuation report: WPI 3.9%–6.1% p.a. (path not disclosed)'),
+    for k, t, v, fmt, note in [('wpi', 'WPI inflation, % p.a.', 0.05, PCT1, 'Valuation report: WPI 3.9%–6.1% p.a. (path not disclosed)'),
                                ('cpi', 'CPI inflation, % p.a.', 0.05, PCT1, 'GRICL toll rates indexed to city CPI'),
                                ('d_tr', 'Sensitivity: traffic growth change, % points (all toll SPVs)', 0.0, PCT1, 'Applied on Asset Level; base = 0'),
                                ('d_rate', 'Sensitivity: toll-rate growth change, % points (all toll SPVs)', 0.0, PCT1, 'Applied on Asset Level; base = 0'),
-                               ('ext', 'Include pending traffic-clause extensions – JPEPL, BNHPL (1 = yes, 0 = no)', 1, '0', 'Valuation report includes them'),
                                ('taxr', 'Tax rate on change in toll EBITDA vs valuation report', 0.286, PCT1, 'Valuation report: new-regime effective rate')]:
         r += 1
         label(ws, r, t, note=note)
         put(ws, f'C{r}', v, fmt=fmt)
         G[k] = f'{SH}!$C${r}'
     g_end = r
-    # ---------- asset parameters ----------
-    r += 2
-    a0 = r
-    label(ws, r, 'Asset parameters', bold=True, border_b=True)
-    heads = ['FY27 toll-rate growth', 'Toll rate FY28+: fixed %', 'Toll rate FY28+: index share', 'Index (WPI / CPI)', 'Last FY of operation',
-             'Months in last FY', 'Original last FY (pending ext.)', 'Original months in last FY', 'Last FY – model', 'Months – model',
-             'Memo: concession end', 'Memo: VR FY27 traffic', 'Memo: H1 FY27 actual traffic', 'Memo: H1 FY27 actual toll rate']
-    from openpyxl.styles import Alignment
-    for j, h in enumerate(heads):
-        x = put(ws, f'{L(3 + j)}{r}', h, bold=True, border_b=True, color=BLACK, align='center')
-        x.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-    ws.row_dimensions[r].height = 36
     A_ = (hist or {}).get('annual', {})
     Qh = (hist or {}).get('h1', {})
     hv = lambda key, y, f: ((A_.get(key) or {}).get(y) or {}).get(f)
-    P = {}
-    r1s = {}
-    for code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt in TOLL:
-        r += 1
-        lf, lm, of_, om = LASTFY[code]
-        label(ws, r, f'{code} – {ftxt}', note='FY27 toll rate linked to H1 FY27 actual (memo); FY28+ = fixed % + index share × index')
-        w = [hv(k, 'FY26', 'revenue_rs_mn') or 1 for k in hk]
-        tg1 = [(Qh.get(k) or {}).get('traffic_growth_yoy') for k in hk]
-        rg1 = [(Qh.get(k) or {}).get('revenue_growth_yoy') for k in hk]
-        r1 = 0.0
-        if all(x is not None for x in tg1) and all(x is not None for x in rg1):
-            t1 = sum(a * b for a, b in zip(tg1, w)) / sum(w)
-            r1 = round((1 + sum(a * b for a, b in zip(rg1, w)) / sum(w)) / (1 + t1) - 1, 4)
-            put(ws, f'O{r}', round(t1, 4), fmt=PCT1, color=BLACK)
-            put(ws, f'P{r}', r1, fmt=PCT1, color=BLACK)
-        r1s[code] = r1
-        put(ws, f'C{r}', f'=P{r}', fmt=PCT1)
-        put(ws, f'D{r}', fx, fmt=PCT1)
-        put(ws, f'E{r}', sh, fmt='0%')
-        put(ws, f'F{r}', idx, color=BLUE, align='center')
-        put(ws, f'G{r}', lf, fmt='0')
-        put(ws, f'H{r}', lm, fmt='0.0')
-        if of_:
-            put(ws, f'I{r}', of_, fmt='0')
-            put(ws, f'J{r}', om, fmt='0.0')
-            put(ws, f'K{r}', f'=IF({G["ext"]}=1,G{r},I{r})', fmt='0')
-            put(ws, f'L{r}', f'=IF({G["ext"]}=1,H{r},J{r})', fmt='0.0')
-        else:
-            put(ws, f'K{r}', f'=G{r}', fmt='0')
-            put(ws, f'L{r}', f'=H{r}', fmt='0.0')
-        put(ws, f'M{r}', end, fmt=DATE, color=BLACK)
-        put(ws, f'N{r}', t27, fmt=PCT1, color=BLACK)
-        P[code] = r
-    a_end = r
-    # ---------- year header + inflation ----------
-    r += 2
-    y0 = r
 
     def yhdr(rr_, title):
         label(ws, rr_, title, bold=True, border_b=True)
@@ -98,38 +47,35 @@ def build_assumptions(ws, vr, hist):
         for fy, c in TC.items():
             put(ws, f'{c}{rr_}', f'FY{fy % 100}E', bold=True, border_b=True, color=BLACK)
 
+    r += 2
+    y0 = r
     yhdr(r, 'Inflation indices, % p.a.')
-    label(ws, r + 1, 'Year', italic=True)
+    label(ws, r + 1, 'WPI', note='Linked: global input')
+    label(ws, r + 2, 'CPI', note='Linked: global input')
     for fy, c in TC.items():
-        put(ws, f'{c}{r + 1}', fy, fmt='0', color=BLACK, italic=True)
-    YR = r + 1
-    label(ws, r + 2, 'WPI', note='Linked: global input')
-    label(ws, r + 3, 'CPI', note='Linked: global input')
-    for fy, c in TC.items():
-        put(ws, f'{c}{r + 2}', f'={G["wpi"]}', fmt=PCT1)
-        put(ws, f'{c}{r + 3}', f'={G["cpi"]}', fmt=PCT1)
-    IW, IC = r + 2, r + 3
-    secs = [(y0, r + 3)]
-    # ---------- sections ----------
+        put(ws, f'{c}{r + 1}', f'={G["wpi"]}', fmt=PCT1)
+        put(ws, f'{c}{r + 2}', f'={G["cpi"]}', fmt=PCT1)
+    IW, IC = r + 1, r + 2
+    secs = [(y0, r + 2)]
     n = len(TOLL)
-    s1 = r + 5
-    s2 = s1 + n + 2
-    s3 = s2 + n + 2
-    s4 = s3 + n + 2
+    s1 = r + 4
+    s2, s3, s4, s5 = (s1 + k * (n + 2) for k in (1, 2, 3, 4))
     yhdr(s1, '1. Traffic – average daily PCU (000)')
     yhdr(s2, '2. Traffic growth, %')
     yhdr(s3, '3. Toll-rate growth, %')
-    yhdr(s4, '4. Toll revenue (actual), Rs mn')
+    yhdr(s4, '4. Toll revenue, Rs mn (FY27E–: Asset Level – Estimate)')
+    yhdr(s5, '5. Months of operation in the year')
     rows = {}
     hcs = list(HCOL.items())
     for i, (code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt) in enumerate(TOLL):
-        rp, rt, rr_, rv = s1 + 1 + i, s2 + 1 + i, s3 + 1 + i, s4 + 1 + i
-        rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv, par=P[code])
-        for rx, note in ((rp, 'Investor presentation Historical Traffic Summary; forecast = prior × (1 + traffic growth)'),
-                         (rt, 'History: from PCU; forecast: input (base = implied by valuation report revenue)'),
-                         (rr_, 'History: (1 + revenue growth) ÷ (1 + traffic growth) − 1; FY27: asset parameters; FY28+: fixed % + share × index'),
-                         (rv, 'Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust project-wise table')):
-            label(ws, rx, f'{code}' + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else ''), note=note)
+        rp, rt, rr_, rv, rm = (s + 1 + i for s in (s1, s2, s3, s4, s5))
+        rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv, mon=rm)
+        nm = code + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else '')
+        label(ws, rp, nm, note='Investor presentation Historical Traffic Summary; forecast = prior × (1 + traffic growth)')
+        label(ws, rt, nm, note=f'Forecast: input, pre-filled = implied by valuation report revenue. Memo: valuation report FY27 traffic {t27:.1%} (investor presentation)')
+        label(ws, rr_, f'{nm} – {ftxt}', note='History: (1 + revenue growth) ÷ (1 + traffic growth) − 1. FY27: H1 FY27 actual (input); FY28+: concession formula on WPI / CPI')
+        label(ws, rv, nm, note='Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust table. Forecast: linked from Asset Level')
+        label(ws, rm, nm, note=f'Concession end {end:%d-%b-%Y}' + (f' incl. pending traffic-clause extension (original {orig:%d-%b-%Y}); set months to 0 after the original end to exclude it' if orig else ''))
         for j, (y, c) in enumerate(hcs):
             pcus = [hv(k, y, 'pcu') for k in hk]
             revs = [hv(k, y, 'revenue_rs_mn') for k in hk]
@@ -141,30 +87,46 @@ def build_assumptions(ws, vr, hist):
                 pc = hcs[j - 1][1]
                 put(ws, f'{c}{rt}', f'=IF(AND(N({c}{rp})>0,N({pc}{rp})>0),{c}{rp}/{pc}{rp}-1,"")', fmt=PCT1)
                 put(ws, f'{c}{rr_}', f'=IF(AND(N({c}{rv})>0,N({pc}{rv})>0,N({c}{rt})<>0),({c}{rv}/{pc}{rv})/(1+{c}{rt})-1,"")', fmt=PCT1)
-        # forecast: traffic growth inputs implied by valuation report revenue (base ties to the valuation)
+        # H1 FY27 actual toll-rate growth (FY27 input)
+        w = [hv(k, 'FY26', 'revenue_rs_mn') or 1 for k in hk]
+        tg1 = [(Qh.get(k) or {}).get('traffic_growth_yoy') for k in hk]
+        rg1 = [(Qh.get(k) or {}).get('revenue_growth_yoy') for k in hk]
+        r1 = 0.0
+        if all(x is not None for x in tg1) and all(x is not None for x in rg1):
+            t1 = sum(a * b for a, b in zip(tg1, w)) / sum(w)
+            r1 = round((1 + sum(a * b for a, b in zip(rg1, w)) / sum(w)) / (1 + t1) - 1, 4)
         lf, lm, of_, om = LASTFY[code]
         vrq = {q['fy']: q['revenue'] for q in vr[code]['rows']}
         fye_prev = sum(hv(k, 'FY26', 'revenue_rs_mn') for k in hk)
         for fy, c in TC.items():
             p = TC.get(fy - 1) or FY26C
+            mon = 6.0 if fy == FY0 else (12.0 if fy < lf else (lm if fy == lf else 0.0))
+            put(ws, f'{c}{rm}', mon, fmt='0.0')
+            # toll rate
+            if fy == FY0:
+                put(ws, f'{c}{rr_}', r1, fmt=PCT1)
+                rv_ = r1
+            elif mon > 0:
+                if idx == 'CPI':
+                    put(ws, f'{c}{rr_}', f'={c}${IC}', fmt=PCT1)
+                elif sh == 0:
+                    put(ws, f'{c}{rr_}', fx, fmt=PCT1)
+                elif fx == 0:
+                    put(ws, f'{c}{rr_}', f'={c}${IW}', fmt=PCT1)
+                else:
+                    put(ws, f'{c}{rr_}', f'={fx:.0%}+{sh:.0%}*{c}${IW}', fmt=PCT1)
+                rv_ = fx + sh * 0.05
+            # traffic growth input implied by valuation report revenue
             v = vrq.get(fy, 0.0)
-            shv = 0.5 if fy == FY0 else (1.0 if fy < lf else (lm / 12 if fy == lf else 0.0))
-            rv_ = r1s[code] if fy == FY0 else fx + sh * 0.05
-            if v > 0 and shv > 0 and fye_prev > 0:
-                fye = v / shv
+            if v > 0 and mon > 0 and fye_prev > 0:
+                fye = v / (mon / 12)
                 put(ws, f'{c}{rt}', fye / fye_prev / (1 + rv_) - 1, fmt=PCT1)
                 fye_prev = fye
-            put(ws, f'{c}{rp}', f'=IF(AND(N({p}{rp})>0,{c}${YR}<=$K${P[code]}),{p}{rp}*(1+N({c}{rt})),"")', fmt=NUM1)
-            idxref = f'IF($F${P[code]}="CPI",{c}${IC},{c}${IW})'
-            put(ws, f'{c}{rr_}', f'=IF({c}${YR}>$K${P[code]},"",IF({c}${YR}=${TC[FY0]}${YR},$C${P[code]},$D${P[code]}+$E${P[code]}*{idxref}))', fmt=PCT1)
-    for a, b in [(s1, s1 + n), (s2, s2 + n), (s3, s3 + n), (s4, s4 + n)]:
+            put(ws, f'{c}{rp}', f'=IF(AND(N({p}{rp})>0,{c}{rm}>0),{p}{rp}*(1+N({c}{rt})),"")', fmt=NUM1)
+    for a, b in [(s1, s1 + n), (s2, s2 + n), (s3, s3 + n), (s4, s4 + n), (s5, s5 + n)]:
         secs.append((a, b))
-    # ---------- formatting ----------
     for x in range(5, g_end + 1):
         _fill_row(ws, x, [2], [3], hist_black=False)
-    for x in range(a0, a_end + 1):
-        _fill_row(ws, x, [2], list(range(3, 3 + len(heads))), hist_black=False)
-    _box(ws, a0, range(2, 3 + len(heads)))
     hist_cols = [2] + list(range(3, TC0))
     fc_cols = list(range(TC0, TC0 + len(TC)))
     for a, b in secs:
@@ -173,6 +135,13 @@ def build_assumptions(ws, vr, hist):
         _box(ws, a, range(2, TC0 + len(TC)))
     ws.freeze_panes = 'C5'
     return rows, G
+
+
+def link_revenue(ws, rows, al_cells):
+    """Section 4 forecast = toll revenue calculated on Asset Level – Estimate."""
+    for code, d in al_cells.items():
+        for fy, ref in d.items():
+            put(ws, f'{TC[fy]}{rows[code]["rev"]}', f"='Asset Level - Estimate'!{ref}", fmt=NUM)
 
 
 def build_sensitivity(ws, grid, G):
