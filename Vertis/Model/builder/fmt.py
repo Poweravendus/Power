@@ -47,7 +47,7 @@ def format_consolidated(ws, R, T0, n_hist_cols, last_col, main=True):
     AS = R['as_hdr']
     sections = [(R['title'], R['ndcf_ok'], R['hdr']), (R['bs_hdr'], R['bsdiff'], R['bs_hdr']), (R['cf_hdr'], R['cf_chk'], R['cf_hdr']),
                 (R['wc_hdr'], R['pay_d'], R['wc_hdr']), (R['nd_hdr'], R['ndcf'], R['nd_hdr']), (R['di_hdr'], R['di_post'], R['di_hdr']),
-                (R['aum_hdr'], R['ndaum'], R['aum_hdr'])] + ([(AS + 17, T0 + 3, AS + 17)] if main else [])
+                (R['aum_hdr'], R['ndaum'], R['aum_hdr'])] + ([(AS + 19, T0 + 3, AS + 19)] if main else [])
     for a, b, hdr in sections:
         for r in range(a, b + 1):
             _fill_row(ws, r, dark, light)
@@ -57,7 +57,7 @@ def format_consolidated(ws, R, T0, n_hist_cols, last_col, main=True):
             _check_style(ws, R[k], range(3, last_col + 1))
         return
     # assumptions block: label dark, value light (as template)
-    for r in range(AS, AS + 16):
+    for r in range(AS, AS + 18):
         _fill_row(ws, r, [2], [3])
     _box(ws, AS, [2, 3])
     for k in ('bsdiff', 'cf_chk'):

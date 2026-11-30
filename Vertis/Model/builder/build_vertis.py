@@ -33,7 +33,19 @@ else:   # placeholder history for mechanics testing (balanced FY26 BS)
     q1, units = {}, {'FY26': 1600.0}
     assum_over = {}
 
-a = dict(aum_hist={'FY24': dict(ev=96624, gricl_debt=1085.57, gricl_cash_attr=17100 - 12312),
+a = dict(facilities=[
+    ('RTL-I / II (Trust)', 14097.39, 2041, 2027, 'RTL-II: 66 quarterly instalments to 30-Jun-2040'),
+    ('RTL-III (Trust)', 35151.87, 2040, 2027, '60 structured quarterly instalments to 31-Mar-2040'),
+    ('RTL-IV (Trust)', 29117.61, 2042, 2027, '69 structured quarterly instalments to 31-Mar-2042'),
+    ('RTL-V (Trust)', 3960.46, 2042, 2027, '64 structured quarterly instalments to 31-Dec-2041'),
+    ('NCD Series II (Trust, 8.25%)', 2353.49, 2030, 2027, '28 structured quarterly instalments to 22-Sep-2029'),
+    ('NCD Series IV (Trust, 7.40%)', 8857.55, 2042, 2027, '67 structured quarterly instalments to 31-Dec-2041'),
+    ('GRICL NCDs (9%)', 594.23, 2030, 2027, '28 half-yearly instalments to Mar-2030'),
+    ('NCD Series III (Trust, bullet 18-Jan-27) – refinanced', 4994.96, 2042, 2028, 'Bullet Jan-27 assumed refinanced; new debt amortises FY28–FY42'),
+    ('NCD Series V (Trust, bullet 26-Jun-28) – refinanced', 8000.00, 2042, 2030, 'Bullet Jun-28 (FY29) assumed refinanced; amortises FY30–FY42'),
+    ('Commercial paper (Trust) – rolled / refinanced', 7163.71, 2042, 2028, 'Short-term, rolled; assumed termed out FY28–FY42'),
+    ('Borrowings drawn Jul–Sep-26 (net, terms not disclosed)', None, 2042, 2027, 'Balancing to 30-Sep-26 reported borrowings; assumed amortising to FY42')],
+         aum_hist={'FY24': dict(ev=96624, gricl_debt=1085.57, gricl_cash_attr=17100 - 12312),
                    'FY25': dict(ev=191501, gricl_debt=840.07, gricl_cash_attr=18480 - 16634),
                    'FY26': dict(ev=263514, gricl_debt=593.56, gricl_cash_attr=18475 - 17407)},
          val_date=dt.datetime(2026, 9, 30), gricl_debt=593.56, gricl_cash=2028.0, payout=1.0, payout_note='Assumption: 100% of NDCF (Trust has distributed ~all NDCF historically)',

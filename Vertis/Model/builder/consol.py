@@ -167,8 +167,12 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     label(ws, R['pbt'], 'PBT', bold=True)
     for c in ACT + list(FC.values()):
         put(ws, f'{c}{R["pbt"]}', f'={c}{R["ebit"]}-{c}{R["fin"]}', fmt=NUM, bold=True)
-    hrow('ctax', 'Current Tax (SPV tax per valuation report)', 'Linked: Σ SPV taxation (valuation report) + H1 actual')
-    frow('ctax', lambda fy, c, p: f'={hh(fy, "ctax")}{asum(fy, "tax")}')
+    hrow('ctax', 'Current Tax', 'Σ SPV taxation (valuation report) × calibration factor; FY27E + H1 actual')
+    label(ws, R['pbt'] + 1, 'Tax calibration factor (× valuation report SPV tax)', italic=True,
+          note='Valuation report tax is unlevered (ignores SPV interest paid to the Trust); scaled to actual, fading to 100%')
+    for fy, c in FC.items():
+        put(ws, f'{c}{R["pbt"] + 1}', f'=MIN(1,$C${AS + 16}+(1-$C${AS + 16})*MAX(0,{fy}-{FY0})/($C${AS + 17}-{FY0}))', fmt=PCT, color=RED, italic=True)
+    frow('ctax', lambda fy, c, p: f'={hh(fy, "ctax")}({asum(fy, "tax")})*{c}{R["pbt"] + 1}')
     hrow('dtax', 'Deferred Tax', 'H1 FY27 actual; not forecast thereafter')
     frow('dtax', lambda fy, c, p: f'=$ZZ${R["dtax"]}' if fy == FY0 else '=0')
     label(ws, R['ttax'], 'Total Tax', bold=True)
@@ -378,7 +382,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
                      ('nd_capex', 'Capex', lambda fy, c, p: f'={d2(c, fy, "cf_capex")}'),
                      ('nd_tax', 'Tax paid', lambda fy, c, p: f'={d2(c, fy, "cf_tax")}'),
                      ('nd_fin', 'Finance cost paid', lambda fy, c, p: f'={d2(c, fy, "cf_finpaid")}'),
-                     ('nd_rep', 'Scheduled debt repayment (excl. Offer-funded prepayment)', lambda fy, c, p: f'=-{c}{T0 + 1}'),
+                     ('nd_rep', 'Scheduled debt repayment (facility-wise proxy; refinanced bullets excluded)', lambda fy, c, p: f'=-{c}{T0 + 1}'),
                      ('nd_nci', 'Cash attributable to non-controlling interest (GRICL)', lambda fy, c, p: f'={d2(c, fy, "cf_ncidist")}')]:
         label(ws, R[k], t)
         frow(k, fn)
@@ -494,29 +498,44 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             (12, 'FY27 distribution paid in H1 (Q1 FY27, Rs. mn)', h1['q1_dist_paid'], NUM, 'Q2 FY27 results p.51: Rs 3.25/unit declared 31-Jul-26'),
             (13, 'GRICL NCDs at 31-Mar-26 (100%, Rs. mn)', a['gricl_debt'], NUM, 'FY26 borrowings note: 9% NCDs, half-yearly instalments to Mar-2030'),
             (14, 'GRICL cash at 30-Sep-26 (100%, Rs. mn)', a['gricl_cash'], NUM, 'Valuation report: GRICL Adjusted EV 34,515 − EV 32,487; held to concession end'),
-            (15, 'GRICL NCD final repayment (FY)', 2030, '0', 'Straight-line from Mar-26')]
+            (15, 'GRICL NCD final repayment (FY)', 2030, '0', 'Straight-line from Mar-26'),
+            (16, 'Tax calibration – base factor (actual ÷ valuation report tax)', f"=ROUND({HS}$C${R['ctax']}/({asum(FY0, 'tax')}),2)", PCT,
+             'H1 FY27 actual current tax ÷ valuation report SPV tax for the next six months (Oct–Mar); live formula'),
+            (17, 'Tax factor fades to 100% by (FY)', 2042, '0', 'Assumption: interest shield on Trust loans to SPVs runs off with Trust debt (final facility maturity FY42)')]
     for off, t, v, fmt, note in rows:
         label(ws, AS + off, t, note=note)
         put(ws, f'C{AS + off}', v, fmt=fmt)
 
-    # ---------------- Debt schedule – asset wise ----------------
-    D0 = AS + 17
-    label(ws, D0, 'Debt schedule – asset wise, Rs. mn', bold=True, border_b=True)
+    # ---------------- Debt schedule – facility wise ----------------
+    D0 = AS + 19
+    label(ws, D0, 'Debt schedule – facility wise, Rs. mn (repayment)', bold=True, border_b=True)
+    put(ws, f'C{D0}', 'Bal. 30-Jun-26', bold=True, border_b=True)
+    put(ws, f'D{D0}', 'Final FY', bold=True, border_b=True)
+    put(ws, f'E{D0}', 'Repay from FY', bold=True, border_b=True)
     for c in FC.values():
         put(ws, f'{c}{D0}', f'={c}$3', bold=True, border_b=True)
-    label(ws, D0 + 1, '30-Sep-26 debt allocated to SPVs pro rata to attributable EV; repaid straight-line to each SPV’s last cash-flow year (H2 only in FY27E)',
-          italic=True, note='Assumption: SPV-level repayment profiles not disclosed in the DRHP extract')
+    label(ws, D0 + 1, 'Proxy: each facility repaid straight-line to its disclosed final maturity (instalment amounts not disclosed); '
+          'bullets / CP refinanced into term debt amortising to FY42; H2 only in FY27E', italic=True,
+          note='Replace with the company repayment schedule when received')
     first = D0 + 2
-    evtot = '+'.join(f"{AL}!$C${block_row(y['i'], 'ev_attr')}" for y in info)
-    for j, x in enumerate(info):
+    fac = a['facilities']
+    for j, (name, bal, fin, start, note) in enumerate(fac):
         r = first + j
-        label(ws, r, f'={KEY}!$D${x["krow"]}')
-        nyrs = x['last_fy'] - 2026.5
-        evr = f"{AL}!$C${block_row(x['i'], 'ev_attr')}"
+        label(ws, r, name, note=note)
+        if bal is None:   # balancing line: borrowings drawn after 30-Jun-26 (terms not disclosed)
+            put(ws, f'C{r}', f'=${H1}${R["debt"]}-SUM(C{first}:C{r - 1})', fmt=NUM)
+        else:
+            put(ws, f'C{r}', bal, fmt=NUM)
+        put(ws, f'D{r}', fin, fmt='0')
+        put(ws, f'E{r}', start, fmt='0')
         for fy, c in FC.items():
-            frac = '*0.5' if fy == FY0 else ''
-            put(ws, f'{c}{r}', f'=IF({fy}<={x["last_fy"]},${H1}${R["debt"]}*{evr}/({evtot})/{nyrs}{frac},0)', fmt=NUM)
-    lastr = first + len(info) - 1
+            put(ws, f'{c}{r}', f'=IF(AND({fy}>=$E{r},{fy}<=$D{r}),$C{r}/($D{r}-$E{r}+1-IF($E{r}={FY0},0.5,0))*IF({fy}={FY0},0.5,1),0)', fmt=NUM)
+    r = first + len(fac)
+    label(ws, r, 'Total (check: = 30-Sep-26 borrowings)', bold=True)
+    put(ws, f'C{r}', f'=SUM(C{first}:C{r - 1})-${H1}${R["debt"]}', fmt=NUM, bold=True)
+    for c in FC.values():
+        put(ws, f'{c}{r}', f'=SUM({c}{first}:{c}{r - 1})', fmt=NUM, bold=True)
+    lastr = r - 1
     assert lastr < T0, lastr
     tots = [(0, 'Total – addition', lambda fy, c: '=0'),
             (1, 'Total – scheduled repayment', lambda fy, c: f'=SUM({c}{first}:{c}{lastr})'),
