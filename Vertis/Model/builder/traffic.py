@@ -25,8 +25,8 @@ TOLL = [('NTEPL', 'North Telangana Expressway', ['NTEPL'], dt.date(2042, 1, 22),
 # last FY of operation and months of operation in it (rounded to half months): revised end, original end (pending extension)
 LASTFY = {'NTEPL': (2042, 9.5, None, None), 'GEPL': (2044, 5.5, None, None), 'DBCPL': (2034, 8.0, None, None), 'GRICL': (2038, 12.0, None, None),
           'STPL': (2032, 6.0, None, None), 'UTPL': (2036, 9.5, None, None), 'JPEPL': (2044, 7.5, 2039, 5.5), 'BNHPL': (2043, 11.5, 2038, 11.5)}
-OFF = dict(hdr=0, pcu=1, tg=2, rate=3, rev_fy=4, share=5, rev=6, vr=7, diff=8, mult=9)
-BLK = 11
+OFF = dict(hdr=0, pcu=1, tg_in=2, tg=3, rate=4, rev_fy=5, share=6, rev=7, vr=8, diff=9, mult=10)
+BLK = 12
 
 
 def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
@@ -55,7 +55,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     r += 2
     a0 = r
     label(ws, r, 'Assumptions by toll SPV', bold=True, border_b=True)
-    heads = ['FY27 traffic growth', 'Traffic growth FY28+', 'FY27 toll-rate growth', 'Toll rate FY28+: fixed %', 'Toll rate FY28+: index share',
+    heads = ['Memo: FY27 traffic (base)', 'Memo: avg traffic FY28+ (base)', 'FY27 toll-rate growth', 'Toll rate FY28+: fixed %', 'Toll rate FY28+: index share',
              'Index (WPI / CPI)', 'Last FY of operation', 'Months in last FY', 'Original last FY (pending ext.)', 'Original months in last FY',
              'Last FY – model', 'Months – model', 'Memo: concession end', 'Memo: VR FY27 traffic', 'Memo: H1 FY27 actual traffic', 'Memo: H1 FY27 actual toll rate']
     for j, h in enumerate(heads):
@@ -63,8 +63,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     A = {}
     for code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt in TOLL:
         r += 1
-        label(ws, r, f'{code} – {ftxt}', note='FY27: linked to H1 FY27 actual YoY memo columns (Q2 FY27 investor presentation; override if needed); FY28+ traffic: valuation report revenue CAGR FY28–35 ÷ toll formula at 5% inflation')
-        put(ws, f'D{r}', tlt, fmt=PCT1)
+        label(ws, r, f'{code} – {ftxt}', note='Traffic: year-by-year inputs in each asset block (base = implied by valuation report revenue); FY27 toll rate linked to H1 FY27 actual')
         put(ws, f'F{r}', fx, fmt=PCT1)
         put(ws, f'G{r}', sh, fmt='0%')
         put(ws, f'H{r}', idx, color=BLUE, align='center')
@@ -110,7 +109,8 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         for fy, c in TC.items():
             put(ws, f'{c}{rr("hdr")}', f'FY{fy % 100}E', bold=True, border_b=True, color=BLACK)
         lab = [('pcu', 'Traffic – avg daily PCU (000)', 'History: investor presentation Historical Traffic Summary; forecast: prior × (1 + traffic growth)'),
-               ('tg', 'Traffic growth, %', 'History: actual; forecast: assumptions table + sensitivity'),
+               ('tg_in', 'Traffic growth – base assumption (input)', 'Pre-filled = implied by valuation report revenue, so base ties to the valuation; overwrite with own view'),
+               ('tg', 'Traffic growth, %', 'History: actual; forecast: base assumption + sensitivity'),
                ('rate', 'Toll-rate growth, %', 'History: (1 + revenue growth) ÷ (1 + traffic growth) − 1; forecast: fixed % + index share × index + sensitivity'),
                ('rev_fy', 'Toll revenue – full year, Rs mn', 'History: annual reports (GRICL 100%); forecast: prior × (1 + traffic) × (1 + toll rate)'),
                ('share', 'Share of year in operation', 'FY27: months after valuation date ÷ 12; last FY: months in last FY ÷ 12 (assumptions table)'),
@@ -157,14 +157,27 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
             r1 = (1 + sum(a * b for a, b in zip(rg1, w)) / sum(w)) / (1 + t1) - 1
             put(ws, f'Q{ar}', round(t1, 4), fmt=PCT1, color=BLACK)
             put(ws, f'R{ar}', round(r1, 4), fmt=PCT1, color=BLACK)
-        put(ws, f'C{ar}', f'=Q{ar}', fmt=PCT1)
         put(ws, f'E{ar}', f'=R{ar}', fmt=PCT1)
+        r1v = round(r1, 4) if (all(x is not None for x in tg1) and all(x is not None for x in rg1)) else 0.0
+        lf, lm, of_, om = LASTFY[code]
         vrq = vr[code]
+        # base traffic inputs implied so that model revenue = valuation report revenue every year
+        fye_prev = sum(hv(k, 'FY26', 'revenue_rs_mn') for k in hk)
+        for fy, c in TC.items():
+            v = vrq.get(fy, (0.0, 0.0))[0]
+            shv = 0.5 if fy == FY0 else (1.0 if fy < lf else (lm / 12 if fy == lf else 0.0))
+            rv = r1v if fy == FY0 else fx + sh * 0.05
+            if v > 0 and shv > 0 and fye_prev > 0:
+                fye = v / shv
+                put(ws, f'{c}{rr("tg_in")}', fye / fye_prev / (1 + rv) - 1, fmt=PCT1)
+                fye_prev = fye
+        put(ws, f'C{ar}', f'={TC[FY0]}{rr("tg_in")}', fmt=PCT1)
+        put(ws, f'D{ar}', f'=AVERAGE({TC[FY0 + 1]}{rr("tg_in")}:{TC[FYN]}{rr("tg_in")})', fmt=PCT1)
         for fy, c in TC.items():
             p = TC.get(fy - 1) or prev_hist
             idxref = f'IF($H${ar}="CPI",{c}${IC},{c}${IW})'
             first = f'{c}${d0}=${TC[FY0]}${d0}'
-            put(ws, f'{c}{rr("tg")}', f'=IF({first},$C${ar},$D${ar})+{G["d_tr"]}', fmt=PCT1, bold=True)
+            put(ws, f'{c}{rr("tg")}', f'=N({c}{rr("tg_in")})+{G["d_tr"]}', fmt=PCT1, bold=True)
             put(ws, f'{c}{rr("rate")}', f'=IF({first},$E${ar},$F${ar}+$G${ar}*{idxref})+{G["d_rate"]}', fmt=PCT1, bold=True)
             put(ws, f'{c}{rr("pcu")}', f'=IF(N({p}{rr("pcu")})>0,{p}{rr("pcu")}*(1+{c}{rr("tg")}),"")', fmt=NUM1)
             put(ws, f'{c}{rr("rev_fy")}', f'={p}{rr("rev_fy")}*(1+{c}{rr("tg")})*(1+{c}{rr("rate")})', fmt=NUM)
