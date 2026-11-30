@@ -7,7 +7,7 @@ from vstyle import *
 from fmt import _fill_row, _box, _check_style
 
 FY0, FYN = 2027, 2044
-HY = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'H1FY27']
+HY = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 HCOL = {y: L(3 + i) for i, y in enumerate(HY)}                      # C = FY19 ... K = H1FY27
 TC0 = 3 + len(HY)                                                     # L = FY27
 TC = {fy: L(TC0 + fy - FY0) for fy in range(FY0, FYN + 1)}          # L = FY27 ... AC = FY44
@@ -53,13 +53,13 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     a0 = r
     label(ws, r, 'Assumptions by toll SPV', bold=True, border_b=True)
     heads = ['FY27 traffic growth', 'Traffic growth FY28+', 'FY27 toll-rate growth', 'Toll rate FY28+: fixed %', 'Toll rate FY28+: index share',
-             'Index (WPI / CPI)', 'Concession end', 'Original end (pending ext.)', 'Concession end – model', 'Memo: VR FY27 traffic']
+             'Index (WPI / CPI)', 'Concession end', 'Original end (pending ext.)', 'Concession end – model', 'Memo: VR FY27 traffic', 'Memo: H1 FY27 actual traffic', 'Memo: H1 FY27 actual toll rate']
     for j, h in enumerate(heads):
         put(ws, f'{L(3 + j)}{r}', h, bold=True, border_b=True, color=BLACK, align='center')
     A = {}
     for code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt in TOLL:
         r += 1
-        label(ws, r, f'{code} – {ftxt}', note='FY27: linked to H1 FY27 actual YoY (override if needed); FY28+ traffic: valuation report revenue CAGR FY28–35 ÷ toll formula at 5% inflation')
+        label(ws, r, f'{code} – {ftxt}', note='FY27: linked to H1 FY27 actual YoY memo columns (Q2 FY27 investor presentation; override if needed); FY28+ traffic: valuation report revenue CAGR FY28–35 ÷ toll formula at 5% inflation')
         put(ws, f'D{r}', tlt, fmt=PCT1)
         put(ws, f'F{r}', fx, fmt=PCT1)
         put(ws, f'G{r}', sh, fmt='0%')
@@ -105,7 +105,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         for fy, c in TC.items():
             put(ws, f'{c}{rr("hdr")}', f'FY{fy % 100}E', bold=True, border_b=True, color=BLACK)
         lab = [('pcu', 'Traffic – avg daily PCU (000)', 'History: investor presentation Historical Traffic Summary; forecast: prior × (1 + traffic growth)'),
-               ('tg', 'Traffic growth, %', 'History: actual (H1FY27 = YoY, feeds FY27 assumption); forecast: assumptions table + sensitivity'),
+               ('tg', 'Traffic growth, %', 'History: actual; forecast: assumptions table + sensitivity'),
                ('rate', 'Toll-rate growth, %', 'History: (1 + revenue growth) ÷ (1 + traffic growth) − 1; forecast: fixed % + index share × index + sensitivity'),
                ('rev_fy', 'Toll revenue – full year, Rs mn', 'History: annual reports (GRICL 100%); forecast: prior × (1 + traffic) × (1 + toll rate)'),
                ('share_vr', 'Share of year in operation – valuation report end date', 'FY27 = after valuation date'),
@@ -143,8 +143,16 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
                         put(ws, f'{c}{rr("rate")}', round((1 + sum(a * b for a, b in zip(rg, w)) / sum(w)) / (1 + sum(a * b for a, b in zip(tg, w)) / sum(w)) - 1, 4),
                             fmt=PCT1, color=BLACK)
         prev_hist = HCOL['FY26']
-        put(ws, f'C{ar}', f'={HCOL["H1FY27"]}{rr("tg")}', fmt=PCT1)
-        put(ws, f'E{ar}', f'={HCOL["H1FY27"]}{rr("rate")}', fmt=PCT1)
+        w = [hv(k, 'FY26', 'revenue_rs_mn') or 1 for k in hk]
+        tg1 = [(Qh.get(k) or {}).get('traffic_growth_yoy') for k in hk]
+        rg1 = [(Qh.get(k) or {}).get('revenue_growth_yoy') for k in hk]
+        if all(x is not None for x in tg1) and all(x is not None for x in rg1):
+            t1 = sum(a * b for a, b in zip(tg1, w)) / sum(w)
+            r1 = (1 + sum(a * b for a, b in zip(rg1, w)) / sum(w)) / (1 + t1) - 1
+            put(ws, f'M{ar}', round(t1, 4), fmt=PCT1, color=BLACK)
+            put(ws, f'N{ar}', round(r1, 4), fmt=PCT1, color=BLACK)
+        put(ws, f'C{ar}', f'=M{ar}', fmt=PCT1)
+        put(ws, f'E{ar}', f'=N{ar}', fmt=PCT1)
         vrq = vr[code]
         for fy, c in TC.items():
             p = TC.get(fy - 1) or prev_hist
@@ -205,8 +213,8 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         for x in range(a, b + 1):
             _fill_row(ws, x, [2], [3], hist_black=False)
     for x in range(a0, a_end + 1):
-        _fill_row(ws, x, [2], list(range(3, 13)), hist_black=False)
-    _box(ws, a0, range(2, 13))
+        _fill_row(ws, x, [2], list(range(3, 15)), hist_black=False)
+    _box(ws, a0, range(2, 15))
     for a, b in [(d0, d_end)] + blocks + [(s0, s0 + 3)]:
         for x in range(a, b + 1):
             _fill_row(ws, x, hist_cols, fc_cols, hist_black=False)
