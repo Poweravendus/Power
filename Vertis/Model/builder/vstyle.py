@@ -46,7 +46,8 @@ def put(ws, ref, value, fmt=None, bold=False, color=None, fill=GREY_DAT, align='
 def label(ws, row, text, bold=False, note=None, border_b=False, fill=GREY_LAB, italic=False):
     c = ws.cell(row, 2, text)
     c.font = font(bold, BLACK, italic)
-    c.fill = fill
+    if fill is not None:
+        c.fill = fill
     if border_b:
         c.border = Border(bottom=THIN)
     if note:

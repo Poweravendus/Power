@@ -7,6 +7,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from assets import build_assets
 from consol import build_consolidated, build_consolidated_rest, R
 from irr_fs import build_irr, build_finsumm
+from fmt import format_consolidated, format_assets, format_irr
+from consol import T0, FC, H1
+from assets import START, BLOCK, R as AR
+from openpyxl.utils import column_index_from_string as CIX
 
 SP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 KEYBOOK = sys.argv[1]
@@ -47,5 +51,8 @@ rng = build_consolidated_rest(wc, hist, h1, info, a)
 wc.freeze_panes = 'C4'
 build_irr(wi)
 build_finsumm(fs)
+format_consolidated(wc, R, T0, 4, CIX(FC[max(FC)]))
+format_assets(wa, info, START, BLOCK, AR, meta['sum_first'], meta['sum_total'])
+format_irr(wi, [13, 23, 33, 43], wi.max_column)
 wb.save(OUT)
 print('saved', OUT, meta, rng)
