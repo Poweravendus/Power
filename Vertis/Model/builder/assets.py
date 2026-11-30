@@ -2,7 +2,7 @@
 30-Sep-2026 valuation report (Manish Gadia, Appendix 2.x; scanned – OCR validated by table identities), tied to its EV summary."""
 import json
 from vstyle import *
-from traffic import TC as TTC
+from assumptions import TC as ATC, FY26C as AFY26
 
 FY0, FYN = 2027, 2044                 # C = FY27 ... T = FY44
 COL = {fy: L(3 + fy - FY0) for fy in range(FY0, FYN + 1)}
@@ -21,12 +21,12 @@ ASSETS = [
     ('DLHPL', 'DL', 36, 'HAM', 1.0), ('RAHPL', 'RAHPL', 37, 'HAM', 1.0), ('CKHPL', 'CH', 38, 'HAM', 1.0),
     ('NBPL', 'NBPL', 42, 'Annuity', 1.0),
 ]
-BLOCK = 35
+BLOCK = 38
 START = 13
 # row offsets inside a block
-R = dict(hdr=0, toll_rev=2, fin_inc=3, om_inc=4, rev=5, opex=6, ebitda=7, margin=8, mmr=9, prem=10, capex=11,
-         principal=12, wc=13, tax=14, fcff=15, caf=16, pvf=17, pv=18,
-         pv_expl=20, wc_rel=21, ev=22, interest=23, ev_attr=24, ev_vr=25, diff=26, wacc=27, cash=28, adj_ev=29, drhp=30, vr_toll=31, vr_prem=32, vr_tax=33)
+R = dict(hdr=0, traffic=1, tg=2, rg=3, toll_rev=4, fin_inc=5, om_inc=6, rev=7, opex=8, ebitda=9, margin=10, mmr=11, prem=12, capex=13,
+         principal=14, wc=15, tax=16, fcff=17, caf=18, pvf=19, pv=20, mult=21,
+         pv_expl=23, wc_rel=24, ev=25, interest=26, ev_attr=27, ev_vr=28, diff=29, wacc=30, cash=31, adj_ev=32, drhp=33, vr_toll=34, vr_prem=35, vr_tax=36)
 
 
 def block_row(i, key):
@@ -97,12 +97,33 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None):
                             capex=s('capex'), principal=0, wc=s('chg_wc'), tax=s('tax'))
                 caf = g[0]['caf'] if g else 0
             T = (trows or {}).get(code)
-            tc = TTC[fy]
-            MUL = f"Traffic!{tc}{T['mult']}" if T and 'mult' in T else '1'
+            AS_ = 'Assumptions!'
+            if T:
+                ac, pr = ATC[fy], T['par']
+                prv = COL.get(fy - 1)
+                ext = T.get('ext')
+                def shr(col, lf, lm):
+                    if col == COL[FY0]:
+                        return f'{tinp["fy27m"]}/12'
+                    return f'IF(YEAR({col}$6)<{AS_}${lf}${pr},1,IF(YEAR({col}$6)={AS_}${lf}${pr},{AS_}${lm}${pr}/12,0))'
+                sh_c, sh_p = shr(c, 'K', 'L'), (shr(prv, 'K', 'L') if prv else None)
+                put(ws, f'{c}{rr("tg")}', f'=N({AS_}{ac}{T["tg"]})+{tinp["d_tr"]}', fmt=PCT1)
+                put(ws, f'{c}{rr("rg")}', f'=N({AS_}{ac}{T["rg"]})+{tinp["d_rate"]}', fmt=PCT1)
+                if prv is None:
+                    put(ws, f'{c}{rr("traffic")}', f'={AS_}{AFY26}{T["pcu"]}*(1+{c}{rr("tg")})', fmt=NUM1)
+                    trv = f'={AS_}{AFY26}{T["rev"]}*(1+{c}{rr("tg")})*(1+{c}{rr("rg")})*{sh_c}'
+                else:
+                    put(ws, f'{c}{rr("traffic")}', f'=IF(({sh_c})=0,0,{prv}{rr("traffic")}*(1+{c}{rr("tg")}))', fmt=NUM1)
+                    trv = f'=IFERROR({prv}{rr("toll_rev")}/({sh_p}),0)*(1+{c}{rr("tg")})*(1+{c}{rr("rg")})*{sh_c}'
+                if ext:
+                    put(ws, f'{c}{rr("mult")}', f'=IFERROR(({sh_c})/({shr(c, "G", "H")}),0)', fmt='0.00')
+                MUL = f'{c}{rr("mult")}' if ext else '1'
+            else:
+                MUL = '1'
             MULX = f'*{MUL}' if MUL != '1' else ''
             for k, v in vals.items():
                 if T and k == 'toll_rev':
-                    put(ws, f'{c}{rr(k)}', f"=Traffic!{tc}{T['rev']}", fmt=NUM)
+                    put(ws, f'{c}{rr(k)}', trv, fmt=NUM, bold=True)
                 elif T and k == 'prem':
                     put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
                 elif T and k == 'tax':
@@ -139,8 +160,14 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None):
             label(ws, rr('vr_toll'), 'Memo: toll revenue – valuation report', note=src, italic=True)
             label(ws, rr('vr_prem'), 'Memo: premium – valuation report', note=src, italic=True)
             label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × operating multiplier + Δ revenue × (1 − premium %) × tax rate', italic=True)
-            lab_src = 'Linked: Traffic sheet (traffic × toll rate build)'
-            label(ws, rr('toll_rev'), 'Toll revenue', note=lab_src)
+            label(ws, rr('traffic'), 'Traffic – avg daily PCU (000)', note='FY26 actual (Assumptions) grown at traffic growth')
+            label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2 + sensitivity (Assumptions global inputs)')
+            label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3 + sensitivity')
+            label(ws, rr('toll_rev'), 'Toll revenue', bold=True,
+                  note='Prior full-year revenue × (1 + traffic) × (1 + toll rate); FY27 from FY26 actual × months after valuation date ÷ 12; last FY × months ÷ 12')
+            if (trows or {}).get(code, {}).get('ext'):
+                label(ws, rr('mult'), 'Cost multiplier vs valuation report (extension switch)', italic=True,
+                      note='Share of year with switch ÷ share to revised end; scales O&M, MMR, capex, WC, tax')
         for k, t, v, note, bold in summ:
             label(ws, rr(k), t, bold=bold, note=note, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_LAB)
             fmt = PCT1 if k in ('interest', 'diff') else PCT2 if k == 'wacc' else NUM
