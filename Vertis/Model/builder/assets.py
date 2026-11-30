@@ -2,6 +2,7 @@
 30-Sep-2026 valuation report (Manish Gadia, Appendix 2.x; scanned – OCR validated by table identities), tied to its EV summary."""
 import json
 from vstyle import *
+from traffic import TC as TTC
 
 FY0, FYN = 2027, 2044                 # C = FY27 ... T = FY44
 COL = {fy: L(3 + fy - FY0) for fy in range(FY0, FYN + 1)}
@@ -20,19 +21,19 @@ ASSETS = [
     ('DLHPL', 'DL', 36, 'HAM', 1.0), ('RAHPL', 'RAHPL', 37, 'HAM', 1.0), ('CKHPL', 'CH', 38, 'HAM', 1.0),
     ('NBPL', 'NBPL', 42, 'Annuity', 1.0),
 ]
-BLOCK = 32
+BLOCK = 35
 START = 13
 # row offsets inside a block
 R = dict(hdr=0, toll_rev=2, fin_inc=3, om_inc=4, rev=5, opex=6, ebitda=7, margin=8, mmr=9, prem=10, capex=11,
          principal=12, wc=13, tax=14, fcff=15, caf=16, pvf=17, pv=18,
-         pv_expl=20, wc_rel=21, ev=22, interest=23, ev_attr=24, ev_vr=25, diff=26, wacc=27, cash=28, adj_ev=29, drhp=30)
+         pv_expl=20, wc_rel=21, ev=22, interest=23, ev_attr=24, ev_vr=25, diff=26, wacc=27, cash=28, adj_ev=29, drhp=30, vr_toll=31, vr_prem=32, vr_tax=33)
 
 
 def block_row(i, key):
     return START + i * BLOCK + R[key]
 
 
-def build_assets(ws, vr, val_link):
+def build_assets(ws, vr, val_link, trows=None, tinp=None):
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{COL[fy]: 9.1 for fy in COL}})
     label(ws, 2, 'Vertis Infrastructure Trust – Asset Level Estimates (Rs. mn)', bold=True)
     label(ws, 3, 'Source: valuation report as on 30-Sep-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
@@ -95,8 +96,24 @@ def build_assets(ws, vr, val_link):
                 vals = dict(toll_rev=s('revenue'), fin_inc=0, om_inc=0, opex=s('expenses'), mmr=s('mmr'), prem=s('premium'),
                             capex=s('capex'), principal=0, wc=s('chg_wc'), tax=s('tax'))
                 caf = g[0]['caf'] if g else 0
+            T = (trows or {}).get(code)
+            tc = TTC[fy]
             for k, v in vals.items():
-                put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
+                if T and k == 'toll_rev':
+                    put(ws, f'{c}{rr(k)}', f"=Traffic!{tc}{T['rev']}", fmt=NUM)
+                elif T and k == 'prem':
+                    put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
+                elif T and k == 'tax':
+                    put(ws, f'{c}{rr(k)}', (f'=MAX(0,{c}{rr("vr_tax")}*Traffic!{tc}{T["mult"]}+({c}{rr("toll_rev")}-{c}{rr("vr_toll")}*Traffic!{tc}{T["mult"]})'
+                                            f'*(1-IFERROR({c}{rr("vr_prem")}/{c}{rr("vr_toll")},0))*{tinp["taxr"]})'), fmt=NUM)
+                elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
+                    put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*Traffic!{tc}{T["mult"]}', fmt=NUM)
+                else:
+                    put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
+            if T:
+                put(ws, f'{c}{rr("vr_toll")}', f"=Traffic!{tc}{T['vr']}", fmt=NUM)
+                put(ws, f'{c}{rr("vr_prem")}', round(vals['prem'], 2), fmt=NUM)
+                put(ws, f'{c}{rr("vr_tax")}', round(vals['tax'], 2), fmt=NUM)
             put(ws, f'{c}{rr("rev")}', f'={c}{rr("toll_rev")}+{c}{rr("fin_inc")}+{c}{rr("om_inc")}', fmt=NUM, bold=True)
             put(ws, f'{c}{rr("ebitda")}', f'={c}{rr("rev")}-{c}{rr("opex")}', fmt=NUM, bold=True)
             put(ws, f'{c}{rr("margin")}', f'=IFERROR({c}{rr("ebitda")}/{c}{rr("rev")},0)', fmt=PCT, color=RED, italic=True)
@@ -116,6 +133,12 @@ def build_assets(ws, vr, val_link):
                 ('cash', 'Closing cash at valuation date (100%)', round(b.get('cash') or 0, 2), src, False),
                 ('adj_ev', 'Adjusted EV attributable (EV + cash)', f'=(C{rr("ev")}+C{rr("cash")})*C{rr("interest")}', None, True),
                 ('drhp', 'Memo: DRHP key sheet AUM (30-Jun-26)', f'={KEY}!$O${krow}', 'Linked: Asset Key (DRHP, Jun-26 valuation) – reference only', False)]
+        if (trows or {}).get(code):
+            label(ws, rr('vr_toll'), 'Memo: toll revenue – valuation report', note=src, italic=True)
+            label(ws, rr('vr_prem'), 'Memo: premium – valuation report', note=src, italic=True)
+            label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × operating multiplier + Δ revenue × (1 − premium %) × tax rate', italic=True)
+            lab_src = 'Linked: Traffic sheet (traffic × toll rate build)'
+            label(ws, rr('toll_rev'), 'Toll revenue', note=lab_src)
         for k, t, v, note, bold in summ:
             label(ws, rr(k), t, bold=bold, note=note, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_LAB)
             fmt = PCT1 if k in ('interest', 'diff') else PCT2 if k == 'wacc' else NUM

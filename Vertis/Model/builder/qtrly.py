@@ -110,7 +110,7 @@ def _v(q, sec, key):
     return v
 
 
-def build_qtrly(ws, Q):
+def build_qtrly(ws, Q, tq=None):
     qs = [q for q in QORDER if q in Q and (Q[q].get('pl') or Q[q].get('distribution'))]
     cols = {q: L(3 + i) for i, q in enumerate(qs)}
     last = 2 + len(qs)
@@ -300,8 +300,37 @@ def build_qtrly(ws, Q):
         r += 1
     s3e = r - 1
 
+    secs = [(s0, s0e), (s1, s1e), (s2, s2e), (s3, s3e)]
+    # ---------------- Toll traffic (YoY, per investor presentations) ----------------
+    if tq and tq.get('quarterly'):
+        r += 1
+        s4 = r
+        r = head(r, 'Toll traffic and revenue growth, YoY (investor presentations)')
+        names = [('NTEPL', 'NTEPL'), ('GEPL', 'GEPL'), ('DBCPL', 'DBCPL'), ('GRICL_AM', 'GRICL – Ahmedabad Mehsana'), ('GRICL_VH', 'GRICL – Vadodara Halol'),
+                 ('STPL_TN', 'STPL – Tada Nellore'), ('STPL_NI', 'STPL – Nandigama Ibrahimpatnam'), ('UTPL', 'UTPL'), ('JPEPL', 'JPEPL'), ('BNHPL', 'BNHPL'),
+                 ('UEPL', 'UEPL')]
+        for key, t in names:
+            qd = tq['quarterly'].get(key) or {}
+            if not qd:
+                continue
+            for fld, sfx in (('traffic_growth_yoy', 'traffic growth'), ('revenue_growth_yoy', 'revenue growth')):
+                label(ws, r, f'{t} – {sfx}', bold=fld == 'traffic_growth_yoy')
+                for q, c in cols.items():
+                    v = (qd.get(q) or {}).get(fld)
+                    if v is not None:
+                        put(ws, f'{c}{r}', v, fmt=PCT1, color=BLACK)
+                r += 1
+        pq = tq.get('portfolio_quarterly') or {}
+        if pq:
+            label(ws, r, 'Portfolio – traffic growth (AUM weighted)', bold=True)
+            for q, c in cols.items():
+                v = (pq.get(q) or {}).get('traffic_growth_aum_weighted')
+                if v is not None:
+                    put(ws, f'{c}{r}', v, fmt=PCT1, color=BLACK, bold=True)
+            r += 1
+        secs.append((s4, r - 1))
     # formatting: as Consolidated (all actuals → dark grey), white gap rows between sections
-    for a, b in ((s0, s0e), (s1, s1e), (s2, s2e), (s3, s3e)):
+    for a, b in secs:
         for rr in range(a, b + 1):
             _fill_row(ws, rr, list(range(2, last + 1)), [])
         _box(ws, a, range(2, last + 1))

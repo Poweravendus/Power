@@ -74,7 +74,7 @@ def format_assets(ws, info, START, BLOCK, R, sum_first, sum_total):
     _box(ws, 5, range(2, last + 1))
     for x in info:
         r0 = START + x['i'] * BLOCK
-        for r in range(r0, r0 + R['drhp'] + 1):
+        for r in range(r0, r0 + R['vr_tax'] + 1):
             _fill_row(ws, r, [2], light)
         _box(ws, r0, range(2, last + 1))
         for k in ('ev', 'ev_attr'):

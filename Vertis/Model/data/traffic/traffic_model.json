@@ -1,0 +1,1473 @@
+{
+ "annual": {
+  "NTEPL": {
+   "FY23": {
+    "pcu": 27017,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 28404,
+    "revenue_rs_mn": null
+   },
+   "FY25": {
+    "pcu": 30628,
+    "revenue_rs_mn": null
+   },
+   "FY26": {
+    "pcu": 33889,
+    "revenue_rs_mn": 6314
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "GEPL": {
+   "FY19": {
+    "pcu": 17752,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 18870,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 20176,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 22330,
+    "revenue_rs_mn": 1175.59
+   },
+   "FY23": {
+    "pcu": 24670,
+    "revenue_rs_mn": 1434.98
+   },
+   "FY24": {
+    "pcu": 26331,
+    "revenue_rs_mn": 1607
+   },
+   "FY25": {
+    "pcu": 28805,
+    "revenue_rs_mn": 1803
+   },
+   "FY26": {
+    "pcu": 31912,
+    "revenue_rs_mn": 2079
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "DBCPL": {
+   "FY19": {
+    "pcu": 17330,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 16611,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 17668,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 18005,
+    "revenue_rs_mn": 1511.12
+   },
+   "FY23": {
+    "pcu": 21173,
+    "revenue_rs_mn": 1892.08
+   },
+   "FY24": {
+    "pcu": 23744,
+    "revenue_rs_mn": 2265
+   },
+   "FY25": {
+    "pcu": 24926,
+    "revenue_rs_mn": 2524
+   },
+   "FY26": {
+    "pcu": 26452,
+    "revenue_rs_mn": 2837
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "GRICL_AM": {
+   "FY19": {
+    "pcu": 23105,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 23093,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 19663,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 24441,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 34725,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 37402,
+    "revenue_rs_mn": 1930
+   },
+   "FY25": {
+    "pcu": 40656,
+    "revenue_rs_mn": 2201
+   },
+   "FY26": {
+    "pcu": 45324,
+    "revenue_rs_mn": 2660
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "GRICL_VH": {
+   "FY19": {
+    "pcu": 11464,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 13417,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 13354,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 15798,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 18290,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 19730,
+    "revenue_rs_mn": 1333
+   },
+   "FY25": {
+    "pcu": 20773,
+    "revenue_rs_mn": 1484
+   },
+   "FY26": {
+    "pcu": 21886,
+    "revenue_rs_mn": 1615
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "STPL_TN": {
+   "FY19": {
+    "pcu": 29882,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 29408,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 28123,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 32972,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 36186,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 36875,
+    "revenue_rs_mn": 2601
+   },
+   "FY25": {
+    "pcu": 38886,
+    "revenue_rs_mn": 2742
+   },
+   "FY26": {
+    "pcu": 43970,
+    "revenue_rs_mn": 3135
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "STPL_NI": {
+   "FY19": {
+    "pcu": 23030,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 23000,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 22427,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 26296,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 29732,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 28603,
+    "revenue_rs_mn": 802
+   },
+   "FY25": {
+    "pcu": 29380,
+    "revenue_rs_mn": 824
+   },
+   "FY26": {
+    "pcu": 31656,
+    "revenue_rs_mn": 900
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "UTPL": {
+   "FY19": {
+    "pcu": 20976,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 21714,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 17630,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 20055,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 24880,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 26186,
+    "revenue_rs_mn": 1324
+   },
+   "FY25": {
+    "pcu": 27237,
+    "revenue_rs_mn": 1393.66
+   },
+   "FY26": {
+    "pcu": 30225,
+    "revenue_rs_mn": 1588
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "JPEPL": {
+   "FY19": {
+    "pcu": 15665,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 15513,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 14454,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 16142,
+    "revenue_rs_mn": 575.25
+   },
+   "FY23": {
+    "pcu": 17354,
+    "revenue_rs_mn": 669.72
+   },
+   "FY24": {
+    "pcu": 17090,
+    "revenue_rs_mn": 692
+   },
+   "FY25": {
+    "pcu": 17389,
+    "revenue_rs_mn": 716
+   },
+   "FY26": {
+    "pcu": 17608,
+    "revenue_rs_mn": 736
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "BNHPL": {
+   "FY22": {
+    "pcu": 6217,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 6698,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 6875,
+    "revenue_rs_mn": null
+   },
+   "FY25": {
+    "pcu": 7509,
+    "revenue_rs_mn": 673
+   },
+   "FY26": {
+    "pcu": 8092,
+    "revenue_rs_mn": 787
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "UEPL": {
+   "FY19": {
+    "pcu": 46748,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 47121,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 37784,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 43228,
+    "revenue_rs_mn": 1287.1
+   },
+   "FY23": {
+    "pcu": 50260,
+    "revenue_rs_mn": 1640.67
+   },
+   "FY24": {
+    "pcu": 52616,
+    "revenue_rs_mn": 1832
+   },
+   "FY25": {
+    "pcu": 52955,
+    "revenue_rs_mn": 1851
+   },
+   "FY26": {
+    "pcu": 58232,
+    "revenue_rs_mn": 2069
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  },
+  "BETPL": {
+   "FY19": {
+    "pcu": 79867,
+    "revenue_rs_mn": null
+   },
+   "FY20": {
+    "pcu": 77108,
+    "revenue_rs_mn": null
+   },
+   "FY21": {
+    "pcu": 46969,
+    "revenue_rs_mn": null
+   },
+   "FY22": {
+    "pcu": 55497,
+    "revenue_rs_mn": null
+   },
+   "FY23": {
+    "pcu": 75278,
+    "revenue_rs_mn": null
+   },
+   "FY24": {
+    "pcu": 83054,
+    "revenue_rs_mn": null
+   },
+   "FY25": {
+    "pcu": 86669,
+    "revenue_rs_mn": 2388
+   },
+   "FY26": {
+    "pcu": 91253,
+    "revenue_rs_mn": 2625
+   },
+   "FY27": {
+    "pcu": null,
+    "revenue_rs_mn": null
+   }
+  }
+ },
+ "h1": {
+  "NTEPL": {
+   "traffic_growth_yoy": 0.131,
+   "revenue_growth_yoy": 0.2925
+  },
+  "GEPL": {
+   "traffic_growth_yoy": 0.147,
+   "revenue_growth_yoy": 0.181
+  },
+  "DBCPL": {
+   "traffic_growth_yoy": 0.007,
+   "revenue_growth_yoy": 0.07050000000000001
+  },
+  "GRICL_AM": {
+   "traffic_growth_yoy": 0.088,
+   "revenue_growth_yoy": 0.2025
+  },
+  "GRICL_VH": {
+   "traffic_growth_yoy": -0.106,
+   "revenue_growth_yoy": -0.159
+  },
+  "STPL_TN": {
+   "traffic_growth_yoy": 0.083,
+   "revenue_growth_yoy": 0.11
+  },
+  "STPL_NI": {
+   "traffic_growth_yoy": 0.008,
+   "revenue_growth_yoy": 0.0345
+  },
+  "UTPL": {
+   "traffic_growth_yoy": 0.139,
+   "revenue_growth_yoy": 0.1655
+  },
+  "JPEPL": {
+   "traffic_growth_yoy": -0.039,
+   "revenue_growth_yoy": -0.0305
+  },
+  "BNHPL": {
+   "traffic_growth_yoy": 0.119,
+   "revenue_growth_yoy": 0.175
+  },
+  "UEPL": {
+   "traffic_growth_yoy": null,
+   "revenue_growth_yoy": null
+  },
+  "BETPL": {
+   "traffic_growth_yoy": null,
+   "revenue_growth_yoy": null
+  }
+ },
+ "vr_fy27": {
+  "NTEPL": 0.036,
+  "GEPL": 0.062,
+  "DBCPL": 0.03,
+  "GRICL_AM": 0.056,
+  "GRICL_VH": 0.011,
+  "STPL_TN": 0.052,
+  "STPL_NI": 0.046,
+  "UTPL": 0.046,
+  "JPEPL": -0.013,
+  "BNHPL": 0.044,
+  "UEPL": null,
+  "BETPL": null
+ },
+ "quarterly": {
+  "NTEPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.067,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.112,
+    "revenue_growth_yoy": 0.17,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.29,
+    "remark": "Local commercial activity and long-haul logistics",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.089,
+    "revenue_growth_yoy": 0.132,
+    "ytd_traffic_growth": 0.1,
+    "ytd_revenue_growth": 0.151,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.296,
+    "remark": "Commercial activity and long-haul logistics",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.095,
+    "revenue_growth_yoy": 0.145,
+    "ytd_traffic_growth": 0.098,
+    "ytd_revenue_growth": 0.149,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.313,
+    "remark": "Post-GST-reform economic activity",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.098,
+    "revenue_growth_yoy": 0.135,
+    "ytd_traffic_growth": 0.106,
+    "ytd_revenue_growth": 0.145,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.312,
+    "remark": "High base (Maha Kumbh); revenue like-for-like excl. TP5 toll revision (NHAI compensating)",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.113,
+    "revenue_growth_yoy": 0.398,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.036,
+    "delta_actual_vs_valuation": 0.077,
+    "aum_contribution": 0.305,
+    "pcu_quarter_avg_daily": 36402,
+    "remark": "Long-distance cargo; NH3->NH44 diversion; revenue incl. TP5 toll increase/compensation (ex-that NTEPL toll revenue growth 14.3%)",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.15,
+    "revenue_growth_yoy": 0.187,
+    "ytd_traffic_growth": 0.131,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.036,
+    "aum_contribution": 0.321,
+    "pcu_quarter_avg_daily": 36997,
+    "remark": "Long-distance cargo (auto, pharma, defence); revenue excl. TP5 compensation",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "GEPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.096,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.096,
+    "revenue_growth_yoy": 0.135,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.11,
+    "remark": "Railway coach/pipe movement; new plants in Dhar",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.139,
+    "revenue_growth_yoy": 0.179,
+    "ytd_traffic_growth": 0.117,
+    "ytd_revenue_growth": 0.167,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.109,
+    "remark": "Railway coach/pipe movement; Dhar plants; construction",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.136,
+    "revenue_growth_yoy": 0.181,
+    "ytd_traffic_growth": 0.123,
+    "ytd_revenue_growth": 0.172,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.114,
+    "remark": "Railway coach/pipe movement; Dhar plants",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.074,
+    "revenue_growth_yoy": 0.104,
+    "ytd_traffic_growth": 0.108,
+    "ytd_revenue_growth": 0.148,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.11,
+    "remark": "High base (Maha Kumbh)",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.13,
+    "revenue_growth_yoy": 0.155,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.062,
+    "delta_actual_vs_valuation": 0.068,
+    "aum_contribution": 0.108,
+    "pcu_quarter_avg_daily": 34593,
+    "remark": "Passenger growth; CV moderated by Middle East conflict (tiles, gas)",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.165,
+    "revenue_growth_yoy": 0.207,
+    "ytd_traffic_growth": 0.147,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.062,
+    "aum_contribution": 0.114,
+    "pcu_quarter_avg_daily": 34000,
+    "remark": "CV rebound after Q1 Middle East disruption; passenger outperformance",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "DBCPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.049,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.043,
+    "revenue_growth_yoy": 0.121,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.068,
+    "remark": "Low base (Q1FY25 election disruption)",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.038,
+    "revenue_growth_yoy": 0.116,
+    "ytd_traffic_growth": 0.041,
+    "ytd_revenue_growth": 0.119,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.068,
+    "remark": "Early heavy monsoon",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.055,
+    "revenue_growth_yoy": 0.132,
+    "ytd_traffic_growth": 0.046,
+    "ytd_revenue_growth": 0.123,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.069,
+    "remark": "",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.047,
+    "revenue_growth_yoy": 0.127,
+    "ytd_traffic_growth": 0.061,
+    "ytd_revenue_growth": 0.124,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.061,
+    "remark": "High base (Maha Kumbh)",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": -0.007,
+    "revenue_growth_yoy": 0.047,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.03,
+    "delta_actual_vs_valuation": -0.037,
+    "aum_contribution": 0.059,
+    "pcu_quarter_avg_daily": 26217,
+    "remark": "CV decline Apr-May (Pithampur, Middle East conflict); recovery from Jun",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.023,
+    "revenue_growth_yoy": 0.094,
+    "ytd_traffic_growth": 0.007,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.03,
+    "aum_contribution": 0.059,
+    "pcu_quarter_avg_daily": 24827,
+    "remark": "Middle East conflict impact; recovered from Jun-2026",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "GRICL_AM": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.092,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.108,
+    "revenue_growth_yoy": 0.155,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.037,
+    "remark": "Industrial goods & ONGC cargo",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.177,
+    "revenue_growth_yoy": 0.225,
+    "ytd_traffic_growth": 0.142,
+    "ytd_revenue_growth": 0.189,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.038,
+    "remark": "Steady industrial goods traffic",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.19,
+    "revenue_growth_yoy": 0.233,
+    "ytd_traffic_growth": 0.159,
+    "ytd_revenue_growth": 0.205,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.038,
+    "remark": "Industrial goods (metals, food, pharma)",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.118,
+    "revenue_growth_yoy": 0.225,
+    "ytd_traffic_growth": 0.115,
+    "ytd_revenue_growth": 0.209,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.041,
+    "remark": "High base (Maha Kumbh)",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.107,
+    "revenue_growth_yoy": 0.215,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.056,
+    "delta_actual_vs_valuation": 0.051,
+    "aum_contribution": 0.073,
+    "pcu_quarter_avg_daily": 47707,
+    "remark": "4/5/6-axle growth -> favourable mix; AUM 7.3% is GRICL combined",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.068,
+    "revenue_growth_yoy": 0.19,
+    "ytd_traffic_growth": 0.088,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.056,
+    "aum_contribution": 0.071,
+    "pcu_quarter_avg_daily": 44818,
+    "remark": "4/5/6-axle growth -> revenue > PCU; AUM is GRICL combined",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "GRICL_VH": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.042,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.028,
+    "revenue_growth_yoy": 0.101,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.024,
+    "remark": "Continued diversion to Delhi-Mumbai Expwy",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.074,
+    "revenue_growth_yoy": 0.15,
+    "ytd_traffic_growth": 0.05,
+    "ytd_revenue_growth": 0.125,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.024,
+    "remark": "Low base (heavy rain last year)",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.024,
+    "revenue_growth_yoy": 0.085,
+    "ytd_traffic_growth": 0.041,
+    "ytd_revenue_growth": 0.111,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.024,
+    "remark": "",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.017,
+    "revenue_growth_yoy": 0.036,
+    "ytd_traffic_growth": 0.054,
+    "ytd_revenue_growth": 0.089,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.025,
+    "remark": "High base (Maha Kumbh)",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": -0.093,
+    "revenue_growth_yoy": -0.138,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.011,
+    "delta_actual_vs_valuation": -0.104,
+    "aum_contribution": 0.073,
+    "pcu_quarter_avg_daily": 19756,
+    "remark": "DME diversion (in valuation, upfronted); Middle East slowdown; AUM is GRICL combined",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": -0.12,
+    "revenue_growth_yoy": -0.18,
+    "ytd_traffic_growth": -0.106,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.011,
+    "aum_contribution": 0.071,
+    "pcu_quarter_avg_daily": 18406,
+    "remark": "DME diversion from Q1 (in valuation, upfronted); higher-axle trucks diverted",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "STPL_TN": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.054,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis)",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.135,
+    "revenue_growth_yoy": 0.142,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.045,
+    "remark": "Completion of 6-laning Renigunta-Tirupati",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.149,
+    "revenue_growth_yoy": 0.161,
+    "ytd_traffic_growth": 0.142,
+    "ytd_revenue_growth": 0.15,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.042,
+    "remark": "Low base (heavy rain last year); Renigunta-Tirupati 6-laning",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.145,
+    "revenue_growth_yoy": 0.158,
+    "ytd_traffic_growth": 0.143,
+    "ytd_revenue_growth": 0.153,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.042,
+    "remark": "Krishnapatnam port coal/granite, Sri City; Renigunta-Tirupati 6-laning",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.113,
+    "revenue_growth_yoy": 0.116,
+    "ytd_traffic_growth": 0.131,
+    "ytd_revenue_growth": 0.143,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.044,
+    "remark": "",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.082,
+    "revenue_growth_yoy": 0.095,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.052,
+    "delta_actual_vs_valuation": 0.03,
+    "aum_contribution": 0.056,
+    "pcu_quarter_avg_daily": 49175,
+    "remark": "Industrial expansion, port activity; AUM 5.6% is STPL combined",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.083,
+    "revenue_growth_yoy": 0.125,
+    "ytd_traffic_growth": 0.083,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.052,
+    "aum_contribution": 0.054,
+    "pcu_quarter_avg_daily": 50213,
+    "remark": "Continued industrial expansion; AUM is STPL combined",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "STPL_NI": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.035,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis); heavy rainfall",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.078,
+    "revenue_growth_yoy": 0.076,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.013,
+    "remark": "Low base (Q1FY25 election disruption)",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.152,
+    "revenue_growth_yoy": 0.15,
+    "ytd_traffic_growth": 0.113,
+    "ytd_revenue_growth": 0.111,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.012,
+    "remark": "Low base (heavy rain last year)",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.044,
+    "revenue_growth_yoy": 0.046,
+    "ytd_traffic_growth": 0.088,
+    "ytd_revenue_growth": 0.087,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.012,
+    "remark": "",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.093,
+    "revenue_growth_yoy": 0.106,
+    "ytd_traffic_growth": 0.077,
+    "ytd_revenue_growth": 0.092,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.013,
+    "remark": "Amaravati construction cement/auto movement; West Bypass from Mar-2026",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.014,
+    "revenue_growth_yoy": 0.022,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.046,
+    "delta_actual_vs_valuation": -0.032,
+    "aum_contribution": 0.056,
+    "pcu_quarter_avg_daily": 31943,
+    "remark": "Diversion to Suryapet-Khammam-Devarapalli NH-365 from Apr-2026; AUM is STPL combined",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.001,
+    "revenue_growth_yoy": 0.047,
+    "ytd_traffic_growth": 0.008,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.046,
+    "aum_contribution": 0.054,
+    "pcu_quarter_avg_daily": 29308,
+    "remark": "NH-365 Suryapet-Khammam-Devarapalli diversion from Apr-2026",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "UTPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.032,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis); network upgradation works",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.077,
+    "revenue_growth_yoy": 0.09,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.043,
+    "remark": "Completion of 6-laning Talapady-Cochin (NH66)",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.151,
+    "revenue_growth_yoy": 0.142,
+    "ytd_traffic_growth": 0.112,
+    "ytd_revenue_growth": 0.135,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.043,
+    "remark": "Low base; Talapady-Cochin 6-laning",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.132,
+    "revenue_growth_yoy": 0.149,
+    "ytd_traffic_growth": 0.119,
+    "ytd_revenue_growth": 0.14,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.044,
+    "remark": "Talapady-Cochin 6-laning",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.124,
+    "revenue_growth_yoy": 0.138,
+    "ytd_traffic_growth": 0.11,
+    "ytd_revenue_growth": 0.134,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.045,
+    "remark": "MRPL gas/petroleum exports, construction material; Talapady-Cochin 6-laning",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.136,
+    "revenue_growth_yoy": 0.163,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.046,
+    "delta_actual_vs_valuation": 0.09,
+    "aum_contribution": 0.044,
+    "pcu_quarter_avg_daily": 32347,
+    "remark": "Tourism; Talapady-Cochin 6-laning Dec-2025",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.141,
+    "revenue_growth_yoy": 0.168,
+    "ytd_traffic_growth": 0.139,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.046,
+    "aum_contribution": 0.046,
+    "pcu_quarter_avg_daily": 30590,
+    "remark": "Tourism, port & refinery activity, Talapady-Cochin 6-laning",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "JPEPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.007,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis); diversion from partial opening of Amritsar-Jamnagar Expwy",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.038,
+    "revenue_growth_yoy": 0.057,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.026,
+    "remark": "Continued diversion to Amritsar-Jamnagar Expwy",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": -0.005,
+    "revenue_growth_yoy": 0.025,
+    "ytd_traffic_growth": 0.017,
+    "ytd_revenue_growth": 0.041,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.026,
+    "remark": "",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": -0.018,
+    "revenue_growth_yoy": 0.024,
+    "ytd_traffic_growth": 0.004,
+    "ytd_revenue_growth": 0.035,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.026,
+    "remark": "",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": -0.004,
+    "revenue_growth_yoy": 0.009,
+    "ytd_traffic_growth": 0.013,
+    "ytd_revenue_growth": 0.028,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.022,
+    "remark": "Muted industrial activity, less construction traffic",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": -0.046,
+    "revenue_growth_yoy": -0.036,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": -0.013,
+    "delta_actual_vs_valuation": -0.033,
+    "aum_contribution": 0.021,
+    "pcu_quarter_avg_daily": 16738,
+    "remark": "CV decline (EOU output in Pali); AJE diversion",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": -0.032,
+    "revenue_growth_yoy": -0.025,
+    "ytd_traffic_growth": -0.039,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": -0.013,
+    "aum_contribution": 0.021,
+    "pcu_quarter_avg_daily": 16528,
+    "remark": "Subdued industrial activity; AJE diversion",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "BNHPL": {
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.123,
+    "revenue_growth_yoy": 0.172,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.023,
+    "remark": "Acquired Jul-2025 (pre-acquisition data); AUM per Mar-4-2025 valuation",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.047,
+    "revenue_growth_yoy": 0.097,
+    "ytd_traffic_growth": 0.098,
+    "ytd_revenue_growth": 0.148,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.024,
+    "remark": "",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.141,
+    "revenue_growth_yoy": 0.183,
+    "ytd_traffic_growth": 0.114,
+    "ytd_revenue_growth": 0.161,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.026,
+    "remark": "Paddy & construction material; FASTag from Mar-2025",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.169,
+    "revenue_growth_yoy": 0.179,
+    "ytd_traffic_growth": 0.086,
+    "ytd_revenue_growth": 0.166,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.028,
+    "remark": "",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.104,
+    "revenue_growth_yoy": 0.169,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.044,
+    "delta_actual_vs_valuation": 0.086,
+    "aum_contribution": 0.027,
+    "pcu_quarter_avg_daily": 8989,
+    "remark": "Passenger growth from FASTag implementation Jul-2025",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7; PCU level p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.133,
+    "revenue_growth_yoy": 0.181,
+    "ytd_traffic_growth": 0.119,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": 0.044,
+    "aum_contribution": 0.028,
+    "pcu_quarter_avg_daily": 10508,
+    "remark": "Passenger traffic and construction demand",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6; PCU level p.22"
+   }
+  },
+  "UEPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": -0.002,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis); heavy rainfall",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.079,
+    "revenue_growth_yoy": 0.072,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.009,
+    "remark": "Low base (Q1FY25 election disruption)",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.088,
+    "revenue_growth_yoy": 0.095,
+    "ytd_traffic_growth": 0.083,
+    "ytd_revenue_growth": 0.083,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.01,
+    "remark": "",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.157,
+    "revenue_growth_yoy": 0.17,
+    "ytd_traffic_growth": 0.107,
+    "ytd_revenue_growth": 0.111,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.006,
+    "remark": "Bus terminal opening; authorised blue-metal mining",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.106,
+    "revenue_growth_yoy": 0.137,
+    "ytd_traffic_growth": 0.1,
+    "ytd_revenue_growth": 0.118,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.005,
+    "remark": "",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.094,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "pcu_quarter_avg_daily": 63406,
+    "remark": "Excluded from portfolio (low residual life); traffic only in footnote",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7 fn1, p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": 0.089,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "pcu_quarter_avg_daily": 61340,
+    "remark": "Excluded from portfolio (low residual life); traffic in footnote",
+    "source": "Investor_Presentation_2026-11-17.pdf p.6 fn1, p.22"
+   }
+  },
+  "BETPL": {
+   "Q4FY25": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": 0.032,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "remark": "Q4-only split not disclosed; YTD = FY25 PCU growth (deck/MD&A basis); network upgradation works",
+    "source": "Investor_Presentation_2025-05-20.pdf p.11"
+   },
+   "Q1FY26": {
+    "traffic_growth_yoy": 0.065,
+    "revenue_growth_yoy": 0.071,
+    "ytd_traffic_growth": null,
+    "ytd_revenue_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.007,
+    "remark": "Low base (Q1FY25 election disruption)",
+    "source": "Investor_Presentation_2025-08-18.pdf p.10"
+   },
+   "Q2FY26": {
+    "traffic_growth_yoy": 0.041,
+    "revenue_growth_yoy": 0.119,
+    "ytd_traffic_growth": 0.053,
+    "ytd_revenue_growth": 0.096,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.006,
+    "remark": "",
+    "source": "Investor_Presentation_2025-11-12.pdf p.7; YTD: Investor_Presentation_2025-11-12.pdf p.8 (H1 FY26)"
+   },
+   "Q3FY26": {
+    "traffic_growth_yoy": 0.008,
+    "revenue_growth_yoy": 0.106,
+    "ytd_traffic_growth": 0.035,
+    "ytd_revenue_growth": 0.099,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.002,
+    "remark": "Revenue > traffic due to higher monthly-pass journeys",
+    "source": "Investor_Presentation_2026-02-06.pdf p.8; YTD: Investor_Presentation_2026-02-06.pdf p.9 (9M FY26)"
+   },
+   "Q4FY26": {
+    "traffic_growth_yoy": 0.044,
+    "revenue_growth_yoy": 0.101,
+    "ytd_traffic_growth": 0.053,
+    "ytd_revenue_growth": 0.1,
+    "fy_traffic_growth_per_valuation_report": null,
+    "aum_contribution": 0.0,
+    "remark": "",
+    "source": "Investor_Presentation_2026-05-22.pdf p.8; YTD: Investor_Presentation_2026-05-22.pdf p.9 (FY26)"
+   },
+   "Q1FY27": {
+    "traffic_growth_yoy": 0.014,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "pcu_quarter_avg_daily": 92117,
+    "remark": "Excluded from portfolio (low residual life); traffic only in footnote",
+    "source": "Investor_Presentation_2026-08-13.pdf p.7 fn1, p.22"
+   },
+   "Q2FY27": {
+    "traffic_growth_yoy": null,
+    "revenue_growth_yoy": null,
+    "ytd_traffic_growth": null,
+    "fy_traffic_growth_per_valuation_report": null,
+    "pcu_quarter_avg_daily": 79563,
+    "remark": "Concession ended 10-Sep-2026; no growth disclosed; Q2 PCU is partial-quarter",
+    "source": "Investor_Presentation_2026-11-17.pdf p.22"
+   }
+  }
+ },
+ "portfolio_quarterly": {
+  "Q4FY25": {
+   "traffic_growth_aum_weighted": null,
+   "fy25_traffic_growth_aum_weighted": 0.061,
+   "fy25_traffic_growth_per_FY25_AR": 0.062,
+   "pcu_cagr_fy19_25": 0.061,
+   "revenue_vs_valuation_fy25": 0.011,
+   "revenue_growth": null,
+   "basis": "AUM weighted; excludes BETPL, UEPL (low residual life) and NTEPL (no first-hand data)",
+   "note": "Q4-only portfolio growth not disclosed; FY25 consolidated revenue INR 20,063 mn",
+   "source": "Investor_Presentation_2025-05-20.pdf p.4, p.11; Annual_Report_FY25.pdf p.35"
+  },
+  "Q1FY26": {
+   "traffic_growth_aum_weighted": 0.095,
+   "revenue_growth": 0.127,
+   "projected_traffic_growth": 0.055,
+   "underlying_traffic_growth_ex_base_effect": 0.064,
+   "basis": "AUM weighted incl. BN (BN AUM per Mar-4-2025 valuation); revenue growth incl. BN",
+   "source": "Investor_Presentation_2025-08-18.pdf p.5, p.10"
+  },
+  "Q2FY26": {
+   "traffic_growth_aum_weighted": 0.099,
+   "revenue_growth": 0.14,
+   "ytd_traffic_growth": 0.097,
+   "ytd_revenue_growth": 0.134,
+   "projected_traffic_growth": 0.055,
+   "ytd_revenue_pct_of_fy_projection": 0.497,
+   "source": "Investor_Presentation_2025-11-12.pdf p.7-8; Call_Transcript_2025-11-14.pdf p.5"
+  },
+  "Q3FY26": {
+   "traffic_growth_aum_weighted": 0.103,
+   "revenue_growth": 0.142,
+   "ytd_traffic_growth": 0.099,
+   "ytd_revenue_growth": 0.135,
+   "projected_traffic_growth": 0.055,
+   "ytd_revenue_pct_of_fy_projection": 0.762,
+   "toll_operating_revenue_q_rs_bn": 10.8,
+   "basis": "AUM (excl. cash) weighted",
+   "source": "Investor_Presentation_2026-02-06.pdf p.8-9; Call_Transcript_2026-02-12.pdf"
+  },
+  "Q4FY26": {
+   "traffic_growth_aum_weighted": 0.09,
+   "revenue_growth": 0.124,
+   "ytd_traffic_growth": 0.099,
+   "projected_traffic_growth": 0.055,
+   "fy26_toll_revenue_growth": 0.131,
+   "fy26_revenue_vs_projection": 0.043,
+   "fy26_toll_revenue_rs_mn": 25499,
+   "fy26_projection_rs_mn": 24455,
+   "pcu_cagr_fy19_26": 0.072,
+   "note": "Revenue growth like-for-like excl. NTEPL TP5 toll revision; FY26 AR text says 9.8% vs header 9.9%",
+   "source": "Investor_Presentation_2026-05-22.pdf p.8-9, p.29; Annual_Report_FY26.pdf p.7, p.41"
+  },
+  "Q1FY27": {
+   "traffic_growth_aum_weighted": 0.091,
+   "revenue_growth": 0.164,
+   "fy_traffic_growth_per_valuation_report": 0.041,
+   "delta_vs_valuation": 0.05,
+   "pcu_aum_weighted_avg_daily": 34267,
+   "basis": "AUM (excl. cash, 30-Jun-2026) weighted; excludes BETPL & UEPL",
+   "source": "Investor_Presentation_2026-08-13.pdf p.6-7, p.22"
+  },
+  "Q2FY27": {
+   "traffic_growth_aum_weighted": 0.113,
+   "revenue_growth": 0.133,
+   "revenue_growth_incl_ntepl_compensation": 0.212,
+   "ytd_traffic_growth": 0.102,
+   "fy_traffic_growth_per_valuation_report": 0.041,
+   "pcu_aum_weighted_avg_daily": 33881,
+   "basis": "AUM (excl. cash, 30-Sep-2026) weighted; excludes UEPL",
+   "source": "Investor_Presentation_2026-11-17.pdf p.5-6, p.22; Call_Transcript_2026-11-20.pdf"
+  },
+  "annual": {
+   "pcu_aum_weighted_avg_daily": {
+    "FY19": 20188,
+    "FY20": 20565,
+    "FY21": 19873,
+    "FY22": 21323,
+    "FY23": 25842,
+    "FY24": 27266,
+    "FY25": 29207,
+    "FY26": 32196,
+    "source": "Investor_Presentation_2026-11-17.pdf p.22"
+   },
+   "FY24": {
+    "toll_revenue_growth": 0.116,
+    "source": "Annual_Report_FY24.pdf p.8 (letter to unitholders)"
+   },
+   "FY25": {
+    "pcu_growth": 0.061,
+    "pcu_growth_FY25_AR": 0.062,
+    "source": "Investor_Presentation_2025-05-20.pdf p.11; Annual_Report_FY25.pdf p.35"
+   },
+   "FY26": {
+    "pcu_growth": 0.099,
+    "projected": 0.055,
+    "toll_revenue_growth": 0.131,
+    "revenue_outperformance": 0.043,
+    "source": "Annual_Report_FY26.pdf p.7, p.41; Investor_Presentation_2026-05-22.pdf p.9"
+   },
+   "FY27P": {
+    "pcu_aum_weighted": 33493,
+    "source": "Investor_Presentation_2026-05-22.pdf p.29"
+   }
+  }
+ }
+}
