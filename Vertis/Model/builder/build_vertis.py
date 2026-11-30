@@ -70,8 +70,8 @@ qx = build_qtrly(wq, _Q, _tq)
 from traffic import build_traffic
 _vrmap = {k: {r['fy']: (r.get('revenue', 0.0), r.get('premium', 0.0)) for r in vv['rows']} for k, vv in vr.items() if isinstance(vv, dict) and 'rows' in vv}
 _th = json.load(open(f'{SP}/traffic/traffic_model.json')) if os.path.exists(f'{SP}/traffic/traffic_model.json') else {}
-_grid = json.load(open(f'{SP}/sens/grid.json')) if os.path.exists(f'{SP}/sens/grid.json') else None
-trows, tinp = build_traffic(wt, _vrmap, _th, _grid)
+_grid = json.load(open(f'{SP}/sens/grid2.json')) if os.path.exists(f'{SP}/sens/grid2.json') else None
+trows, tinp = build_traffic(wt, _vrmap, _th, _grid, f'=Consolidated!$C${R["as_hdr"] + 1}')
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp)
 build_consolidated(wc, hist, h1, info, units, a, wh)
 rng = build_consolidated_rest(wc, hist, h1, info, a, qx)
