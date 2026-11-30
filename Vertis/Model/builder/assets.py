@@ -98,16 +98,18 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None):
                 caf = g[0]['caf'] if g else 0
             T = (trows or {}).get(code)
             tc = TTC[fy]
+            MUL = f"Traffic!{tc}{T['mult']}" if T and 'mult' in T else '1'
+            MULX = f'*{MUL}' if MUL != '1' else ''
             for k, v in vals.items():
                 if T and k == 'toll_rev':
                     put(ws, f'{c}{rr(k)}', f"=Traffic!{tc}{T['rev']}", fmt=NUM)
                 elif T and k == 'prem':
                     put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
                 elif T and k == 'tax':
-                    put(ws, f'{c}{rr(k)}', (f'=MAX(0,{c}{rr("vr_tax")}*Traffic!{tc}{T["mult"]}+({c}{rr("toll_rev")}-{c}{rr("vr_toll")}*Traffic!{tc}{T["mult"]})'
+                    put(ws, f'{c}{rr(k)}', (f'=MAX(0,{c}{rr("vr_tax")}{MULX}+({c}{rr("toll_rev")}-{c}{rr("vr_toll")}{MULX})'
                                             f'*(1-IFERROR({c}{rr("vr_prem")}/{c}{rr("vr_toll")},0))*{tinp["taxr"]})'), fmt=NUM)
-                elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
-                    put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*Traffic!{tc}{T["mult"]}', fmt=NUM)
+                elif T and k in ('opex', 'mmr', 'capex', 'wc') and v and MUL != '1':
+                    put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*{MUL}', fmt=NUM)
                 else:
                     put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
             if T:

@@ -22,8 +22,11 @@ TOLL = [('NTEPL', 'North Telangana Expressway', ['NTEPL'], dt.date(2042, 1, 22),
         ('UTPL', 'Udupi Tollway', ['UTPL'], dt.date(2036, 1, 14), None, 0.03, 0.40, 'WPI', 0.046, 0.052, '3% + 40% WPI'),
         ('JPEPL', 'Jodhpur Pali Expressway', ['JPEPL'], dt.date(2043, 11, 13), dt.date(2038, 9, 15), 0.03, 0.40, 'WPI', -0.013, 0.034, '3% + 40% WPI'),
         ('BNHPL', 'Bareilly Nainital Highways', ['BNHPL'], dt.date(2043, 3, 14), dt.date(2038, 3, 14), 0.03, 0.40, 'WPI', 0.044, 0.046, '3% + 40% WPI')]
-OFF = dict(hdr=0, pcu=1, tg=2, rate=3, rev_fy=4, share_vr=5, share=6, rev=7, vr=8, diff=9, mult=10)
-BLK = 12
+# last FY of operation and months of operation in it (rounded to half months): revised end, original end (pending extension)
+LASTFY = {'NTEPL': (2042, 9.5, None, None), 'GEPL': (2044, 5.5, None, None), 'DBCPL': (2034, 8.0, None, None), 'GRICL': (2038, 12.0, None, None),
+          'STPL': (2032, 6.0, None, None), 'UTPL': (2036, 9.5, None, None), 'JPEPL': (2044, 7.5, 2039, 5.5), 'BNHPL': (2043, 11.5, 2038, 11.5)}
+OFF = dict(hdr=0, pcu=1, tg=2, rate=3, rev_fy=4, share=5, rev=6, vr=7, diff=8, mult=9)
+BLK = 11
 
 
 def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
@@ -36,7 +39,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     label(ws, r, 'Global inputs', bold=True)
     put(ws, f'C{r}', 'Input', bold=True, color=BLACK)
     G = {}
-    for k, t, v, fmt, note in [('val', 'Valuation date', val_link, DATE, 'Linked: Consolidated assumptions'),
+    for k, t, v, fmt, note in [('fy27m', 'Months of FY27 after the valuation date (30-Sep-26)', 6, '0.0', 'Oct-26 to Mar-27'),
                                ('wpi', 'WPI inflation, % p.a.', 0.05, PCT1, 'Valuation report: WPI 3.9%–6.1% p.a. (path not disclosed)'),
                                ('cpi', 'CPI inflation, % p.a.', 0.05, PCT1, 'GRICL toll rates indexed to city CPI'),
                                ('d_tr', 'Sensitivity: traffic growth change, % points (all toll SPVs)', 0.0, PCT1, 'Base = 0'),
@@ -53,7 +56,8 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     a0 = r
     label(ws, r, 'Assumptions by toll SPV', bold=True, border_b=True)
     heads = ['FY27 traffic growth', 'Traffic growth FY28+', 'FY27 toll-rate growth', 'Toll rate FY28+: fixed %', 'Toll rate FY28+: index share',
-             'Index (WPI / CPI)', 'Concession end', 'Original end (pending ext.)', 'Concession end – model', 'Memo: VR FY27 traffic', 'Memo: H1 FY27 actual traffic', 'Memo: H1 FY27 actual toll rate']
+             'Index (WPI / CPI)', 'Last FY of operation', 'Months in last FY', 'Original last FY (pending ext.)', 'Original months in last FY',
+             'Last FY – model', 'Months – model', 'Memo: concession end', 'Memo: VR FY27 traffic', 'Memo: H1 FY27 actual traffic', 'Memo: H1 FY27 actual toll rate']
     for j, h in enumerate(heads):
         put(ws, f'{L(3 + j)}{r}', h, bold=True, border_b=True, color=BLACK, align='center')
     A = {}
@@ -64,13 +68,19 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         put(ws, f'F{r}', fx, fmt=PCT1)
         put(ws, f'G{r}', sh, fmt='0%')
         put(ws, f'H{r}', idx, color=BLUE, align='center')
-        put(ws, f'I{r}', end, fmt=DATE)
-        if orig:
-            put(ws, f'J{r}', orig, fmt=DATE)
-            put(ws, f'K{r}', f'=IF({G["ext"]}=1,I{r},J{r})', fmt=DATE)
+        lf, lm, of_, om = LASTFY[code]
+        put(ws, f'I{r}', lf, fmt='0')
+        put(ws, f'J{r}', lm, fmt='0.0')
+        if of_:
+            put(ws, f'K{r}', of_, fmt='0')
+            put(ws, f'L{r}', om, fmt='0.0')
+            put(ws, f'M{r}', f'=IF({G["ext"]}=1,I{r},K{r})', fmt='0')
+            put(ws, f'N{r}', f'=IF({G["ext"]}=1,J{r},L{r})', fmt='0.0')
         else:
-            put(ws, f'K{r}', f'=I{r}', fmt=DATE)
-        put(ws, f'L{r}', t27, fmt=PCT1)
+            put(ws, f'M{r}', f'=I{r}', fmt='0')
+            put(ws, f'N{r}', f'=J{r}', fmt='0.0')
+        put(ws, f'O{r}', end, fmt=DATE, color=BLACK)
+        put(ws, f'P{r}', t27, fmt=PCT1)
         A[code] = r
     a_end = r
     # ---------- year header / dates ----------
@@ -81,18 +91,13 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         put(ws, f'{c}{r}', y + ('A' if y != 'H1FY27' else ''), bold=True, border_b=True, color=BLACK)
     for fy, c in TC.items():
         put(ws, f'{c}{r}', fy, fmt='"FY"00"E"' if False else '0', bold=True, border_b=True, color=BLACK)
-    label(ws, r + 1, 'FY end date')
-    label(ws, r + 2, 'Period start (FY27: valuation date)')
-    label(ws, r + 3, 'Index inflation – WPI')
-    label(ws, r + 4, 'Index inflation – CPI')
+    label(ws, r + 1, 'Index inflation – WPI')
+    label(ws, r + 2, 'Index inflation – CPI')
     for fy, c in TC.items():
-        p = TC.get(fy - 1)
-        put(ws, f'{c}{r + 1}', f'=DATE({c}${d0},3,31)', fmt=DATE)
-        put(ws, f'{c}{r + 2}', f'=MAX({G["val"]},EDATE({c}{r + 1},-12))', fmt=DATE)
-        put(ws, f'{c}{r + 3}', f'={G["wpi"]}', fmt=PCT1)
-        put(ws, f'{c}{r + 4}', f'={G["cpi"]}', fmt=PCT1)
-    FYE, PST, IW, IC = r + 1, r + 2, r + 3, r + 4
-    d_end = r + 4
+        put(ws, f'{c}{r + 1}', f'={G["wpi"]}', fmt=PCT1)
+        put(ws, f'{c}{r + 2}', f'={G["cpi"]}', fmt=PCT1)
+    IW, IC = r + 1, r + 2
+    d_end = r + 2
     # ---------- per SPV ----------
     rows, blocks = {}, []
     b0 = d_end + 2
@@ -108,12 +113,13 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
                ('tg', 'Traffic growth, %', 'History: actual; forecast: assumptions table + sensitivity'),
                ('rate', 'Toll-rate growth, %', 'History: (1 + revenue growth) ÷ (1 + traffic growth) − 1; forecast: fixed % + index share × index + sensitivity'),
                ('rev_fy', 'Toll revenue – full year, Rs mn', 'History: annual reports (GRICL 100%); forecast: prior × (1 + traffic) × (1 + toll rate)'),
-               ('share_vr', 'Share of year in operation – valuation report end date', 'FY27 = after valuation date'),
-               ('share', 'Share of year in operation – model', 'Uses concession end – model'),
+               ('share', 'Share of year in operation', 'FY27: months after valuation date ÷ 12; last FY: months in last FY ÷ 12 (assumptions table)'),
                ('rev', 'Toll revenue – model, Rs mn (→ Asset Level)', 'Full-year revenue × share of year'),
                ('vr', 'Memo: toll revenue – valuation report, Rs mn', 'Valuation report 30-Sep-26 Appendix 2.x'),
                ('diff', 'Memo: model vs valuation report, %', None),
-               ('mult', 'Cost multiplier vs valuation report (extension switch)', 'Model share ÷ valuation report share; scales O&M, MMR, capex, WC, tax')]
+               ('mult', 'Cost multiplier vs valuation report (extension switch)', 'Share with switch ÷ share to revised end; scales O&M, MMR, capex, WC, tax')]
+        if not orig:
+            lab = lab[:-1]
         for k, t, note in lab:
             label(ws, rr(k), t, note=note, bold=k in ('tg', 'rate', 'rev'), italic=k in ('vr', 'diff', 'mult'))
         A_ = (hist or {}).get('annual', {})
@@ -149,10 +155,10 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         if all(x is not None for x in tg1) and all(x is not None for x in rg1):
             t1 = sum(a * b for a, b in zip(tg1, w)) / sum(w)
             r1 = (1 + sum(a * b for a, b in zip(rg1, w)) / sum(w)) / (1 + t1) - 1
-            put(ws, f'M{ar}', round(t1, 4), fmt=PCT1, color=BLACK)
-            put(ws, f'N{ar}', round(r1, 4), fmt=PCT1, color=BLACK)
-        put(ws, f'C{ar}', f'=M{ar}', fmt=PCT1)
-        put(ws, f'E{ar}', f'=N{ar}', fmt=PCT1)
+            put(ws, f'Q{ar}', round(t1, 4), fmt=PCT1, color=BLACK)
+            put(ws, f'R{ar}', round(r1, 4), fmt=PCT1, color=BLACK)
+        put(ws, f'C{ar}', f'=Q{ar}', fmt=PCT1)
+        put(ws, f'E{ar}', f'=R{ar}', fmt=PCT1)
         vrq = vr[code]
         for fy, c in TC.items():
             p = TC.get(fy - 1) or prev_hist
@@ -162,16 +168,17 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
             put(ws, f'{c}{rr("rate")}', f'=IF({first},$E${ar},$F${ar}+$G${ar}*{idxref})+{G["d_rate"]}', fmt=PCT1, bold=True)
             put(ws, f'{c}{rr("pcu")}', f'=IF(N({p}{rr("pcu")})>0,{p}{rr("pcu")}*(1+{c}{rr("tg")}),"")', fmt=NUM1)
             put(ws, f'{c}{rr("rev_fy")}', f'={p}{rr("rev_fy")}*(1+{c}{rr("tg")})*(1+{c}{rr("rate")})', fmt=NUM)
-            sh_ = lambda endref: f'=MAX(0,MIN({endref},{c}${FYE})-{c}${PST})/({c}${FYE}-EDATE({c}${FYE},-12))'
-            put(ws, f'{c}{rr("share_vr")}', sh_(f'$I${ar}'), fmt='0.00')
-            put(ws, f'{c}{rr("share")}', sh_(f'$K${ar}'), fmt='0.00')
+            first = f'{c}${d0}=${TC[FY0]}${d0}'
+            shf = lambda lfy, lm: f'IF({first},{G["fy27m"]}/12,IF({c}${d0}<{lfy},1,IF({c}${d0}={lfy},{lm}/12,0)))'
+            put(ws, f'{c}{rr("share")}', '=' + shf(f'$M${ar}', f'$N${ar}'), fmt='0.00')
+            if orig:
+                put(ws, f'{c}{rr("mult")}', f'=IFERROR({c}{rr("share")}/({shf(f"$I${ar}", f"$J${ar}")}),0)', fmt='0.00')
             put(ws, f'{c}{rr("rev")}', f'={c}{rr("rev_fy")}*{c}{rr("share")}', fmt=NUM, bold=True)
             v, _ = vrq.get(fy, (0.0, 0.0))
             put(ws, f'{c}{rr("vr")}', round(v, 2), fmt=NUM)
             put(ws, f'{c}{rr("diff")}', f'=IFERROR({c}{rr("rev")}/{c}{rr("vr")}-1,"")', fmt=PCT1, italic=True)
-            put(ws, f'{c}{rr("mult")}', f'=IF({c}{rr("share_vr")}=0,0,{c}{rr("share")}/{c}{rr("share_vr")})', fmt='0.00')
-        rows[code] = {k: rr(k) for k in OFF}
-        blocks.append((rr('hdr'), rr('mult')))
+        rows[code] = {k: rr(k) for k in OFF if k != 'mult' or orig}
+        blocks.append((rr('hdr'), rr('mult') if orig else rr('diff')))
     # ---------- totals ----------
     s0 = b0 + len(TOLL) * BLK
     label(ws, s0, 'Toll SPVs – total', bold=True, border_b=True)
@@ -213,8 +220,8 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
         for x in range(a, b + 1):
             _fill_row(ws, x, [2], [3], hist_black=False)
     for x in range(a0, a_end + 1):
-        _fill_row(ws, x, [2], list(range(3, 15)), hist_black=False)
-    _box(ws, a0, range(2, 15))
+        _fill_row(ws, x, [2], list(range(3, 19)), hist_black=False)
+    _box(ws, a0, range(2, 19))
     for a, b in [(d0, d_end)] + blocks + [(s0, s0 + 3)]:
         for x in range(a, b + 1):
             _fill_row(ws, x, hist_cols, fc_cols, hist_black=False)
