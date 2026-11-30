@@ -103,8 +103,8 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                 ac = ATC[fy]
                 prv = COL.get(fy - 1)
                 mon = f'{AS_}{ac}{T["mon"]}'
-                put(ws, f'{c}{rr("tg")}', f'=N({AS_}{ac}{T["tg"]})+{tinp["d_tr"]}', fmt=PCT1)
-                put(ws, f'{c}{rr("rg")}', f'=N({AS_}{ac}{T["rg"]})+{tinp["d_rate"]}', fmt=PCT1)
+                put(ws, f'{c}{rr("tg")}', f'=N({AS_}{ac}{T["tg"]})', fmt=PCT1)
+                put(ws, f'{c}{rr("rg")}', f'=N({AS_}{ac}{T["rg"]})', fmt=PCT1)
                 if prv is None:
                     put(ws, f'{c}{rr("traffic")}', f'={AS_}{AFY26}{T["pcu"]}*(1+{c}{rr("tg")})', fmt=NUM1)
                     trv = f'={AS_}{AFY26}{T["rev"]}*(1+{c}{rr("tg")})*(1+{c}{rr("rg")})*{mon}/12'
@@ -157,8 +157,8 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             label(ws, rr('vr_prem'), 'Memo: premium – valuation report', note=src, italic=True)
             label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × operating multiplier + Δ revenue × (1 − premium %) × tax rate', italic=True)
             label(ws, rr('traffic'), 'Traffic – avg daily PCU (000)', note='FY26 actual (Assumptions) grown at traffic growth')
-            label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2 + sensitivity (Assumptions global inputs)')
-            label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3 + sensitivity')
+            label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2')
+            label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3')
             label(ws, rr('toll_rev'), 'Toll revenue', bold=True,
                   note='Prior full-year revenue × (1 + traffic) × (1 + toll rate) × months of operation ÷ 12 (Assumptions section 5); FY27 from FY26 actual')
         for k, t, v, note, bold in summ:

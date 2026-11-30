@@ -61,19 +61,16 @@ wt = wb.create_sheet('Assumptions')
 wa = wb.create_sheet('Asset Level - Estimate')
 wc = wb.create_sheet('Consolidated')
 wi = wb.create_sheet('IRR')
-wsn = wb.create_sheet('Sensitivity')
 wh = wb.create_sheet(HSHEET)
 wq = wb.create_sheet('Qtrly')
 from qtrly import merge as _qmerge, build_qtrly
 _Q = _qmerge([f'{SP}/qtr/qA.json', f'{SP}/qtr/qB.json', f'{SP}/qtr/qC.json'], json.load(open(f'{SP}/hist.json'))['other']['distributions_declared_by_quarter'])
 _tq = json.load(open(f'{SP}/traffic/traffic.json')) if os.path.exists(f'{SP}/traffic/traffic.json') else None
 qx = build_qtrly(wq, _Q, _tq)
-from assumptions import build_assumptions, build_sensitivity
+from assumptions import build_assumptions
 _vrmap = {k: {r['fy']: (r.get('revenue', 0.0), r.get('premium', 0.0)) for r in vv['rows']} for k, vv in vr.items() if isinstance(vv, dict) and 'rows' in vv}
 _th = json.load(open(f'{SP}/traffic/traffic_model.json')) if os.path.exists(f'{SP}/traffic/traffic_model.json') else {}
-_grid = json.load(open(f'{SP}/sens/grid2.json')) if os.path.exists(f'{SP}/sens/grid2.json') else None
 trows, tinp = build_assumptions(wt, vr, _th)
-build_sensitivity(wsn, _grid, tinp)
 _alrev = {}
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp, _alrev)
 from assumptions import link_revenue

@@ -28,8 +28,6 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     G = {}
     for k, t, v, fmt, note in [('wpi', 'WPI inflation, % p.a.', 0.05, PCT1, 'Valuation report: WPI 3.9%–6.1% p.a. (path not disclosed)'),
                                ('cpi', 'CPI inflation, % p.a.', 0.05, PCT1, 'GRICL toll rates indexed to city CPI'),
-                               ('d_tr', 'Sensitivity: traffic growth change, % points (all toll SPVs)', 0.0, PCT1, 'Applied on Asset Level; base = 0'),
-                               ('d_rate', 'Sensitivity: toll-rate growth change, % points (all toll SPVs)', 0.0, PCT1, 'Applied on Asset Level; base = 0'),
                                ('taxr', 'Tax rate on change in toll EBITDA vs valuation report', 0.286, PCT1, 'Valuation report: new-regime effective rate')]:
         r += 1
         label(ws, r, t, note=note)
@@ -140,38 +138,3 @@ def link_revenue(ws, rows, al_cells):
     for code, d in al_cells.items():
         for fy, ref in d.items():
             put(ws, f'{TC[fy]}{rows[code]["rev"]}', f"='Asset Level - Estimate'!{ref}", fmt=NUM)
-
-
-def build_sensitivity(ws, grid, G):
-    sheet_setup(ws, {'A': 2.7, 'B': 50, 'C': 14, 'D': 12, 'E': 12, 'F': 12})
-    label(ws, 2, 'Vertis Infrastructure Trust – Sensitivity (toll traffic and toll rate)', bold=True, fill=None)
-    label(ws, 3, 'Full model recalculated for each case (static values; re-run the builder / sens_grid script to refresh). '
-                 'Live sensitivity inputs are on the Assumptions sheet (global inputs).', italic=True, fill=None)
-    label(ws, 5, 'Live inputs (linked)', bold=True)
-    label(ws, 6, 'Traffic growth change, % points')
-    put(ws, 'C6', f'={G["d_tr"]}', fmt=PCT1)
-    label(ws, 7, 'Toll-rate growth change, % points')
-    put(ws, 'C7', f'={G["d_rate"]}', fmt=PCT1)
-    blocks = [(5, 7)]
-    if grid:
-        trs, wps = grid['_axes']['tr'], grid['_axes']['rate']
-        rr_ = 9
-        for key, t, fmt in [('ev', 'EV of SPVs at 30-Sep-26 (attributable), Rs mn', NUM), ('dpu28', 'FY28E DPU, Rs', NUM2),
-                            ('nav27', 'FY27E NAV per unit, Rs', NUM2), ('irr', 'IRR – hold to maturity', PCT1), ('irr_exit', 'IRR – exit at NAV FY31', PCT1)]:
-            label(ws, rr_, t, bold=True, border_b=True)
-            put(ws, f'C{rr_}', 'Toll rate Δ →', bold=True, color=BLACK, border_b=True)
-            for j, dw in enumerate(wps):
-                put(ws, f'{L(4 + j)}{rr_}', dw, fmt='+0.0%;-0.0%;0.0%', bold=True, color=BLACK, border_b=True)
-            for k_, dtr in enumerate(trs):
-                r2 = rr_ + 1 + k_
-                label(ws, r2, f'  Traffic growth Δ {dtr:+.1%}' + ('  (base)' if dtr == 0 else ''))
-                for j, dw in enumerate(wps):
-                    v = grid.get(f'{dtr:+.3f}|{dw:+.3f}', {}).get(key)
-                    if v is not None:
-                        put(ws, f'{L(4 + j)}{r2}', v, fmt=fmt, color=BLACK, bold=(dtr == 0 and dw == 0))
-            blocks.append((rr_, rr_ + len(trs)))
-            rr_ += len(trs) + 2
-    for a, b in blocks:
-        for x in range(a, b + 1):
-            _fill_row(ws, x, [2, 3], [4, 5, 6], hist_black=False)
-    ws.freeze_panes = 'C5'
