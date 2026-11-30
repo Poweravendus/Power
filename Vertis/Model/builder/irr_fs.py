@@ -89,7 +89,7 @@ def build_finsumm(ws):
     WHITE = PatternFill('solid', fgColor='FFFFFFFF')
     G = Side(style='thin', color='FFBFBFBF')
     W = Side(style='thin', color='FFFFFFFF')
-    cols = list(HC.values()) + [H1] + list(FC.values())
+    cols = list(HC.values()) + list(FC.values())
     lastc = cols[-1]
     nc = len(cols) + 1                       # B + data columns
     NOTE = L(3 + len(cols) + 1)              # notes column after a spacer
@@ -156,9 +156,8 @@ def build_finsumm(ws):
 
     C_ = lambda key: (lambda c, r: f'={CS}!{c}{R[key]}')
     hist = list(HC.values())
-    h1 = [H1]
-    act = hist + h1
-    prior_needed = [cols[0], H1]                      # no prior period for FY24; H1 is a half year
+    h1 = []
+    act = hist
     NUMf, NUM1f, NUM2f, PCTf = '#,##0_);\\(#,##0\\);"–"_)', '#,##0.0_);\\(#,##0.0\\);"–"_)', '#,##0.00_);\\(#,##0.00\\);"–"_)', '0.0%;\\(0.0%\\);"–"'
 
     bar(1, 'Abridged Financial Statements – Consolidated (Vertis Infrastructure Trust)')
@@ -166,7 +165,6 @@ def build_finsumm(ws):
     ws[f'{NOTE}2'] = 'Source / logic'
     ws[f'{NOTE}2'].font = font(True)
     header(3, with_years=False)
-    ws[f'{H1}3'] = 'Apr–Sep 26'
     r = 4
     section(r, 'Profit & Loss'); r += 1
     pl0 = r
@@ -232,9 +230,9 @@ def build_finsumm(ws):
         return lines(r + 1, items)
 
     pv = lambda c: prevc[c]
-    noprior = [cols[0], H1]
+    noprior = [cols[0]]
     r = ratio_block(r, 'Key variables (InvIT specific)', [
-        ('AUM – EV attributable to the Trust, Rs. mn', C_('aum'), NUMf, False, 'H1FY27A: valuation report 30-Sep-26; forecast: NPV of remaining SPV FCFF', hist),
+        ('AUM – EV attributable to the Trust, Rs. mn', C_('aum'), NUMf, False, 'NPV of remaining SPV FCFF at each SPV WACC (30-Sep-26 valuation report basis)', hist),
         ('NAV, Rs. mn', C_('nav'), NUMf, False, 'AUM − attributable net debt', hist),
         ('NAV, Rs./ unit (model)', C_('navpu'), NUM2f, True, 'Linked: Consolidated', hist),
         ('NAV, Rs./ unit (reported, fair value)', C_('navpu_rep'), NUM2f, False, 'Reported Statement of Net Assets at Fair Value', list(FC.values())),
@@ -242,7 +240,7 @@ def build_finsumm(ws):
         ('Distribution / NDCF', lambda c, r: f'=IFERROR({c}{P["dist"]}/{c}{CF["ndcf"]},0)', PCTf, False, None, hist)])
     r += 1
     r = ratio_block(r, 'Growth ratios', [
-        ('Revenue', lambda c, r: f'=IFERROR({c}{P["rev"]}/{pv(c)}{P["rev"]}-1,0)', PCTf, False, 'FY27E vs FY26 (H1 not compared)', noprior),
+        ('Revenue', lambda c, r: f'=IFERROR({c}{P["rev"]}/{pv(c)}{P["rev"]}-1,0)', PCTf, False, 'FY27E vs FY26', noprior),
         ('EBITDA', lambda c, r: f'=IFERROR({c}{P["ebitda"]}/{pv(c)}{P["ebitda"]}-1,0)', PCTf, False, None, noprior),
         ('Adj PAT (attributable)', lambda c, r: f'=IFERROR({c}{P["patu"]}/{pv(c)}{P["patu"]}-1,0)', PCTf, False, None, noprior),
         ('DPU', lambda c, r: f'=IFERROR({c}{P["dpu"]}/{pv(c)}{P["dpu"]}-1,0)', PCTf, False, None, noprior)])
@@ -264,10 +262,10 @@ def build_finsumm(ws):
     r += 1
     r = ratio_block(r, 'Financial stability ratios', [
         ('Net Debt to Equity (x)', lambda c, r: f'=IFERROR({c}{B["nd"]}/{c}{B["nw"]},0)', NUM2f, False, None, []),
-        ('Net Debt to EBITDA (x)', lambda c, r: f'=IFERROR({c}{B["nd"]}/{c}{P["ebitda"]},0)', NUM1f, False, 'H1 not shown (half-year EBITDA)', h1),
+        ('Net Debt to EBITDA (x)', lambda c, r: f'=IFERROR({c}{B["nd"]}/{c}{P["ebitda"]},0)', NUM1f, False, None, h1),
         ('Interest cover (x)', lambda c, r: f'=IFERROR({c}{CF["ocf"]}/{c}{P["fin"]},0)', NUM1f, False, 'OCF (post-tax) ÷ interest', []),
-        ('Receivable days', lambda c, r: f'={CS}!{c}{R["recv_d"]}', NUMf, False, 'H1 annualised', []),
-        ('Payable days', lambda c, r: f'={CS}!{c}{R["pay_d"]}', NUMf, False, 'H1 annualised', [])])
+        ('Receivable days', lambda c, r: f'={CS}!{c}{R["recv_d"]}', NUMf, False, None, []),
+        ('Payable days', lambda c, r: f'={CS}!{c}{R["pay_d"]}', NUMf, False, None, [])])
     r += 1
     price = f'{CS}!$C${AS + 9}'
     vr = r + 1

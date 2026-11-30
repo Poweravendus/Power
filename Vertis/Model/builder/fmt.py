@@ -39,7 +39,7 @@ def clear_fills(ws, max_col):
             cell.border = Border()
 
 
-def format_consolidated(ws, R, T0, n_hist_cols, last_col):
+def format_consolidated(ws, R, T0, n_hist_cols, last_col, main=True):
     """n_hist_cols: number of actual columns starting at C (FY24, FY25, FY26, H1FY27A)."""
     clear_fills(ws, last_col)
     dark = [2] + list(range(3, 3 + n_hist_cols))
@@ -47,11 +47,15 @@ def format_consolidated(ws, R, T0, n_hist_cols, last_col):
     AS = R['as_hdr']
     sections = [(R['title'], R['ndcf_ok'], R['hdr']), (R['bs_hdr'], R['bsdiff'], R['bs_hdr']), (R['cf_hdr'], R['cf_chk'], R['cf_hdr']),
                 (R['wc_hdr'], R['pay_d'], R['wc_hdr']), (R['nd_hdr'], R['ndcf'], R['nd_hdr']), (R['di_hdr'], R['di_post'], R['di_hdr']),
-                (R['aum_hdr'], R['ndaum'], R['aum_hdr']), (AS + 17, T0 + 3, AS + 17)]
+                (R['aum_hdr'], R['ndaum'], R['aum_hdr'])] + ([(AS + 17, T0 + 3, AS + 17)] if main else [])
     for a, b, hdr in sections:
         for r in range(a, b + 1):
             _fill_row(ws, r, dark, light)
         _box(ws, hdr, range(2, last_col + 1))
+    if not main:
+        for k in ('bsdiff', 'cf_chk'):
+            _check_style(ws, R[k], range(3, last_col + 1))
+        return
     # assumptions block: label dark, value light (as template)
     for r in range(AS, AS + 16):
         _fill_row(ws, r, [2], [3])

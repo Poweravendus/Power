@@ -8,7 +8,7 @@ from assets import build_assets
 from consol import build_consolidated, build_consolidated_rest, R
 from irr_fs import build_irr, build_finsumm
 from fmt import format_consolidated, format_assets, format_irr
-from consol import T0, FC, H1
+from consol import T0, FC, HSHEET
 from assets import START, BLOCK, R as AR
 from openpyxl.utils import column_index_from_string as CIX
 
@@ -38,20 +38,34 @@ a = dict(val_date=dt.datetime(2026, 9, 30), gricl_debt=593.56, gricl_cash=2028.0
 a.update(assum_over)
 
 wb = openpyxl.load_workbook(KEYBOOK)
-for n in ('FinSumm', 'Asset Level - Estimate', 'Consolidated', 'IRR'):
+for n in ('FinSumm', 'Asset Level - Estimate', 'Consolidated', 'IRR', 'H1 FY27 Actual'):
     if n in wb.sheetnames:
         del wb[n]
 fs = wb.create_sheet('FinSumm', 0)
 wa = wb.create_sheet('Asset Level - Estimate')
 wc = wb.create_sheet('Consolidated')
 wi = wb.create_sheet('IRR')
+wh = wb.create_sheet(HSHEET)
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}')
-build_consolidated(wc, hist, h1, info, units, a)
+build_consolidated(wc, hist, h1, info, units, a, wh)
 rng = build_consolidated_rest(wc, hist, h1, info, a)
 wc.freeze_panes = 'C4'
 build_irr(wi)
 build_finsumm(fs)
-format_consolidated(wc, R, T0, 4, CIX(FC[max(FC)]))
+format_consolidated(wc, R, T0, 3, CIX(FC[max(FC)]))
+# H1 backing sheet: same rows as Consolidated, labels copied
+from copy import copy as _cp
+from vstyle import sheet_setup as _ss
+_ss(wh, {'A': 2.7, 'B': 46, 'C': 11})
+for _r in range(1, R['ndaum'] + 1):
+    _s = wc.cell(_r, 2)
+    if _s.value is not None:
+        _d = wh.cell(_r, 2, _s.value); _d.font = _cp(_s.font)
+wh['B1'] = 'H1 FY27 actual (Apr–Sep 2026, unaudited Q2 FY27 results) – feeds FY27E in Consolidated (FY27E = H1 actual + H2 per valuation report)'
+wh['B1'].font = _cp(wc['B2'].font)
+wh['B2'] = 'Vertis Infrastructure Trust – H1 FY27 Actual'
+format_consolidated(wh, R, T0, 1, 3, main=False)
+wh.freeze_panes = 'C4'
 format_assets(wa, info, START, BLOCK, AR, meta['sum_first'], meta['sum_total'])
 format_irr(wi, [13, 23, 33, 43], wi.max_column)
 wb.save(OUT)
