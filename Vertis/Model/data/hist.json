@@ -1,0 +1,2109 @@
+{
+ "meta": {
+  "entity": "Vertis Infrastructure Trust (formerly Highways Infrastructure Trust) - CONSOLIDATED",
+  "units": "Rs. million. Every source filing used reports in Rs. million ('Rs. Mn' / 'Rs. millions'); no lakh/crore conversion was needed. Per-unit figures in Rs.; unit counts are absolute numbers.",
+  "sign_convention": "Values as reported; figures shown in brackets in the filings are negative. Expenses in the P&L are positive (as presented under 'Expenses and losses'); exceptional items and tax credits negative as shown in brackets.",
+  "periods": {
+   "FY24": "year to 31-Mar-2024, RESTATED for the BETPL common-control combination (comparatives in AR FY25; also re-presented in the Q1FY27 filing). Pre-restatement figures are under 'fy24_as_originally_reported'.",
+   "FY25": "year to 31-Mar-2025 (audited; AR FY25 and FY26-filing comparatives)",
+   "FY26": "year to 31-Mar-2026 (audited)",
+   "Q1FY27": "BS at 30-Jun-2026; P&L and CFS for the 3 months to 30-Jun-2026 (audited special-purpose set)."
+  },
+  "null_convention": "null = not reported / not legible. 0.0 = shown as '-' or left blank in a column where the line is presented.",
+  "files_root": "/home/user/Power/Vertis/",
+  "files_not_usable": [
+   "Quarterly_Results/Results_Q4_FY25_Audited.pdf: only pp.1-2 (cover letter) have a text layer; pp.3-275 are scanned images. Not used; FY25 and FY24 taken from Annual_Report_FY25.pdf (text) instead.",
+   "Quarterly_Results/Results_Q1_FY27_Audited.pdf p.14 (Consolidated Statement of Profit and Loss for the quarter ended 30-Jun-2026) is a scanned image with no text layer. Q1FY27 P&L lines were taken from the notes (pp.102-108, 119, 147), the CFS (p.15) and the SOCIE (p.17) where legible; lines that only appear on the face of the P&L are null.",
+   "Quarterly_Results/Results_Q1_FY27_Audited.pdf and Quarterly_Results/Results_Q4_FY26_Audited.pdf text layers are OCR (scanned, then OCR'd): numbers were read from them and cross-checked arithmetically. All Q4FY26 face statements were verified against the native text in Annual_Reports/Annual_Report_FY26.pdf."
+  ]
+ },
+ "pnl": {
+  "source": {
+   "FY24": "Annual_Reports/Annual_Report_FY25.pdf p.215 (restated comparative), notes p.280-282",
+   "FY25": "Annual_Reports/Annual_Report_FY25.pdf p.215, notes p.280-282; cross-checked to Quarterly_Results/Results_Q4_FY26_Audited.pdf p.13-14 / Annual_Reports/Annual_Report_FY26.pdf p.139",
+   "FY26": "Quarterly_Results/Results_Q4_FY26_Audited.pdf p.13-14, notes p.102-105; identical in Annual_Reports/Annual_Report_FY26.pdf p.139",
+   "Q1FY27": "Quarterly_Results/Results_Q1_FY27_Audited.pdf: face p.14 is an image (not read). Revenue/other income/opex/employee p.102; interest & other finance cost & other expenses p.103; exceptional p.104; tax p.106; EPU p.108; revenue disaggregation p.119; IM/PM fees p.147; D&A, PBT p.15 (CFS); PAT/OCI split p.17 (SOCIE)"
+  },
+  "lines": {
+   "revenue_from_operations": {
+    "FY24": 19991.5,
+    "FY25": 21271.5,
+    "FY26": 38192.56,
+    "Q1FY27": 10308.76
+   },
+   "interest_income_from_bank_deposits": {
+    "FY24": 354.7,
+    "FY25": 472.19,
+    "FY26": 508.64,
+    "Q1FY27": 158.09
+   },
+   "profit_on_sale_of_assets_investments": {
+    "FY24": 255.12,
+    "FY25": 452.72,
+    "FY26": 331.57,
+    "Q1FY27": 65.31
+   },
+   "other_income": {
+    "FY24": 118.43,
+    "FY25": 793.28,
+    "FY26": 902.65,
+    "Q1FY27": 110.45
+   },
+   "total_income_and_gains": {
+    "FY24": 20719.75,
+    "FY25": 22989.69,
+    "FY26": 39935.42,
+    "Q1FY27": null
+   },
+   "employee_benefits_expense": {
+    "FY24": 173.13,
+    "FY25": 313.32,
+    "FY26": 588.57,
+    "Q1FY27": 125.49
+   },
+   "finance_costs_interest_on_term_loan_ncd_and_others": {
+    "FY24": 2799.31,
+    "FY25": 3297.69,
+    "FY26": 7992.33,
+    "Q1FY27": 2121.48
+   },
+   "finance_costs_other": {
+    "FY24": 439.48,
+    "FY25": 548.8,
+    "FY26": 1324.31,
+    "Q1FY27": 168.28
+   },
+   "operation_and_maintenance_expenses": {
+    "FY24": 1034.64,
+    "FY25": 1647.47,
+    "FY26": 2837.14,
+    "Q1FY27": null
+   },
+   "provision_for_major_maintenance_obligation": {
+    "FY24": 1461.28,
+    "FY25": 2009.41,
+    "FY26": 2514.08,
+    "Q1FY27": null
+   },
+   "operating_expenses": {
+    "FY24": 7874.72,
+    "FY25": 800.96,
+    "FY26": 1381.45,
+    "Q1FY27": 118.52
+   },
+   "independent_consultancy_and_project_monitoring_fees": {
+    "FY24": 88.06,
+    "FY25": 122.82,
+    "FY26": 229.61,
+    "Q1FY27": null
+   },
+   "depreciation_on_ppe": {
+    "FY24": 50.52,
+    "FY25": 108.0,
+    "FY26": 146.86,
+    "Q1FY27": 40.51
+   },
+   "amortisation_of_intangible_assets": {
+    "FY24": 3172.61,
+    "FY25": 6498.48,
+    "FY26": 11817.28,
+    "Q1FY27": 2734.95
+   },
+   "valuation_expenses": {
+    "FY24": 3.12,
+    "FY25": 2.7,
+    "FY26": 8.0,
+    "Q1FY27": null
+   },
+   "audit_fees_statutory_auditor_of_trust": {
+    "FY24": 25.21,
+    "FY25": 26.56,
+    "FY26": 79.38,
+    "Q1FY27": null
+   },
+   "audit_fees_auditor_of_subsidiaries": {
+    "FY24": 6.54,
+    "FY25": 13.19,
+    "FY26": 2.96,
+    "Q1FY27": null
+   },
+   "insurance_expenses": {
+    "FY24": 52.2,
+    "FY25": 89.05,
+    "FY26": 216.18,
+    "Q1FY27": null
+   },
+   "project_management_fees": {
+    "FY24": 171.05,
+    "FY25": 271.43,
+    "FY26": 525.65,
+    "Q1FY27": 159.49
+   },
+   "investment_manager_fees": {
+    "FY24": 367.2,
+    "FY25": 340.96,
+    "FY26": 491.02,
+    "Q1FY27": 146.52
+   },
+   "management_support_services_fees": {
+    "FY24": 9.02,
+    "FY25": 1.91,
+    "FY26": 0.0,
+    "Q1FY27": null
+   },
+   "trustee_fees": {
+    "FY24": 4.18,
+    "FY25": 3.09,
+    "FY26": 7.29,
+    "Q1FY27": null
+   },
+   "rating_fees": {
+    "FY24": 18.97,
+    "FY25": 15.83,
+    "FY26": 28.7,
+    "Q1FY27": null
+   },
+   "corporate_social_responsibility": {
+    "FY24": 32.15,
+    "FY25": 118.48,
+    "FY26": 161.5,
+    "Q1FY27": null
+   },
+   "legal_and_professional": {
+    "FY24": 432.92,
+    "FY25": 168.55,
+    "FY26": 522.79,
+    "Q1FY27": null
+   },
+   "other_expenses": {
+    "FY24": 81.37,
+    "FY25": 390.3,
+    "FY26": 817.96,
+    "Q1FY27": 55.42
+   },
+   "total_expenses_and_losses": {
+    "FY24": 18297.68,
+    "FY25": 16789.0,
+    "FY26": 31693.06,
+    "Q1FY27": null
+   },
+   "profit_before_exceptional_items_and_tax": {
+    "FY24": 2422.07,
+    "FY25": 6200.69,
+    "FY26": 8242.36,
+    "Q1FY27": null
+   },
+   "exceptional_items": {
+    "FY24": -3689.54,
+    "FY25": 0.0,
+    "FY26": -848.31,
+    "Q1FY27": -69.05
+   },
+   "profit_before_tax": {
+    "FY24": -1267.47,
+    "FY25": 6200.69,
+    "FY26": 7394.05,
+    "Q1FY27": 3609.13
+   },
+   "current_tax": {
+    "FY24": 505.87,
+    "FY25": 1357.65,
+    "FY26": 2291.01,
+    "Q1FY27": 621.55
+   },
+   "deferred_tax": {
+    "FY24": -243.02,
+    "FY25": -605.32,
+    "FY26": -1493.99,
+    "Q1FY27": -437.11
+   },
+   "tax_earlier_years": {
+    "FY24": null,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "total_tax_expense": {
+    "FY24": 262.85,
+    "FY25": 752.33,
+    "FY26": 797.02,
+    "Q1FY27": 184.44
+   },
+   "profit_after_tax": {
+    "FY24": -1530.32,
+    "FY25": 5448.36,
+    "FY26": 6597.03,
+    "Q1FY27": 3424.69
+   },
+   "pat_attributable_to_unitholders": {
+    "FY24": -1606.11,
+    "FY25": 4681.11,
+    "FY26": 6317.29,
+    "Q1FY27": 3061.44
+   },
+   "pat_attributable_to_non_controlling_interests": {
+    "FY24": 75.79,
+    "FY25": 767.25,
+    "FY26": 279.74,
+    "Q1FY27": 363.25
+   },
+   "oci_remeasurement_of_defined_benefit_obligations": {
+    "FY24": -0.65,
+    "FY25": 2.19,
+    "FY26": 15.01,
+    "Q1FY27": null
+   },
+   "oci_income_tax_on_above": {
+    "FY24": -0.4,
+    "FY25": -0.67,
+    "FY26": -1.28,
+    "Q1FY27": null
+   },
+   "oci_total": {
+    "FY24": -1.05,
+    "FY25": 1.52,
+    "FY26": 13.73,
+    "Q1FY27": 0.63
+   },
+   "oci_attributable_to_unitholders": {
+    "FY24": 0.14,
+    "FY25": 2.55,
+    "FY26": 12.85,
+    "Q1FY27": 0.41
+   },
+   "oci_attributable_to_non_controlling_interests": {
+    "FY24": -1.19,
+    "FY25": -1.03,
+    "FY26": 0.88,
+    "Q1FY27": 0.22
+   },
+   "total_comprehensive_income": {
+    "FY24": -1531.37,
+    "FY25": 5449.88,
+    "FY26": 6610.76,
+    "Q1FY27": 3425.32
+   },
+   "tci_attributable_to_unitholders": {
+    "FY24": -1605.97,
+    "FY25": 4683.66,
+    "FY26": 6330.15,
+    "Q1FY27": 3061.85
+   },
+   "tci_attributable_to_non_controlling_interests": {
+    "FY24": 74.6,
+    "FY25": 766.22,
+    "FY26": 280.61,
+    "Q1FY27": 363.47
+   },
+   "eps_basic_and_diluted_rs": {
+    "FY24": -3.22,
+    "FY25": 5.04,
+    "FY26": 4.18,
+    "Q1FY27": 2.03
+   },
+   "weighted_average_units_basic": {
+    "FY24": 499975102,
+    "FY25": 929098369,
+    "FY26": 1509983998,
+    "Q1FY27": 1509983998
+   }
+  },
+  "revenue_from_operations_split": {
+   "income_from_toll_collection": {
+    "FY24": 10592.23,
+    "FY25": 18636.1,
+    "FY26": 26709.17,
+    "Q1FY27": 7070.82
+   },
+   "interest_income_on_annuity_receivable_from_NHAI_HAM_finance_income": {
+    "FY24": 486.7,
+    "FY25": 1140.78,
+    "FY26": 7396.95,
+    "Q1FY27": 2143.24
+   },
+   "revenue_from_operations_and_maintenance_of_road": {
+    "FY24": 1005.28,
+    "FY25": 855.49,
+    "FY26": 2675.19,
+    "Q1FY27": 597.78
+   },
+   "claim_from_NHAI": {
+    "FY24": 7820.73,
+    "FY25": 0.0,
+    "FY26": 386.61,
+    "Q1FY27": 372.94
+   },
+   "change_of_scope_and_utility_shifting": {
+    "FY24": 86.56,
+    "FY25": 639.13,
+    "FY26": 972.83,
+    "Q1FY27": 90.51
+   },
+   "construction_income": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 51.81,
+    "Q1FY27": 22.85
+   },
+   "insurance_claim_towards_loss_of_revenue": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": 10.62
+   }
+  },
+  "exceptional_items_split": {
+   "impairment_of_intangible_assets_toll_rights": {
+    "FY24": 587.81,
+    "FY25": 0.0,
+    "FY26": 755.82,
+    "Q1FY27": 0.0
+   },
+   "impairment_of_financial_assets_SCA_receivable": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 92.49,
+    "Q1FY27": 69.05
+   },
+   "impairment_of_goodwill": {
+    "FY24": 3101.73,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   }
+  },
+  "interest_on_borrowings_split": {
+   "interest_on_RTLs_and_NCDs": {
+    "FY24": 2271.85,
+    "FY25": 2995.83,
+    "FY26": 7651.37,
+    "Q1FY27": 1990.77
+   },
+   "interest_on_CCDs": {
+    "FY24": 437.53,
+    "FY25": 88.91,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "interest_on_commercial_paper": {
+    "FY24": 89.93,
+    "FY25": 212.95,
+    "FY26": 340.96,
+    "Q1FY27": 130.71
+   }
+  },
+  "other_finance_costs_split": {
+   "unwinding_financial_liabilities_amortised_cost": {
+    "FY24": 56.97,
+    "FY25": 61.69,
+    "FY26": 543.01,
+    "Q1FY27": null
+   },
+   "unwinding_major_maintenance_provision": {
+    "FY24": 100.81,
+    "FY25": 157.07,
+    "FY26": 210.97,
+    "Q1FY27": 66.14
+   },
+   "unwinding_infrastructure_upgrade_provision": {
+    "FY24": 0.0,
+    "FY25": 8.29,
+    "FY26": 70.42,
+    "Q1FY27": 13.57
+   },
+   "unwinding_handover_cost_provision": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 1.12,
+    "Q1FY27": 0.9
+   },
+   "unwinding_NHAI_deferred_payment_premium": {
+    "FY24": 181.66,
+    "FY25": 185.45,
+    "FY26": 185.58,
+    "Q1FY27": null
+   },
+   "modification_loss_on_financial_liability": {
+    "FY24": 14.46,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": null
+   },
+   "interest_on_statutory_dues": {
+    "FY24": 0.0,
+    "FY25": 0.12,
+    "FY26": 158.9,
+    "Q1FY27": 0.1
+   },
+   "finance_and_bank_charges": {
+    "FY24": 85.58,
+    "FY25": 102.43,
+    "FY26": 9.72,
+    "Q1FY27": 1.69
+   },
+   "prepayment_charges": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": 144.02,
+    "Q1FY27": 10.27
+   },
+   "other_borrowing_costs": {
+    "FY24": 0.0,
+    "FY25": 33.75,
+    "FY26": 0.57,
+    "Q1FY27": null
+   }
+  },
+  "notes": [
+   "The P&L has no separate 'premium payable / concession fee' line; NHAI deferred premium appears as unwinding within other finance costs and in 'deferred payment liabilities - payable to NHAI/PWD' on the BS.",
+   "No 'earlier-year tax' line on the face in any period (FY26 tax reconciliation shows 82.52 for short/excess provision of earlier years inside the reconciliation only).",
+   "Impairment is presented within exceptional items (see exceptional_items_split).",
+   "FY25 TCI: AR FY25 shows 5,449.88 (unitholders 4,683.66); the FY26 filing comparatives show 5,449.89 (4,683.67) - rounding.",
+   "FY26 total tax per face 797.02; note 38 shows 797.03.",
+   "Q1FY27: interest_income_from_bank_deposits (158.09) taken from the CFS adjustment, not the P&L face. profit_before_tax (3,609.13) from CFS p.15 and tax note p.106. PAT 3,424.69 = SOCIE 3,061.44 + NCI 363.25 = PBT 3,609.13 - tax 184.44.",
+   "Q1FY27: interest income on annuity (2,143.24) is DERIVED - the note value is illegible in the OCR; it is note-29 total 10,308.76 less the legible lines, and agrees with the SCA receivable roll-forward on p.86 (closing 62,119.36). Construction income 22.85 taken from note 48 (p.119).",
+   "Q1FY27: other income 110.45 = tax refund interest 17.56 + scrap 0.15 + insurance 9.82 + gain on modification of liability 11.73 + excess provisions written back 2.28 + gain on modification of annuity 65.38 + misc 3.53 (the 2.28 is OCR'd as 0.08 in note 31 but 2.28 in the CFS and is what makes the note total foot).",
+   "Q1FY27 DERIVED (not reported): total income = 10,642.61; profit before exceptional items = 3,678.18; total expenses = 6,964.43, of which lines not legible (O&M, MM provision, consultancy, valuation, audit, insurance, trustee, rating, CSR, legal & professional) total 1,293.77. Major-maintenance note shows additions of 232.20 for the quarter (p.96); the P&L MM line also contains other items, so this is not substituted.",
+   "Q1FY27 tax split: current 621.55, deferred (437.11) per note 39 (OCR '62 Li5' / '(037 I I)'; consistent with total 184.44 and the expected-tax reconciliation).",
+   "FY24 restated vs originally reported: restated revenue 19,991.50 vs 14,127.92 originally; PAT (1,530.32) vs (2,009.99)."
+  ]
+ },
+ "bs": {
+  "source": {
+   "FY24": "Annual_Reports/Annual_Report_FY25.pdf p.214 (restated, 'Refer note 52(a)(ii)'); equity split regrouped per Quarterly_Results/Results_Q1_FY27_Audited.pdf p.13",
+   "FY25": "Annual_Reports/Annual_Report_FY25.pdf p.214; equity split per FY26-filing comparative Quarterly_Results/Results_Q4_FY26_Audited.pdf p.12 / Annual_Reports/Annual_Report_FY26.pdf p.138",
+   "FY26": "Quarterly_Results/Results_Q4_FY26_Audited.pdf p.12; identical in Annual_Reports/Annual_Report_FY26.pdf p.138",
+   "Q1FY27": "Quarterly_Results/Results_Q1_FY27_Audited.pdf p.13 (OCR text; every subtotal re-footed)",
+   "note_detail": "Intangibles note 5: Quarterly_Results/Results_Q1_FY27_Audited.pdf p.85, Annual_Reports/Annual_Report_FY25.pdf p.258; SCA receivables notes 6/14: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.88-89, Quarterly_Results/Results_Q1_FY27_Audited.pdf p.86, Annual_Reports/Annual_Report_FY25.pdf p.258-259; provisions note 20/27: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.98-99, Quarterly_Results/Results_Q1_FY27_Audited.pdf p.96, Annual_Reports/Annual_Report_FY25.pdf p.274/280; current borrowings note 23: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.100, Annual_Reports/Annual_Report_FY25.pdf p.278, Quarterly_Results/Results_Q1_FY27_Audited.pdf p.91"
+  },
+  "lines": {
+   "property_plant_and_equipment": {
+    "FY24": 384.12,
+    "FY25": 462.77,
+    "FY26": 788.18,
+    "Q1FY27": 765.55
+   },
+   "capital_work_in_progress": {
+    "FY24": 50.98,
+    "FY25": 2.48,
+    "FY26": 3.0,
+    "Q1FY27": 0.0
+   },
+   "goodwill": {
+    "FY24": 0.0,
+    "FY25": 0.0,
+    "FY26": null,
+    "Q1FY27": 0.0
+   },
+   "other_intangible_assets": {
+    "FY24": 57948.28,
+    "FY25": 119458.14,
+    "FY26": 113676.06,
+    "Q1FY27": 110941.11
+   },
+   "other_non_current_financial_assets": {
+    "FY24": 8710.62,
+    "FY25": 9060.53,
+    "FY26": 47676.55,
+    "Q1FY27": 47349.96
+   },
+   "deferred_tax_assets_net": {
+    "FY24": 338.0,
+    "FY25": 454.12,
+    "FY26": 1014.83,
+    "Q1FY27": 1015.23
+   },
+   "non_current_tax_assets_net": {
+    "FY24": 502.08,
+    "FY25": 465.11,
+    "FY26": 1243.77,
+    "Q1FY27": 1069.3
+   },
+   "other_non_current_assets": {
+    "FY24": 127.26,
+    "FY25": 331.38,
+    "FY26": 1461.52,
+    "Q1FY27": 710.34
+   },
+   "total_non_current_assets": {
+    "FY24": 68061.34,
+    "FY25": 130234.53,
+    "FY26": 165863.91,
+    "Q1FY27": 161851.49
+   },
+   "inventories": {
+    "FY24": 0.0,
+    "FY25": 24.0,
+    "FY26": 114.13,
+    "Q1FY27": 143.25
+   },
+   "current_investments": {
+    "FY24": 9178.37,
+    "FY25": 1022.45,
+    "FY26": 1863.28,
+    "Q1FY27": 3031.48
+   },
+   "trade_receivables": {
+    "FY24": 313.08,
+    "FY25": 164.95,
+    "FY26": 886.82,
+    "Q1FY27": 1638.68
+   },
+   "cash_and_cash_equivalents": {
+    "FY24": 1283.62,
+    "FY25": 4521.97,
+    "FY26": 7670.48,
+    "Q1FY27": 5029.93
+   },
+   "bank_balances_other_than_cash": {
+    "FY24": 8259.4,
+    "FY25": 2774.1,
+    "FY26": 4966.0,
+    "Q1FY27": 6258.37
+   },
+   "other_current_financial_assets": {
+    "FY24": 2789.52,
+    "FY25": 3557.02,
+    "FY26": 17062.23,
+    "Q1FY27": 15624.39
+   },
+   "other_current_assets": {
+    "FY24": 678.7,
+    "FY25": 1018.55,
+    "FY26": 2067.2,
+    "Q1FY27": 2482.66
+   },
+   "total_current_assets": {
+    "FY24": 22502.69,
+    "FY25": 13083.04,
+    "FY26": 34630.14,
+    "Q1FY27": 34208.76
+   },
+   "total_assets": {
+    "FY24": 90564.03,
+    "FY25": 143317.57,
+    "FY26": 200494.05,
+    "Q1FY27": 196060.25
+   },
+   "unit_capital": {
+    "FY24": 68590.0,
+    "FY25": 128610.63,
+    "FY26": 128610.63,
+    "Q1FY27": 128610.63
+   },
+   "other_equity": {
+    "FY24": -37169.59,
+    "FY25": -43771.0,
+    "FY26": -47446.16,
+    "Q1FY27": -49243.14
+   },
+   "distribution_repayment_of_capital": {
+    "FY24": -5447.88,
+    "FY25": -9450.97,
+    "FY26": -16993.34,
+    "Q1FY27": -17614.09
+   },
+   "equity_attributable_to_unitholders": {
+    "FY24": 25972.53,
+    "FY25": 75388.66,
+    "FY26": 64171.13,
+    "Q1FY27": 61753.4
+   },
+   "non_controlling_interests": {
+    "FY24": 5634.04,
+    "FY25": 4105.64,
+    "FY26": 3559.85,
+    "Q1FY27": 3408.16
+   },
+   "total_equity": {
+    "FY24": 31606.57,
+    "FY25": 79494.3,
+    "FY26": 67730.98,
+    "Q1FY27": 65161.56
+   },
+   "borrowings_non_current": {
+    "FY24": 37090.68,
+    "FY25": 41800.92,
+    "FY26": 100163.4,
+    "Q1FY27": 98295.71
+   },
+   "other_financial_liabilities_non_current": {
+    "FY24": 1587.31,
+    "FY25": 1613.88,
+    "FY26": 1631.88,
+    "Q1FY27": 1636.5
+   },
+   "provisions_non_current": {
+    "FY24": 894.38,
+    "FY25": 1639.6,
+    "FY26": 1717.63,
+    "Q1FY27": 1876.34
+   },
+   "deferred_tax_liabilities_net": {
+    "FY24": 6426.84,
+    "FY25": 6011.18,
+    "FY26": 5721.91,
+    "Q1FY27": 5285.37
+   },
+   "other_non_current_liabilities": {
+    "FY24": 31.88,
+    "FY25": 28.84,
+    "FY26": 30.16,
+    "Q1FY27": 28.31
+   },
+   "total_non_current_liabilities": {
+    "FY24": 46031.09,
+    "FY25": 51094.42,
+    "FY26": 109264.98,
+    "Q1FY27": 107122.23
+   },
+   "borrowings_current": {
+    "FY24": 4168.66,
+    "FY25": 7526.36,
+    "FY26": 15576.41,
+    "Q1FY27": 15995.47
+   },
+   "trade_payables_msme": {
+    "FY24": 54.83,
+    "FY25": 126.84,
+    "FY26": 223.4,
+    "Q1FY27": 108.94
+   },
+   "trade_payables_others": {
+    "FY24": 3523.46,
+    "FY25": 1376.53,
+    "FY26": 1458.08,
+    "Q1FY27": 1496.32
+   },
+   "other_financial_liabilities_current": {
+    "FY24": 1854.98,
+    "FY25": 931.87,
+    "FY26": 1923.03,
+    "Q1FY27": 1832.1
+   },
+   "other_current_liabilities": {
+    "FY24": 294.25,
+    "FY25": 419.04,
+    "FY26": 521.48,
+    "Q1FY27": 524.13
+   },
+   "provisions_current": {
+    "FY24": 3018.87,
+    "FY25": 2341.36,
+    "FY26": 3684.02,
+    "Q1FY27": 3600.29
+   },
+   "current_tax_liabilities_net": {
+    "FY24": 11.32,
+    "FY25": 6.85,
+    "FY26": 111.67,
+    "Q1FY27": 219.21
+   },
+   "total_current_liabilities": {
+    "FY24": 12926.37,
+    "FY25": 12728.85,
+    "FY26": 23498.09,
+    "Q1FY27": 23776.46
+   },
+   "total_liabilities": {
+    "FY24": 58957.46,
+    "FY25": 63823.27,
+    "FY26": 132763.07,
+    "Q1FY27": 130898.69
+   },
+   "total_equity_and_liabilities": {
+    "FY24": 90564.03,
+    "FY25": 143317.57,
+    "FY26": 200494.05,
+    "Q1FY27": 196060.25
+   },
+   "lease_liabilities": {
+    "FY24": null,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "intangible_assets_under_development": {
+    "FY24": null,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "loans_assets": {
+    "FY24": null,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   }
+  },
+  "note_detail": {
+   "rights_under_service_concession_arrangements_toll_intangible": {
+    "FY24": 57943.41,
+    "FY25": 119450.75,
+    "FY26": 113669.82,
+    "Q1FY27": 110935.17
+   },
+   "computer_software_intangible": {
+    "FY24": 4.87,
+    "FY25": 7.39,
+    "FY26": 6.24,
+    "Q1FY27": 5.94
+   },
+   "SCA_receivable_HAM_annuity_non_current_in_other_NC_fin_assets": {
+    "FY24": 7964.02,
+    "FY25": 8910.2,
+    "FY26": 47007.11,
+    "Q1FY27": 46604.66
+   },
+   "SCA_receivable_HAM_annuity_current_in_other_current_fin_assets": {
+    "FY24": 2523.16,
+    "FY25": 3004.92,
+    "FY26": 16768.14,
+    "Q1FY27": 15514.7
+   },
+   "SCA_payable_in_other_current_fin_liabilities": {
+    "FY24": 0.0,
+    "FY25": -127.95,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "SCA_receivable_total_net": {
+    "FY24": 10487.18,
+    "FY25": 11787.17,
+    "FY26": 63775.25,
+    "Q1FY27": 62119.36
+   },
+   "major_maintenance_provision_non_current": {
+    "FY24": 849.77,
+    "FY25": 783.18,
+    "FY26": 1019.23,
+    "Q1FY27": 1204.62
+   },
+   "major_maintenance_provision_current": {
+    "FY24": 3001.57,
+    "FY25": 1729.51,
+    "FY26": 3030.52,
+    "Q1FY27": 2970.63
+   },
+   "major_maintenance_provision_total": {
+    "FY24": 3851.34,
+    "FY25": 2512.69,
+    "FY26": 4049.75,
+    "Q1FY27": 4175.25
+   },
+   "infrastructure_upgrade_provision_total": {
+    "FY24": 0.0,
+    "FY25": 1370.7,
+    "FY26": 1090.62,
+    "Q1FY27": 1040.15
+   },
+   "deferred_payment_payable_to_NHAI_PWD_non_current": {
+    "FY24": 1587.31,
+    "FY25": 1613.88,
+    "FY26": 1631.88,
+    "Q1FY27": 1636.5
+   },
+   "commercial_paper_in_current_borrowings": {
+    "FY24": 2647.55,
+    "FY25": 2606.0,
+    "FY26": 6918.38,
+    "Q1FY27": 7163.71
+   },
+   "current_maturities_of_RTL": {
+    "FY24": 959.72,
+    "FY25": 723.87,
+    "FY26": 3208.1,
+    "Q1FY27": 3368.18
+   },
+   "current_maturities_of_NCD": {
+    "FY24": 431.97,
+    "FY25": 4196.49,
+    "FY26": 5449.93,
+    "Q1FY27": 5463.58
+   },
+   "current_maturities_of_preference_share_liability": {
+    "FY24": 129.42,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "equity_as_originally_presented_other_equity_incl_return_of_capital": {
+    "FY24": -42617.47,
+    "FY25": -53221.97,
+    "FY26": null,
+    "Q1FY27": null
+   }
+  },
+  "notes": [
+   "Equity presentation: from FY26 (SEBI master circular 11-Jul-2025) distributions classified as repayment of capital are shown as a separate line 'Distribution - Repayment of Capital' (FY26 file calls it 'Return of Capital'). AR FY25 and AR FY24 showed a single 'Other equity' (FY25: (53,221.97); FY24 restated: (42,617.47)) - kept in note_detail.equity_as_originally_presented_*. The split used for FY24/FY25 is the one the later filings re-present.",
+   "There is no separate lease-liability, loans (asset), or intangible-assets-under-development line in any period (null). Goodwill line exists (nil) in FY24/FY25/Q1FY27 presentations and is absent in FY26.",
+   "'Other intangible assets' = toll rights under service concession arrangements + software (see note_detail).",
+   "HAM/annuity receivables are inside 'other financial assets' (non-current and current); split in note_detail.",
+   "Q1FY27 CWIP column is blank (0.0); goodwill blank."
+  ]
+ },
+ "cfs": {
+  "source": {
+   "FY24": "Annual_Reports/Annual_Report_FY25.pdf p.216-217 (restated comparative)",
+   "FY25": "Quarterly_Results/Results_Q4_FY26_Audited.pdf p.17 / Annual_Reports/Annual_Report_FY26.pdf p.139-140 (FY25 comparative); AR FY25 p.216-217 shows the same totals with finance cost split into components summing to 3,838.20",
+   "FY26": "Quarterly_Results/Results_Q4_FY26_Audited.pdf p.17-18; identical in Annual_Reports/Annual_Report_FY26.pdf p.139-140",
+   "Q1FY27": "Quarterly_Results/Results_Q1_FY27_Audited.pdf p.15-16 (OCR text, re-footed)"
+  },
+  "lines": {
+   "profit_before_tax_starting_point": {
+    "FY24": -1267.47,
+    "FY25": 6200.69,
+    "FY26": 8242.36,
+    "Q1FY27": 3609.13
+   },
+   "depreciation_on_ppe": {
+    "FY24": 50.52,
+    "FY25": 108.0,
+    "FY26": 146.86,
+    "Q1FY27": 40.51
+   },
+   "amortisation_of_intangible_assets": {
+    "FY24": 3172.61,
+    "FY25": 6498.48,
+    "FY26": 11817.28,
+    "Q1FY27": 2734.95
+   },
+   "loss_gain_on_sale_of_ppe_net": {
+    "FY24": -0.77,
+    "FY25": -3.82,
+    "FY26": 4.67,
+    "Q1FY27": -0.27
+   },
+   "gain_on_sale_of_investments_net": {
+    "FY24": -198.52,
+    "FY25": -448.9,
+    "FY26": -344.58,
+    "Q1FY27": -65.84
+   },
+   "loss_gain_on_investments_at_fvtpl_net": {
+    "FY24": -55.83,
+    "FY25": 68.13,
+    "FY26": 13.01,
+    "Q1FY27": 0.74
+   },
+   "excess_provisions_written_back": {
+    "FY24": -50.23,
+    "FY25": -83.08,
+    "FY26": -129.4,
+    "Q1FY27": -2.28
+   },
+   "bad_debts_written_off": {
+    "FY24": 1.83,
+    "FY25": 0.62,
+    "FY26": 334.44,
+    "Q1FY27": 0.0
+   },
+   "impairment_of_intangible_assets": {
+    "FY24": 587.81,
+    "FY25": 0.0,
+    "FY26": null,
+    "Q1FY27": 0.0
+   },
+   "impairment_of_goodwill": {
+    "FY24": 3101.73,
+    "FY25": 0.0,
+    "FY26": null,
+    "Q1FY27": 0.0
+   },
+   "impairment_of_financial_assets": {
+    "FY24": null,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": 69.05
+   },
+   "impairment_loss_allowance_on_trade_receivables": {
+    "FY24": null,
+    "FY25": 0.0,
+    "FY26": 227.32,
+    "Q1FY27": 0.0
+   },
+   "interest_income_from_bank_deposits": {
+    "FY24": -354.7,
+    "FY25": -472.19,
+    "FY26": -508.64,
+    "Q1FY27": -158.09
+   },
+   "finance_cost": {
+    "FY24": null,
+    "FY25": 3838.2,
+    "FY26": 9316.65,
+    "Q1FY27": 2289.76
+   },
+   "finance_cost_interest_on_term_loan_ncd_and_others": {
+    "FY24": 2799.31,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "finance_cost_unwinding_NHAI_deferred_payment": {
+    "FY24": 181.66,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "finance_cost_unwinding_provisions_and_fin_liabilities": {
+    "FY24": 56.97,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "finance_cost_unwinding_major_maintenance_provision": {
+    "FY24": 100.81,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "finance_cost_finance_and_bank_charges": {
+    "FY24": 85.58,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "finance_cost_modification_loss_on_financial_liability": {
+    "FY24": 14.46,
+    "FY25": null,
+    "FY26": null,
+    "Q1FY27": null
+   },
+   "gain_loss_on_modification_of_annuity": {
+    "FY24": -41.19,
+    "FY25": 186.11,
+    "FY26": -669.7,
+    "Q1FY27": -65.38
+   },
+   "operating_profit_before_working_capital_changes": {
+    "FY24": 8184.58,
+    "FY25": 15892.24,
+    "FY26": 28450.27,
+    "Q1FY27": 8452.28
+   },
+   "wc_trade_receivables": {
+    "FY24": 155.61,
+    "FY25": 147.51,
+    "FY26": 734.99,
+    "Q1FY27": -751.86
+   },
+   "wc_other_financial_assets": {
+    "FY24": 1967.91,
+    "FY25": 1111.45,
+    "FY26": 4558.28,
+    "Q1FY27": 1719.31
+   },
+   "wc_inventories": {
+    "FY24": 0.0,
+    "FY25": -24.0,
+    "FY26": -90.13,
+    "Q1FY27": -29.12
+   },
+   "wc_other_assets": {
+    "FY24": 114.37,
+    "FY25": -336.33,
+    "FY26": 2209.54,
+    "Q1FY27": 341.2
+   },
+   "wc_trade_payables": {
+    "FY24": 2668.26,
+    "FY25": -2337.37,
+    "FY26": -447.6,
+    "Q1FY27": -73.96
+   },
+   "wc_provisions": {
+    "FY24": 29.94,
+    "FY25": -87.14,
+    "FY26": 632.56,
+    "Q1FY27": -4.83
+   },
+   "wc_other_financial_liabilities": {
+    "FY24": 18.48,
+    "FY25": -601.18,
+    "FY26": -47.14,
+    "Q1FY27": -133.94
+   },
+   "wc_other_liabilities": {
+    "FY24": 113.85,
+    "FY25": 40.05,
+    "FY26": -131.0,
+    "Q1FY27": 0.8
+   },
+   "cash_from_operations_after_working_capital": {
+    "FY24": 13253.0,
+    "FY25": 13805.23,
+    "FY26": 35869.77,
+    "Q1FY27": 9519.88
+   },
+   "income_tax_paid_net_of_refund": {
+    "FY24": -779.86,
+    "FY25": -1430.82,
+    "FY26": -2854.71,
+    "Q1FY27": -339.54
+   },
+   "net_cash_from_operating_activities": {
+    "FY24": 12473.14,
+    "FY25": 12374.41,
+    "FY26": 33015.06,
+    "Q1FY27": 9180.34
+   },
+   "acquisition_of_subsidiaries_business_combination": {
+    "FY24": -29712.94,
+    "FY25": -1330.72,
+    "FY26": -12585.27,
+    "Q1FY27": 0.0
+   },
+   "acquisition_of_ppe_cwip_and_intangibles": {
+    "FY24": -166.31,
+    "FY25": -67628.75,
+    "FY26": -365.18,
+    "Q1FY27": -20.4
+   },
+   "proceeds_from_disposal_of_ppe": {
+    "FY24": 7.83,
+    "FY25": 7.82,
+    "FY26": 4.05,
+    "Q1FY27": 0.32
+   },
+   "bank_deposits_net_incl_interest": {
+    "FY24": 555.97,
+    "FY25": 6162.09,
+    "FY26": 4439.88,
+    "Q1FY27": -1092.83
+   },
+   "current_investments_net": {
+    "FY24": -7004.71,
+    "FY25": 8536.69,
+    "FY26": 4891.36,
+    "Q1FY27": -1103.09
+   },
+   "net_cash_from_investing_activities": {
+    "FY24": -36320.16,
+    "FY25": -54252.87,
+    "FY26": -3615.16,
+    "Q1FY27": -2216.0
+   },
+   "proceeds_from_issue_of_preference_shares": {
+    "FY24": 24.42,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "redemption_of_preference_shares": {
+    "FY24": -244.19,
+    "FY25": 0.0,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "proceeds_from_issue_of_units": {
+    "FY24": 27040.0,
+    "FY25": 59901.55,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "proceeds_from_borrowings": {
+    "FY24": 22439.07,
+    "FY25": 19047.37,
+    "FY26": 87812.38,
+    "Q1FY27": 9989.61
+   },
+   "repayment_of_borrowings": {
+    "FY24": -18158.93,
+    "FY25": -13050.68,
+    "FY26": -88043.73,
+    "Q1FY27": -11594.9
+   },
+   "processing_fees_paid": {
+    "FY24": -139.6,
+    "FY25": -59.29,
+    "FY26": -156.93,
+    "Q1FY27": -2.16
+   },
+   "finance_costs_paid_interest_paid": {
+    "FY24": -2318.72,
+    "FY25": -3667.94,
+    "FY26": -8309.77,
+    "Q1FY27": -2002.69
+   },
+   "unit_issue_expenses": {
+    "FY24": -51.65,
+    "FY25": -8.39,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "distributions_paid_to_unitholders": {
+    "FY24": -4953.52,
+    "FY25": -15160.69,
+    "FY26": -17547.68,
+    "Q1FY27": -5479.58
+   },
+   "dividend_paid_to_non_controlling_interests": {
+    "FY24": 0.0,
+    "FY25": -2294.62,
+    "FY26": -826.41,
+    "Q1FY27": -515.17
+   },
+   "net_cash_from_financing_activities": {
+    "FY24": 23636.88,
+    "FY25": 44707.31,
+    "FY26": -27072.14,
+    "Q1FY27": -9604.89
+   },
+   "net_increase_decrease_in_cash": {
+    "FY24": -210.14,
+    "FY25": 2828.85,
+    "FY26": 2327.76,
+    "Q1FY27": -2640.55
+   },
+   "cash_added_on_acquisition_of_subsidiaries": {
+    "FY24": 1130.08,
+    "FY25": 409.5,
+    "FY26": 820.75,
+    "Q1FY27": 0.0
+   },
+   "opening_cash_and_cash_equivalents": {
+    "FY24": 363.68,
+    "FY25": 1283.62,
+    "FY26": 4521.97,
+    "Q1FY27": 7670.48
+   },
+   "closing_cash_and_cash_equivalents": {
+    "FY24": 1283.62,
+    "FY25": 4521.97,
+    "FY26": 7670.48,
+    "Q1FY27": 5029.93
+   },
+   "non_cash_purchase_consideration_settled_by_issue_of_units": {
+    "FY24": 0.0,
+    "FY25": 119.08,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   },
+   "non_cash_liabilities_acquired_settled_by_issue_of_units": {
+    "FY24": 0.0,
+    "FY25": 3863.26,
+    "FY26": 0.0,
+    "Q1FY27": 0.0
+   }
+  },
+  "notes": [
+   "FY26 CFS starts from 8,242.36 labelled 'Profit/(loss) before tax and after exceptional items', which equals profit BEFORE exceptional items (PBT after exceptional = 7,394.05); the non-cash impairments of 848.31 are therefore not shown as adjustments. The Q1FY27 filing re-presents FY26 starting at 7,394.05 with 'Impairment of intangible assets' 755.82 and 'Impairment of financial assets' 92.49 added back (same operating profit 28,450.27).",
+   "FY24 restated CFS shows finance cost as components (kept as separate lines); FY25-Q1FY27 show one 'Finance cost' line.",
+   "Acquisition of subsidiaries is reported net of nothing on the investing line; cash acquired is shown separately below as 'Additions on account of acquisition' (cash_added_on_acquisition_of_subsidiaries).",
+   "FY24 restated labels: 'Proceeds from long term borrowings' (22,439.07) and 'Payment of short term borrowings' (18,158.93) as printed in AR FY25.",
+   "Q1FY27 net investing cash flow is (2,216.00): the OCR text reads '(2,116.00)' but the lines and D=(2,640.55) foot only to (2,216.00). wc_other_assets OCR '341.2' = 341.20.",
+   "Q1FY27 file also re-presents FY25 PBT as '6,100.69' in OCR - an OCR misread of 6,200.69."
+  ]
+ },
+ "other": {
+  "source": {
+   "units": "Quarterly_Results/Results_Q4_FY26_Audited.pdf p.15 (SOCIE, units at 1-Apr-2024 / 31-Mar-2025 / 31-Mar-2026); Quarterly_Results/Results_Q1_FY27_Audited.pdf p.17 (30-Jun-2026); EPU weighted units Quarterly_Results/Results_Q1_FY27_Audited.pdf p.108",
+   "nav": "FY24: Annual_Reports/Annual_Report_FY24.pdf p.228 (and Quarterly_Results/Results_Q1_FY27_Audited.pdf p.19, 'before business combination' column); FY25: Annual_Reports/Annual_Report_FY25.pdf p.220 and Quarterly_Results/Results_Q4_FY26_Audited.pdf p.19; FY26: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.19; Q1FY27: Quarterly_Results/Results_Q1_FY27_Audited.pdf p.19",
+   "ndcf": "FY24 old-format: Annual_Reports/Annual_Report_FY24.pdf p.229; FY24 recast & FY25: Annual_Reports/Annual_Report_FY25.pdf p.222; FY26: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.21; Q1FY27 (and all years in new format): Quarterly_Results/Results_Q1_FY27_Audited.pdf p.22",
+   "dpu": "FY24: Annual_Reports/Annual_Report_FY24.pdf p.320 (note 38); FY25: Annual_Reports/Annual_Report_FY25.pdf p.316 (note 41); FY26/Q1FY27: Quarterly_Results/Results_Q1_FY27_Audited.pdf p.148 (note 56), Quarterly_Results/Results_Q4_FY26_Audited.pdf p.128",
+   "borrowings": "FY26/FY25: Quarterly_Results/Results_Q4_FY26_Audited.pdf p.93-100 (notes 18, 18A, 23); FY24 (restated) & FY25: Annual_Reports/Annual_Report_FY25.pdf p.266-278 (notes 18, 18A, 23); Q1FY27: Quarterly_Results/Results_Q1_FY27_Audited.pdf p.91-95 (consolidated, OCR quality) and p.195-198 (standalone Trust notes 15/17, cleaner text); ISINs: Annual_Reports/Annual_Report_FY25.pdf p.130, Annual_Reports/Annual_Report_FY26.pdf p.94, Annual_Reports/Annual_Report_FY24.pdf p.149",
+   "im_pm_fee_terms": "Annual_Reports/Annual_Report_FY26.pdf p.70 and p.134 (note 40); Quarterly_Results/Results_Q1_FY27_Audited.pdf p.147 (note 55)"
+  },
+  "units_outstanding": {
+   "FY24": 746885834,
+   "FY25": 1509983998,
+   "FY26": 1509983998,
+   "Q1FY27": 1509983998
+  },
+  "nav_per_unit_book_rs": {
+   "FY24": 42.34,
+   "FY25": 49.93,
+   "FY26": 42.5,
+   "Q1FY27": 40.9
+  },
+  "nav_per_unit_fair_value_rs": {
+   "FY24": 85.3,
+   "FY25": 93.97,
+   "FY26": 106.8,
+   "Q1FY27": 107.39
+  },
+  "nav_notes": [
+   "FY24 book NAV 42.34 = total net assets incl. NCI (31,621.68, pre-restatement) / 746.89mn units, per AR FY24; the Q1FY27 filing re-presents FY24 (pre-combination) book NAV after deducting NCI as 34.79. Restated-FY24 NAV not given (BETPL units not then in issue).",
+   "FY25 book NAV 49.93 is the FY26-filing comparative (net assets after NCI 75,388.66 / 1,509.98mn); AR FY25 originally reported 52.65 (incl. NCI, 79,493.53). FY25 FV NAV 93.97 in both.",
+   "FY26 FV NAV 106.80 (FV net assets to unitholders 161,268.03); Q1FY27 FV NAV 107.39 (162,161.53)."
+  ],
+  "ndcf_trust_level_before_retention_C": {
+   "FY24": 11060.94,
+   "FY25": 13417.82,
+   "FY26": 18194.69,
+   "Q1FY27": 4916.8
+  },
+  "ndcf_trust_level_after_retention_release_E": {
+   "FY24": 11257.52,
+   "FY25": 13062.95,
+   "FY26": 18119.81,
+   "Q1FY27": 4907.46
+  },
+  "ndcf_amount_released_retained_D": {
+   "FY24": 196.58,
+   "FY25": -354.87,
+   "FY26": -74.88,
+   "Q1FY27": -9.34
+  },
+  "ndcf_notes": [
+   "FY24 figures are the FY24 column recast into the July-2025 SEBI format, as shown in AR FY25 / Q1FY27. AR FY24 (old format) reported NDCF of 11,257.52 after Trust release of 196.58.",
+   "C = NDCF per SEBI guidelines; E = after amount released/(retained) by the Trust under Reg 18(6)(b). Q1FY27 is for the 3 months."
+  ],
+  "ndcf_components_trust": {
+   "cashflows_from_operating_activities_of_trust": {
+    "FY24": -527.61,
+    "FY25": -456.95,
+    "FY26": -811.67,
+    "Q1FY27": -273.12
+   },
+   "cash_flows_received_from_SPVs_distributions_of_NDCF": {
+    "FY24": 13722.29,
+    "FY25": 17146.26,
+    "FY26": 28605.5,
+    "Q1FY27": 7552.98
+   },
+   "treasury_income": {
+    "FY24": 110.34,
+    "FY25": 189.8,
+    "FY26": 271.12,
+    "Q1FY27": 47.2
+   },
+   "finance_cost_on_borrowings": {
+    "FY24": -1823.54,
+    "FY25": -3138.79,
+    "FY26": -7617.26,
+    "Q1FY27": -2165.12
+   },
+   "debt_repayment_at_trust_level": {
+    "FY24": -377.66,
+    "FY25": -431.32,
+    "FY26": -1997.5,
+    "Q1FY27": -764.41
+   },
+   "reserves_DSRA_MMRA": {
+    "FY24": -42.88,
+    "FY25": 108.82,
+    "FY26": -255.51,
+    "Q1FY27": 519.27
+   }
+  },
+  "dpu_declared_rs": {
+   "FY24": 16.5576,
+   "FY25": 12.3292,
+   "FY26": 12.0,
+   "Q1FY27": 3.25
+  },
+  "distributions_declared_by_quarter": [
+   {
+    "period": "Q1FY24",
+    "declared": "11-Aug-2023",
+    "dpu": 2.648,
+    "amount": 1100.24
+   },
+   {
+    "period": "Q2FY24",
+    "declared": "09-Nov-2023",
+    "dpu": 0.8725,
+    "amount": 420.05
+   },
+   {
+    "period": "Q3FY24",
+    "declared": "06-Feb-2024",
+    "dpu": 3.6579,
+    "amount": 2732.03
+   },
+   {
+    "period": "Q4FY24",
+    "declared": "16-May-2024",
+    "dpu": 9.3792,
+    "amount": 7005.19
+   },
+   {
+    "period": "Q1FY25",
+    "declared": "08-Aug-2024",
+    "dpu": 4.7637,
+    "amount": 3837.58
+   },
+   {
+    "period": "Q2FY25",
+    "declared": "08-Nov-2024",
+    "dpu": 3.121,
+    "amount": 2514.24
+   },
+   {
+    "period": "Q3FY25",
+    "declared": "04-Feb-2025",
+    "dpu": 1.1945,
+    "amount": 1803.68
+   },
+   {
+    "period": "Q4FY25",
+    "declared": "16-May-2025",
+    "dpu": 3.25,
+    "amount": 4907.45
+   },
+   {
+    "period": "Q1FY26",
+    "declared": "13-Aug-2025",
+    "dpu": 2.3711,
+    "amount": 3580.32
+   },
+   {
+    "period": "Q2FY26",
+    "declared": "07-Nov-2025",
+    "dpu": 3.0,
+    "amount": 4529.95
+   },
+   {
+    "period": "Q3FY26",
+    "declared": "30-Jan-2026 (Q4FY26 file says 20-Jan-2026)",
+    "dpu": 3.0,
+    "amount": 4529.95
+   },
+   {
+    "period": "Q4FY26",
+    "declared": "20-May-2026",
+    "dpu": 3.6289,
+    "amount": 5479.55
+   },
+   {
+    "period": "Q1FY27",
+    "declared": "31-Jul-2026",
+    "dpu": 3.25,
+    "amount": 4907.45
+   }
+  ],
+  "distribution_yield_reported": {
+   "FY24": "19.41%",
+   "FY25": "13.12%",
+   "FY26": "11.24%",
+   "Q1FY27": "3.03% (quarter, not annualised)"
+  },
+  "borrowings": {
+   "facilities": [
+    {
+     "facility": "Rupee Term Loans RTL-I and RTL-II (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "Banks and financial institutions (lenders not named in notes)",
+     "secured": true,
+     "sanctioned_limit": 27000.0,
+     "outstanding_principal": {
+      "FY24": 21650.23,
+      "FY25": 22012.11,
+      "FY26": 14174.85,
+      "Q1FY27": 14097.39
+     },
+     "interest_rate": "weighted avg 8.34% (FY24), 8.44% per FY26 note / 8.32% per FY25 AR (FY25), 7.63% (FY26), 7.66% (Q1FY27); benchmark-linked floating",
+     "maturity": "RTL-I: 55 structured quarterly instalments from 30-Sep-2022 to 31-Mar-2036 (prepaid in full in FY26); RTL-II: 66 quarterly instalments from 31-Mar-2024 to 30-Jun-2040",
+     "note": "FY25 AR gives a combined Trust RTL figure of 33,955.09 (RTL-1 limit 8,000, RTL-2 limit 19,000, RTL-4 limit 33,000); the FY26 note splits FY25 as RTL I+II 22,012.11 and RTL IV 11,942.98."
+    },
+    {
+     "facility": "Rupee Term Loan RTL-III (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "Banks and financial institutions",
+     "secured": true,
+     "sanctioned_limit": 49500.0,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 0.0,
+      "FY26": 35551.79,
+      "Q1FY27": 35151.87
+     },
+     "interest_rate": "weighted avg 7.15% (FY26), 7.19% (Q1FY27)",
+     "maturity": "60 structured quarterly instalments from 30-Jun-2025 to 31-Mar-2040"
+    },
+    {
+     "facility": "Rupee Term Loan RTL-IV (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "Banks",
+     "secured": true,
+     "sanctioned_limit": 33000.0,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 11942.98,
+      "FY26": 29300.3,
+      "Q1FY27": 29117.61
+     },
+     "interest_rate": "weighted avg 7.21% (FY25), 7.18% (FY26), 7.18% (Q1FY27)",
+     "maturity": "69 structured quarterly instalments from 31-Mar-2025 to 31-Mar-2042 (FY25 AR: 67 instalments from 30-Jun-2025 to 31-Dec-2041)"
+    },
+    {
+     "facility": "Rupee Term Loan RTL-V (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "Banks",
+     "secured": true,
+     "sanctioned_limit": 4000.0,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 0.0,
+      "FY26": 1110.1,
+      "Q1FY27": 3960.46
+     },
+     "interest_rate": "weighted avg 7.20% (FY26 and Q1FY27)",
+     "maturity": "64 structured quarterly instalments from 31-Mar-2026 to 31-Dec-2041"
+    },
+    {
+     "facility": "NCD Series I (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "ISIN INE0KXY07018 (BSE 974228), 4,000 debentures, issue size 4,000",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": null,
+      "FY25": null,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "7.81% coupon",
+     "maturity": "13 structured quarterly instalments 31-Dec-2022 to 22-Dec-2025; prepaid in full in FY26",
+     "note": "Series I+II combined outstanding: FY24 6,366.13, FY25 6,310.00 (only combined figures disclosed)."
+    },
+    {
+     "facility": "NCD Series II (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "ISIN INE0KXY07026 (BSE 974227), 2,500 debentures, issue size 2,500",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": null,
+      "FY25": null,
+      "FY26": 2375.07,
+      "Q1FY27": 2353.49
+     },
+     "interest_rate": "8.25% coupon",
+     "maturity": "28 structured quarterly instalments 31-Dec-2022 to 22-Sep-2029",
+     "outstanding_principal_series_I_plus_II_combined": {
+      "FY24": 6366.13,
+      "FY25": 6310.0,
+      "FY26": 2375.07,
+      "Q1FY27": 2353.49
+     }
+    },
+    {
+     "facility": "NCD Series III (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "ISIN INE0KXY07034 (BSE 975333), 50,000 debentures, issue size 5,000",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 4974.49,
+      "FY25": 4989.58,
+      "FY26": 4995.36,
+      "Q1FY27": 4994.96
+     },
+     "interest_rate": "8.34% coupon",
+     "maturity": "Bullet at end of 3 years from deemed allotment 18-Jan-2024 (i.e. 18-Jan-2027)",
+     "note": "Q1FY27 standalone note quotes the Mar-26 balance as 4,989.58 (vs 4,995.36 in the FY26 consolidated note)."
+    },
+    {
+     "facility": "NCD Series IV (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "ISIN INE0KXY07042 (BSE 976771), 90,000 debentures, issue size 9,000 (allotted 10-Jun-2025)",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 0.0,
+      "FY26": 8906.61,
+      "Q1FY27": 8857.55
+     },
+     "interest_rate": "7.40% coupon",
+     "maturity": "67 structured quarterly instalments 30-Jun-2025 to 31-Dec-2041"
+    },
+    {
+     "facility": "NCD Series V (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "ISIN INE0KXY07059 (BSE 976854), 80,000 debentures, issue size 8,000",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 0.0,
+      "FY26": 8000.0,
+      "Q1FY27": 8000.0
+     },
+     "interest_rate": "6.95% coupon",
+     "maturity": "Bullet at end of 3 years from deemed allotment 26-Jun-2025 (i.e. 26-Jun-2028)"
+    },
+    {
+     "facility": "Commercial Paper (Trust)",
+     "borrower": "Vertis Infrastructure Trust",
+     "lender_or_isin": "FY24: ISIN INE0KXY14014 (5,500 CPs); FY25: ISIN INE0KXY14030 (BSE 728473, 5,500 CPs); FY26: ISIN INE0KXY14055 (BSE 730784, 14,000 CPs); Q1FY27: BSE scrip 732403 (ISIN not in local files)",
+     "secured": false,
+     "outstanding_principal": {
+      "FY24": 2647.55,
+      "FY25": 2606.0,
+      "FY26": 6918.38,
+      "Q1FY27": 7163.71
+     },
+     "interest_rate": "FY25 issue 2,750 at 7.90% discount; FY26 issue 7,000 at 6.65% discount; Q1FY27 issue 7,250 at 7.75% discount",
+     "maturity": "FY26 CP bullet 5-Jun-2026 (172 days); Q1FY27 CP bullet 28-Aug-2026 (91 days)"
+    },
+    {
+     "facility": "NCDs of GRICL (SPV)",
+     "borrower": "Gujarat Road and Infrastructure Company Ltd",
+     "lender_or_isin": "Listed secured NCDs (ISIN not given)",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 1085.57,
+      "FY25": 840.07,
+      "FY26": 593.56,
+      "Q1FY27": 594.23
+     },
+     "interest_rate": "9% fixed",
+     "maturity": "28 half-yearly instalments Sep-2016 to Mar-2030",
+     "note": "Q1FY27 value reconstructed: OCR reads '59?.23'; 594.23 is the value that reconciles consolidated NCDs 24,800.23 less Trust NCDs 24,206.00."
+    },
+    {
+     "facility": "Rupee Term Loan of Challakere (Karnataka) Highways Pvt Ltd (SPV, acquired FY26)",
+     "borrower": "CKHPL",
+     "lender_or_isin": "Banks (not named)",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 0.0,
+      "FY25": 0.0,
+      "FY26": 3813.79,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "not disclosed",
+     "maturity": "27 structured half-yearly instalments from 7 months after scheduled COD",
+     "note": "Q1FY27 column blank in the note; the facility total (114,291.18) reconciles with nil."
+    },
+    {
+     "facility": "Interest-free loan from GMR Highways Ltd (UEPL)",
+     "borrower": "Ulundurpet Expressways Pvt Ltd",
+     "lender_or_isin": "GMR Highways Ltd",
+     "secured": false,
+     "outstanding_principal": {
+      "FY24": 569.59,
+      "FY25": 626.55,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "interest free (carried at amortised cost)",
+     "maturity": "on or before 22-Jan-2027; fully repaid in FY26"
+    },
+    {
+     "facility": "Compulsorily Convertible Debentures (BETPL)",
+     "borrower": "Bangalore Elevated Tollway Pvt Ltd",
+     "lender_or_isin": "Galaxy Investments II Pte Ltd",
+     "secured": false,
+     "outstanding_principal": {
+      "FY24": 3220.29,
+      "FY25": 0.0,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "14% coupon",
+     "maturity": "30-year term; repaid in FY25"
+    },
+    {
+     "facility": "Rupee Term Loan (BETPL)",
+     "borrower": "Bangalore Elevated Tollway Pvt Ltd",
+     "lender_or_isin": "ICICI Bank Ltd and IDFC FIRST Bank Ltd",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 494.62,
+      "FY25": 0.0,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "floating, quarterly reset (rate not given)",
+     "maturity": "32 quarterly instalments, last 31-Dec-2024; repaid in FY25"
+    },
+    {
+     "facility": "NCDs (BETPL)",
+     "borrower": "Bangalore Elevated Tollway Pvt Ltd",
+     "lender_or_isin": "NIIF Infrastructure Finance Ltd and India Infradebt Ltd",
+     "secured": true,
+     "outstanding_principal": {
+      "FY24": 121.0,
+      "FY25": 0.0,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "9.05%",
+     "maturity": "29 quarterly instalments, last 30-Sep-2024; repaid in FY25"
+    },
+    {
+     "facility": "Liability component of preference shares (BETPL CCPS)",
+     "borrower": "Bangalore Elevated Tollway Pvt Ltd",
+     "lender_or_isin": "n/a",
+     "secured": false,
+     "outstanding_principal": {
+      "FY24": 129.42,
+      "FY25": 0.0,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "n/a",
+     "maturity": "redeemed FY25"
+    },
+    {
+     "facility": "Optionally Convertible Debentures (UTPL)",
+     "borrower": "Udupi Tollway Pvt Ltd",
+     "lender_or_isin": "Navayuga Road Projects Pvt Ltd",
+     "secured": false,
+     "outstanding_principal": {
+      "FY24": 0.5,
+      "FY25": 0.0,
+      "FY26": 0.0,
+      "Q1FY27": 0.0
+     },
+     "interest_rate": "nil coupon",
+     "maturity": "redeemed May-2024"
+    }
+   ],
+   "total_principal_outstanding_reported": {
+    "FY24": 41259.34,
+    "FY25": 49327.28,
+    "FY26": 115739.81,
+    "Q1FY27": 114291.18
+   },
+   "check_total_borrowings_on_bs_nc_plus_current": {
+    "FY24": 41259.34,
+    "FY25": 49327.28,
+    "FY26": 115739.81,
+    "Q1FY27": 114291.18
+   },
+   "notes": [
+    "Totals reconcile to BS borrowings (non-current + current) in every period: FY24 41,259.34; FY25 49,327.28; FY26 115,739.81; Q1FY27 114,291.18.",
+    "For FY24/FY25, NCD Series I and II are disclosed only combined (6,366.13 / 6,310.00); see 'outstanding_principal_series_I_plus_II_combined' on the Series II row when summing the facilities.",
+    "Q1FY27 Trust facility amounts are principal per the standalone note (sum 114,291.27 vs 114,291.18 carried, difference = amortised-cost rounding).",
+    "Q1FY27 cover letter lists an additional NCD scrip code 978146, presumably a series issued after 30-Jun-2026; it is not in the 30-Jun-2026 balances.",
+    "Trust-level RTL lenders are described only as 'banks and financial institutions'; individual lenders are not named in the local filings."
+   ]
+  },
+  "investment_manager_and_project_manager_fee_terms": {
+   "to_30_Jun_2025": "IM fee = cost + 10% markup, borne Trust:SPVs 20:80; PM fee = cost + 10% markup, borne by SPVs equally.",
+   "from_1_Jul_2025": "IM fee (ex-GST) = lower of 1.103% of aggregate revenue of all SPVs and HoldCos, and 0.225% of asset value per latest valuation; borne entirely by the Trust. PM fee (ex-GST) = lower of 1.347% of aggregate revenue of all SPVs (excl. GRICL per Q1FY27 note) and HoldCos, and 0.275% of asset value. Approved by unitholders by postal ballot 28-Jun-2025.",
+   "consolidated_IM_fees": {
+    "FY24": 367.2,
+    "FY25": 340.96,
+    "FY26": 491.02,
+    "Q1FY27": 146.52
+   },
+   "consolidated_PM_fees": {
+    "FY24": 171.05,
+    "FY25": 271.43,
+    "FY26": 525.65,
+    "Q1FY27": 159.49
+   }
+  }
+ },
+ "fy24_as_originally_reported": {
+  "source": "Annual_Reports/Annual_Report_FY24.pdf p.222 (BS), p.223 (P&L), p.224-225 (CFS); Rs. Mn. Superseded by the restated FY24 comparatives in Annual_Reports/Annual_Report_FY25.pdf (note 52(a)(ii)): BETPL acquired 12-Jun-2024 from the Sponsor was pooled as if owned from 1-Apr-2023.",
+  "pnl": {
+   "revenue_from_operations": 14127.92,
+   "interest_income_from_bank_deposits": 306.45,
+   "profit_on_sale_of_assets_investments": 124.16,
+   "other_income": 115.3,
+   "total_income_and_gains": 14673.83,
+   "valuation_expenses": 3.12,
+   "audit_fees_statutory_auditor_of_trust": 25.21,
+   "audit_fees_auditor_of_subsidiaries": 6.18,
+   "insurance_and_security_expenses": 40.07,
+   "employee_benefits_expense": 145.36,
+   "project_management_fees": 171.05,
+   "investment_manager_fees": 367.2,
+   "management_support_services_fees": 0.0,
+   "trustee_fees": 4.18,
+   "depreciation_on_ppe": 34.35,
+   "amortisation_of_intangible_assets": 2176.01,
+   "finance_costs_interest_on_term_loan_and_ncd": 2236.07,
+   "finance_costs_other": 416.13,
+   "rating_fees": 18.97,
+   "operation_and_maintenance": 805.43,
+   "corporate_social_responsibility": 32.15,
+   "provision_for_major_maintenance_obligation": 1424.15,
+   "operating_expenses": 4304.51,
+   "independent_consultancy_and_project_monitoring_fees": 79.93,
+   "legal_and_professional": 419.32,
+   "other_expenses": 75.69,
+   "total_expenses_and_losses": 12785.08,
+   "profit_before_exceptional_items_and_tax": 1888.75,
+   "exceptional_items": -3689.54,
+   "profit_before_tax": -1800.79,
+   "current_tax": 452.22,
+   "deferred_tax": -243.02,
+   "total_tax_expense": 209.2,
+   "profit_after_tax": -2009.99,
+   "pat_attributable_to_unitholders": -2085.78,
+   "pat_attributable_to_non_controlling_interests": 75.79,
+   "oci_remeasurement_of_defined_benefit_obligations": -0.65,
+   "oci_income_tax_on_above": -0.4,
+   "oci_total": -1.05,
+   "total_comprehensive_income": -2011.04,
+   "tci_attributable_to_unitholders": -2085.64,
+   "tci_attributable_to_non_controlling_interests": 74.6,
+   "eps_basic_and_diluted_rs": -4.17
+  },
+  "bs": {
+   "property_plant_and_equipment": 343.04,
+   "capital_work_in_progress": 50.98,
+   "goodwill": 0.0,
+   "other_intangible_assets": 55432.88,
+   "other_non_current_financial_assets": 8009.09,
+   "deferred_tax_assets_net": 338.0,
+   "non_current_tax_assets_net": 410.34,
+   "other_non_current_assets": 72.13,
+   "total_non_current_assets": 64656.46,
+   "current_investments": 5027.36,
+   "trade_receivables": 310.66,
+   "cash_and_cash_equivalents": 1254.38,
+   "bank_balances_other_than_cash": 8231.56,
+   "other_current_financial_assets": 2780.27,
+   "other_current_assets": 723.16,
+   "total_current_assets": 18327.39,
+   "total_assets": 82983.85,
+   "unit_capital": 68590.0,
+   "other_equity": -42602.37,
+   "equity_attributable_to_unitholders": 25987.63,
+   "non_controlling_interests": 5634.05,
+   "total_equity": 31621.68,
+   "borrowings_non_current": 33870.39,
+   "other_financial_liabilities_non_current": 1587.31,
+   "provisions_non_current": 890.88,
+   "deferred_tax_liabilities_net": 6426.85,
+   "other_non_current_liabilities": 31.88,
+   "total_non_current_liabilities": 42807.31,
+   "borrowings_current": 3423.67,
+   "trade_payables_msme": 38.01,
+   "trade_payables_others": 1285.65,
+   "other_financial_liabilities_current": 1108.22,
+   "other_current_liabilities": 291.83,
+   "provisions_current": 2396.17,
+   "current_tax_liabilities_net": 11.31,
+   "total_current_liabilities": 8554.86,
+   "total_liabilities": 51362.17,
+   "total_equity_and_liabilities": 82983.85
+  },
+  "cfs": {
+   "profit_before_tax": -1800.79,
+   "depreciation_on_ppe": 34.35,
+   "amortisation_of_intangible_assets": 2176.01,
+   "gain_on_sale_of_ppe_net": -0.77,
+   "gain_on_sale_of_investments_net": -92.26,
+   "gain_on_investments_at_fvtpl_net": -31.13,
+   "excess_provisions_written_back": -50.22,
+   "bad_debts_written_off": 1.83,
+   "impairment_of_intangible_assets": 587.81,
+   "impairment_of_goodwill": 3101.73,
+   "interest_income_from_bank_deposits": -306.45,
+   "finance_cost_interest_on_term_loan_and_ncd": 2236.07,
+   "finance_cost_unwinding_NHAI_deferred_payment": 181.66,
+   "finance_cost_unwinding_provisions_and_fin_liabilities": 55.42,
+   "finance_cost_unwinding_major_maintenance_provision": 79.77,
+   "finance_cost_finance_and_bank_charges": 84.82,
+   "finance_cost_modification_loss_on_financial_liability": 14.46,
+   "modification_gain_loss_on_annuity": -41.19,
+   "operating_profit_before_working_capital_changes": 6231.12,
+   "wc_trade_receivables": 154.01,
+   "wc_other_financial_assets": 2448.03,
+   "wc_other_assets": 37.93,
+   "wc_trade_payables": 414.19,
+   "wc_provisions": -17.13,
+   "wc_financial_liabilities": -219.52,
+   "wc_other_liabilities": 114.98,
+   "cash_from_operations_after_working_capital": 9163.61,
+   "income_tax_paid_net_of_refund": -637.05,
+   "net_cash_from_operating_activities": 8526.56,
+   "acquisition_of_subsidiaries": -29712.93,
+   "acquisition_of_ppe_and_cwip": -91.04,
+   "proceeds_from_disposal_of_ppe": 3.32,
+   "proceeds_from_maturity_of_bank_deposits": 216.27,
+   "current_investments_net": -3892.73,
+   "net_cash_from_investing_activities": -33477.11,
+   "proceeds_from_issue_of_units": 27040.0,
+   "repayment_of_current_borrowings": -16645.82,
+   "repayment_of_non_current_borrowings": 0.0,
+   "proceeds_from_commercial_papers": 2559.13,
+   "proceeds_from_current_borrowings": 19089.69,
+   "formation_and_issue_expenses": -51.65,
+   "processing_fees_paid": -158.74,
+   "finance_costs_paid": -2153.35,
+   "distributions_paid_to_unitholders": -4953.52,
+   "net_cash_from_financing_activities": 24725.74,
+   "net_increase_decrease_in_cash": -224.81,
+   "cash_added_on_business_combination": 1130.08,
+   "opening_cash_and_cash_equivalents": 349.11,
+   "closing_cash_and_cash_equivalents": 1254.38
+  }
+ },
+ "checks": {
+  "FY24": {
+   "total_assets": 90564.03,
+   "total_equity": 31606.57,
+   "total_liabilities": 58957.46,
+   "total_equity_plus_liabilities": 90564.03,
+   "reported_total_equity_and_liabilities": 90564.03,
+   "balance_difference": 0.0,
+   "sum_nc_assets_vs_reported": [
+    68061.34,
+    68061.34
+   ],
+   "sum_current_assets_vs_reported": [
+    22502.69,
+    22502.69
+   ],
+   "sum_unitholder_equity_vs_reported": [
+    25972.53,
+    25972.53
+   ],
+   "sum_nc_liabilities_vs_reported": [
+    46031.09,
+    46031.09
+   ],
+   "sum_current_liabilities_vs_reported": [
+    12926.37,
+    12926.37
+   ],
+   "total_borrowings_bs": 41259.34,
+   "facility_table_total": 41259.34,
+   "cfs_A+B+C_vs_reported": [
+    -210.14,
+    -210.14
+   ],
+   "cfs_closing_cash_vs_bs": [
+    1283.62,
+    1283.62
+   ],
+   "pnl_sum_expenses_vs_reported": [
+    18297.68,
+    18297.68
+   ],
+   "pnl_sum_income_vs_reported": [
+    20719.75,
+    20719.75
+   ],
+   "revenue_split_sum_vs_reported": [
+    19991.5,
+    19991.5
+   ],
+   "pat_check_pbt_minus_tax": [
+    -1530.32,
+    -1530.32
+   ],
+   "cfs_financing_sum_vs_reported": [
+    23636.88,
+    23636.88
+   ],
+   "cfs_investing_sum_vs_reported": [
+    -36320.16,
+    -36320.16
+   ],
+   "cfs_op_profit_before_wc_sum_vs_reported": [
+    8184.58,
+    8184.58
+   ],
+   "cfs_after_wc_sum_vs_reported": [
+    13253.0,
+    13253.0
+   ]
+  },
+  "FY25": {
+   "total_assets": 143317.57,
+   "total_equity": 79494.3,
+   "total_liabilities": 63823.27,
+   "total_equity_plus_liabilities": 143317.57,
+   "reported_total_equity_and_liabilities": 143317.57,
+   "balance_difference": 0.0,
+   "sum_nc_assets_vs_reported": [
+    130234.53,
+    130234.53
+   ],
+   "sum_current_assets_vs_reported": [
+    13083.04,
+    13083.04
+   ],
+   "sum_unitholder_equity_vs_reported": [
+    75388.66,
+    75388.66
+   ],
+   "sum_nc_liabilities_vs_reported": [
+    51094.42,
+    51094.42
+   ],
+   "sum_current_liabilities_vs_reported": [
+    12728.85,
+    12728.85
+   ],
+   "total_borrowings_bs": 49327.28,
+   "facility_table_total": 49327.28,
+   "cfs_A+B+C_vs_reported": [
+    2828.85,
+    2828.85
+   ],
+   "cfs_closing_cash_vs_bs": [
+    4521.97,
+    4521.97
+   ],
+   "pnl_sum_expenses_vs_reported": [
+    16789.0,
+    16789.0
+   ],
+   "pnl_sum_income_vs_reported": [
+    22989.69,
+    22989.69
+   ],
+   "revenue_split_sum_vs_reported": [
+    21271.5,
+    21271.5
+   ],
+   "pat_check_pbt_minus_tax": [
+    5448.36,
+    5448.36
+   ],
+   "cfs_financing_sum_vs_reported": [
+    44707.31,
+    44707.31
+   ],
+   "cfs_investing_sum_vs_reported": [
+    -54252.87,
+    -54252.87
+   ],
+   "cfs_op_profit_before_wc_sum_vs_reported": [
+    15892.24,
+    15892.24
+   ],
+   "cfs_after_wc_sum_vs_reported": [
+    13805.23,
+    13805.23
+   ]
+  },
+  "FY26": {
+   "total_assets": 200494.05,
+   "total_equity": 67730.98,
+   "total_liabilities": 132763.07,
+   "total_equity_plus_liabilities": 200494.05,
+   "reported_total_equity_and_liabilities": 200494.05,
+   "balance_difference": 0.0,
+   "sum_nc_assets_vs_reported": [
+    165863.91,
+    165863.91
+   ],
+   "sum_current_assets_vs_reported": [
+    34630.14,
+    34630.14
+   ],
+   "sum_unitholder_equity_vs_reported": [
+    64171.13,
+    64171.13
+   ],
+   "sum_nc_liabilities_vs_reported": [
+    109264.98,
+    109264.98
+   ],
+   "sum_current_liabilities_vs_reported": [
+    23498.09,
+    23498.09
+   ],
+   "total_borrowings_bs": 115739.81,
+   "facility_table_total": 115739.81,
+   "cfs_A+B+C_vs_reported": [
+    2327.76,
+    2327.76
+   ],
+   "cfs_closing_cash_vs_bs": [
+    7670.48,
+    7670.48
+   ],
+   "pnl_sum_expenses_vs_reported": [
+    31693.06,
+    31693.06
+   ],
+   "pnl_sum_income_vs_reported": [
+    39935.42,
+    39935.42
+   ],
+   "revenue_split_sum_vs_reported": [
+    38192.56,
+    38192.56
+   ],
+   "pat_check_pbt_minus_tax": [
+    6597.03,
+    6597.03
+   ],
+   "cfs_financing_sum_vs_reported": [
+    -27072.14,
+    -27072.14
+   ],
+   "cfs_investing_sum_vs_reported": [
+    -3615.16,
+    -3615.16
+   ],
+   "cfs_op_profit_before_wc_sum_vs_reported": [
+    28450.27,
+    28450.27
+   ],
+   "cfs_after_wc_sum_vs_reported": [
+    35869.77,
+    35869.77
+   ]
+  },
+  "Q1FY27": {
+   "total_assets": 196060.25,
+   "total_equity": 65161.56,
+   "total_liabilities": 130898.69,
+   "total_equity_plus_liabilities": 196060.25,
+   "reported_total_equity_and_liabilities": 196060.25,
+   "balance_difference": 0.0,
+   "sum_nc_assets_vs_reported": [
+    161851.49,
+    161851.49
+   ],
+   "sum_current_assets_vs_reported": [
+    34208.76,
+    34208.76
+   ],
+   "sum_unitholder_equity_vs_reported": [
+    61753.4,
+    61753.4
+   ],
+   "sum_nc_liabilities_vs_reported": [
+    107122.23,
+    107122.23
+   ],
+   "sum_current_liabilities_vs_reported": [
+    23776.46,
+    23776.46
+   ],
+   "total_borrowings_bs": 114291.18,
+   "facility_table_total": 114291.18,
+   "cfs_A+B+C_vs_reported": [
+    -2640.55,
+    -2640.55
+   ],
+   "cfs_closing_cash_vs_bs": [
+    5029.93,
+    5029.93
+   ],
+   "revenue_split_sum_vs_reported": [
+    10308.76,
+    10308.76
+   ],
+   "pat_check_pbt_minus_tax": [
+    3424.69,
+    3424.69
+   ],
+   "cfs_financing_sum_vs_reported": [
+    -9604.89,
+    -9604.89
+   ],
+   "cfs_investing_sum_vs_reported": [
+    -2216.0,
+    -2216.0
+   ],
+   "cfs_op_profit_before_wc_sum_vs_reported": [
+    8452.28,
+    8452.28
+   ],
+   "cfs_after_wc_sum_vs_reported": [
+    9519.88,
+    9519.88
+   ]
+  },
+  "FY24_as_originally_reported": {
+   "total_assets": 82983.85,
+   "total_equity": 31621.68,
+   "total_liabilities": 51362.17,
+   "balance_difference": 0.0
+  }
+ }
+}
