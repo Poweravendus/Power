@@ -63,6 +63,8 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     yhdr(s1, '1. Traffic – average daily PCU (000)')
     yhdr(s2, '2. Traffic growth, %')
     yhdr(s3, '3. Toll-rate growth, %')
+    put(ws, f'C{s3}', 'Fixed %', bold=True, border_b=True, color=BLACK)
+    put(ws, f'D{s3}', 'Index share', bold=True, border_b=True, color=BLACK)
     yhdr(s4, '4. Toll revenue, Rs mn (FY27E–: Asset Level – Estimate)')
     yhdr(s5, '5. Months of operation in the year')
     rows = {}
@@ -73,7 +75,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         nm = code + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else '')
         label(ws, rp, nm, note='Investor presentation Historical Traffic Summary; forecast = prior × (1 + traffic growth)')
         label(ws, rt, nm, note=f'Forecast: input, pre-filled = implied by valuation report revenue. Memo: valuation report FY27 traffic {t27:.1%} (investor presentation)')
-        label(ws, rr_, f'{nm} – {ftxt}', note='History: (1 + revenue growth) ÷ (1 + traffic growth) − 1. FY27: H1 FY27 actual (input); FY28+: concession formula on WPI / CPI')
+        label(ws, rr_, f'{nm} – {ftxt}', note=f'C = fixed %, D = share of {idx} (concession formula). History (FY23A–): (1 + revenue growth) ÷ (1 + traffic growth) − 1. FY27: H1 FY27 actual (input); FY28+: = C + D × {idx}')
         label(ws, rv, nm, note='Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust table. Forecast: linked from Asset Level')
         label(ws, rm, nm, note=f'Concession end {end:%d-%b-%Y}' + (f' incl. pending traffic-clause extension (original {orig:%d-%b-%Y}); set months to 0 after the original end to exclude it' if orig else ''))
         for j, (y, c) in enumerate(hcs):
@@ -87,6 +89,8 @@ def build_assumptions(ws, vr, hist, al_rev=None):
                 pc = hcs[j - 1][1]
                 put(ws, f'{c}{rt}', f'=IF(AND(N({c}{rp})>0,N({pc}{rp})>0),{c}{rp}/{pc}{rp}-1,"")', fmt=PCT1)
                 put(ws, f'{c}{rr_}', f'=IF(AND(N({c}{rv})>0,N({pc}{rv})>0,N({c}{rt})<>0),({c}{rv}/{pc}{rv})/(1+{c}{rt})-1,"")', fmt=PCT1)
+        put(ws, f'C{rr_}', fx, fmt=PCT1)
+        put(ws, f'D{rr_}', sh, fmt='0%')
         # H1 FY27 actual toll-rate growth (FY27 input)
         w = [hv(k, 'FY26', 'revenue_rs_mn') or 1 for k in hk]
         tg1 = [(Qh.get(k) or {}).get('traffic_growth_yoy') for k in hk]
@@ -107,14 +111,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
                 put(ws, f'{c}{rr_}', r1, fmt=PCT1)
                 rv_ = r1
             elif mon > 0:
-                if idx == 'CPI':
-                    put(ws, f'{c}{rr_}', f'={c}${IC}', fmt=PCT1)
-                elif sh == 0:
-                    put(ws, f'{c}{rr_}', fx, fmt=PCT1)
-                elif fx == 0:
-                    put(ws, f'{c}{rr_}', f'={c}${IW}', fmt=PCT1)
-                else:
-                    put(ws, f'{c}{rr_}', f'={fx:.0%}+{sh:.0%}*{c}${IW}', fmt=PCT1)
+                put(ws, f'{c}{rr_}', f'=$C{rr_}+$D{rr_}*{c}${IC if idx == "CPI" else IW}', fmt=PCT1)
                 rv_ = fx + sh * 0.05
             # traffic growth input implied by valuation report revenue
             v = vrq.get(fy, 0.0)
@@ -122,7 +119,8 @@ def build_assumptions(ws, vr, hist, al_rev=None):
                 fye = v / (mon / 12)
                 put(ws, f'{c}{rt}', fye / fye_prev / (1 + rv_) - 1, fmt=PCT1)
                 fye_prev = fye
-            put(ws, f'{c}{rp}', f'=IF(AND(N({p}{rp})>0,{c}{rm}>0),{p}{rp}*(1+N({c}{rt})),"")', fmt=NUM1)
+            if fye_prev and hv(hk[0], 'FY26', 'pcu') is not None:
+                put(ws, f'{c}{rp}', f'={p}{rp}*(1+{c}{rt})', fmt=NUM1)
     for a, b in [(s1, s1 + n), (s2, s2 + n), (s3, s3 + n), (s4, s4 + n), (s5, s5 + n)]:
         secs.append((a, b))
     for x in range(5, g_end + 1):
