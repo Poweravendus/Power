@@ -213,7 +213,7 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     return R
 
 
-def build_consolidated_rest(ws, hist, h1, info, a):
+def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     """Balance sheet, cash flow, NDCF, distribution, AUM/NAV, assumptions and asset-wise debt schedule."""
     allc = ACT + list(FC.values())
     AS = R['as_hdr']
@@ -440,6 +440,42 @@ def build_consolidated_rest(ws, hist, h1, info, a):
     put(ws, f'{H1}{R["navpu_rep"]}', h1['navpu'], fmt=NUM2, fill=GREY_LAB)
     tot('ndaum', 'Net Debt (attributable) / AUM, %', lambda c: f'=IFERROR(({c}{R["netdebt"]}-{c}{R["nci_adj"]})/{c}{R["aum"]},0)', bold=False,
         cols=[H1] + list(FC.values()), fmt=PCT1)
+
+    # ---------------- History: distribution and AUM / NAV (as PGInvIT / IndiGrid) ----------------
+    from qtrly import qsum
+    qcols, qrows = qx if qx else ({}, {})
+    HCOLS = list(HC.items())
+    for h, c in HCOLS:
+        fy = h
+        f_nd = qsum(qcols, qrows.get('nd_rep'), fy, qrows.get('_have_nd')) if qrows else None
+        if f_nd:
+            put(ws, f'{c}{R["ndcf"]}', f'={f_nd}', fmt=NUM, bold=True, fill=GREY_LAB)
+        f_dpu = qsum(qcols, qrows.get('di_dpu_total'), fy, qrows.get('_have_di')) if qrows else None
+        if f_dpu:
+            put(ws, f'{c}{R["dpu"]}', f'={f_dpu}', fmt=NUM2, bold=True, fill=GREY_LAB)
+        f_amt = qsum(qcols, qrows.get('di_amt'), fy, qrows.get('_have_di')) if qrows else None
+        put(ws, f'{c}{R["di_ndcf"]}', f'={c}{R["ndcf"]}', fmt=NUM)
+        put(ws, f'{c}{R["di_raise"]}', f'={c}{R["cf_units"]}', fmt=NUM)
+        put(ws, f'{c}{R["di_act"]}', f'={f_amt}' if f_amt else f'={c}{R["dpu"]}*{c}{R["units"]}', fmt=NUM, bold=True)
+        put(ws, f'{c}{R["di_prop"]}', f'={c}{R["di_act"]}', fmt=NUM)
+        put(ws, f'{c}{R["di_payout"]}', f'=IFERROR({c}{R["di_act"]}/{c}{R["di_ndcf"]},0)', fmt=PCT)
+        put(ws, f'{c}{R["di_cash"]}', f'={c}{R["cf_open"]}+{c}{R["di_ndcf"]}+{c}{R["di_raise"]}', fmt=NUM)
+        put(ws, f'{c}{R["dist"]}', f'={c}{R["di_act"]}', fmt=NUM)
+        # AUM = valuation report fair EV of SPVs attributable to the Trust (excl. cash), as at 31-Mar
+        av = a['aum_hist'][h]
+        put(ws, f'{c}{R["aum"]}', av['ev'], fmt=NUM, bold=True)
+        put(ws, f'{c}{R["nci_adj"]}', f'=(1-{gint})*({av["gricl_debt"]}-{av["gricl_cash_attr"]}/{gint})', fmt=NUM)
+        put(ws, f'{c}{R["nav"]}', f'={c}{R["aum"]}-{c}{R["netdebt"]}+{c}{R["nci_adj"]}', fmt=NUM, bold=True)
+        put(ws, f'{c}{R["navpu"]}', f'=IFERROR({c}{R["nav"]}/{c}{R["units"]},0)', fmt=NUM2, bold=True)
+        put(ws, f'{c}{R["ndaum"]}', f'=IFERROR(({c}{R["netdebt"]}-{c}{R["nci_adj"]})/{c}{R["aum"]},0)', fmt=PCT1)
+    label(ws, R['aum'], 'AUM – EV of SPVs attributable to the Trust (excl. cash)', bold=True,
+          note='History: valuation report fair EV at 31-Mar (GRICL 56.8%; FY24 = 12 SPVs pre-BETPL); forecast: NPV of remaining SPV FCFF at each SPV WACC')
+    label(ws, R['nci_adj'], 'Add: NCI share (43.2%) of GRICL net debt / (less: of net cash)',
+          note='GRICL at 56.8% in AUM: remove 43.2% of GRICL NCDs and cash (history: GRICL cash = valuation report adjusted EV − EV)')
+    label(ws, R['ndcf'], 'NDCF Generated (Trust, as reported)', bold=True,
+          note='History: Σ quarterly Trust NDCF after retention (Qtrly); FY24 per AR/DRHP. DRHP shows FY26 at Rs 18,991.81 mn vs 18,119.81 mn audited')
+    label(ws, R['dpu'], 'DPU, Rs./ unit', bold=True, note='History: Σ quarterly DPU declared (Qtrly)')
+    label(ws, R['di_payout'], 'Payout (% of NDCF)', note='History: actual distribution ÷ NDCF; forecast: assumption')
 
     # ---------------- Assumptions ----------------
     label(ws, AS, 'Assumptions', bold=True, border_b=True)

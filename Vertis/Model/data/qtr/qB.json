@@ -1,0 +1,1009 @@
+{
+ "_meta": {
+  "entity": "Vertis Infrastructure Trust (formerly Highways Infrastructure Trust)",
+  "units": "Rs million unless stated; DPU in Rs/unit",
+  "files": [
+   "Results_Q4_FY25_Audited.pdf",
+   "Results_Q1_FY26_Unaudited.pdf",
+   "Results_Q2_FY26_Unaudited.pdf"
+  ],
+  "pl_basis": "Consolidated statement of profit and loss, 3-month column",
+  "ndcf_basis": "Statement of NDCF of the Trust itself (section (i)), not SPVs",
+  "extraction": "Q1FY26 PDF has a text layer; Q4FY25 and Q2FY26 PDFs scanned - pages rendered at 300 dpi, OCRed and every used number verified against the page image"
+ },
+ "Q4FY25": {
+  "period": "Quarter ended 31-Mar-2025 (01-Jan-2025 to 31-Mar-2025; derived, refer note 19)",
+  "source": "Results_Q4_FY25_Audited.pdf p.244 (Statement of Consolidated Financial Results, quarter col.), p.195 (Trust NDCF - half-year only), p.83 (consol. NAV), p.13 (standalone NAV), p.1 (distribution letter), p.247 (distribution note); Results_Q1_FY26_Unaudited.pdf p.17 (quarterly Trust NDCF, Q4FY25 comparative column)",
+  "pl": {
+   "revenue_from_operations": 6450.54,
+   "interest_income_from_bank_deposits": 252.81,
+   "profit_on_sale_of_assets_investments": 122.4,
+   "other_income": 274.26,
+   "employee_benefits_expense": 83.5,
+   "finance_costs_interest": 884.4,
+   "finance_costs_other": 153.64,
+   "operation_and_maintenance_expenses": 314.71,
+   "provision_for_major_maintenance": 473.44,
+   "operating_expenses": 772.69,
+   "independent_consultancy_fees": 36.6,
+   "depreciation_ppe": 30.21,
+   "amortisation_intangibles": 1933.69,
+   "valuation_expenses": 1.22,
+   "audit_fees": 16.39,
+   "insurance_expenses": 21.02,
+   "project_management_fees": 96.88,
+   "investment_manager_fees": 114.49,
+   "management_support_services_fees": null,
+   "trustee_fees": 0.7,
+   "rating_fees": 4.21,
+   "csr": 28.09,
+   "legal_and_professional": 68.88,
+   "other_expenses": 303.28,
+   "total_expenses": 5338.04,
+   "exceptional_items": 0.0,
+   "pbt": 1761.97,
+   "current_tax": 360.86,
+   "deferred_tax": -330.75,
+   "tax_earlier_years": null,
+   "total_tax": 30.11,
+   "pat": 1731.86,
+   "pat_unitholders": 1532.4,
+   "pat_nci": 199.46,
+   "total_income": 7100.01,
+   "other_lines": {},
+   "audit_fees_breakup": {
+    "statutory_auditor_of_trust": 9.94,
+    "auditor_of_subsidiaries": 6.45
+   }
+  },
+  "ndcf_trust": {
+   "period": "Quarter ended 31-Mar-2025",
+   "source": "Results_Q1_FY26_Unaudited.pdf p.17 comparative column \"Quarter ended 31 March 2025 (Refer Note 9)\" - the Q4 PDF itself only has half-yearly NDCF",
+   "cfo_trust": -111.01,
+   "spv_distributions": 5717.73,
+   "treasury_income": 56.16,
+   "finance_cost": -844.4,
+   "debt_repayment": -136.68,
+   "reserves": -3.4,
+   "total_adjustments_B": 4789.41,
+   "ndcf_before_retention": 4678.41,
+   "amount_released_retained": 229.04,
+   "ndcf_after_retention": 4907.45,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -111.01,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 5717.73,
+    "3 Add: Treasury income / income from investing activities of the Trust": 56.16,
+    "4 Less: Finance cost on Borrowings": -844.4,
+    "5 Less: Debt repayment at Trust level": -136.68,
+    "6 Less: any reserve required to be created (DSRA etc.)": -3.4,
+    "Total adjustments at the Trust level (B)": 4789.41,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 4678.41,
+    "Amount released/(retained) by the Trust (D)": 229.04,
+    "Net distributable cash flows (E)=(C+D)": 4907.45
+   }
+  },
+  "ndcf_trust_halfyear": {
+   "period": "Half year ended 31-Mar-2025 (H2FY25)",
+   "source": "Results_Q4_FY25_Audited.pdf p.195",
+   "cfo_trust": -216.51,
+   "spv_distributions": 8690.47,
+   "treasury_income": 86.51,
+   "finance_cost": -1610.95,
+   "debt_repayment": -264.13,
+   "reserves": -3.4,
+   "total_adjustments_B": 6898.5,
+   "ndcf_before_retention": 6681.99,
+   "amount_released_retained": 29.14,
+   "ndcf_after_retention": 6711.13,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -216.51,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 8690.47,
+    "3 Add: Treasury income / income from investing activities of the Trust": 86.51,
+    "4 Less: Finance cost on Borrowings": -1610.95,
+    "5 Less: Debt repayment at Trust level": -264.13,
+    "6 Less: any reserve required to be created (DSRA etc.)": -3.4,
+    "Total adjustments at the Trust level (B)": 6898.5,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 6681.99,
+    "Amount released/(retained) by the Trust (D)": 29.14,
+    "Net distributable cash flows (E)=(C+D)": 6711.13
+   }
+  },
+  "distribution": {
+   "dpu_total": 3.25,
+   "dpu_interest": 1.1564,
+   "dpu_dividend": 0.6966,
+   "dpu_dividend_old_regime": 0.5458,
+   "dpu_dividend_new_regime": 0.1508,
+   "dpu_repayment_of_capital": 1.3603,
+   "dpu_other_income": 0.0367,
+   "declaration_date": "2025-05-16",
+   "record_date": "2025-05-21",
+   "amount_rs_mn": 4907.45,
+   "source": "Results_Q4_FY25_Audited.pdf p.1 (INR 4,90,74,47,992) and p.247 note 4"
+  },
+  "units_outstanding": 1509983998,
+  "nav_fv_per_unit": 93.97,
+  "nav_book_per_unit": 52.65,
+  "nav_date": "2025-03-31",
+  "nav_detail": {
+   "consolidated": {
+    "book": 52.65,
+    "fair": 93.97,
+    "net_assets_book": 79493.53,
+    "net_assets_fair": 141886.24,
+    "units_mn": 1509.98,
+    "source": "Results_Q4_FY25_Audited.pdf p.83"
+   },
+   "standalone": {
+    "book": 72.62,
+    "fair": 93.97,
+    "net_assets_book": 109651.91,
+    "net_assets_fair": 141887.01,
+    "source": "Results_Q4_FY25_Audited.pdf p.13"
+   },
+   "note": "Q2FY26 PDF p.41 restates 31-Mar-2025 consolidated NAV after deducting NCI: book 49.93, fair 93.97"
+  },
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    7100.01,
+    7100.01,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    5338.04,
+    5338.04,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    1761.97,
+    1761.97,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    30.11,
+    30.11,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    1731.86,
+    1731.86,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    1731.86,
+    1731.86,
+    true
+   ],
+   "ndcf_trust_rows2to6_eq_B": [
+    4789.41,
+    4789.41,
+    true
+   ],
+   "ndcf_trust_A_plus_B_eq_C": [
+    4678.4,
+    4678.41,
+    true
+   ],
+   "ndcf_trust_C_plus_D_eq_E": [
+    4907.45,
+    4907.45,
+    true
+   ],
+   "ndcf_trust_halfyear_rows2to6_eq_B": [
+    6898.5,
+    6898.5,
+    true
+   ],
+   "ndcf_trust_halfyear_A_plus_B_eq_C": [
+    6681.99,
+    6681.99,
+    true
+   ],
+   "ndcf_trust_halfyear_C_plus_D_eq_E": [
+    6711.13,
+    6711.13,
+    true
+   ],
+   "dpu_components_sum": [
+    3.25,
+    3.25,
+    true
+   ],
+   "distribution_amount_eq_ndcf_E": [
+    4907.45,
+    4907.45,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    4907.45,
+    4907.45,
+    true
+   ]
+  }
+ },
+ "Q4FY24": {
+  "period": "Quarter ended 31-Mar-2024 (01-Jan-2024 to 31-Mar-2024; corresponding quarter of previous year, refer notes 7 & 19)",
+  "source": "Results_Q4_FY25_Audited.pdf p.244 (quarter col. 01-Jan-2024 to 31-Mar-2024), p.195 (Trust NDCF half-year ended 31-Mar-2024), p.83 & p.13 (NAV at 31-Mar-2024), p.247 note 4 (distribution)",
+  "pl": {
+   "revenue_from_operations": 12689.74,
+   "interest_income_from_bank_deposits": 212.25,
+   "profit_on_sale_of_assets_investments": 115.66,
+   "other_income": 95.81,
+   "employee_benefits_expense": 67.44,
+   "finance_costs_interest": 1250.79,
+   "finance_costs_other": 166.19,
+   "operation_and_maintenance_expenses": 478.2,
+   "provision_for_major_maintenance": 647.53,
+   "operating_expenses": 7867.59,
+   "independent_consultancy_fees": 26.26,
+   "depreciation_ppe": 20.76,
+   "amortisation_intangibles": 1472.79,
+   "valuation_expenses": 1.49,
+   "audit_fees": 15.84,
+   "insurance_expenses": 19.58,
+   "project_management_fees": 49.13,
+   "investment_manager_fees": 145.61,
+   "management_support_services_fees": 2.25,
+   "trustee_fees": 1.48,
+   "rating_fees": 12.28,
+   "csr": 19.82,
+   "legal_and_professional": 212.75,
+   "other_expenses": 18.55,
+   "total_expenses": 12496.33,
+   "exceptional_items": -3689.54,
+   "pbt": -3072.41,
+   "current_tax": 195.59,
+   "deferred_tax": -236.45,
+   "tax_earlier_years": null,
+   "total_tax": -40.86,
+   "pat": -3031.55,
+   "pat_unitholders": -3107.34,
+   "pat_nci": 75.79,
+   "total_income": 13113.46,
+   "other_lines": {},
+   "audit_fees_breakup": {
+    "statutory_auditor_of_trust": 12.9,
+    "auditor_of_subsidiaries": 2.94
+   },
+   "pbt_before_exceptional": 617.13
+  },
+  "ndcf_trust": null,
+  "ndcf_trust_halfyear": {
+   "period": "Half year ended 31-Mar-2024 (H2FY24)",
+   "source": "Results_Q4_FY25_Audited.pdf p.195",
+   "cfo_trust": -300.53,
+   "spv_distributions": 11247.79,
+   "treasury_income": 76.36,
+   "finance_cost": -1266.12,
+   "debt_repayment": -265.16,
+   "reserves": 189.63,
+   "total_adjustments_B": 9982.5,
+   "ndcf_before_retention": 9681.97,
+   "amount_released_retained": 55.26,
+   "ndcf_after_retention": 9737.23,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -300.53,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 11247.79,
+    "3 Add: Treasury income / income from investing activities of the Trust": 76.36,
+    "4 Less: Finance cost on Borrowings": -1266.12,
+    "5 Less: Debt repayment at Trust level": -265.16,
+    "6 Less: any reserve required to be created (DSRA etc.)": 189.63,
+    "Total adjustments at the Trust level (B)": 9982.5,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 9681.97,
+    "Amount released/(retained) by the Trust (D)": 55.26,
+    "Net distributable cash flows (E)=(C+D)": 9737.23
+   }
+  },
+  "distribution": {
+   "dpu_total": 9.3792,
+   "dpu_interest": null,
+   "dpu_dividend": null,
+   "dpu_repayment_of_capital": null,
+   "dpu_other_income": null,
+   "declaration_date": "2024-05-16",
+   "amount_rs_mn": 7005.19,
+   "note": "Described as \"Distribution related to FY 2023-24\" declared 16-May-2024 (paid 28/29-May-2024); half-yearly distribution regime, not a quarterly one; component split not given in these PDFs",
+   "source": "Results_Q4_FY25_Audited.pdf p.247 note 4"
+  },
+  "units_outstanding": 746890000,
+  "units_note": "746.89 million as printed in NAV statement (exact unit count not printed)",
+  "nav_fv_per_unit": 85.3,
+  "nav_book_per_unit": 42.34,
+  "nav_date": "2024-03-31",
+  "nav_detail": {
+   "consolidated": {
+    "book": 42.34,
+    "fair": 85.3,
+    "net_assets_book": 31621.68,
+    "net_assets_fair": 63710.78,
+    "units_mn": 746.89,
+    "restated_book_net_assets": 31606.58,
+    "restated_fair_net_assets": 66611.26,
+    "source": "Results_Q4_FY25_Audited.pdf p.83"
+   },
+   "standalone": {
+    "book": 74.74,
+    "fair": 85.3,
+    "source": "Results_Q4_FY25_Audited.pdf p.13"
+   }
+  },
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    13113.46,
+    13113.46,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    12496.33,
+    12496.33,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    -3072.41,
+    -3072.41,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    -40.86,
+    -40.86,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    -3031.55,
+    -3031.55,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    -3031.55,
+    -3031.55,
+    true
+   ],
+   "ndcf_trust_halfyear_rows2to6_eq_B": [
+    9982.5,
+    9982.5,
+    true
+   ],
+   "ndcf_trust_halfyear_A_plus_B_eq_C": [
+    9681.97,
+    9681.97,
+    true
+   ],
+   "ndcf_trust_halfyear_C_plus_D_eq_E": [
+    9737.23,
+    9737.23,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    7005.23,
+    7005.19,
+    true
+   ]
+  }
+ },
+ "Q1FY26": {
+  "period": "Quarter ended 30-Jun-2025",
+  "source": "Results_Q1_FY26_Unaudited.pdf p.16 (consolidated P&L), p.17 (Trust NDCF), p.2 (distribution letter), p.56 note 4 (distribution table)",
+  "pl": {
+   "revenue_from_operations": 8178.13,
+   "interest_income_from_bank_deposits": 144.02,
+   "profit_on_sale_of_assets_investments": 93.2,
+   "other_income": 58.57,
+   "employee_benefits_expense": 113.68,
+   "finance_costs_interest": 1638.5,
+   "finance_costs_other": 590.9,
+   "operation_and_maintenance_expenses": 510.87,
+   "provision_for_major_maintenance": 388.92,
+   "operating_expenses": 248.4,
+   "independent_consultancy_fees": 49.7,
+   "depreciation_ppe": 33.04,
+   "amortisation_intangibles": 2884.64,
+   "valuation_expenses": 1.92,
+   "audit_fees": 13.76,
+   "insurance_expenses": 35.35,
+   "project_management_fees": 80.0,
+   "investment_manager_fees": 77.12,
+   "management_support_services_fees": null,
+   "trustee_fees": 0.64,
+   "rating_fees": 7.34,
+   "csr": 35.38,
+   "legal_and_professional": 205.12,
+   "other_expenses": 97.0,
+   "total_expenses": 7012.28,
+   "exceptional_items": 0.0,
+   "pbt": 1461.64,
+   "current_tax": 457.43,
+   "deferred_tax": -293.03,
+   "tax_earlier_years": null,
+   "total_tax": 164.4,
+   "pat": 1297.24,
+   "pat_unitholders": 1070.13,
+   "pat_nci": 227.11,
+   "total_income": 8473.92,
+   "other_lines": {}
+  },
+  "ndcf_trust": {
+   "period": "Quarter ended 30-Jun-2025",
+   "source": "Results_Q1_FY26_Unaudited.pdf p.17",
+   "cfo_trust": -94.68,
+   "spv_distributions": 5868.07,
+   "treasury_income": 43.08,
+   "finance_cost": -1636.43,
+   "debt_repayment": -403.24,
+   "reserves": -16.46,
+   "total_adjustments_B": 3855.02,
+   "ndcf_before_retention": 3760.34,
+   "amount_released_retained": -180.02,
+   "ndcf_after_retention": 3580.32,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -94.68,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 5868.07,
+    "3 Add: Treasury income / income from investing activities of the Trust": 43.08,
+    "4 Less: Finance cost on Borrowings": -1636.43,
+    "5 Less: Debt repayment at Trust level": -403.24,
+    "6 Less: any reserve required to be created (DSRA etc.)": -16.46,
+    "Total adjustments at the Trust level (B)": 3855.02,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 3760.34,
+    "Amount released/(retained) by the Trust (D)": -180.02,
+    "Net distributable cash flows (E)=(C+D)": 3580.32
+   }
+  },
+  "distribution": {
+   "dpu_total": 2.3711,
+   "dpu_interest": 1.1113,
+   "dpu_dividend": 0.1374,
+   "dpu_dividend_old_regime": 0.1374,
+   "dpu_dividend_new_regime": null,
+   "dpu_repayment_of_capital": 1.1182,
+   "dpu_other_income": 0.0042,
+   "declaration_date": "2025-08-13",
+   "record_date": "2025-08-19",
+   "amount_rs_mn": 3580.32,
+   "source": "Results_Q1_FY26_Unaudited.pdf p.2 (INR 3,58,03,23,058) and p.56"
+  },
+  "units_outstanding": 1509983998,
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "nav_date": null,
+  "nav_note": "No Statement of Net Assets at Fair Value in Q1 PDF",
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    8473.92,
+    8473.92,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    7012.28,
+    7012.28,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    1461.64,
+    1461.64,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    164.4,
+    164.4,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    1297.24,
+    1297.24,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    1297.24,
+    1297.24,
+    true
+   ],
+   "ndcf_trust_rows2to6_eq_B": [
+    3855.02,
+    3855.02,
+    true
+   ],
+   "ndcf_trust_A_plus_B_eq_C": [
+    3760.34,
+    3760.34,
+    true
+   ],
+   "ndcf_trust_C_plus_D_eq_E": [
+    3580.32,
+    3580.32,
+    true
+   ],
+   "dpu_components_sum": [
+    2.3711,
+    2.3711,
+    true
+   ],
+   "distribution_amount_eq_ndcf_E": [
+    3580.32,
+    3580.32,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    3580.32,
+    3580.32,
+    true
+   ]
+  }
+ },
+ "Q1FY25": {
+  "period": "Quarter ended 30-Jun-2024 (corresponding quarter of previous year)",
+  "source": "Results_Q1_FY26_Unaudited.pdf p.16 (comparative col.), p.17 (NDCF comparative col.), p.56 note 4 (distribution)",
+  "pl": {
+   "revenue_from_operations": 4983.55,
+   "interest_income_from_bank_deposits": 95.01,
+   "profit_on_sale_of_assets_investments": 158.79,
+   "other_income": 136.18,
+   "employee_benefits_expense": 86.2,
+   "finance_costs_interest": 876.5,
+   "finance_costs_other": 189.86,
+   "operation_and_maintenance_expenses": 370.85,
+   "provision_for_major_maintenance": 757.42,
+   "operating_expenses": 3.29,
+   "independent_consultancy_fees": 28.96,
+   "depreciation_ppe": 22.83,
+   "amortisation_intangibles": 1530.29,
+   "valuation_expenses": 0.18,
+   "audit_fees": 7.53,
+   "insurance_expenses": 22.52,
+   "project_management_fees": 44.65,
+   "investment_manager_fees": 80.57,
+   "management_support_services_fees": 1.91,
+   "trustee_fees": 0.69,
+   "rating_fees": 1.05,
+   "csr": 19.82,
+   "legal_and_professional": 34.54,
+   "other_expenses": 34.51,
+   "total_expenses": 4114.17,
+   "exceptional_items": 0.0,
+   "pbt": 1259.36,
+   "current_tax": 318.36,
+   "deferred_tax": -53.38,
+   "tax_earlier_years": null,
+   "total_tax": 264.98,
+   "pat": 994.38,
+   "pat_unitholders": 809.29,
+   "pat_nci": 185.09,
+   "total_income": 5373.53,
+   "other_lines": {}
+  },
+  "ndcf_trust": {
+   "period": "Quarter ended 30-Jun-2024",
+   "source": "Results_Q1_FY26_Unaudited.pdf p.17 (row 6 printed as \"-\")",
+   "cfo_trust": -126.96,
+   "spv_distributions": 4994.07,
+   "treasury_income": 47.21,
+   "finance_cost": -658.02,
+   "debt_repayment": -34.66,
+   "reserves": 0.0,
+   "total_adjustments_B": 4348.6,
+   "ndcf_before_retention": 4221.64,
+   "amount_released_retained": -384.06,
+   "ndcf_after_retention": 3837.58,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -126.96,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 4994.07,
+    "3 Add: Treasury income / income from investing activities of the Trust": 47.21,
+    "4 Less: Finance cost on Borrowings": -658.02,
+    "5 Less: Debt repayment at Trust level": -34.66,
+    "6 Less: any reserve required to be created (DSRA etc.)": 0.0,
+    "Total adjustments at the Trust level (B)": 4348.6,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 4221.64,
+    "Amount released/(retained) by the Trust (D)": -384.06,
+    "Net distributable cash flows (E)=(C+D)": 3837.58
+   }
+  },
+  "distribution": {
+   "dpu_total": 4.7637,
+   "dpu_interest": null,
+   "dpu_dividend": null,
+   "dpu_repayment_of_capital": null,
+   "dpu_other_income": null,
+   "declaration_date": "2024-08-08",
+   "amount_rs_mn": 3837.58,
+   "note": "component split not in these PDFs",
+   "source": "Results_Q1_FY26_Unaudited.pdf p.56"
+  },
+  "units_outstanding": 805590000,
+  "units_note": "Derived: 3,837.58 mn / Rs 4.7637 = 805.59 mn units (same count as printed in Q2FY26 PDF p.41 for 30-Sep-2024); quarter-end count not printed in Q1 PDF. Weighted avg units for the quarter (standalone EPU note p.9) = 759.14 mn",
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "nav_date": null,
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    5373.53,
+    5373.53,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    4114.17,
+    4114.17,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    1259.36,
+    1259.36,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    264.98,
+    264.98,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    994.38,
+    994.38,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    994.38,
+    994.38,
+    true
+   ],
+   "ndcf_trust_rows2to6_eq_B": [
+    4348.6,
+    4348.6,
+    true
+   ],
+   "ndcf_trust_A_plus_B_eq_C": [
+    4221.64,
+    4221.64,
+    true
+   ],
+   "ndcf_trust_C_plus_D_eq_E": [
+    3837.58,
+    3837.58,
+    true
+   ],
+   "distribution_amount_eq_ndcf_E": [
+    3837.58,
+    3837.58,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    3837.59,
+    3837.58,
+    true
+   ]
+  }
+ },
+ "Q2FY26": {
+  "period": "Quarter ended 30-Sep-2025",
+  "source": "Results_Q2_FY26_Unaudited.pdf p.37 (consolidated P&L), p.42 (Trust NDCF), p.41 (consol. NAV), p.11 (standalone NAV), p.2 (distribution letter), p.79-80 note 4 (distribution table), note 13 (exceptional = Ind AS 36 impairment of toll rights)",
+  "pl": {
+   "revenue_from_operations": 9757.92,
+   "interest_income_from_bank_deposits": 135.57,
+   "profit_on_sale_of_assets_investments": 123.11,
+   "other_income": 422.85,
+   "employee_benefits_expense": 156.81,
+   "finance_costs_interest": 2244.31,
+   "finance_costs_other": 480.23,
+   "operation_and_maintenance_expenses": 626.71,
+   "provision_for_major_maintenance": 427.21,
+   "operating_expenses": 622.42,
+   "independent_consultancy_fees": 65.8,
+   "depreciation_ppe": 36.69,
+   "amortisation_intangibles": 2897.1,
+   "valuation_expenses": 1.97,
+   "audit_fees": 12.21,
+   "insurance_expenses": 67.88,
+   "project_management_fees": 148.65,
+   "investment_manager_fees": 143.85,
+   "management_support_services_fees": null,
+   "trustee_fees": 2.84,
+   "rating_fees": 3.22,
+   "csr": 20.47,
+   "legal_and_professional": 70.79,
+   "other_expenses": 125.56,
+   "total_expenses": 8154.72,
+   "exceptional_items": -568.62,
+   "pbt": 1716.11,
+   "current_tax": 511.95,
+   "deferred_tax": -677.84,
+   "tax_earlier_years": null,
+   "total_tax": -165.89,
+   "pat": 1882.0,
+   "pat_unitholders": 2039.09,
+   "pat_nci": -157.09,
+   "total_income": 10439.45,
+   "other_lines": {},
+   "pbt_before_exceptional": 2284.73
+  },
+  "ndcf_trust": {
+   "period": "Quarter ended 30-Sep-2025",
+   "source": "Results_Q2_FY26_Unaudited.pdf p.42",
+   "cfo_trust": -168.22,
+   "spv_distributions": 7578.1,
+   "treasury_income": 55.0,
+   "finance_cost": -2185.82,
+   "debt_repayment": -535.82,
+   "reserves": -45.87,
+   "total_adjustments_B": 4865.59,
+   "ndcf_before_retention": 4697.37,
+   "amount_released_retained": -167.42,
+   "ndcf_after_retention": 4529.95,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -168.22,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 7578.1,
+    "3 Add: Treasury income / income from investing activities of the Trust": 55.0,
+    "4 Less: Finance cost on Borrowings": -2185.82,
+    "5 Less: Debt repayment at Trust level": -535.82,
+    "6 Less: any reserve required to be created (DSRA etc.)": -45.87,
+    "Total adjustments at the Trust level (B)": 4865.59,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 4697.37,
+    "Amount released/(retained) by the Trust (D)": -167.42,
+    "Net distributable cash flows (E)=(C+D)": 4529.95
+   }
+  },
+  "distribution": {
+   "dpu_total": 3.0,
+   "dpu_interest": 1.4566,
+   "dpu_dividend": 0.3197,
+   "dpu_dividend_old_regime": 0.3197,
+   "dpu_dividend_new_regime": null,
+   "dpu_repayment_of_capital": 1.2157,
+   "dpu_other_income": 0.008,
+   "declaration_date": "2025-11-07",
+   "record_date": "2025-11-12",
+   "amount_rs_mn": 4529.95,
+   "source": "Results_Q2_FY26_Unaudited.pdf p.2 (INR 4,52,99,51,994) and notes p.79-80"
+  },
+  "units_outstanding": 1509983998,
+  "nav_fv_per_unit": 103.55,
+  "nav_book_per_unit": 46.37,
+  "nav_date": "2025-09-30",
+  "nav_detail": {
+   "consolidated": {
+    "book": 46.37,
+    "fair": 103.55,
+    "net_assets_attrib_unitholders_book": 70020.64,
+    "net_assets_attrib_unitholders_fair": 156364.15,
+    "nci_book": 3672.23,
+    "nci_fair": 12259.67,
+    "units_mn": 1509.98,
+    "source": "Results_Q2_FY26_Unaudited.pdf p.41 (NAV = (net assets - NCI)/units)"
+   },
+   "standalone": {
+    "book": 71.54,
+    "fair": 103.55,
+    "net_assets_book": 108021.97,
+    "net_assets_fair": 156364.99,
+    "source": "Results_Q2_FY26_Unaudited.pdf p.11"
+   }
+  },
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    10439.45,
+    10439.45,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    8154.72,
+    8154.72,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    1716.11,
+    1716.11,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    -165.89,
+    -165.89,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    1882.0,
+    1882.0,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    1882.0,
+    1882.0,
+    true
+   ],
+   "ndcf_trust_rows2to6_eq_B": [
+    4865.59,
+    4865.59,
+    true
+   ],
+   "ndcf_trust_A_plus_B_eq_C": [
+    4697.37,
+    4697.37,
+    true
+   ],
+   "ndcf_trust_C_plus_D_eq_E": [
+    4529.95,
+    4529.95,
+    true
+   ],
+   "dpu_components_sum": [
+    3.0,
+    3.0,
+    true
+   ],
+   "distribution_amount_eq_ndcf_E": [
+    4529.95,
+    4529.95,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    4529.95,
+    4529.95,
+    true
+   ]
+  }
+ },
+ "Q2FY25": {
+  "period": "Quarter ended 30-Sep-2024 (corresponding quarter of previous year)",
+  "source": "Results_Q2_FY26_Unaudited.pdf p.37 (comparative col.), p.42 (NDCF comparative col.), p.41/p.11 (NAV at 30-Sep-2024), p.79-80 note 4 (distribution)",
+  "pl": {
+   "revenue_from_operations": 4971.7,
+   "interest_income_from_bank_deposits": 61.41,
+   "profit_on_sale_of_assets_investments": 86.14,
+   "other_income": 119.5,
+   "employee_benefits_expense": 71.63,
+   "finance_costs_interest": 788.13,
+   "finance_costs_other": 35.03,
+   "operation_and_maintenance_expenses": 559.54,
+   "provision_for_major_maintenance": 244.95,
+   "operating_expenses": 20.3,
+   "independent_consultancy_fees": 33.31,
+   "depreciation_ppe": 24.51,
+   "amortisation_intangibles": 1480.26,
+   "valuation_expenses": 1.3,
+   "audit_fees": 10.56,
+   "insurance_expenses": 20.22,
+   "project_management_fees": 54.45,
+   "investment_manager_fees": 83.21,
+   "management_support_services_fees": null,
+   "trustee_fees": 0.93,
+   "rating_fees": 7.73,
+   "csr": 22.51,
+   "legal_and_professional": 26.95,
+   "other_expenses": 27.12,
+   "total_expenses": 3512.64,
+   "exceptional_items": 0.0,
+   "pbt": 1726.11,
+   "current_tax": 365.64,
+   "deferred_tax": -194.23,
+   "tax_earlier_years": null,
+   "total_tax": 171.41,
+   "pat": 1554.7,
+   "pat_unitholders": 1374.94,
+   "pat_nci": 179.76,
+   "total_income": 5238.75,
+   "other_lines": {}
+  },
+  "ndcf_trust": {
+   "period": "Quarter ended 30-Sep-2024",
+   "source": "Results_Q2_FY26_Unaudited.pdf p.42",
+   "cfo_trust": -113.48,
+   "spv_distributions": 3461.72,
+   "treasury_income": 56.08,
+   "finance_cost": -869.82,
+   "debt_repayment": -132.53,
+   "reserves": 112.22,
+   "total_adjustments_B": 2627.67,
+   "ndcf_before_retention": 2514.19,
+   "amount_released_retained": 0.05,
+   "ndcf_after_retention": 2514.24,
+   "raw": {
+    "1 Cashflows (used in)/from operating activities of the Trust (A)": -113.48,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 3461.72,
+    "3 Add: Treasury income / income from investing activities of the Trust": 56.08,
+    "4 Less: Finance cost on Borrowings": -869.82,
+    "5 Less: Debt repayment at Trust level": -132.53,
+    "6 Less: any reserve required to be created (DSRA etc.)": 112.22,
+    "Total adjustments at the Trust level (B)": 2627.67,
+    "Net distributable cash flows as per SEBI guidelines / before amount retained (C=A+B)": 2514.19,
+    "Amount released/(retained) by the Trust (D)": 0.05,
+    "Net distributable cash flows (E)=(C+D)": 2514.24
+   }
+  },
+  "distribution": {
+   "dpu_total": 3.121,
+   "dpu_interest": null,
+   "dpu_dividend": null,
+   "dpu_repayment_of_capital": null,
+   "dpu_other_income": null,
+   "declaration_date": "2024-11-08",
+   "amount_rs_mn": 2514.24,
+   "note": "component split not in these PDFs",
+   "source": "Results_Q2_FY26_Unaudited.pdf notes p.79-80"
+  },
+  "units_outstanding": 805590000,
+  "units_note": "805.59 million as printed in NAV statement",
+  "nav_fv_per_unit": 78.04,
+  "nav_book_per_unit": 27.55,
+  "nav_date": "2024-09-30",
+  "nav_detail": {
+   "consolidated": {
+    "book": 27.55,
+    "fair": 78.04,
+    "source": "Results_Q2_FY26_Unaudited.pdf p.41 (after NCI)"
+   },
+   "standalone": {
+    "book": 67.24,
+    "fair": 78.04,
+    "source": "Results_Q2_FY26_Unaudited.pdf p.11"
+   }
+  },
+  "checks": {
+   "income_lines_sum_vs_total_income": [
+    5238.75,
+    5238.75,
+    true
+   ],
+   "expense_lines_sum_vs_total_expenses": [
+    3512.64,
+    3512.64,
+    true
+   ],
+   "income_minus_expenses_plus_exceptional_eq_pbt": [
+    1726.11,
+    1726.11,
+    true
+   ],
+   "tax_components_eq_total_tax": [
+    171.41,
+    171.41,
+    true
+   ],
+   "pbt_minus_tax_eq_pat": [
+    1554.7,
+    1554.7,
+    true
+   ],
+   "uh_plus_nci_eq_pat": [
+    1554.7,
+    1554.7,
+    true
+   ],
+   "ndcf_trust_rows2to6_eq_B": [
+    2627.67,
+    2627.67,
+    true
+   ],
+   "ndcf_trust_A_plus_B_eq_C": [
+    2514.19,
+    2514.19,
+    true
+   ],
+   "ndcf_trust_C_plus_D_eq_E": [
+    2514.24,
+    2514.24,
+    true
+   ],
+   "distribution_amount_eq_ndcf_E": [
+    2514.24,
+    2514.24,
+    true
+   ],
+   "dpu_x_units_eq_amount": [
+    2514.25,
+    2514.24,
+    true
+   ]
+  }
+ },
+ "checks_summary": {
+  "all_pass": true
+ },
+ "flags": [
+  "Q4FY25 and Q4FY24 NDCF: the Q4 FY25 PDF has only HALF-YEARLY Trust NDCF (p.195). Q4FY25 quarterly NDCF taken from the Q4FY25 comparative column in the Q1FY26 PDF p.17 (consistent: H2FY25 E 6,711.13 = Q3 1,803.68 + Q4 4,907.45). Q4FY24 quarterly NDCF is not available in these PDFs -> ndcf_trust=null; H2FY24 given under ndcf_trust_halfyear.",
+  "Q4FY25 Trust NDCF row C: A+B = 4,678.40 vs printed 4,678.41 (0.01 rounding in source).",
+  "Q4FY25 P&L reclassified in later filings: Q1FY26 PDF p.16 comparative column shows revenue 6,634.54 (vs 6,450.54), other income 199.27 (vs 274.26), total income 7,209.02 (vs 7,100.01), operating expenses 1,067.81 (vs 772.69), other expenses 117.17 (vs 303.28), total expenses 5,447.05 (vs 5,338.04); PBT/PAT unchanged. JSON uses the Q4 PDF as printed.",
+  "Q1FY26 P&L reclassified in Q2FY26 PDF p.37: revenue 8,063.57 (vs 8,178.13) and other income 173.13 (vs 58.57); totals unchanged. JSON uses the Q1 PDF as printed.",
+  "Q4FY24: NCI share of PAT printed 75.79 is identical to the FY24 full-year NCI figure; checks tie, retained as printed. Q4FY24 exceptional item (3,689.54) = Ind AS 36 impairment (note 16, relates to STPL goodwill/road assets); Q4FY24 quarter is \"refer notes 7 and 19\" (restated/derived).",
+  "Q2FY26 exceptional item (568.62) = impairment of toll rights under Ind AS 36 (note 13).",
+  "Q4FY24 distribution: Rs 9.3792/unit (Rs 7,005.19 mn) declared 16-May-2024 is described as \"related to FY 2023-24\" (half-yearly regime), not a strictly quarterly distribution; no component split in these PDFs. Q1FY25/Q2FY25 component splits also not available in these PDFs (only DPU and amount).",
+  "Q4FY25 dividend DPU 0.6966 = old regime 0.5458 + new regime 0.1508.",
+  "NAV: Q4 PDF consolidated NAV (p.83) does not deduct NCI (book 52.65); Q2FY26 PDF restates 31-Mar-2025 consolidated book NAV after NCI as 49.93. Q2 figures (46.37 book / 103.55 FV) are after NCI. Standalone NAVs given in nav_detail.",
+  "audit_fees for Q4 quarters = statutory auditor of Trust + auditor of subsidiaries (two lines in Q4 PDF).",
+  "management_support_services_fees: null where printed \"-\". tax_earlier_years: no such line in any statement (null). exceptional_items 0.0 where printed \"-\".",
+  "Units: Q1FY25 quarter-end units derived (805.59 mn = distribution / DPU); Q4FY24 and Q2FY25 units from NAV statements in millions (2 dp)."
+ ]
+}

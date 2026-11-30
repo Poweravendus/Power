@@ -33,12 +33,15 @@ else:   # placeholder history for mechanics testing (balanced FY26 BS)
     q1, units = {}, {'FY26': 1600.0}
     assum_over = {}
 
-a = dict(val_date=dt.datetime(2026, 9, 30), gricl_debt=593.56, gricl_cash=2028.0, payout=1.0, payout_note='Assumption: 100% of NDCF (Trust has distributed ~all NDCF historically)',
+a = dict(aum_hist={'FY24': dict(ev=96624, gricl_debt=1085.57, gricl_cash_attr=17100 - 12312),
+                   'FY25': dict(ev=191501, gricl_debt=840.07, gricl_cash_attr=18480 - 16634),
+                   'FY26': dict(ev=263514, gricl_debt=593.56, gricl_cash_attr=18475 - 17407)},
+         val_date=dt.datetime(2026, 9, 30), gricl_debt=593.56, gricl_cash=2028.0, payout=1.0, payout_note='Assumption: 100% of NDCF (Trust has distributed ~all NDCF historically)',
          im_esc=0.05, cash_yield=0.06, int_rate=0.0732, offer=0, offer_debt=0, issue_price=106.43, aum_drhp=273391, debt_drhp=115483)
 a.update(assum_over)
 
 wb = openpyxl.load_workbook(KEYBOOK)
-for n in ('FinSumm', 'Asset Level - Estimate', 'Consolidated', 'IRR', 'H1 FY27 Actual'):
+for n in ('FinSumm', 'Asset Level - Estimate', 'Consolidated', 'IRR', 'H1 FY27 Actual', 'Qtrly'):
     if n in wb.sheetnames:
         del wb[n]
 fs = wb.create_sheet('FinSumm', 0)
@@ -46,9 +49,13 @@ wa = wb.create_sheet('Asset Level - Estimate')
 wc = wb.create_sheet('Consolidated')
 wi = wb.create_sheet('IRR')
 wh = wb.create_sheet(HSHEET)
+wq = wb.create_sheet('Qtrly')
+from qtrly import merge as _qmerge, build_qtrly
+_Q = _qmerge([f'{SP}/qtr/qA.json', f'{SP}/qtr/qB.json', f'{SP}/qtr/qC.json'], json.load(open(f'{SP}/hist.json'))['other']['distributions_declared_by_quarter'])
+qx = build_qtrly(wq, _Q)
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}')
 build_consolidated(wc, hist, h1, info, units, a, wh)
-rng = build_consolidated_rest(wc, hist, h1, info, a)
+rng = build_consolidated_rest(wc, hist, h1, info, a, qx)
 wc.freeze_panes = 'C4'
 build_irr(wi)
 build_finsumm(fs)

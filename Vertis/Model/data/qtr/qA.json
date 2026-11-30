@@ -1,0 +1,849 @@
+{
+ "Q1FY25": {
+  "source": "Results_Q1_FY25_Unaudited.pdf p.15 (consolidated P&L, col 01Apr-30Jun2024), p.16 (NDCF (i) Trust), p.1 (distribution), p.9/p.35 note 4",
+  "pl": {
+   "revenue_from_operations": 4983.55,
+   "interest_income_from_bank_deposits": 95.01,
+   "profit_on_sale_of_assets_investments": 158.79,
+   "other_income": 136.18,
+   "total_income": 5373.53,
+   "employee_benefits_expense": 86.2,
+   "finance_costs_interest": 876.5,
+   "finance_costs_other": 189.86,
+   "operation_and_maintenance_expenses": 370.85,
+   "provision_for_major_maintenance": 757.42,
+   "operating_expenses": 3.29,
+   "independent_consultancy_fees": 28.96,
+   "depreciation_ppe": 22.83,
+   "amortisation_intangibles": 1530.29,
+   "valuation_expenses": 0.18,
+   "audit_fees": 7.53,
+   "insurance_expenses": 22.52,
+   "project_management_fees": 44.65,
+   "investment_manager_fees": 80.57,
+   "management_support_services_fees": 1.91,
+   "trustee_fees": 0.69,
+   "rating_fees": 1.05,
+   "csr": 19.82,
+   "legal_and_professional": 34.54,
+   "other_expenses": 34.51,
+   "total_expenses": 4114.17,
+   "profit_before_exceptional_items_and_tax": 1259.36,
+   "exceptional_items": 0.0,
+   "pbt": 1259.36,
+   "current_tax": 318.36,
+   "deferred_tax": -53.38,
+   "tax_earlier_years": null,
+   "total_tax": 264.98,
+   "pat": 994.38,
+   "pat_unitholders": 809.29,
+   "pat_nci": 185.09,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 4.72,
+    "Audit fees (auditor of subsidiaries)": 2.81,
+    "Other comprehensive income (net)": -1.05,
+    "Total comprehensive income": 993.33,
+    "EPU basic/diluted (Rs)": 1.07
+   }
+  },
+  "ndcf_trust": {
+   "cfo_trust": -126.96,
+   "spv_distributions": 4994.07,
+   "treasury_income": 47.21,
+   "finance_cost": -658.02,
+   "debt_repayment": -34.66,
+   "reserves": 0.0,
+   "total_adjustments_B": 4348.6,
+   "ndcf_before_retention": 4221.64,
+   "amount_released_retained": -384.06,
+   "ndcf_after_retention": 3837.58,
+   "raw": {
+    "1 Cashflows from operating activities of the Trust (A)": -126.96,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 4994.07,
+    "3 Add: Treasury income/income from investing activities of the Trust": 47.21,
+    "4 Less: Finance cost on Borrowings (excl. amortisation of transaction costs)": -658.02,
+    "5 Less: Debt repayment at Trust level": -34.66,
+    "6 Less: any reserve required to be created (loan agreement/debt securities/concession etc.)": 0.0,
+    "Total adjustments at the Trust level (B)": 4348.6,
+    "Net distributable cash flows before amount retained by Trust (C=A+B)": 4221.64,
+    "Amount retained/released by Trust (D)": -384.06,
+    "Net distributable cash flows (E)=(C+D)": 3837.58
+   }
+  },
+  "distribution": {
+   "dpu_total": 4.7637,
+   "dpu_interest": 1.2067,
+   "dpu_dividend": 0.6875,
+   "dpu_dividend_old_regime": 0.5708,
+   "dpu_dividend_new_regime": 0.1167,
+   "dpu_repayment_of_capital": 2.8249,
+   "dpu_other_income": 0.0446,
+   "declaration_date": "2024-08-08",
+   "amount_rs_mn": 3837.58,
+   "units_eligible": 805588542,
+   "record_date": "2024-08-17",
+   "source": "Q1 file p.1 (board outcome letter), p.9/p.35 note 4"
+  },
+  "units_outstanding": 805588542,
+  "units_outstanding_note": "30-Jun-2024; units per Aug-2024 distribution letter (805,588,542) - no unit issue between 30-Jun and record date per Q2/Q3 unit capital (41,372.34 unchanged)",
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 5373.53,
+    "rhs": 5373.53,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 4114.17,
+    "rhs": 4114.17,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 1259.36,
+    "rhs": 1259.36,
+    "diff": -0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 264.98,
+    "rhs": 264.98,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 994.38,
+    "rhs": 994.38,
+    "diff": -0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 994.38,
+    "rhs": 994.38,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_rows2to6_sum_eq_B": {
+    "lhs": 4348.6,
+    "rhs": 4348.6,
+    "diff": -0.0,
+    "pass": true
+   },
+   "ndcf_A_plus_rows2to6_eq_C": {
+    "lhs": 4221.64,
+    "rhs": 4221.64,
+    "diff": -0.0,
+    "pass": true
+   },
+   "ndcf_C_plus_D_eq_E": {
+    "lhs": 3837.58,
+    "rhs": 3837.58,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_E_vs_distribution_amount": {
+    "lhs": 3837.58,
+    "rhs": 3837.58,
+    "diff": 0.0,
+    "pass": true
+   },
+   "dpu_components_sum": {
+    "lhs": 4.76,
+    "rhs": 4.76,
+    "diff": 0.0,
+    "pass": true
+   },
+   "dpu_x_units_eq_amount": {
+    "lhs": 3837.58,
+    "rhs": 3837.58,
+    "diff": 0.0,
+    "pass": true
+   }
+  },
+  "flags": [
+   "Q1 file text layer is a poor scanner OCR; values re-OCR'd at 300dpi and visually verified."
+  ]
+ },
+ "Q1FY24": {
+  "source": "Results_Q1_FY25_Unaudited.pdf p.15 (consolidated P&L, col 01Apr-30Jun2023, restated - refer note 6); no NDCF/distribution for this quarter in file",
+  "pl": {
+   "revenue_from_operations": 2276.34,
+   "interest_income_from_bank_deposits": 42.04,
+   "profit_on_sale_of_assets_investments": 33.54,
+   "other_income": 5.81,
+   "total_income": 2357.73,
+   "employee_benefits_expense": 39.68,
+   "finance_costs_interest": 432.66,
+   "finance_costs_other": 93.31,
+   "operation_and_maintenance_expenses": 163.25,
+   "provision_for_major_maintenance": 210.14,
+   "operating_expenses": 6.14,
+   "independent_consultancy_fees": 20.8,
+   "depreciation_ppe": 9.77,
+   "amortisation_intangibles": 500.2,
+   "valuation_expenses": 0.13,
+   "audit_fees": 8.1,
+   "insurance_expenses": 10.72,
+   "project_management_fees": 24.05,
+   "investment_manager_fees": 85.73,
+   "management_support_services_fees": 2.25,
+   "trustee_fees": 0.52,
+   "rating_fees": 2.25,
+   "csr": 2.92,
+   "legal_and_professional": 100.54,
+   "other_expenses": 19.34,
+   "total_expenses": 1732.5,
+   "profit_before_exceptional_items_and_tax": 625.23,
+   "exceptional_items": 0.0,
+   "pbt": 625.23,
+   "current_tax": 92.69,
+   "deferred_tax": -45.47,
+   "tax_earlier_years": null,
+   "total_tax": 47.22,
+   "pat": 578.01,
+   "pat_unitholders": 552.99,
+   "pat_nci": 25.02,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 6.48,
+    "Audit fees (auditor of subsidiaries)": 1.62,
+    "Other comprehensive income (net)": 0.0,
+    "Total comprehensive income": 578.01,
+    "EPU basic/diluted (Rs)": 1.33
+   }
+  },
+  "ndcf_trust": null,
+  "distribution": null,
+  "units_outstanding": null,
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 2357.73,
+    "rhs": 2357.73,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 1732.5,
+    "rhs": 1732.5,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 625.23,
+    "rhs": 625.23,
+    "diff": 0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 47.22,
+    "rhs": 47.22,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 578.01,
+    "rhs": 578.01,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 578.01,
+    "rhs": 578.01,
+    "diff": 0.0,
+    "pass": true
+   }
+  },
+  "flags": [
+   "Comparative restated (note 6: BETPL common-control acquisition accounted as if from 01-Apr-2023).",
+   "NCI 25.02 shown for Q1FY24 here, but Q2 file H1FY24 and Q3 file 9MFY24 show NCI nil and FY24 NCI 75.79 = Q4FY24 NCI 75.79 -> Q1FY24 NCI/unitholder split in Q1 file looks inconsistent with later filings.",
+   "No quarterly NDCF or distribution for Q1FY24 in this file (NDCF comparative is FY24 only)."
+  ]
+ },
+ "Q2FY25": {
+  "source": "Results_Q3_FY25_Unaudited.pdf p.13 (consolidated P&L, prior-quarter col 01Jul-30Sep2024), p.14 (NDCF (i) Trust, col 01Jul-30Sep2024); Results_Q2_FY25_Unaudited.pdf p.1-2 (distribution, NAV), p.22 (H1 consolidated P&L - cross-check), p.23 (H1 NDCF - cross-check)",
+  "pl": {
+   "revenue_from_operations": 4971.7,
+   "interest_income_from_bank_deposits": 61.41,
+   "profit_on_sale_of_assets_investments": 86.14,
+   "other_income": 119.5,
+   "total_income": 5238.75,
+   "employee_benefits_expense": 71.63,
+   "finance_costs_interest": 788.13,
+   "finance_costs_other": 35.03,
+   "operation_and_maintenance_expenses": 559.54,
+   "provision_for_major_maintenance": 244.95,
+   "operating_expenses": 20.3,
+   "independent_consultancy_fees": 33.31,
+   "depreciation_ppe": 24.51,
+   "amortisation_intangibles": 1480.27,
+   "valuation_expenses": 1.3,
+   "audit_fees": 10.57,
+   "insurance_expenses": 20.22,
+   "project_management_fees": 54.45,
+   "investment_manager_fees": 83.21,
+   "management_support_services_fees": 0.0,
+   "trustee_fees": 0.93,
+   "rating_fees": 7.73,
+   "csr": 22.51,
+   "legal_and_professional": 26.95,
+   "other_expenses": 27.11,
+   "total_expenses": 3512.65,
+   "profit_before_exceptional_items_and_tax": 1726.1,
+   "exceptional_items": 0.0,
+   "pbt": 1726.1,
+   "current_tax": 365.64,
+   "deferred_tax": -194.22,
+   "tax_earlier_years": null,
+   "total_tax": 171.42,
+   "pat": 1554.68,
+   "pat_unitholders": 1374.92,
+   "pat_nci": 179.76,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 8.44,
+    "Audit fees (auditor of subsidiaries)": 2.13,
+    "Other comprehensive income (net)": -0.45,
+    "Total comprehensive income": 1554.23,
+    "EPU basic/diluted (Rs)": 1.71
+   }
+  },
+  "ndcf_trust": {
+   "cfo_trust": -113.48,
+   "spv_distributions": 3461.72,
+   "treasury_income": 56.08,
+   "finance_cost": -869.81,
+   "debt_repayment": -132.53,
+   "reserves": 112.22,
+   "total_adjustments_B": 2627.68,
+   "ndcf_before_retention": 2514.2,
+   "amount_released_retained": 0.05,
+   "ndcf_after_retention": 2514.25,
+   "raw": {
+    "1 Cashflows from operating activities of the Trust (A)": -113.48,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 3461.72,
+    "3 Add: Treasury income/income from investing activities of the Trust": 56.08,
+    "4 Less: Finance cost on Borrowings (excl. amortisation of transaction costs)": -869.81,
+    "5 Less: Debt repayment at Trust level": -132.53,
+    "6 Less: any reserve required to be created (loan agreement/debt securities/concession etc.)": 112.22,
+    "Total adjustments at the Trust level (B)": 2627.68,
+    "Net distributable cash flows before amount retained by Trust (C=A+B)": 2514.2,
+    "Amount retained/released by Trust (D)": 0.05,
+    "Net distributable cash flows (E)=(C+D)": 2514.25
+   }
+  },
+  "distribution": {
+   "dpu_total": 3.121,
+   "dpu_interest": 1.0128,
+   "dpu_dividend": 1.1375,
+   "dpu_dividend_old_regime": 1.1372,
+   "dpu_dividend_new_regime": 0.0003,
+   "dpu_repayment_of_capital": 0.9396,
+   "dpu_other_income": 0.0311,
+   "declaration_date": "2024-11-08",
+   "amount_rs_mn": 2514.24,
+   "units_eligible": 805588542,
+   "record_date": "2024-11-13",
+   "source": "Q2 file p.1 (board outcome letter); Q3 file p.40 note 4"
+  },
+  "units_outstanding": 805588542,
+  "units_outstanding_note": "30-Sep-2024; Q2 file p.1 distribution letter",
+  "nav_fv_per_unit": 78.05,
+  "nav_book_per_unit": null,
+  "nav_date": "2024-09-30",
+  "nav_detail": {
+   "assets_rs_mn": 99023,
+   "liabilities_rs_mn": 36148,
+   "net_assets_rs_mn": 62875,
+   "units_mn": 806
+  },
+  "nav_source": "Q2 file p.2 (board outcome letter, NAV per Reg 10 on full valuation); no Statement of Net Assets at Fair Value table in the financial results",
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 5238.75,
+    "rhs": 5238.75,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 3512.65,
+    "rhs": 3512.65,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 1726.1,
+    "rhs": 1726.1,
+    "diff": 0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 171.42,
+    "rhs": 171.42,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 1554.68,
+    "rhs": 1554.68,
+    "diff": -0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 1554.68,
+    "rhs": 1554.68,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_rows2to6_sum_eq_B": {
+    "lhs": 2627.68,
+    "rhs": 2627.68,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_A_plus_rows2to6_eq_C": {
+    "lhs": 2514.2,
+    "rhs": 2514.2,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_C_plus_D_eq_E": {
+    "lhs": 2514.25,
+    "rhs": 2514.25,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_E_vs_distribution_amount": {
+    "lhs": 2514.25,
+    "rhs": 2514.24,
+    "diff": 0.01,
+    "pass": true
+   },
+   "dpu_components_sum": {
+    "lhs": 3.12,
+    "rhs": 3.12,
+    "diff": -0.0,
+    "pass": true
+   },
+   "dpu_x_units_eq_amount": {
+    "lhs": 2514.24,
+    "rhs": 2514.24,
+    "diff": 0.0,
+    "pass": true
+   },
+   "cross_check_vs_H1FY25_minus_Q1FY25": {
+    "max_abs_diff": 0.01999999999998181,
+    "lines_differing_gt_0.01": {
+     "total_expenses": 0.02,
+     "profit_before_exceptional": -0.02,
+     "pbt": -0.02,
+     "pat": -0.02,
+     "pat_unitholders": -0.02,
+     "total_comprehensive_income": -0.02
+    },
+    "pass": true
+   },
+   "ndcf_cross_check_Q1+Q2_vs_H1_NDCF(Q2 file p.23)": {
+    "Q1+Q2": [
+     -240.44,
+     8455.79,
+     103.29,
+     -1527.83,
+     -167.19,
+     112.22,
+     6976.28,
+     6735.84,
+     -384.01
+    ],
+    "H1_printed": [
+     -240.44,
+     8455.79,
+     103.29,
+     -1527.84,
+     -167.19,
+     112.22,
+     6976.27,
+     6735.83,
+     -384.01
+    ]
+   }
+  },
+  "flags": [
+   "Q2 file contains only half-year consolidated P&L and half-year NDCF; quarter figures taken from the prior-quarter column of the Q3 file (p.13, p.14) and cross-checked to H1 (Q2 file) minus Q1 (Q1 file).",
+   "NDCF D for Q2FY25 is +0.05 (rounding release) so E 2,514.25 vs declared distribution 2,514.24.",
+   "Book NAV per unit not disclosed; FV NAV 78.05 is from board-outcome letter (as at 30-Sep-2024)."
+  ]
+ },
+ "Q2FY24": {
+  "source": "DERIVED: Results_Q2_FY25_Unaudited.pdf p.22 H1FY24 column (01Apr-30Sep2023) minus Results_Q1_FY25_Unaudited.pdf p.15 Q1FY24 column; Q2 file has no consolidated quarter column",
+  "derived": true,
+  "pl": {
+   "revenue_from_operations": 2234.4,
+   "interest_income_from_bank_deposits": 16.16,
+   "profit_on_sale_of_assets_investments": 38.95,
+   "other_income": 7.44,
+   "total_income": 2296.95,
+   "employee_benefits_expense": 31.18,
+   "finance_costs_interest": 437.92,
+   "finance_costs_other": 75.7,
+   "operation_and_maintenance_expenses": 153.17,
+   "provision_for_major_maintenance": 221.75,
+   "operating_expenses": 1.7,
+   "independent_consultancy_fees": 20.2,
+   "depreciation_ppe": 9.86,
+   "amortisation_intangibles": 544.23,
+   "valuation_expenses": 0.3,
+   "audit_fees": 4.79,
+   "insurance_expenses": 10.95,
+   "project_management_fees": 51.51,
+   "investment_manager_fees": 77.87,
+   "management_support_services_fees": 2.26,
+   "trustee_fees": 0.5,
+   "rating_fees": 2.24,
+   "csr": 6.03,
+   "legal_and_professional": 76.74,
+   "other_expenses": 20.52,
+   "total_expenses": 1749.42,
+   "profit_before_exceptional_items_and_tax": 547.53,
+   "exceptional_items": 0.0,
+   "pbt": 547.53,
+   "current_tax": 87.17,
+   "deferred_tax": -59.7,
+   "tax_earlier_years": null,
+   "total_tax": 27.47,
+   "pat": 520.06,
+   "pat_unitholders": 545.08,
+   "pat_nci": -25.02,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 3.98,
+    "Audit fees (auditor of subsidiaries)": 0.81,
+    "Other comprehensive income (net)": -0.15,
+    "Total comprehensive income": 519.91,
+    "EPU basic/diluted (Rs)": null
+   }
+  },
+  "ndcf_trust": null,
+  "distribution": null,
+  "units_outstanding": null,
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 2296.95,
+    "rhs": 2296.95,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 1749.42,
+    "rhs": 1749.42,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 547.53,
+    "rhs": 547.53,
+    "diff": -0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 27.47,
+    "rhs": 27.47,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 520.06,
+    "rhs": 520.06,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 520.06,
+    "rhs": 520.06,
+    "diff": 0.0,
+    "pass": true
+   }
+  },
+  "flags": [
+   "DERIVED (H1FY24 from Q2 file minus Q1FY24 from Q1 file) - no printed Q2FY24 quarter column exists in any of the three PDFs.",
+   "Derived pat_nci = -25.02 (H1FY24 NCI nil vs Q1FY24 NCI 25.02) and pat_unitholders 545.08 - attribution unreliable; totals (PAT 520.06) consistent with 9MFY24 in Q3 file (H1FY24 4,654.68 + Q3FY24 2,951.63 = 9M 7,606.30 income).",
+   "Derived OCI -0.15; EPU not derivable. No NDCF/distribution."
+  ]
+ },
+ "Q3FY25": {
+  "source": "Results_Q3_FY25_Unaudited.pdf p.13 (consolidated P&L, col 01Oct-31Dec2024; scanned, OCR+visual), p.14 (NDCF (i) Trust), p.1 (distribution), p.40 notes 4/18",
+  "pl": {
+   "revenue_from_operations": 4865.71,
+   "interest_income_from_bank_deposits": 62.96,
+   "profit_on_sale_of_assets_investments": 85.38,
+   "other_income": 263.34,
+   "total_income": 5277.39,
+   "employee_benefits_expense": 71.99,
+   "finance_costs_interest": 748.67,
+   "finance_costs_other": 170.26,
+   "operation_and_maintenance_expenses": 402.37,
+   "provision_for_major_maintenance": 533.6,
+   "operating_expenses": 4.68,
+   "independent_consultancy_fees": 23.95,
+   "depreciation_ppe": 30.45,
+   "amortisation_intangibles": 1554.23,
+   "valuation_expenses": 0.0,
+   "audit_fees": 5.28,
+   "insurance_expenses": 25.3,
+   "project_management_fees": 75.45,
+   "investment_manager_fees": 62.69,
+   "management_support_services_fees": 0.0,
+   "trustee_fees": 0.77,
+   "rating_fees": 2.84,
+   "csr": 48.07,
+   "legal_and_professional": 38.18,
+   "other_expenses": 25.4,
+   "total_expenses": 3824.18,
+   "profit_before_exceptional_items_and_tax": 1453.21,
+   "exceptional_items": 0.0,
+   "pbt": 1453.21,
+   "current_tax": 312.79,
+   "deferred_tax": -26.97,
+   "tax_earlier_years": null,
+   "total_tax": 285.82,
+   "pat": 1167.39,
+   "pat_unitholders": 964.44,
+   "pat_nci": 202.95,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 3.47,
+    "Audit fees (auditor of subsidiaries)": 1.81,
+    "Other comprehensive income (net)": -0.75,
+    "Total comprehensive income": 1166.64,
+    "EPU basic/diluted (Rs)": 1.2
+   }
+  },
+  "ndcf_trust": {
+   "cfo_trust": -105.5,
+   "spv_distributions": 2972.74,
+   "treasury_income": 30.35,
+   "finance_cost": -766.56,
+   "debt_repayment": -127.45,
+   "reserves": 0.0,
+   "total_adjustments_B": 2109.08,
+   "ndcf_before_retention": 2003.58,
+   "amount_released_retained": -199.91,
+   "ndcf_after_retention": 1803.68,
+   "raw": {
+    "1 Cashflows from operating activities of the Trust (A)": -105.5,
+    "2 Add: Cash flows received from SPVs/Investment entities (distributions of NDCF)": 2972.74,
+    "3 Add: Treasury income/income from investing activities of the Trust": 30.35,
+    "4 Less: Finance cost on Borrowings (excl. amortisation of transaction costs)": -766.56,
+    "5 Less: Debt repayment at Trust level": -127.45,
+    "6 Less: any reserve required to be created (loan agreement/debt securities/concession etc.)": 0.0,
+    "Total adjustments at the Trust level (B)": 2109.08,
+    "Net distributable cash flows before amount retained by Trust (C=A+B)": 2003.58,
+    "Amount retained/released by Trust (D)": -199.91,
+    "Net distributable cash flows (E)=(C+D)": 1803.68
+   }
+  },
+  "distribution": {
+   "dpu_total": 1.1945,
+   "dpu_interest": 0.4172,
+   "dpu_dividend": 0.2533,
+   "dpu_dividend_old_regime": 0.2465,
+   "dpu_dividend_new_regime": 0.0068,
+   "dpu_repayment_of_capital": 0.5173,
+   "dpu_other_income": 0.0067,
+   "declaration_date": "2025-02-04",
+   "amount_rs_mn": 1803.68,
+   "units_eligible": 1509983998,
+   "record_date": "2025-02-07",
+   "source": "Q3 file p.1 (board outcome letter); p.40 note 4"
+  },
+  "units_outstanding": 805588542,
+  "units_outstanding_note": "31-Dec-2024; = 1,509,983,998 units in Feb-2025 distribution letter less 704,395,456 preferential units allotted after quarter end (Q3 file p.42 note 18, listed 22-Jan-2025)",
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 5277.39,
+    "rhs": 5277.39,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 3824.18,
+    "rhs": 3824.18,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 1453.21,
+    "rhs": 1453.21,
+    "diff": 0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 285.82,
+    "rhs": 285.82,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 1167.39,
+    "rhs": 1167.39,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 1167.39,
+    "rhs": 1167.39,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_rows2to6_sum_eq_B": {
+    "lhs": 2109.08,
+    "rhs": 2109.08,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_A_plus_rows2to6_eq_C": {
+    "lhs": 2003.58,
+    "rhs": 2003.58,
+    "diff": 0.0,
+    "pass": true
+   },
+   "ndcf_C_plus_D_eq_E": {
+    "lhs": 1803.67,
+    "rhs": 1803.68,
+    "diff": -0.01,
+    "pass": true
+   },
+   "ndcf_E_vs_distribution_amount": {
+    "lhs": 1803.68,
+    "rhs": 1803.68,
+    "diff": 0.0,
+    "pass": true
+   },
+   "dpu_components_sum": {
+    "lhs": 1.19,
+    "rhs": 1.19,
+    "diff": 0.0,
+    "pass": true
+   },
+   "dpu_x_units_eq_amount": {
+    "lhs": 1803.68,
+    "rhs": 1803.68,
+    "diff": -0.0,
+    "pass": true
+   }
+  },
+  "flags": [
+   "Pages 3-51 of Q3 file are scanned; P&L and NDCF OCR'd at 300dpi and every used value checked visually.",
+   "Valuation expenses and management support services fee printed as \"-\" (stored 0.0).",
+   "Current tax line is labelled \"Current tax (including earlier year)\"; tax_earlier_years not separately disclosed (null).",
+   "Distribution of Rs1.1945/unit paid on 1,509,983,998 units (includes 704,395,456 units allotted on preferential basis after 31-Dec-2024); units at quarter-end 805,588,542."
+  ]
+ },
+ "Q3FY24": {
+  "source": "Results_Q3_FY25_Unaudited.pdf p.13 (consolidated P&L, col 01Oct-31Dec2023, restated - refer note 7); no NDCF/distribution for this quarter in file",
+  "pl": {
+   "revenue_from_operations": 2791.02,
+   "interest_income_from_bank_deposits": 84.25,
+   "profit_on_sale_of_assets_investments": 66.98,
+   "other_income": 9.38,
+   "total_income": 2951.63,
+   "employee_benefits_expense": 34.83,
+   "finance_costs_interest": 677.94,
+   "finance_costs_other": 96.89,
+   "operation_and_maintenance_expenses": 240.02,
+   "provision_for_major_maintenance": 386.65,
+   "operating_expenses": -0.71,
+   "independent_consultancy_fees": 20.81,
+   "depreciation_ppe": 10.12,
+   "amortisation_intangibles": 655.39,
+   "valuation_expenses": 1.2,
+   "audit_fees": 3.01,
+   "insurance_expenses": 10.95,
+   "project_management_fees": 46.36,
+   "investment_manager_fees": 58.0,
+   "management_support_services_fees": 2.25,
+   "trustee_fees": 1.69,
+   "rating_fees": 2.2,
+   "csr": 3.37,
+   "legal_and_professional": 42.88,
+   "other_expenses": 22.95,
+   "total_expenses": 2316.8,
+   "profit_before_exceptional_items_and_tax": 634.83,
+   "exceptional_items": 0.0,
+   "pbt": 634.83,
+   "current_tax": 130.43,
+   "deferred_tax": 98.59,
+   "tax_earlier_years": null,
+   "total_tax": 229.02,
+   "pat": 405.81,
+   "pat_unitholders": 405.81,
+   "pat_nci": 0.0,
+   "other_lines": {
+    "Audit fees (statutory auditor of Trust)": 1.85,
+    "Audit fees (auditor of subsidiaries)": 1.16,
+    "Other comprehensive income (net)": 0.0,
+    "Total comprehensive income": 405.81,
+    "EPU basic/diluted (Rs)": 0.86
+   }
+  },
+  "ndcf_trust": null,
+  "distribution": null,
+  "units_outstanding": null,
+  "nav_fv_per_unit": null,
+  "nav_book_per_unit": null,
+  "checks": {
+   "income_lines_sum_to_total_income": {
+    "lhs": 2951.63,
+    "rhs": 2951.63,
+    "diff": 0.0,
+    "pass": true
+   },
+   "expense_lines_sum_to_total_expenses": {
+    "lhs": 2316.8,
+    "rhs": 2316.8,
+    "diff": 0.0,
+    "pass": true
+   },
+   "total_income_minus_total_expenses_plus_exceptional_eq_pbt": {
+    "lhs": 634.83,
+    "rhs": 634.83,
+    "diff": -0.0,
+    "pass": true
+   },
+   "current_plus_deferred_eq_total_tax": {
+    "lhs": 229.02,
+    "rhs": 229.02,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pbt_minus_total_tax_eq_pat": {
+    "lhs": 405.81,
+    "rhs": 405.81,
+    "diff": 0.0,
+    "pass": true
+   },
+   "pat_unitholders_plus_nci_eq_pat": {
+    "lhs": 405.81,
+    "rhs": 405.81,
+    "diff": 0.0,
+    "pass": true
+   }
+  },
+  "flags": [
+   "Comparative restated (refer note 7).",
+   "No quarterly NDCF/distribution for Q3FY24 in this file."
+  ]
+ },
+ "_meta": {
+  "entity": "Highways Infrastructure Trust (now Vertis Infrastructure Trust)",
+  "units": "Rs million",
+  "pl_basis": "Consolidated (special purpose interim for Q1/Q3; half-yearly results for Q2)",
+  "audit_fees": "statutory auditor of Trust + auditor of subsidiaries",
+  "finance_costs_other": "Finance and bank charges",
+  "insurance_expenses": "Insurance and security expenses",
+  "dpu_dividend": "old regime + new regime dividend"
+ }
+}
