@@ -1,5 +1,5 @@
-"""Asset Level - Estimate sheet for the Vertis model: one DCF block per Project SPV, hand-punched from the
-30-Jun-2026 valuation report (Manish Gadia, Appendix 2.x), tied to the DRHP key sheet AUM."""
+"""Asset Level - Estimate sheet for the Vertis model: one DCF block per Project SPV, extracted from the
+30-Sep-2026 valuation report (Manish Gadia, Appendix 2.x; scanned – OCR validated by table identities), tied to its EV summary."""
 import json
 from vstyle import *
 
@@ -20,42 +20,43 @@ ASSETS = [
     ('DLHPL', 'DL', 36, 'HAM', 1.0), ('RAHPL', 'RAHPL', 37, 'HAM', 1.0), ('CKHPL', 'CH', 38, 'HAM', 1.0),
     ('NBPL', 'NBPL', 42, 'Annuity', 1.0),
 ]
-BLOCK = 31
+BLOCK = 32
 START = 13
 # row offsets inside a block
 R = dict(hdr=0, toll_rev=2, fin_inc=3, om_inc=4, rev=5, opex=6, ebitda=7, margin=8, mmr=9, prem=10, capex=11,
          principal=12, wc=13, tax=14, fcff=15, caf=16, pvf=17, pv=18,
-         pv_expl=20, wc_rel=21, ev=22, interest=23, ev_attr=24, ev_vr=25, diff=26, wacc=27, cash=28, adj_ev=29)
+         pv_expl=20, wc_rel=21, ev=22, interest=23, ev_attr=24, ev_vr=25, diff=26, wacc=27, cash=28, adj_ev=29, drhp=30)
 
 
 def block_row(i, key):
     return START + i * BLOCK + R[key]
 
 
-def build_assets(ws, vr):
+def build_assets(ws, vr, val_link):
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{COL[fy]: 9.1 for fy in COL}})
     label(ws, 2, 'Vertis Infrastructure Trust – Asset Level Estimates (Rs. mn)', bold=True)
-    label(ws, 3, 'Source: valuation report as on 30-Jun-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
+    label(ws, 3, 'Source: valuation report as on 30-Sep-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
     label(ws, 5, 'Financial year', bold=True, border_b=True)
     label(ws, 6, 'FY end date')
-    label(ws, 7, 'Months in forecast year', note='FY27 = 9 months (Jul-26 to Mar-27) after the 30-Jun-26 valuation date')
+    label(ws, 7, 'Months in forecast year', note='FY27 = 6 months (Oct-26 to Mar-27) after the 30-Sep-26 valuation date; H1 FY27 is actual (Consolidated)')
     label(ws, 9, 'Valuation date', note='Linked: Consolidated valuation date')
-    put(ws, 'C9', '=Consolidated!$C$150', fmt=DATE)
+    put(ws, 'C9', val_link, fmt=DATE)
     for fy in COL:
         c = COL[fy]
         prev = COL.get(fy - 1)
         put(ws, f'{c}5', f'="FY"&RIGHT(YEAR({c}6),2)', bold=True, border_b=True)
-        put(ws, f'{c}6', '=EDATE($C$9,9)' if fy == FY0 else f'=EDATE({prev}6,12)', fmt=DATE)
-        put(ws, f'{c}7', 9 if fy == FY0 else 12, fmt=NUM)
+        put(ws, f'{c}6', '=EDATE($C$9,6)' if fy == FY0 else f'=EDATE({prev}6,12)', fmt=DATE)
+        put(ws, f'{c}7', 6 if fy == FY0 else 12, fmt=NUM)
 
     info = []
     for i, (code, vcode, krow, cls, interest) in enumerate(ASSETS):
         b = vr[vcode]
+        ev_rep = b['attributable']['ev'] if 'attributable' in b else b['ev']
         rows = {fy: [] for fy in COL}
         for r in b['rows']:
             rows[r['fy']].append(r)
         r0 = block_row(i, 'hdr')
-        src = f"Hand punched: valuation report Appendix {b['appendix']} ({vcode})"
+        src = f"Valuation report 30-Sep-26, Appendix {b['appendix']} ({vcode}, p.{b['page']})"
         label(ws, r0, f'={KEY}!$D${krow}&" – "&{KEY}!$C${krow}', bold=True, border_b=True)
         for fy in COL:
             put(ws, f'{COL[fy]}{r0}', f'={COL[fy]}$5', bold=True, border_b=True)
@@ -109,14 +110,17 @@ def build_assets(ws, vr):
                 ('ev', 'Enterprise Value (100%)', f'=C{rr("pv_expl")}+C{rr("wc_rel")}', None, True),
                 ('interest', "Trust's economic interest", interest, 'GRICL: Trust holds 56.8% (valuation report note)' if interest < 1 else 'Wholly owned', False),
                 ('ev_attr', 'EV attributable to the Trust', f'=C{rr("ev")}*C{rr("interest")}', None, True),
-                ('ev_vr', 'EV as per DRHP key sheet (AUM excl. cash, Jun-26)', f'={KEY}!$O${krow}', 'Linked: Asset Key AUM = valuation report fair EV', False),
-                ('diff', 'Difference vs DRHP / valuation report', f'=IFERROR(C{rr("ev_attr")}/C{rr("ev_vr")}-1,0)', None, False),
-                ('wacc', 'WACC', b['wacc'], 'Hand punched: valuation report Appendix 1.6', False),
+                ('ev_vr', 'EV as per valuation report summary (attributable, 30-Sep-26)', ev_rep, 'Hard-coded: valuation report p.18 EV table' + (' (GRICL: 56.8% of Rs 32,487 mn)' if interest < 1 else ''), False),
+                ('diff', 'Difference: model vs valuation report', f'=IFERROR(C{rr("ev_attr")}/C{rr("ev_vr")}-1,0)', None, False),
+                ('wacc', 'WACC', b['wacc'], 'Valuation report p.18 EV table / Appendix header', False),
                 ('cash', 'Closing cash at valuation date (100%)', round(b.get('cash') or 0, 2), src, False),
-                ('adj_ev', 'Adjusted EV attributable (EV + cash)', f'=(C{rr("ev")}+C{rr("cash")})*C{rr("interest")}', None, True)]
+                ('adj_ev', 'Adjusted EV attributable (EV + cash)', f'=(C{rr("ev")}+C{rr("cash")})*C{rr("interest")}', None, True),
+                ('drhp', 'Memo: DRHP key sheet AUM (30-Jun-26)', f'={KEY}!$O${krow}', 'Linked: Asset Key (DRHP, Jun-26 valuation) – reference only', False)]
         for k, t, v, note, bold in summ:
             label(ws, rr(k), t, bold=bold, note=note, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_LAB)
             fmt = PCT1 if k in ('interest', 'diff') else PCT2 if k == 'wacc' else NUM
+            if k == 'diff':
+                fmt = '0.00%;\\(0.00%\\);"–"'
             put(ws, f'C{rr(k)}', v, fmt=fmt, bold=bold, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_DAT)
         info.append(dict(code=code, vcode=vcode, krow=krow, cls=cls, i=i, interest=interest,
                          last_fy=max([r['fy'] for r in b['rows']] or [FY0])))
@@ -124,7 +128,7 @@ def build_assets(ws, vr):
     # summary table
     s0 = START + len(ASSETS) * BLOCK + 1
     label(ws, s0, 'Summary – Enterprise Value (Rs. mn)', bold=True, border_b=True)
-    for j, h in enumerate(['EV (model, attributable)', 'EV (DRHP / valuation report)', 'Difference', 'Adjusted EV (incl. cash)', 'WACC', 'Last FY']):
+    for j, h in enumerate(['EV (model, attributable)', 'EV (valuation report, 30-Sep-26)', 'Difference', 'Adjusted EV (incl. cash)', 'WACC', 'Last FY', 'DRHP AUM (30-Jun-26)', 'Change Jun→Sep']):
         put(ws, f'{L(3 + j)}{s0}', h, bold=True, border_b=True, align='center')
     for a in info:
         r = s0 + 1 + a['i']
@@ -132,17 +136,23 @@ def build_assets(ws, vr):
         label(ws, r, f'={KEY}!$D${a["krow"]}')
         put(ws, f'C{r}', f'=C{rr("ev_attr")}', fmt=NUM)
         put(ws, f'D{r}', f'=C{rr("ev_vr")}', fmt=NUM)
-        put(ws, f'E{r}', f'=IFERROR(C{r}/D{r}-1,0)', fmt=PCT1)
+        put(ws, f'E{r}', f'=IFERROR(C{r}/D{r}-1,0)', fmt='0.00%;\\(0.00%\\);"–"')
         put(ws, f'F{r}', f'=C{rr("adj_ev")}', fmt=NUM)
         put(ws, f'G{r}', f'=C{rr("wacc")}', fmt=PCT2)
         put(ws, f'H{r}', a['last_fy'], fmt='0', color=BLACK)
+        put(ws, f'I{r}', f'=C{rr("drhp")}', fmt=NUM)
+        put(ws, f'J{r}', f'=IFERROR(D{r}/I{r}-1,0)', fmt=PCT1)
     rt = s0 + 1 + len(info)
     label(ws, rt, 'Total – 25 Project SPVs', bold=True)
-    for c in 'CDF':
+    for c in 'CDFI':
         put(ws, f'{c}{rt}', f'=SUM({c}{s0 + 1}:{c}{rt - 1})', fmt=NUM, bold=True, fill=KEY_FILL)
-    put(ws, f'E{rt}', f'=IFERROR(C{rt}/D{rt}-1,0)', fmt=PCT1, bold=True)
-    label(ws, rt + 1, 'DRHP key sheet portfolio AUM (check)', note='Linked: Asset Key O45')
-    put(ws, f'D{rt + 1}', f'={KEY}!$O$45', fmt=NUM)
-    put(ws, f'E{rt + 1}', f'=ROUND(D{rt}-D{rt + 1},0)', fmt=NUM, fill=CHK_FILL)
+    put(ws, f'E{rt}', f'=IFERROR(C{rt}/D{rt}-1,0)', fmt='0.00%;\\(0.00%\\);"–"', bold=True)
+    put(ws, f'J{rt}', f'=IFERROR(D{rt}/I{rt}-1,0)', fmt=PCT1, bold=True)
+    label(ws, rt + 1, 'DRHP key sheet portfolio AUM (check)', note='Linked: Asset Key O45 vs Σ memo DRHP AUM')
+    put(ws, f'I{rt + 1}', f'={KEY}!$O$45', fmt=NUM)
+    put(ws, f'J{rt + 1}', f'=ROUND(I{rt}-I{rt + 1},0)', fmt=NUM, fill=CHK_FILL)
+    label(ws, rt + 2, 'Valuation report Σ EV (attributable) – check', note='Valuation report p.18 total of attributable EVs (BETPL, SEPL nil)')
+    put(ws, f'D{rt + 2}', round(sum((vr[x[1]]['attributable']['ev'] if 'attributable' in vr[x[1]] else vr[x[1]]['ev']) for x in ASSETS), 2), fmt=NUM)
+    put(ws, f'E{rt + 2}', f'=ROUND(D{rt}-D{rt + 2},0)', fmt=NUM, fill=CHK_FILL)
     ws.freeze_panes = 'C6'
     return info, dict(sum_first=s0 + 1, sum_total=rt)

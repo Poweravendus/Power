@@ -1,7 +1,7 @@
 """IRR and FinSumm sheets for the Vertis model (layout as the New Energy Infra Trust model)."""
 import datetime as dt
 from vstyle import *
-from consol import R, FC, HC, FY0, FYN
+from consol import R, FC, HC, H1, FY0, FYN
 
 CS = 'Consolidated'
 
@@ -12,8 +12,8 @@ def build_irr(ws, exit_fy=2031):
     label(ws, 2, 'Vertis Infrastructure Trust – HTM Returns', bold=True)
     label(ws, 3, 'Rs mn unless stated', italic=True)
     label(ws, 4, 'No. of units, mn', note='Linked: FY27E units (post Offer)')
-    put(ws, 'C4', f'={CS}!F{R["units"]}', fmt=NUM1)
-    label(ws, 5, 'Entry price, Rs./ unit', note='Linked: issue price assumption (DRHP [●]; placeholder NAV at 30-Jun-26)')
+    put(ws, 'C4', f'={CS}!{FC[FY0]}{R["units"]}', fmt=NUM1)
+    label(ws, 5, 'Entry price, Rs./ unit', note='Linked: issue price assumption (DRHP [●]; placeholder = reported FV NAV at 30-Sep-26)')
     put(ws, 'C5', f'={CS}!$C${AS + 9}', fmt=NUM2)
     label(ws, 6, 'Entry value, Rs. mn')
     put(ws, 'C6', '=C4*C5', fmt=NUM)
@@ -30,7 +30,7 @@ def build_irr(ws, exit_fy=2031):
     label(ws, 11, 'NAV, Rs./ unit')
 
     # quarters: entry at valuation date, then quarter ends Sep-26 .. Mar-44
-    qd, d = [], dt.date(2026, 9, 30)
+    qd, d = [], dt.date(2026, 12, 31)
     while d <= dt.date(FYN, 3, 31):
         qd.append(d)
         m = d.month + 3
@@ -44,9 +44,9 @@ def build_irr(ws, exit_fy=2031):
     def block(top, title, exit_col=None, per_unit=False):
         label(ws, top, title, bold=True, border_b=True)
         label(ws, top + 1, 'Financial year')
-        label(ws, top + 2, 'Date', note='Quarter-end dates (as IndiGrid)')
+        label(ws, top + 2, 'Date', note='Entry at valuation date 30-Sep-26; quarter-end dates thereafter (as IndiGrid)')
         label(ws, top + 3, 'Entry Price, Rs. mn' if not per_unit else 'Entry Price, Rs./ unit')
-        label(ws, top + 4, 'Distribution, Rs. mn' if not per_unit else 'Distribution, Rs./ unit', note='Annual distribution ÷ 4')
+        label(ws, top + 4, 'Distribution, Rs. mn' if not per_unit else 'Distribution, Rs./ unit', note='Annual distribution ÷ 4; FY27E = Q2–Q4 FY27 paid after 30-Sep-26 ÷ 2')
         label(ws, top + 5, 'Exit NAV' + (', Rs./ unit' if per_unit else ', Rs. mn'))
         label(ws, top + 6, 'Total Cash', bold=True)
         label(ws, top + 7, 'IRR', bold=True)
@@ -60,7 +60,7 @@ def build_irr(ws, exit_fy=2031):
             put(ws, f'{col}{top + 1}', fyl(d), color=BLACK)
             put(ws, f'{col}{top + 2}', d, fmt=DATE, color=BLACK)
             put(ws, f'{col}{top + 3}', 0, fmt=NUM, color=BLACK)
-            dist = f'HLOOKUP({col}{top + 1},{CS}!$F$3:${list(FC.values())[-1]}${R["dist"]},{R["dist"] - 2},0)/4'
+            dist = f'HLOOKUP({col}{top + 1},{CS}!$F$3:${list(FC.values())[-1]}${R["di_post"]},{R["di_post"] - 2},0)/IF({col}{top + 1}="FY27E",2,4)'
             if per_unit:
                 dist = f'{dist}/HLOOKUP({col}{top + 1},{CS}!$F$3:${list(FC.values())[-1]}${R["units"]},{R["units"] - 2},0)'
             in_hold = exit_col is None or k <= exit_col
@@ -83,7 +83,7 @@ def build_irr(ws, exit_fy=2031):
 
 def build_finsumm(ws):
     sheet_setup(ws, {'A': 2.9, 'B': 40, 'C': 10.9, 'D': 10.9, 'E': 10.9, **{L(k): 10 for k in range(6, 25)}})
-    cols = list(HC.values()) + list(FC.values())
+    cols = list(HC.values()) + [H1] + list(FC.values())
     label(ws, 1, 'Abridged Financial Statements – Consolidated (Rs. mn)', bold=True)
     label(ws, 2, 'Rs. mn', bold=True, border_b=True)
     for c in cols:
@@ -112,10 +112,12 @@ def build_finsumm(ws):
     for r, t, fn, fmt in ratios:
         label(ws, r, t)
         for j, c in enumerate(cols):
+            if c == H1 and r in (35, 36, 40):
+                continue
             if fn is None:
                 if j == 0:
                     continue
-                p = cols[j - 1]
+                p = 'E' if c == FC[FY0] else cols[j - 1]
                 put(ws, f'{c}{r}', f'=IFERROR({c}5/{p}5-1,0)', fmt=fmt)
             elif r in (38, 39, 40, 41) and c in HC.values() and r != 40:
                 continue
