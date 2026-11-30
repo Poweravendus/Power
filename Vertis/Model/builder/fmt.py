@@ -45,8 +45,7 @@ def format_consolidated(ws, R, T0, n_hist_cols, last_col, main=True):
     dark = [2] + list(range(3, 3 + n_hist_cols))
     light = list(range(3 + n_hist_cols, last_col + 1))
     AS = R['as_hdr']
-    sections = [(R['title'], R['ndcf_ok'], R['hdr']), (R['bs_hdr'], R['bsdiff'], R['bs_hdr']), (R['cf_hdr'], R['cf_chk'], R['cf_hdr']),
-                (R['wc_hdr'], R['pay_d'], R['wc_hdr']), (R['nd_hdr'], R['ndcf'], R['nd_hdr']), (R['di_hdr'], R['di_post'], R['di_hdr']),
+    sections = [(R['title'], R['ndcf_ok'], R['hdr']), (R['bs_hdr'], R['bsdiff'], R['bs_hdr']), (R['cf_hdr'], R['wcd'], R['cf_hdr']), (R['nd_hdr'], R['ndcf'], R['nd_hdr']), (R['di_hdr'], R['di_post'], R['di_hdr']),
                 (R['aum_hdr'], R['ndaum'], R['aum_hdr'])] + ([(AS + 19, T0 + 3, AS + 19)] if main else [])
     for a, b, hdr in sections:
         for r in range(a, b + 1):

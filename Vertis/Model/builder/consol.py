@@ -13,23 +13,28 @@ AL = "'Asset Level - Estimate'"
 KEY = "'Asset Key'"
 
 # ---------------- row map ----------------
-R = dict(title=2, hdr=3,
-         rev=5, rev_g=6, opex=8, mmr=9, prem=10, imfee=11, trustexp=12, texp=13, ebitda=15, ebitda_m=16, ebitda_g=17,
-         oi_yld=18, oi=19, da=20, ebit=22, int_rate=23, fin=24, pbt=25, ctax=27, dtax=28, ttax=29, etr=30, pat=32, nci_pat=33, pat_u=34,
-         units=36, dpu_g=37, dpu=38, dist=39, ndcf_ok=40,
-         bs_hdr=42, unitcap=43, oeq=44, nci=45, teq=46,
-         debt_open=48, debt_add=49, debt_rep=50, debt=51, oncl=53, mmr_prov=54, dtl=55, tncl=56, tel=58,
-         intang=60, ppe=61, hamfa=62, goodwill=63, otnca=64, tnca=65,
-         recv=67, cash=68, otca=69, tca=70, pay=72, otcl=73, tcl=74, nca=76, tassets=78, bsdiff=79,
-         cf_hdr=81, cf_pbt=83, cf_da=84, cf_fin=85, cf_oi=86, cf_other=87, cf_op=88, cf_recv=90, cf_pay=91, cf_ham=92, cf_wcoth=93,
-         cf_wc=94, cf_opwc=95, cf_tax=96, cfo=97, cf_capex=99, cf_int=100, cf_invoth=101, cfi=102,
-         cf_units=104, cf_borr=105, cf_repay=106, cf_finpaid=107, cf_dist=108, cf_ncidist=109, cf_finoth=110, cff=111,
-         cf_net=113, cf_open=114, cf_close=115, cf_chk=116,
-         wc_hdr=118, recv_d=119, pay_d=120,
-         nd_hdr=122, nd_ebitda=123, nd_oi=124, nd_wc=125, nd_ham=126, nd_capex=127, nd_tax=128, nd_fin=129, nd_rep=130, nd_nci=131, ndcf=132,
-         di_hdr=134, di_ndcf=135, di_raise=136, di_payout=137, di_prop=138, di_cash=139, di_act=140, di_post=141,
-         aum_hdr=143, aum=144, netdebt=145, nci_adj=146, nav=147, navpu=148, navpu_rep=149, ndaum=150,
-         as_hdr=152)
+_PL = dict(title=2, hdr=3,
+           rev=5, rev_g=6, opex=8, mmr=9, prem=10, imfee=11, trustexp=12, texp=13, ebitda=15, ebitda_m=16, ebitda_g=17,
+           oi_yld=18, oi=19, da=20, ebit=22, int_rate=23, fin=24, pbt=25, ctax=27, dtax=28, ttax=29, etr=30, pat=32, nci_pat=33, pat_u=34,
+           units=36, dpu_g=37, dpu=38, dist=39, ndcf_ok=40)
+_SEQ = ['bs_hdr', 'unitcap', 'oeq', 'roc', 'eq_u', 'nci', 'teq', None,
+        'debt_lt', 'debt_st', 'debt_open', 'debt_add', 'debt_rep', 'debt', None,
+        'nhai', 'prov_nc', 'dtl', 'oncl_oth', 'tncl', None, 'tel', None,
+        'intang', 'ppe', 'cwip', 'goodwill', 'hamfa', 'onfa', 'dta', 'ntax', 'onca', 'tnca', None,
+        'inv', 'recv', 'cash_ce', 'bank', 'cinv', 'cash', 'ocfa', 'oca', 'tca', None,
+        'pay', 'ocfl', 'ocl', 'prov_c', 'ctl', 'tcl', None, 'nca', None, 'tassets', 'bsdiff', None,
+        'cf_hdr', 'cf_a', 'cf_pbt', 'cf_da', 'cf_exc', 'cf_fin', 'cf_oi', 'cf_mod', 'cf_invg', 'cf_othnc', 'cf_op', 'cf_wclab',
+        'cf_recv', 'cf_ham', 'cf_inv', 'cf_oassets', 'cf_pay', 'cf_prov', 'cf_ofl', 'cf_ol', 'cf_wc', 'cf_opwc', 'cf_tax', 'cfo', None,
+        'cf_b', 'cf_acq', 'cf_capex', 'cf_disp', 'cf_bank', 'cf_cinv', 'cf_int', 'cfi', None,
+        'cf_c', 'cf_units', 'cf_pref', 'cf_borr', 'cf_repay', 'cf_procfee', 'cf_finpaid', 'cf_dist', 'cf_ncidist', 'cff', None,
+        'cf_net', 'cf_acqcash', 'cf_open', 'cf_close', 'cf_chk', 'wc_hdr', 'recv_d', 'inv_d', 'pay_d', 'wcd', None,
+        'nd_hdr', 'nd_ebitda', 'nd_oi', 'nd_wc', 'nd_ham', 'nd_capex', 'nd_tax', 'nd_fin', 'nd_rep', 'nd_nci', 'ndcf', None,
+        'di_hdr', 'di_ndcf', 'di_raise', 'di_payout', 'di_prop', 'di_cash', 'di_act', 'di_post', None,
+        'aum_hdr', 'aum', 'netdebt', 'nci_adj', 'nav', 'navpu', 'navpu_rep', 'ndaum', None, 'as_hdr']
+R = dict(_PL)
+for _i, _k in enumerate(_SEQ):
+    if _k:
+        R[_k] = 42 + _i
 T0 = R['as_hdr'] + 46       # debt totals: T0 addition, T0+1 scheduled repayment, T0+2 Offer prepayment, T0+3 total repayment
 
 
@@ -248,127 +253,170 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     gint = f"{AL}!$C${block_row(gr['i'], 'interest')}"
     Q1PAID = f'$C${AS + 12}'
 
-    # ---------------- Balance sheet ----------------
-    label(ws, R['bs_hdr'], 'Balance Sheet, Rs. mn', bold=True, border_b=True)
-    for c in allc:
-        put(ws, f'{c}{R["bs_hdr"]}', f'={c}$3', bold=True, border_b=True)
-    hrow('unitcap', 'Unit capital', 'Reported BS (H1FY27A = 30-Sep-26); forecast + Offer fresh issue')
+    # ---------------- Balance sheet (line by line, as reported) ----------------
+    def hdr(key, text):
+        label(ws, R[key], text, bold=True, border_b=True)
+        for c in allc:
+            put(ws, f'{c}{R[key]}', f'={c}$3', bold=True, border_b=True)
+
+    def flat(key, text, note='Held flat at 30-Sep-26'):
+        hrow(key, text, note)
+        frow(key, lambda fy, c, p: f'={p}{R[key]}')
+
+    def sub(key, text, expr, bold=True, cols=None, fmt=NUM):
+        tot(key, text, expr, bold=bold, cols=cols, fmt=fmt)
+
+    hdr('bs_hdr', 'Balance Sheet, Rs. mn')
+    hrow('unitcap', 'Unit capital', 'Reported BS; forecast + Offer fresh issue')
     frow('unitcap', lambda fy, c, p: f'={p}{R["unitcap"]}+{d2(c, fy, "cf_units")}')
-    hrow('oeq', 'Other equity (incl. distribution – repayment of capital)',
-         'Prior + PAT attributable − distribution (FY27E: Sep-26 + H2 PAT − (FY27 distribution − Q1 FY27 already paid in H1))')
+    hrow('oeq', 'Other equity (retained earnings)', 'Prior + PAT attributable − distribution (FY27E: Sep-26 + H2 PAT − (FY27 distribution − Q1 paid in H1))')
     frow('oeq', lambda fy, c, p: (f'={p}{R["oeq"]}+{d2(c, fy, "pat_u")}-({c}{R["dist"]}-{Q1PAID})' if fy == FY0
                                   else f'={p}{R["oeq"]}+{c}{R["pat_u"]}-{c}{R["dist"]}'))
+    flat('roc', 'Distribution – repayment of capital', 'Held flat: forecast distributions charged to other equity')
+    sub('eq_u', 'Equity attributable to unitholders', lambda c: f'=SUM({c}{R["unitcap"]}:{c}{R["roc"]})')
     hrow('nci', 'Non-controlling interest (GRICL 43.2%)', 'Prior + NCI share of PAT − distributions to NCI')
     frow('nci', lambda fy, c, p: f'={p}{R["nci"]}+{d2(c, fy, "nci_pat")}+{d2(c, fy, "cf_ncidist")}')
-    tot('teq', 'Total Equity', lambda c: f'=SUM({c}{R["unitcap"]}:{c}{R["nci"]})')
+    sub('teq', 'Total Equity', lambda c: f'={c}{R["eq_u"]}+{c}{R["nci"]}')
+    hrow('debt_lt', 'Long-term borrowings', 'Reported BS (non-current)')
+    hrow('debt_st', 'Short-term borrowings (incl. current maturities, CP)', 'Reported BS (current)')
     label(ws, R['debt_open'], 'Opening Debt', note='FY27E opens at 30-Sep-26 reported borrowings')
     label(ws, R['debt_add'], 'Addition')
     label(ws, R['debt_rep'], 'Repayment')
-    hrow('debt', 'Closing Balance (total borrowings)', 'Reported BS: non-current + current borrowings; forecast from asset-wise debt schedule', bold=True)
+    label(ws, R['debt'], 'Closing Balance (total borrowings)', bold=True, note='History: long-term + short-term; forecast from facility-wise debt schedule')
+    for c in ACT:
+        put(ws, f'{c}{R["debt"]}', f'={c}{R["debt_lt"]}+{c}{R["debt_st"]}', fmt=NUM, bold=True)
     for fy, c in FC.items():
         p = prior(fy)
         put(ws, f'{c}{R["debt_open"]}', f'={p}{R["debt"]}', fmt=NUM)
         put(ws, f'{c}{R["debt_add"]}', f'={c}{T0}', fmt=NUM)
         put(ws, f'{c}{R["debt_rep"]}', f'={c}{T0 + 3}', fmt=NUM)
         put(ws, f'{c}{R["debt"]}', f'={c}{R["debt_open"]}+{c}{R["debt_add"]}-{c}{R["debt_rep"]}', fmt=NUM, bold=True)
-    hrow('oncl', 'Other non-current liabilities (incl. NHAI deferred payment, other financial)', 'Held flat at 30-Sep-26')
-    frow('oncl', lambda fy, c, p: f'={p}{R["oncl"]}')
-    hrow('mmr_prov', 'Provisions – non-current (incl. major maintenance)', 'Held flat: MMR expense assumed paid in the year (valuation report cash basis)')
-    frow('mmr_prov', lambda fy, c, p: f'={p}{R["mmr_prov"]}')
-    hrow('dtl', 'Deferred tax liabilities (net)', 'Held flat (deferred tax not forecast)')
-    frow('dtl', lambda fy, c, p: f'={p}{R["dtl"]}')
-    tot('tncl', 'Total non-current liabilities (excl. borrowings)', lambda c: f'=SUM({c}{R["oncl"]}:{c}{R["dtl"]})')
-    tot('tel', 'Total Equity, Borrowings & Non-current Liabilities', lambda c: f'={c}{R["teq"]}+{c}{R["debt"]}+{c}{R["tncl"]}')
-    hrow('intang', 'Intangible assets (toll concession rights, net)', 'Prior + capex − amortisation')
+    flat('nhai', 'Other financial liabilities – NC (NHAI / PWD deferred payment)')
+    flat('prov_nc', 'Provisions – non-current (major maintenance)', 'Held flat: MMR expense assumed paid in the year (valuation report cash basis)')
+    flat('dtl', 'Deferred tax liabilities (net)', 'Held flat (deferred tax not forecast)')
+    flat('oncl_oth', 'Other non-current liabilities')
+    sub('tncl', 'Total non-current liabilities (excl. borrowings)', lambda c: f'=SUM({c}{R["nhai"]}:{c}{R["oncl_oth"]})')
+    sub('tel', 'Total Equity, Borrowings & Non-current Liabilities', lambda c: f'={c}{R["teq"]}+{c}{R["debt"]}+{c}{R["tncl"]}')
+    hrow('intang', 'Intangible assets – toll concession rights (net)', 'Prior + capex − amortisation')
     frow('intang', lambda fy, c, p: f'={p}{R["intang"]}-{d2(c, fy, "cf_capex")}-{d2(c, fy, "da")}')
-    hrow('ppe', 'Property, plant & equipment (net, incl. CWIP)', 'Held flat')
-    frow('ppe', lambda fy, c, p: f'={p}{R["ppe"]}')
-    hrow('hamfa', 'Receivable under service concession (HAM / annuity financial assets)',
-         'Prior − principal recovered (valuation report change in financial asset). H1FY27A: SCA split not disclosed – non-SCA other financial assets held at Mar-26')
+    flat('ppe', 'Property, plant & equipment (net)')
+    flat('cwip', 'Capital work-in-progress')
+    flat('goodwill', 'Goodwill')
+    hrow('hamfa', 'Receivable under service concession – HAM / annuity (NC + current)',
+         'Prior − principal recovered (valuation report change in financial asset). H1: non-SCA other financial assets held at Mar-26')
     frow('hamfa', lambda fy, c, p: f'=MAX(0,{p}{R["hamfa"]}-({asum(fy, "principal")}))')
-    hrow('goodwill', 'Goodwill', 'Held flat')
-    frow('goodwill', lambda fy, c, p: f'={p}{R["goodwill"]}')
-    hrow('otnca', 'Other non-current assets (incl. tax assets, other financial)', 'Held flat')
-    frow('otnca', lambda fy, c, p: f'={p}{R["otnca"]}')
-    tot('tnca', 'Total non-current assets', lambda c: f'=SUM({c}{R["intang"]}:{c}{R["otnca"]})')
-    hrow('recv', 'Trade receivables', 'Held flat (SPV working capital moves through other current assets)')
-    frow('recv', lambda fy, c, p: f'={p}{R["recv"]}')
-    hrow('cash', 'Cash & bank balances (incl. liquid investments)', 'Linked: cash-flow closing balance')
-    frow('cash', lambda fy, c, p: f'={c}{R["cf_close"]}')
-    hrow('otca', 'Other current assets (incl. inventories, other financial assets)', 'Prior + Σ SPV change in working capital (valuation report)')
-    frow('otca', lambda fy, c, p: f'={p}{R["otca"]}+{asum(fy, "wc")}')
-    tot('tca', 'Total current assets', lambda c: f'=SUM({c}{R["recv"]}:{c}{R["otca"]})')
-    hrow('pay', 'Trade payables', 'Held flat')
-    frow('pay', lambda fy, c, p: f'={p}{R["pay"]}')
-    hrow('otcl', 'Other current liabilities (incl. other financial, provisions, tax)', 'Held flat')
-    frow('otcl', lambda fy, c, p: f'={p}{R["otcl"]}')
-    tot('tcl', 'Total current liabilities (excl. borrowings)', lambda c: f'={c}{R["pay"]}+{c}{R["otcl"]}')
-    tot('nca', 'Net current assets', lambda c: f'={c}{R["tca"]}-{c}{R["tcl"]}')
-    tot('tassets', 'Total Assets (NCA + net current assets)', lambda c: f'={c}{R["tnca"]}+{c}{R["nca"]}')
+    flat('onfa', 'Other financial assets – NC (excl. SCA receivable)')
+    flat('dta', 'Deferred tax assets (net)')
+    flat('ntax', 'Non-current tax assets (net)')
+    flat('onca', 'Other non-current assets')
+    sub('tnca', 'Total non-current assets', lambda c: f'=SUM({c}{R["intang"]}:{c}{R["onca"]})')
+    hrow('inv', 'Inventories', 'Inventory days × total expenses')
+    frow('inv', lambda fy, c, p: f'={c}{R["inv_d"]}*{c}{R["texp"]}/365')
+    hrow('recv', 'Trade receivables', 'Receivable days × revenue')
+    frow('recv', lambda fy, c, p: f'={c}{R["recv_d"]}*{c}{R["rev"]}/365')
+    hrow('cash_ce', 'Cash and cash equivalents', 'Linked: cash-flow closing balance')
+    frow('cash_ce', lambda fy, c, p: f'={c}{R["cf_close"]}')
+    flat('bank', 'Bank balances other than cash (deposits)')
+    flat('cinv', 'Current investments (liquid funds)')
+    sub('cash', 'Total cash, bank & liquid investments', lambda c: f'=SUM({c}{R["cash_ce"]}:{c}{R["cinv"]})', bold=False)
+    flat('ocfa', 'Other financial assets – current (excl. SCA receivable)')
+    flat('oca', 'Other current assets')
+    sub('tca', 'Total current assets', lambda c: f'={c}{R["inv"]}+{c}{R["recv"]}+{c}{R["cash"]}+{c}{R["ocfa"]}+{c}{R["oca"]}')
+    hrow('pay', 'Trade payables', 'Payable days × total expenses')
+    frow('pay', lambda fy, c, p: f'={c}{R["pay_d"]}*{c}{R["texp"]}/365')
+    flat('ocfl', 'Other financial liabilities – current')
+    flat('ocl', 'Other current liabilities')
+    flat('prov_c', 'Provisions – current (incl. major maintenance)')
+    flat('ctl', 'Current tax liabilities (net)')
+    sub('tcl', 'Total current liabilities (excl. borrowings)', lambda c: f'=SUM({c}{R["pay"]}:{c}{R["ctl"]})')
+    sub('nca', 'Net current assets', lambda c: f'={c}{R["tca"]}-{c}{R["tcl"]}')
+    sub('tassets', 'Total Assets (NCA + net current assets)', lambda c: f'={c}{R["tnca"]}+{c}{R["nca"]}')
     label(ws, R['bsdiff'], 'Diff', italic=True)
     for c in allc:
         put(ws, f'{c}{R["bsdiff"]}', f'=ROUND({c}{R["tel"]}-{c}{R["tassets"]},0)', fmt=NUM, fill=CHK_FILL)
 
-    # ---------------- Cash flow ----------------
-    label(ws, R['cf_hdr'], 'Cash Flow Statement, Rs. mn', bold=True, border_b=True)
-    for c in allc:
-        put(ws, f'{c}{R["cf_hdr"]}', f'={c}$3', bold=True, border_b=True)
-    label(ws, R['cf_hdr'] + 1, 'A. Cash flow from operating activities (FY27E = H1 actual + H2 forecast)', bold=True)
-    for k, t, fn in [('cf_pbt', 'Profit before tax', lambda fy, c, p: f'={c}{R["pbt"]}'),
-                     ('cf_da', 'Depreciation and amortisation', lambda fy, c, p: f'={hh(fy, "cf_da")}{d2(c, fy, "da")}'),
-                     ('cf_fin', 'Finance costs', lambda fy, c, p: f'={hh(fy, "cf_fin")}{d2(c, fy, "fin")}'),
-                     ('cf_oi', 'Interest income', lambda fy, c, p: f'={hh(fy, "cf_oi")}-{d2(c, fy, "oi")}'),
-                     ('cf_other', 'Other non-cash items (modification gain, exceptional, fair value, etc.)', lambda fy, c, p: f'=$ZZ${R["cf_other"]}' if fy == FY0 else '=0')]:
-        hrow(k, t, 'Reported CFS; forecast linked to P&L')
+    # ---------------- Cash flow (line by line, as reported) ----------------
+    hdr('cf_hdr', 'Cash Flow Statement, Rs. mn')
+    label(ws, R['cf_a'], 'A. Cash flow from operating activities (FY27E = H1 actual + H2 forecast)', bold=True)
+    H1only = lambda key: (lambda fy, c, p: f'=$ZZ${R[key]}' if fy == FY0 else '=0')
+    dB = lambda keys, sign=-1: (lambda fy, c, p: '=' + hh(fy, KEYMAP[keys[0]]) + '(' + '+'.join(
+        (f'{p}{R[k]}-{c}{R[k]}' if sign < 0 else f'{c}{R[k]}-{p}{R[k]}') for k in keys) + ')')
+    ops = [('cf_pbt', 'Profit before tax', 'Reported CFS; forecast = P&L PBT', lambda fy, c, p: f'={c}{R["pbt"]}'),
+           ('cf_da', 'Depreciation and amortisation', 'Forecast = P&L D&A', lambda fy, c, p: f'={hh(fy, "cf_da")}{d2(c, fy, "da")}'),
+           ('cf_exc', 'Impairment / exceptional items', 'Not forecast', H1only('cf_exc')),
+           ('cf_fin', 'Finance costs', 'Forecast = P&L finance cost', lambda fy, c, p: f'={hh(fy, "cf_fin")}{d2(c, fy, "fin")}'),
+           ('cf_oi', 'Interest income on bank deposits', 'Forecast = − P&L other income', lambda fy, c, p: f'={hh(fy, "cf_oi")}-{d2(c, fy, "oi")}'),
+           ('cf_mod', '(Gain) / loss on modification of annuity / financial assets', 'Not forecast', H1only('cf_mod')),
+           ('cf_invg', '(Gain) on sale / fair value of investments', 'Not forecast', H1only('cf_invg')),
+           ('cf_othnc', 'Other non-cash items (provisions written back, bad debts, PPE sale, etc.)', 'Not forecast', H1only('cf_othnc'))]
+    for k, t, n, fn in ops:
+        hrow(k, t, n)
         frow(k, fn)
-    tot('cf_op', 'Operating profit before working capital changes', lambda c: f'=SUM({c}{R["cf_pbt"]}:{c}{R["cf_other"]})')
-    for k, t, key, sign in [('cf_recv', 'Change in trade receivables', 'recv', -1),
-                            ('cf_pay', 'Change in trade payables', 'pay', 1),
-                            ('cf_ham', 'Decrease in HAM / annuity financial assets (principal recovered)', 'hamfa', -1),
-                            ('cf_wcoth', 'Change in other working capital', 'otca', -1)]:
-        hrow(k, t, 'Reported CFS; forecast = − Δ balance sheet')
-        frow(k, (lambda key, sign: (lambda fy, c, p: f'={hh(fy, k2(key))}' + (f'({c}{R[key]}-{p}{R[key]})' if sign > 0 else f'({p}{R[key]}-{c}{R[key]})')))(key, sign))
-    tot('cf_wc', 'Changes in working capital', lambda c: f'=SUM({c}{R["cf_recv"]}:{c}{R["cf_wcoth"]})')
-    tot('cf_opwc', 'Cash generated from operations', lambda c: f'={c}{R["cf_op"]}+{c}{R["cf_wc"]}')
-    hrow('cf_tax', 'Income tax paid (net)', 'Forecast = − total tax')
+    sub('cf_op', 'Operating profit before working capital changes', lambda c: f'=SUM({c}{R["cf_pbt"]}:{c}{R["cf_othnc"]})')
+    label(ws, R['cf_wclab'], 'Movements in working capital:', italic=True)
+    KEYMAP.update({'recv': 'cf_recv', 'hamfa': 'cf_ham', 'inv': 'cf_inv', 'oca': 'cf_oassets', 'pay': 'cf_pay', 'prov_c': 'cf_prov',
+                   'ocfl': 'cf_ofl', 'ocl': 'cf_ol', 'bank': 'cf_bank', 'cinv': 'cf_cinv'})
+    wcs = [('cf_recv', 'Change in trade receivables', ['recv'], -1),
+           ('cf_ham', 'Change in other financial assets (incl. HAM / annuity receivable – principal recovered)', ['hamfa', 'onfa', 'ocfa'], -1),
+           ('cf_inv', 'Change in inventories', ['inv'], -1),
+           ('cf_oassets', 'Change in other assets', ['oca', 'onca', 'dta', 'ntax'], -1),
+           ('cf_pay', 'Change in trade payables', ['pay'], 1),
+           ('cf_prov', 'Change in provisions', ['prov_c', 'prov_nc'], 1),
+           ('cf_ofl', 'Change in other financial liabilities', ['ocfl', 'nhai'], 1),
+           ('cf_ol', 'Change in other liabilities', ['ocl', 'ctl', 'oncl_oth'], 1)]
+    for k, t, keys, sign in wcs:
+        hrow(k, t, 'Reported CFS; forecast = Δ balance sheet')
+        frow(k, dB(keys, sign))
+    sub('cf_wc', 'Changes in working capital', lambda c: f'=SUM({c}{R["cf_recv"]}:{c}{R["cf_ol"]})')
+    sub('cf_opwc', 'Cash generated from operations', lambda c: f'={c}{R["cf_op"]}+{c}{R["cf_wc"]}')
+    hrow('cf_tax', 'Income tax paid (net of refunds)', 'Forecast = − total tax')
     frow('cf_tax', lambda fy, c, p: f'={hh(fy, "cf_tax")}-{d2(c, fy, "ttax")}')
-    tot('cfo', 'Net cash flow from operating activities (A)', lambda c: f'={c}{R["cf_opwc"]}+{c}{R["cf_tax"]}')
-    label(ws, R['cfo'] + 1, 'B. Cash flow from investing activities', bold=True)
-    hrow('cf_capex', 'Capex (incl. intangible assets)', 'Linked: − Σ SPV capex (valuation report)')
-    frow('cf_capex', lambda fy, c, p: f'={hh(fy, "cf_capex")}-({asum(fy, "capex")})')
-    hrow('cf_int', 'Interest received', 'Forecast = P&L other income')
-    frow('cf_int', lambda fy, c, p: f'={hh(fy, "cf_int")}{d2(c, fy, "oi")}')
-    hrow('cf_invoth', 'Acquisitions and other investing (net)', 'H1FY27A incl. net movement in bank deposits / liquid investments (counted as cash in the model); not forecast')
-    frow('cf_invoth', lambda fy, c, p: f'=$ZZ${R["cf_invoth"]}' if fy == FY0 else '=0')
-    tot('cfi', 'Net cash used in investing activities (B)', lambda c: f'=SUM({c}{R["cf_capex"]}:{c}{R["cf_invoth"]})')
-    label(ws, R['cfi'] + 1, 'C. Cash flow from financing activities', bold=True)
-    hrow('cf_units', 'Proceeds from issue of units', 'Forecast: Offer fresh issue (Assumptions; [●] in DRHP)')
-    frow('cf_units', lambda fy, c, p: f'={hh(fy, "cf_units")}$C${AS + 7}' if fy == FY0 else '=0')
-    hrow('cf_borr', 'Proceeds from borrowings', 'Forecast: debt schedule additions')
-    frow('cf_borr', lambda fy, c, p: f'={hh(fy, "cf_borr")}{c}{R["debt_add"]}')
-    hrow('cf_repay', 'Repayment of borrowings', 'Forecast: − debt schedule repayment')
-    frow('cf_repay', lambda fy, c, p: f'={hh(fy, "cf_repay")}-{c}{R["debt_rep"]}')
-    hrow('cf_finpaid', 'Finance cost paid (incl. processing fees)', 'Forecast = − P&L finance cost')
-    frow('cf_finpaid', lambda fy, c, p: f'={hh(fy, "cf_finpaid")}-{d2(c, fy, "fin")}')
-    hrow('cf_dist', 'Distributions to unitholders', 'Forecast = − distribution (FY27E: H1 paid incl. Q4 FY26 + Q2–Q4 FY27 in H2)')
-    frow('cf_dist', lambda fy, c, p: f'=$ZZ${R["cf_dist"]}-({c}{R["dist"]}-{Q1PAID})' if fy == FY0 else f'=-{c}{R["dist"]}')
-    hrow('cf_ncidist', 'Distributions to non-controlling interest (GRICL)', 'Forecast = − 43.2% × GRICL FCFF')
-    frow('cf_ncidist', lambda fy, c, p: f"={hh(fy, 'cf_ncidist')}-(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')})")
-    hrow('cf_finoth', 'Other financing (net)', 'Not forecast')
-    frow('cf_finoth', lambda fy, c, p: f'=$ZZ${R["cf_finoth"]}' if fy == FY0 else '=0')
-    tot('cff', 'Net cash flow from financing activities (C)', lambda c: f'=SUM({c}{R["cf_units"]}:{c}{R["cf_finoth"]})')
-    tot('cf_net', 'Net change in cash (A+B+C)', lambda c: f'={c}{R["cfo"]}+{c}{R["cfi"]}+{c}{R["cff"]}')
-    hrow('cf_open', 'Opening cash & bank balances (incl. liquid investments)')
-    frow('cf_open', lambda fy, c, p: f'=$E${R["cash"]}' if fy == FY0 else f'={p}{R["cash"]}')
-    tot('cf_close', 'Closing cash & bank balances', lambda c: f'={c}{R["cf_open"]}+{c}{R["cf_net"]}', cols=[H1] + list(FC.values()))
+    sub('cfo', 'Net cash flow from operating activities (A)', lambda c: f'={c}{R["cf_opwc"]}+{c}{R["cf_tax"]}')
+    label(ws, R['cf_b'], 'B. Cash flow from investing activities', bold=True)
+    inv_ = [('cf_acq', 'Acquisition of subsidiaries / deferred consideration', 'Not forecast (no acquisitions assumed)', H1only('cf_acq')),
+            ('cf_capex', 'Purchase of PPE / intangibles (capex)', 'Forecast: − Σ SPV capex (valuation report)', lambda fy, c, p: f'={hh(fy, "cf_capex")}-({asum(fy, "capex")})'),
+            ('cf_disp', 'Proceeds from disposal of PPE', 'Not forecast', H1only('cf_disp')),
+            ('cf_bank', 'Bank deposits (net, incl. interest received)', 'Forecast = − Δ BS bank balances', dB(['bank'], -1)),
+            ('cf_cinv', 'Current investments (net)', 'Forecast = − Δ BS current investments', dB(['cinv'], -1)),
+            ('cf_int', 'Interest received', 'Forecast = P&L other income (history: within bank deposits line)', lambda fy, c, p: f'={hh(fy, "cf_int")}{d2(c, fy, "oi")}')]
+    for k, t, n, fn in inv_:
+        hrow(k, t, n)
+        frow(k, fn)
+    sub('cfi', 'Net cash used in investing activities (B)', lambda c: f'=SUM({c}{R["cf_acq"]}:{c}{R["cf_int"]})')
+    label(ws, R['cf_c'], 'C. Cash flow from financing activities', bold=True)
+    fin_ = [('cf_units', 'Proceeds from issue of units (net of issue expenses)', 'Forecast: Offer fresh issue (Assumptions; [●] in DRHP)',
+             lambda fy, c, p: f'={hh(fy, "cf_units")}$C${AS + 7}' if fy == FY0 else '=0'),
+            ('cf_pref', 'Preference shares (issue / redemption)', 'Not forecast', H1only('cf_pref')),
+            ('cf_borr', 'Proceeds from borrowings', 'Forecast: debt schedule additions', lambda fy, c, p: f'={hh(fy, "cf_borr")}{c}{R["debt_add"]}'),
+            ('cf_repay', 'Repayment of borrowings', 'Forecast: − debt schedule repayment', lambda fy, c, p: f'={hh(fy, "cf_repay")}-{c}{R["debt_rep"]}'),
+            ('cf_procfee', 'Processing fees paid', 'Not forecast', H1only('cf_procfee')),
+            ('cf_finpaid', 'Finance costs paid', 'Forecast = − P&L finance cost', lambda fy, c, p: f'={hh(fy, "cf_finpaid")}-{d2(c, fy, "fin")}'),
+            ('cf_dist', 'Distributions to unitholders', 'Forecast = − distribution (FY27E: H1 paid incl. Q4 FY26 + Q2–Q4 FY27 in H2)',
+             lambda fy, c, p: f'=$ZZ${R["cf_dist"]}-({c}{R["dist"]}-{Q1PAID})' if fy == FY0 else f'=-{c}{R["dist"]}'),
+            ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)', 'Forecast = − 43.2% × GRICL FCFF',
+             lambda fy, c, p: f"={hh(fy, 'cf_ncidist')}-(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')})")]
+    for k, t, n, fn in fin_:
+        hrow(k, t, n)
+        frow(k, fn)
+    sub('cff', 'Net cash flow from financing activities (C)', lambda c: f'=SUM({c}{R["cf_units"]}:{c}{R["cf_ncidist"]})')
+    sub('cf_net', 'Net change in cash and cash equivalents (A+B+C)', lambda c: f'={c}{R["cfo"]}+{c}{R["cfi"]}+{c}{R["cff"]}')
+    hrow('cf_acqcash', 'Cash added on acquisition of subsidiaries', 'Not forecast')
+    frow('cf_acqcash', H1only('cf_acqcash'))
+    hrow('cf_open', 'Opening cash and cash equivalents', 'FY27E opens at 31-Mar-26 (H1 + H2 flows)')
+    frow('cf_open', lambda fy, c, p: f'=$E${R["cash_ce"]}' if fy == FY0 else f'={p}{R["cash_ce"]}')
+    sub('cf_close', 'Closing cash and cash equivalents', lambda c: f'={c}{R["cf_open"]}+{c}{R["cf_net"]}+{c}{R["cf_acqcash"]}')
     label(ws, R['cf_chk'], 'Check (vs balance sheet)', italic=True)
-    for c in [H1] + list(FC.values()):
-        put(ws, f'{c}{R["cf_chk"]}', f'=ROUND({c}{R["cf_close"]}-{c}{R["cash"]},0)', fmt=NUM, fill=CHK_FILL)
-
-    # ---------------- WC memo ----------------
-    label(ws, R['wc_hdr'], 'Working Capital (memo)', bold=True, border_b=True)
-    tot('recv_d', 'Receivable Days', lambda c: f'=IFERROR({c}{R["recv"]}/({c}{R["rev"]}*{2 if c == H1 else 1})*365,0)', bold=False, fmt=NUM1)
-    tot('pay_d', 'Payable Days', lambda c: f'=IFERROR({c}{R["pay"]}/({c}{R["texp"]}*{2 if c == H1 else 1})*365,0)', bold=False, fmt=NUM1)
+    for c in allc:
+        put(ws, f'{c}{R["cf_chk"]}', f'=ROUND({c}{R["cf_close"]}-{c}{R["cash_ce"]},0)', fmt=NUM, fill=CHK_FILL)
+    # working capital days (as template)
+    hdr('wc_hdr', 'Working Capital')
+    for k, t, num, den in [('recv_d', 'Receivable Days', 'recv', 'rev'), ('inv_d', 'Inventory Days', 'inv', 'texp'), ('pay_d', 'Payable Days', 'pay', 'texp')]:
+        label(ws, R[k], t, note='History: BS ÷ P&L × 365 (H1 annualised); forecast held at H1 FY27 level')
+        for c in ACT:
+            put(ws, f'{c}{R[k]}', f'=IFERROR({c}{R[num]}/({c}{R[den]}*{2 if c == H1 else 1})*365,0)', fmt=NUM1)
+        for fy, c in FC.items():
+            put(ws, f'{c}{R[k]}', f'=$ZZ${R[k]}', fmt=NUM1)
+    sub('wcd', 'Working Capital Days', lambda c: f'={c}{R["recv_d"]}+{c}{R["inv_d"]}-{c}{R["pay_d"]}', bold=False, fmt=NUM1)
 
     # ---------------- NDCF ----------------
     label(ws, R['nd_hdr'], 'NDCF, Rs. mn (FY27E build-up rows = H2 only; H1 = reported)', bold=True, border_b=True)
@@ -548,5 +596,4 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     return dict(first=first, last=lastr, D0=D0)
 
 
-def k2(key):
-    return {'recv': 'cf_recv', 'pay': 'cf_pay', 'hamfa': 'cf_ham', 'otca': 'cf_wcoth'}[key]
+KEYMAP = {}
