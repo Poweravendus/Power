@@ -12,7 +12,7 @@ from consol import T0, FC, HSHEET
 from assets import START, BLOCK, R as AR
 from openpyxl.utils import column_index_from_string as CIX
 
-SP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+SP = '/tmp/claude-0/-home-user-Power/562dd684-59fa-5b19-94f2-822ecbb92d34/scratchpad/vt'
 KEYBOOK = sys.argv[1]
 OUT = sys.argv[2]
 HISTMAP = sys.argv[3] if len(sys.argv) > 3 else None
@@ -74,6 +74,9 @@ from assumptions import build_assumptions
 _vrmap = {k: {r['fy']: (r.get('revenue', 0.0), r.get('premium', 0.0)) for r in vv['rows']} for k, vv in vr.items() if isinstance(vv, dict) and 'rows' in vv}
 _th = json.load(open(f'{SP}/traffic/traffic_model.json')) if os.path.exists(f'{SP}/traffic/traffic_model.json') else {}
 trows, tinp = build_assumptions(wt, vr, _th)
+from traffic import LASTFY as _LF
+for _k, _d in trows.items():
+    _d['lastfy'], _d['lastm'] = _LF[_k][0], _LF[_k][1]
 _alrev = {}
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp, _alrev)
 from assumptions import link_revenue

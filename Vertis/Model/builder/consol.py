@@ -103,7 +103,7 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     for h, c in HC.items():
         put(ws, f'{c}{R["hdr"]}', h, bold=True, border_b=True, fill=GREY_LAB)
     for fy, c in FC.items():
-        put(ws, f'{c}{R["hdr"]}', f'={AL}!{ACOL[fy]}$5&"E"', bold=True, border_b=True)
+        put(ws, f'{c}{R["hdr"]}', f'FY{fy % 100}E', bold=True, border_b=True)
 
     def hrow(key, text, note=None, bold=False, fmt=NUM):
         label(ws, R[key], text, bold=bold, note=note)

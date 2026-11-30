@@ -22,7 +22,8 @@ const sections = [
     ['Pending concession extensions', 'JPEPL and BNHPL each include a five-year extension under the target-traffic clause (worth ~Rs 4.1 bn of EV) that is pending approval. What is the status and timeline? For BNHPL the target date was October 2025: why is the test described as not yet triggered?'],
     ['H1 FY27 traffic above valuation', 'H1 FY27 traffic is well above the valuation report for several assets (GEPL +14.7% vs 6.2%; UTPL +13.9% vs 4.6%; BNHPL +11.9% vs 4.4%; NTEPL +13.1% vs 3.6%). What is driving this, is it sustainable, and will the next valuation reflect it?'],
     ['NTEPL', 'Please explain the concession reduction from FY45 to FY42 (toll revenue above target), the Manoharabad plaza toll compensation from NHAI, and the six-laning capex and timeline.'],
-    ['WPI linking factor', 'What is the status of the challenge to NHAI’s September 2025 circular reducing the WPI linking factor from 1.641 to 1.561, and what is the revenue impact if it stands?'],
+    ['WPI linking factor', 'The Q2 FY27 results state the NHAI proposal to cut the WPI linking factor from 1.641 to 1.561 was resolved in favour of concessionaires. Please confirm this is final (no appeal pending) and that 1.641 applies to all toll SPVs from the April 2027 revision.'],
+    ['Asset-wise H1 FY27 toll revenue', 'Please share H1 FY27 (April–September 2026) toll revenue by SPV, split between toll collections, annual pass compensation and NTEPL compensation. Only portfolio toll revenue (Rs 14,037 mn, GRICL pro-rata) and YoY growth by asset are disclosed; the model currently estimates H1 per asset as 50% of FY26 × (1 + H1 YoY revenue growth).'],
     ['DBCPL toll escalation', 'DBCPL toll rates have a 7% fixed escalation. Is this applied every year, and in which month?'],
   ]],
   ['NDCF and distributions', [

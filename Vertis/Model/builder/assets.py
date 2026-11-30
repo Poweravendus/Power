@@ -40,15 +40,16 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
     label(ws, 3, 'Source: valuation report as on 30-Sep-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
     label(ws, 5, 'Financial year', bold=True, border_b=True)
     label(ws, 6, 'FY end date')
-    label(ws, 7, 'Months in forecast year', note='FY27 = 6 months (Oct-26 to Mar-27) after the 30-Sep-26 valuation date; Apr–Sep 26 actuals added in Consolidated (Qtrly)')
+    label(ws, 7, 'Months in 6MFY27 (Oct-26 to Mar-27)', note='Single input used by Consolidated for the Oct–Mar part of FY27E (interest, D&A, debt repayment); Apr–Sep 26 actuals come from Qtrly')
     label(ws, 9, 'Valuation date', note='Linked: Consolidated valuation date')
     put(ws, 'C9', val_link, fmt=DATE)
     for fy in COL:
         c = COL[fy]
         prev = COL.get(fy - 1)
-        put(ws, f'{c}5', f'="FY"&RIGHT(YEAR({c}6),2)', bold=True, border_b=True)
+        put(ws, f'{c}5', '6MFY27' if fy == FY0 else f'="FY"&RIGHT(YEAR({c}6),2)', bold=True, border_b=True)
         put(ws, f'{c}6', '=EDATE($C$9,6)' if fy == FY0 else f'=EDATE({prev}6,12)', fmt=DATE)
-        put(ws, f'{c}7', 6 if fy == FY0 else 12, fmt=NUM)
+        if fy == FY0:
+            put(ws, f'{c}7', 6, fmt=NUM)
 
     info = []
     for i, (code, vcode, krow, cls, interest) in enumerate(ASSETS):
@@ -103,21 +104,21 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             if T:
                 ac = ATC[fy]
                 prv = COL.get(fy - 1)
-                mon = f'{AS_}{ac}{T["mon"]}'
+                lf, lm = T['lastfy'], T['lastm']
                 put(ws, f'{c}{rr("tg")}', f'=N({AS_}{ac}{T["tg"]})', fmt=PCT1)
                 put(ws, f'{c}{rr("rg")}', f'=N({AS_}{ac}{T["rg"]})', fmt=PCT1)
                 if prv is None:
                     put(ws, f'{c}{rr("traffic")}', f'={AS_}{AFY26}{T["pcu"]}*(1+{c}{rr("tg")})', fmt=NUM1)
-                    trv = f'={AS_}{AFY26}{T["rev"]}*(1+{c}{rr("tg")})*(1+{c}{rr("rg")})*{mon}/12'
+                    trv = f'={AS_}$D${T["m6"]}'
+                elif fy > lf:
+                    put(ws, f'{c}{rr("traffic")}', 0, fmt=NUM1)
+                    trv = 0
                 else:
-                    monp = f'{AS_}{ATC[fy - 1]}{T["mon"]}'
-                    put(ws, f'{c}{rr("traffic")}', f'=IF({mon}=0,0,{prv}{rr("traffic")}*(1+{c}{rr("tg")}))', fmt=NUM1)
-                    trv = f'=IF({monp}=0,0,{prv}{rr("toll_rev")}/({monp}/12))*(1+{c}{rr("tg")})*(1+{c}{rr("rg")})*{mon}/12'
-                MUL = f'IF({mon}=0,0,1)'
+                    put(ws, f'{c}{rr("traffic")}', f'={prv}{rr("traffic")}*(1+{c}{rr("tg")})', fmt=NUM1)
+                    base = f'{AS_}{ATC[FY0]}{T["rev"]}' if fy == FY0 + 1 else f'{prv}{rr("toll_rev")}'
+                    part = f'*{lm:g}/12' if (fy == lf and lm < 12) else ''
+                    trv = f'={base}*(1+{c}{rr("tg")})*(1+{c}{rr("rg")}){part}'
                 al_rev.setdefault(code, {})[fy] = f'{c}{rr("toll_rev")}'
-            else:
-                MUL = '1'
-            MULX = f'*{MUL}' if MUL != '1' else ''
             for k, v in vals.items():
                 if T and k == 'toll_rev':
                     put(ws, f'{c}{rr(k)}', trv, fmt=NUM, bold=True)
@@ -126,7 +127,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                 elif T and k == 'tax':
                     put(ws, f'{c}{rr(k)}', f'=IFERROR({c}{rr("vr_tax")}*{c}{rr("ebitda")}/({c}{rr("vr_toll")}-{c}{rr("opex")}),0)', fmt=NUM)
                 elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
-                    put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*{MUL}', fmt=NUM)
+                    put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
                 else:
                     put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
             if T:
@@ -162,7 +163,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2')
             label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3')
             label(ws, rr('toll_rev'), 'Toll revenue', bold=True,
-                  note='Prior full-year revenue × (1 + traffic) × (1 + toll rate) × months of operation ÷ 12 (Assumptions section 5); FY27 from FY26 actual')
+                  note='6MFY27 = Assumptions section 5 (FY27E − H1); FY28 = FY27E (Assumptions) × (1 + traffic) × (1 + toll rate); later = prior year × growth; last concession year × months ÷ 12')
         for k, t, v, note, bold in summ:
             label(ws, rr(k), t, bold=bold, note=note, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_LAB)
             fmt = PCT1 if k in ('interest', 'diff') else PCT2 if k == 'wacc' else NUM
