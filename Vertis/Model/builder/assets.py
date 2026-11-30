@@ -113,7 +113,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None):
                 else:
                     put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
             if T:
-                put(ws, f'{c}{rr("vr_toll")}', f"=Traffic!{tc}{T['vr']}", fmt=NUM)
+                put(ws, f'{c}{rr("vr_toll")}', round(vals['toll_rev'], 2), fmt=NUM)
                 put(ws, f'{c}{rr("vr_prem")}', round(vals['prem'], 2), fmt=NUM)
                 put(ws, f'{c}{rr("vr_tax")}', round(vals['tax'], 2), fmt=NUM)
             put(ws, f'{c}{rr("rev")}', f'={c}{rr("toll_rev")}+{c}{rr("fin_inc")}+{c}{rr("om_inc")}', fmt=NUM, bold=True)

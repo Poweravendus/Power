@@ -25,8 +25,8 @@ TOLL = [('NTEPL', 'North Telangana Expressway', ['NTEPL'], dt.date(2042, 1, 22),
 # last FY of operation and months of operation in it (rounded to half months): revised end, original end (pending extension)
 LASTFY = {'NTEPL': (2042, 9.5, None, None), 'GEPL': (2044, 5.5, None, None), 'DBCPL': (2034, 8.0, None, None), 'GRICL': (2038, 12.0, None, None),
           'STPL': (2032, 6.0, None, None), 'UTPL': (2036, 9.5, None, None), 'JPEPL': (2044, 7.5, 2039, 5.5), 'BNHPL': (2043, 11.5, 2038, 11.5)}
-OFF = dict(hdr=0, pcu=1, tg_in=2, tg=3, rate=4, rev_fy=5, share=6, rev=7, vr=8, diff=9, mult=10)
-BLK = 12
+OFF = dict(hdr=0, pcu=1, tg_in=2, tg=3, rate=4, rev_fy=5, rev=6, mult=7)
+BLK = 9
 
 
 def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
@@ -101,7 +101,8 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     rows, blocks = {}, []
     b0 = d_end + 2
     for i, (code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt) in enumerate(TOLL):
-        rr = lambda k: b0 + i * BLK + OFF[k]
+        st = b0 + sum((OFF['mult'] if t_[4] else OFF['rev']) + 2 for t_ in TOLL[:i])
+        rr = lambda k, st=st: st + OFF[k]
         ar = A[code]
         label(ws, rr('hdr'), f'{code} – {name}', bold=True, border_b=True)
         for y, c in HCOL.items():
@@ -113,10 +114,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
                ('tg', 'Traffic growth, %', 'History: actual; forecast: base assumption + sensitivity'),
                ('rate', 'Toll-rate growth, %', 'History: (1 + revenue growth) ÷ (1 + traffic growth) − 1; forecast: fixed % + index share × index + sensitivity'),
                ('rev_fy', 'Toll revenue – full year, Rs mn', 'History: annual reports (GRICL 100%); forecast: prior × (1 + traffic) × (1 + toll rate)'),
-               ('share', 'Share of year in operation', 'FY27: months after valuation date ÷ 12; last FY: months in last FY ÷ 12 (assumptions table)'),
-               ('rev', 'Toll revenue – model, Rs mn (→ Asset Level)', 'Full-year revenue × share of year'),
-               ('vr', 'Memo: toll revenue – valuation report, Rs mn', 'Valuation report 30-Sep-26 Appendix 2.x'),
-               ('diff', 'Memo: model vs valuation report, %', None),
+               ('rev', 'Toll revenue – model, Rs mn (→ Asset Level)', 'Full-year revenue; FY27 × months after valuation date ÷ 12; last FY × months in last FY ÷ 12 (assumptions table)'),
                ('mult', 'Cost multiplier vs valuation report (extension switch)', 'Share with switch ÷ share to revised end; scales O&M, MMR, capex, WC, tax')]
         if not orig:
             lab = lab[:-1]
@@ -183,27 +181,24 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
             put(ws, f'{c}{rr("rev_fy")}', f'={p}{rr("rev_fy")}*(1+{c}{rr("tg")})*(1+{c}{rr("rate")})', fmt=NUM)
             first = f'{c}${d0}=${TC[FY0]}${d0}'
             shf = lambda lfy, lm: f'IF({first},{G["fy27m"]}/12,IF({c}${d0}<{lfy},1,IF({c}${d0}={lfy},{lm}/12,0)))'
-            put(ws, f'{c}{rr("share")}', '=' + shf(f'$M${ar}', f'$N${ar}'), fmt='0.00')
+            put(ws, f'{c}{rr("rev")}', f'={c}{rr("rev_fy")}*{shf(f"$M${ar}", f"$N${ar}")}', fmt=NUM, bold=True)
             if orig:
-                put(ws, f'{c}{rr("mult")}', f'=IFERROR({c}{rr("share")}/({shf(f"$I${ar}", f"$J${ar}")}),0)', fmt='0.00')
-            put(ws, f'{c}{rr("rev")}', f'={c}{rr("rev_fy")}*{c}{rr("share")}', fmt=NUM, bold=True)
-            v, _ = vrq.get(fy, (0.0, 0.0))
-            put(ws, f'{c}{rr("vr")}', round(v, 2), fmt=NUM)
-            put(ws, f'{c}{rr("diff")}', f'=IFERROR({c}{rr("rev")}/{c}{rr("vr")}-1,"")', fmt=PCT1, italic=True)
+                put(ws, f'{c}{rr("mult")}', f'=IFERROR(({shf(f"$M${ar}", f"$N${ar}")})/({shf(f"$I${ar}", f"$J${ar}")}),0)', fmt='0.00')
         rows[code] = {k: rr(k) for k in OFF if k != 'mult' or orig}
-        blocks.append((rr('hdr'), rr('mult') if orig else rr('diff')))
+        blocks.append((rr('hdr'), rr('mult') if orig else rr('rev')))
     # ---------- totals ----------
-    s0 = b0 + len(TOLL) * BLK
+    s0 = b0 + sum((OFF['mult'] if t_[4] else OFF['rev']) + 2 for t_ in TOLL)
     label(ws, s0, 'Toll SPVs – total', bold=True, border_b=True)
     for fy, c in TC.items():
         put(ws, f'{c}{s0}', f'FY{fy % 100}E', bold=True, border_b=True, color=BLACK)
-    for j, (k, t) in enumerate([('rev', 'Toll revenue – model, Rs mn'), ('vr', 'Toll revenue – valuation report, Rs mn')]):
-        label(ws, s0 + 1 + j, t, bold=k == 'rev')
-        for fy, c in TC.items():
-            put(ws, f'{c}{s0 + 1 + j}', '=' + '+'.join(f'{c}{rows[x[0]][k]}' for x in TOLL), fmt=NUM, bold=k == 'rev')
-    label(ws, s0 + 3, 'Model vs valuation report, %', italic=True)
+    label(ws, s0 + 1, 'Toll revenue – model, Rs mn', bold=True)
     for fy, c in TC.items():
-        put(ws, f'{c}{s0 + 3}', f'=IFERROR({c}{s0 + 1}/{c}{s0 + 2}-1,"")', fmt=PCT1, italic=True)
+        put(ws, f'{c}{s0 + 1}', '=' + '+'.join(f'{c}{rows[x[0]]["rev"]}' for x in TOLL), fmt=NUM, bold=True)
+    label(ws, s0 + 2, 'Growth, %', italic=True)
+    for fy, c in TC.items():
+        p = TC.get(fy - 1)
+        if p and fy > FY0 + 1:
+            put(ws, f'{c}{s0 + 2}', f'=IFERROR({c}{s0 + 1}/{p}{s0 + 1}-1,"")', fmt=PCT1, italic=True, color=RED)
     # ---------- static sensitivity grid ----------
     gblocks = []
     if grid:
@@ -235,7 +230,7 @@ def build_traffic(ws, vr, hist, grid=None, val_link='=Consolidated!$C$1'):
     for x in range(a0, a_end + 1):
         _fill_row(ws, x, [2], list(range(3, 19)), hist_black=False)
     _box(ws, a0, range(2, 19))
-    for a, b in [(d0, d_end)] + blocks + [(s0, s0 + 3)]:
+    for a, b in [(d0, d_end)] + blocks + [(s0, s0 + 2)]:
         for x in range(a, b + 1):
             _fill_row(ws, x, hist_cols, fc_cols, hist_black=False)
         _box(ws, a, range(2, TC0 + len(TC)))
