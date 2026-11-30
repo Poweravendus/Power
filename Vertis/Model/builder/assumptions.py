@@ -20,7 +20,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     allc = list(HCOL.values()) + list(TC.values())
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
-    label(ws, 3, 'Blue = input. Toll revenue: FY27E = FY26 × (1 + traffic growth) × (1 + toll-rate growth); 6MFY27 = FY27E − H1 (section 5); '
+    label(ws, 3, 'Blue = input. Toll revenue: FY27E = FY26 × (1 + traffic growth) × (1 + toll-rate growth); Asset Level 6MFY27 = FY27E × 6/12; '
                  'FY28E onwards on Asset Level – Estimate = prior year × (1 + traffic) × (1 + toll rate), last concession year × months ÷ 12.', italic=True, fill=None)
     G = {}
     r = 3
@@ -50,27 +50,23 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     r += 1
     n = len(TOLL)
     s1 = r + 3
-    s2, s3, s4, s5 = (s1 + k * (n + 2) for k in (1, 2, 3, 4))      # s5 = FY27 toll revenue build
+    s2, s3, s4 = (s1 + k * (n + 2) for k in (1, 2, 3))
     yhdr(s1, '1. Traffic – average daily PCU (000)')
     yhdr(s2, '2. Traffic growth, %')
     yhdr(s3, '3. Toll-rate growth, %')
     put(ws, f'C{s3}', 'Fixed %', bold=True, border_b=True, color=BLACK)
     put(ws, f'D{s3}', 'Index share', bold=True, border_b=True, color=BLACK)
-    yhdr(s4, '4. Toll revenue, Rs mn (FY27E: FY26 × growth; FY28E–: Asset Level – Estimate)')
-    label(ws, s5, '5. FY27 toll revenue build, Rs mn', bold=True, border_b=True)
-    for j, h in enumerate(['H1FY27', '6MFY27', 'FY27E']):
-        put(ws, f'{L(3 + j)}{s5}', h, bold=True, border_b=True, color=BLACK, align='center')
+    yhdr(s4, '4. Toll revenue, Rs mn (FY27E: full-year run-rate = FY26 × growth; FY28E–: Asset Level – Estimate)')
     rows = {}
     hcs = list(HCOL.items())
     for i, (code, name, hk, end, orig, fx, sh, idx, t27, tlt, ftxt) in enumerate(TOLL):
-        rp, rt, rr_, rv, rm = (s + 1 + i for s in (s1, s2, s3, s4, s5))
-        rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv, m6=rm)
+        rp, rt, rr_, rv = (s + 1 + i for s in (s1, s2, s3, s4))
+        rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv)
         nm = code + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else '')
         label(ws, rp, nm, note='Investor presentation Historical Traffic Summary; forecast = prior × (1 + traffic growth)')
         label(ws, rt, nm, note=f'Forecast: input, pre-filled = implied by valuation report revenue. Memo: valuation report FY27 traffic {t27:.1%} (investor presentation)')
         label(ws, rr_, f'{nm} – {ftxt}', note=f'C = fixed %, D = share of {idx} (concession formula). History (FY23A–): (1 + revenue growth) ÷ (1 + traffic growth) − 1. FY27: H1 FY27 actual (input); FY28+: = C + D × {idx}')
         label(ws, rv, nm, note='Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust table. Forecast: linked from Asset Level')
-        label(ws, rm, nm, note='H1: estimate = FY26 × 50% × (1 + H1 FY27 YoY revenue growth, Q2 FY27 investor presentation) – asset-wise H1 revenue not disclosed; 6MFY27 = FY27E − H1 → Asset Level')
         for j, (y, c) in enumerate(hcs):
             pcus = [hv(k, y, 'pcu') for k in hk]
             revs = [hv(k, y, 'revenue_rs_mn') for k in hk]
@@ -95,12 +91,6 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         lf, lm, of_, om = LASTFY[code]
         vrq = {q['fy']: q['revenue'] for q in vr[code]['rows']}
         fy26 = sum(hv(k, 'FY26', 'revenue_rs_mn') for k in hk)
-        rgh = [(Qh.get(k) or {}).get('revenue_growth_yoy') for k in hk]
-        h1est = round(sum(hv(k, 'FY26', 'revenue_rs_mn') * 0.5 * (1 + (g or 0)) for k, g in zip(hk, rgh)), 1)
-        # section 5: H1 (input estimate) + 6MFY27 = FY27E total
-        put(ws, f'C{rm}', h1est, fmt=NUM)
-        put(ws, f'D{rm}', f'=E{rm}-C{rm}', fmt=NUM)
-        put(ws, f'E{rm}', f'={TC[FY0]}{rv}', fmt=NUM, bold=True)
         put(ws, f'{TC[FY0]}{rv}', f'={FY26C}{rv}*(1+{TC[FY0]}{rt})*(1+{TC[FY0]}{rr_})', fmt=NUM)
         fye_prev = fy26
         for fy, c in TC.items():
@@ -110,7 +100,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
             if fy == FY0:
                 put(ws, f'{c}{rr_}', r1, fmt=PCT1)
                 rv_ = r1
-                fye = h1est + vrq.get(fy, 0.0)
+                fye = vrq.get(fy, 0.0) / 0.5          # Oct–Mar (valuation report) annualised
             else:
                 put(ws, f'{c}{rr_}', f'=$C{rr_}+$D{rr_}*{c}${IC if idx == "CPI" else IW}', fmt=PCT1)
                 rv_ = fx + sh * 0.05
@@ -127,9 +117,6 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         for x in range(a, b + 1):
             _fill_row(ws, x, hist_cols, fc_cols, hist_black=False)
         _box(ws, a, range(2, TC0 + len(TC)))
-    for x in range(s5, s5 + n + 1):
-        _fill_row(ws, x, [2], [3, 4, 5], hist_black=False)
-    _box(ws, s5, range(2, 6))
     ws.freeze_panes = 'C6'
     return rows, G
 

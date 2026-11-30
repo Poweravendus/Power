@@ -40,7 +40,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
     label(ws, 3, 'Source: valuation report as on 30-Sep-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
     label(ws, 5, 'Financial year', bold=True, border_b=True)
     label(ws, 6, 'FY end date')
-    label(ws, 7, 'Months in 6MFY27 (Oct-26 to Mar-27)', note='Single input used by Consolidated for the Oct–Mar part of FY27E (interest, D&A, debt repayment); Apr–Sep 26 actuals come from Qtrly')
+    label(ws, 7, 'Months in 6MFY27 (Oct-26 to Mar-27)', note='Single input: 6MFY27 toll revenue and the Oct–Mar part of FY27E in Consolidated; Apr–Sep 26 actuals come from Qtrly')
     label(ws, 9, 'Valuation date', note='Linked: Consolidated valuation date')
     put(ws, 'C9', val_link, fmt=DATE)
     for fy in COL:
@@ -109,7 +109,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                 put(ws, f'{c}{rr("rg")}', f'=N({AS_}{ac}{T["rg"]})', fmt=PCT1)
                 if prv is None:
                     put(ws, f'{c}{rr("traffic")}', f'={AS_}{AFY26}{T["pcu"]}*(1+{c}{rr("tg")})', fmt=NUM1)
-                    trv = f'={AS_}$D${T["m6"]}'
+                    trv = f'={AS_}{ac}{T["rev"]}*$C$7/12'
                 elif fy > lf:
                     put(ws, f'{c}{rr("traffic")}', 0, fmt=NUM1)
                     trv = 0
@@ -163,7 +163,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2')
             label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3')
             label(ws, rr('toll_rev'), 'Toll revenue', bold=True,
-                  note='6MFY27 = Assumptions section 5 (FY27E − H1); FY28 = FY27E (Assumptions) × (1 + traffic) × (1 + toll rate); later = prior year × growth; last concession year × months ÷ 12')
+                  note='6MFY27 = FY27E full-year (Assumptions) × 6/12; FY28 = FY27E × (1 + traffic) × (1 + toll rate); later = prior year × growth; last concession year × months ÷ 12')
         for k, t, v, note, bold in summ:
             label(ws, rr(k), t, bold=bold, note=note, fill=KEY_FILL if k in ('ev', 'ev_attr') else GREY_LAB)
             fmt = PCT1 if k in ('interest', 'diff') else PCT2 if k == 'wacc' else NUM
