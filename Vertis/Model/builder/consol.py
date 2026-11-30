@@ -8,7 +8,14 @@ HC = {'FY24': 'C', 'FY25': 'D', 'FY26': 'E'}
 H1 = 'ZZ'                    # placeholder column: H1 FY27 actuals are written to the separate 'H1 FY27 Actual' sheet (column C)
 FC = {fy: L(6 + fy - FY0) for fy in range(FY0, FYN + 1)}   # F = FY27E ... W = FY44E
 FL, LASTC = FC[FY0], FC[FYN]
-ACT = list(HC.values()) + [H1]
+ACT = list(HC.values())
+QX = {'cols': {}, 'rows': {}}
+
+
+def qh(key):
+    """Sum of Q1 + Q2 FY27 actuals on the Qtrly sheet."""
+    c1, c2, r = QX['cols']['Q1FY27'], QX['cols']['Q2FY27'], QX['rows'][key]
+    return f'SUM(Qtrly!{c1}{r}:{c2}{r})'
 AL = "'Asset Level - Estimate'"
 KEY = "'Asset Key'"
 
@@ -39,17 +46,17 @@ T0 = R['as_hdr'] + 46       # debt totals: T0 addition, T0+1 scheduled repayment
 
 
 def prior(fy):
-    return FC.get(fy - 1, H1)
+    return FC.get(fy - 1, 'E')
 
 
 def hh(fy, key):
     """H1 actual term added to FY27E flows."""
-    return f'$ZZ${R[key]}+' if fy == FY0 else ''
+    return ''
 
 
 def d2(c, fy, key):
     """Second-half (Oct–Mar) part of a FY27E full-year flow; full value for later years."""
-    return f'({c}{R[key]}-$ZZ${R[key]})' if fy == FY0 else f'{c}{R[key]}'
+    return f'{c}{R[key]}'
 
 
 HSHEET = 'H1 FY27 Actual'
@@ -94,8 +101,6 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     label(ws, R['hdr'], 'P&L, Rs. mn', bold=True, border_b=True)
     for h, c in HC.items():
         put(ws, f'{c}{R["hdr"]}', h, bold=True, border_b=True, fill=GREY_LAB)
-    put(ws, f'{H1}{R["hdr"]}', 'H1FY27A', bold=True, border_b=True, fill=GREY_LAB)
-    put(ws, f'{H1}{R["hdr"] - 1}', 'Apr–Sep 26', italic=True, fill=GREY_LAB)
     for fy, c in FC.items():
         put(ws, f'{c}{R["hdr"]}', f'={AL}!{ACOL[fy]}$5&"E"', bold=True, border_b=True)
 
@@ -122,22 +127,22 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
             put(ws, f'{c}{R[key + "_g"] if key + "_g" in R else R[key]}', f'=IFERROR({c}{R[key]}/{p}{R[key]}-1,"")', fmt=PCT, color=RED, italic=True)
 
     # ---------------- P&L ----------------
-    hrow('rev', 'Revenue from operations', 'FY27E = H1 FY27 actual + H2 (Oct–Mar) SPV revenue per valuation report; later = Σ SPVs', bold=True)
-    frow('rev', lambda fy, c, p: f'={hh(fy, "rev")}{asum(fy, "rev")}', bold=True)
+    hrow('rev', 'Revenue from operations', 'FY27E = H1 FY27 actual (Qtrly Q1 + Q2) + Oct–Mar Σ SPVs (Asset Level); later = Σ SPVs', bold=True)
+    frow('rev', lambda fy, c, p: (f'={qh("m_rev")}+' if fy == FY0 else '=') + asum(fy, "rev"), bold=True)
     label(ws, R['rev_g'], 'growth, % (FY27E vs FY26)', italic=True)
     for c in ['D', 'E'] + list(FC.values()):
         p = 'E' if c == FL else chr(ord(c) - 1)
         put(ws, f'{c}{R["rev_g"]}', f'=IFERROR({c}{R["rev"]}/{p}{R["rev"]}-1,"")', fmt=PCT, color=RED, italic=True)
     hrow('opex', 'Operating & maintenance expenses', 'Linked: Σ SPV operating expenses (valuation report) + H1 actual in FY27E')
-    frow('opex', lambda fy, c, p: f'={hh(fy, "opex")}{asum(fy, "opex")}')
+    frow('opex', lambda fy, c, p: (f'={qh("m_opex")}+' if fy == FY0 else '=') + asum(fy, "opex"))
     hrow('mmr', 'Major maintenance (MMR) expense', 'Linked: Σ SPV MMR (valuation report); history = provision for major maintenance')
-    frow('mmr', lambda fy, c, p: f'={hh(fy, "mmr")}{asum(fy, "mmr")}')
+    frow('mmr', lambda fy, c, p: (f'={qh("m_mmr")}+' if fy == FY0 else '=') + asum(fy, "mmr"))
     hrow('prem', 'Premium payable to authority', 'Linked: Σ SPV premium (GEPL, JPEPL)')
-    frow('prem', lambda fy, c, p: f'={hh(fy, "prem")}{asum(fy, "prem")}')
+    frow('prem', lambda fy, c, p: '=' + asum(fy, "prem"))
     hrow('imfee', 'Investment Manager fee', f'FY27E = H1 actual × 2 (run-rate); then escalated at {a["im_esc"]:.0%} p.a.')
-    frow('imfee', lambda fy, c, p: f'=$ZZ${R["imfee"]}*2' if fy == FY0 else f'={p}{R["imfee"]}*(1+$C${AS + 3})')
+    frow('imfee', lambda fy, c, p: f'={qh("m_imfee")}*2' if fy == FY0 else f'={p}{R["imfee"]}*(1+$C${AS + 3})')
     hrow('trustexp', 'Other Trust-level expenses', 'As IM fee (valuation, audit, trustee, rating)')
-    frow('trustexp', lambda fy, c, p: f'=$ZZ${R["trustexp"]}*2' if fy == FY0 else f'={p}{R["trustexp"]}*(1+$C${AS + 3})')
+    frow('trustexp', lambda fy, c, p: f'={qh("m_trust")}*2' if fy == FY0 else f'={p}{R["trustexp"]}*(1+$C${AS + 3})')
     label(ws, R['texp'], 'Total Expenses', bold=True)
     for c in ACT + list(FC.values()):
         put(ws, f'{c}{R["texp"]}', f'=SUM({c}{R["opex"]}:{c}{R["trustexp"]})', fmt=NUM, bold=True)
@@ -153,10 +158,10 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
         put(ws, f'{c}{R["ebitda_g"]}', f'=IFERROR({c}{R["ebitda"]}/{p}{R["ebitda"]}-1,"")', fmt=PCT, color=RED, italic=True)
     label(ws, R['oi_yld'], 'Yield on prior-period cash & bank, %', note='Assumption (Assumptions block)')
     frow('oi_yld', lambda fy, c, p: f'=$C${AS + 4}', fmt=PCT1)
-    hrow('oi', 'Other Income', 'FY27E = H1 actual (incl. Rs 1,063 mn modification gain) + H2 yield × Sep-26 cash; later yield × prior cash')
-    frow('oi', lambda fy, c, p: f'=$ZZ${R["oi"]}+{c}{R["oi_yld"]}*MAX(0,$ZZ${R["cash"]})*0.5' if fy == FY0 else f'={c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]})')
+    hrow('oi', 'Other Income', 'FY27E = H1 actual (Qtrly; incl. Rs 1,063 mn non-cash modification gain) + H2 yield × (Mar-26 cash + H1 borrowings drawn); later yield × prior cash')
+    frow('oi', lambda fy, c, p: f'={qh("m_oi")}+{c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]}+$C${AS + 19})*0.5' if fy == FY0 else f'={c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]})')
     hrow('da', 'Depreciation and Amortisation', 'Forecast: FY26 toll-rights block amortised straight-line over AUM-weighted toll residual life (H2 only in FY27E)')
-    frow('da', lambda fy, c, p: (f'=$ZZ${R["da"]}+MIN($E${R["intang"]}/$C${AS + 6}*0.5,$ZZ${R["intang"]}+({asum(fy, "capex")}))' if fy == FY0
+    frow('da', lambda fy, c, p: (f'={qh("m_da")}+$E${R["intang"]}/$C${AS + 6}*0.5' if fy == FY0
                                  else f'=MIN($E${R["intang"]}/$C${AS + 6},{p}{R["intang"]}+({asum(fy, "capex")}))'))
     label(ws, R['ebit'], 'EBIT', bold=True)
     for c in ACT + list(FC.values()):
@@ -165,21 +170,21 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     for c in 'DE':
         p = chr(ord(c) - 1)
         put(ws, f'{c}{R["int_rate"]}', f'=IFERROR({c}{R["fin"]}/AVERAGE({p}{R["debt"]},{c}{R["debt"]}),"")', fmt=PCT2)
-    put(ws, f'{H1}{R["int_rate"]}', f'=IFERROR({H1}{R["fin"]}*2/AVERAGE(E{R["debt"]},{H1}{R["debt"]}),"")', fmt=PCT2)
     frow('int_rate', lambda fy, c, p: f'=$C${AS + 5}', fmt=PCT2)
-    hrow('fin', 'Finance Expenses', 'Interest rate × average debt (FY27E: H1 actual + H2 on Sep-26 opening debt)')
-    frow('fin', lambda fy, c, p: f'={hh(fy, "fin")}{c}{R["int_rate"]}*AVERAGE({c}{R["debt_open"]},{c}{R["debt"]})' + ('*0.5' if fy == FY0 else ''))
+    hrow('fin', 'Finance Expenses', 'Interest rate × average debt (FY27E: H1 actual (Qtrly) + H2 on Sep-26 debt)')
+    frow('fin', lambda fy, c, p: (f'={qh("m_fin")}+{c}{R["int_rate"]}*AVERAGE({c}{R["debt_open"]}+{c}{R["debt_add"]},{c}{R["debt"]})*0.5' if fy == FY0
+                                  else f'={c}{R["int_rate"]}*AVERAGE({c}{R["debt_open"]},{c}{R["debt"]})'))
     label(ws, R['pbt'], 'PBT', bold=True)
     for c in ACT + list(FC.values()):
         put(ws, f'{c}{R["pbt"]}', f'={c}{R["ebit"]}-{c}{R["fin"]}', fmt=NUM, bold=True)
-    hrow('ctax', 'Current Tax', 'Σ SPV taxation (valuation report) × calibration factor; FY27E + H1 actual')
+    hrow('ctax', 'Current Tax', 'Σ SPV taxation (valuation report) × calibration factor; FY27E + H1 actual (Qtrly)')
     label(ws, R['pbt'] + 1, 'Tax calibration factor (× valuation report SPV tax)', italic=True,
           note='Valuation report tax is unlevered (ignores SPV interest paid to the Trust); scaled to actual, fading to 100%')
     for fy, c in FC.items():
         put(ws, f'{c}{R["pbt"] + 1}', f'=MIN(1,$C${AS + 16}+(1-$C${AS + 16})*MAX(0,{fy}-{FY0})/($C${AS + 17}-{FY0}))', fmt=PCT, color=RED, italic=True)
-    frow('ctax', lambda fy, c, p: f'={hh(fy, "ctax")}({asum(fy, "tax")})*{c}{R["pbt"] + 1}')
-    hrow('dtax', 'Deferred Tax', 'H1 FY27 actual; not forecast thereafter')
-    frow('dtax', lambda fy, c, p: f'=$ZZ${R["dtax"]}' if fy == FY0 else '=0')
+    frow('ctax', lambda fy, c, p: (f'={qh("current_tax")}+' if fy == FY0 else '=') + f'({asum(fy, "tax")})*{c}{R["pbt"] + 1}')
+    hrow('dtax', 'Deferred Tax', 'FY27E = H1 FY27 actual (Qtrly); not forecast thereafter')
+    frow('dtax', lambda fy, c, p: f'={qh("deferred_tax")}' if fy == FY0 else '=0')
     label(ws, R['ttax'], 'Total Tax', bold=True)
     label(ws, R['etr'], 'Effective tax rate, %', italic=True)
     for c in ACT + list(FC.values()):
@@ -192,8 +197,8 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     gi = gr['i']
     hrow('nci_pat', 'Less: share of non-controlling interest (GRICL 43.2%)',
          'GRICL consolidated at 100%: 43.2% × GRICL (EBITDA − MMR − tax) × group PAT/(EBITDA − tax) conversion; FY27E + H1 actual')
-    frow('nci_pat', lambda fy, c, p: (f"={hh(fy, 'nci_pat')}(1-{AL}!$C${block_row(gi, 'interest')})*({AL}!{ACOL[fy]}{block_row(gi, 'ebitda')}-{AL}!{ACOL[fy]}{block_row(gi, 'mmr')}-{AL}!{ACOL[fy]}{block_row(gi, 'tax')})"
-                                      f"*IFERROR({d2(c, fy, 'pat')}/({d2(c, fy, 'ebitda')}-{d2(c, fy, 'ctax')}),0)"))
+    frow('nci_pat', lambda fy, c, p: ((f"={qh('pat_nci')}+" if fy == FY0 else '=') + f"(1-{AL}!$C${block_row(gi, 'interest')})*({AL}!{ACOL[fy]}{block_row(gi, 'ebitda')}-{AL}!{ACOL[fy]}{block_row(gi, 'mmr')}-{AL}!{ACOL[fy]}{block_row(gi, 'tax')})"
+                                      f"*IFERROR({c}{R['pat']}/({c}{R['ebitda']}-{c}{R['ctax']}),0)"))
     label(ws, R['pat_u'], 'PAT attributable to unitholders', bold=True)
     for c in ACT + list(FC.values()):
         put(ws, f'{c}{R["pat_u"]}', f'={c}{R["pat"]}-{c}{R["nci_pat"]}', fmt=NUM, bold=True)
@@ -201,18 +206,15 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     for h, c in HC.items():
         if units_hist.get(h):
             put(ws, f'{c}{R["units"]}', units_hist[h], fmt=NUM1, fill=GREY_LAB)
-    put(ws, f'{H1}{R["units"]}', h1['units'], fmt=NUM1, fill=GREY_LAB)
     frow('units', lambda fy, c, p: f'={p}{R["units"]}+{d2(c, fy, "cf_units")}/$C${AS + 9}', fmt=NUM1)
     label(ws, R['dpu_g'], 'DPU growth, % (FY27E vs FY26)', italic=True)
-    label(ws, R['dpu'], 'DPU, Rs./ unit', bold=True, note='H1FY27A = Q1 + Q2 FY27 declared (3.25 + 3.25)')
-    label(ws, R['dist'], 'Distribution, Rs. mn', note='Linked: actual distribution (distribution block); FY27E = H1 declared + H2')
+    label(ws, R['dpu'], 'DPU, Rs./ unit', bold=True)
+    label(ws, R['dist'], 'Distribution, Rs. mn', note='Linked: actual distribution (distribution block)')
     label(ws, R['ndcf_ok'], 'Is NDCF generated higher than Distribution?')
     for h, c in HC.items():
         v = hist.get('dpu', {}).get(h)
         if v is not None:
             put(ws, f'{c}{R["dpu"]}', v, fmt=NUM2, bold=True, fill=GREY_LAB)
-    put(ws, f'{H1}{R["dpu"]}', h1['dpu'], fmt=NUM2, bold=True, fill=GREY_LAB)
-    put(ws, f'{H1}{R["dist"]}', h1['dist'], fmt=NUM, fill=GREY_LAB)
     for fy, c in FC.items():
         p = 'E' if fy == FY0 else prior(fy)
         put(ws, f'{c}{R["dist"]}', f'={c}{R["di_act"]}', fmt=NUM)
@@ -251,7 +253,12 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
 
     gr = [x for x in info if x['code'] == 'GRICL'][0]
     gint = f"{AL}!$C${block_row(gr['i'], 'interest')}"
-    Q1PAID = f'$C${AS + 12}'
+    ADJ = a.get('h1_adj', {})
+
+    def flat(key, text, note='Held flat'):
+        adj = ADJ.get(key)
+        hrow(key, text, note + (f'; FY27E = Mar-26 {adj:+,.0f} (H1 FY27 movement, Sep-26 balance)' if adj else ''))
+        frow(key, lambda fy, c, p: f'={p}{R[key]}' + (f'{adj:+.2f}' if (adj and fy == FY0) else ''))
 
     # ---------------- Balance sheet (line by line, as reported) ----------------
     def hdr(key, text):
@@ -259,19 +266,14 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         for c in allc:
             put(ws, f'{c}{R[key]}', f'={c}$3', bold=True, border_b=True)
 
-    def flat(key, text, note='Held flat at 30-Sep-26'):
-        hrow(key, text, note)
-        frow(key, lambda fy, c, p: f'={p}{R[key]}')
-
     def sub(key, text, expr, bold=True, cols=None, fmt=NUM):
         tot(key, text, expr, bold=bold, cols=cols, fmt=fmt)
 
     hdr('bs_hdr', 'Balance Sheet, Rs. mn')
     hrow('unitcap', 'Unit capital', 'Reported BS; forecast + Offer fresh issue')
     frow('unitcap', lambda fy, c, p: f'={p}{R["unitcap"]}+{d2(c, fy, "cf_units")}')
-    hrow('oeq', 'Other equity (retained earnings)', 'Prior + PAT attributable − distribution (FY27E: Sep-26 + H2 PAT − (FY27 distribution − Q1 paid in H1))')
-    frow('oeq', lambda fy, c, p: (f'={p}{R["oeq"]}+{d2(c, fy, "pat_u")}-({c}{R["dist"]}-{Q1PAID})' if fy == FY0
-                                  else f'={p}{R["oeq"]}+{c}{R["pat_u"]}-{c}{R["dist"]}'))
+    hrow('oeq', 'Other equity (retained earnings)', 'Prior + PAT attributable − distribution')
+    frow('oeq', lambda fy, c, p: f'={p}{R["oeq"]}+{c}{R["pat_u"]}-{c}{R["dist"]}')
     flat('roc', 'Distribution – repayment of capital', 'Held flat: forecast distributions charged to other equity')
     sub('eq_u', 'Equity attributable to unitholders', lambda c: f'=SUM({c}{R["unitcap"]}:{c}{R["roc"]})')
     hrow('nci', 'Non-controlling interest (GRICL 43.2%)', 'Prior + NCI share of PAT − distributions to NCI')
@@ -279,7 +281,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     sub('teq', 'Total Equity', lambda c: f'={c}{R["eq_u"]}+{c}{R["nci"]}')
     hrow('debt_lt', 'Long-term borrowings', 'Reported BS (non-current)')
     hrow('debt_st', 'Short-term borrowings (incl. current maturities, CP)', 'Reported BS (current)')
-    label(ws, R['debt_open'], 'Opening Debt', note='FY27E opens at 30-Sep-26 reported borrowings')
+    label(ws, R['debt_open'], 'Opening Debt', note='FY27E opens at 31-Mar-26 reported borrowings; H1 drawdown in Addition')
     label(ws, R['debt_add'], 'Addition')
     label(ws, R['debt_rep'], 'Repayment')
     label(ws, R['debt'], 'Closing Balance (total borrowings)', bold=True, note='History: long-term + short-term; forecast from facility-wise debt schedule')
@@ -293,7 +295,8 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         put(ws, f'{c}{R["debt"]}', f'={c}{R["debt_open"]}+{c}{R["debt_add"]}-{c}{R["debt_rep"]}', fmt=NUM, bold=True)
     flat('nhai', 'Other financial liabilities – NC (NHAI / PWD deferred payment)')
     flat('prov_nc', 'Provisions – non-current (major maintenance)', 'Held flat: MMR expense assumed paid in the year (valuation report cash basis)')
-    flat('dtl', 'Deferred tax liabilities (net)', 'Held flat (deferred tax not forecast)')
+    hrow('dtl', 'Deferred tax liabilities (net)', 'Prior + deferred tax (FY27E: H1 actual; not forecast thereafter)')
+    frow('dtl', lambda fy, c, p: f'={p}{R["dtl"]}+{c}{R["dtax"]}')
     flat('oncl_oth', 'Other non-current liabilities')
     sub('tncl', 'Total non-current liabilities (excl. borrowings)', lambda c: f'=SUM({c}{R["nhai"]}:{c}{R["oncl_oth"]})')
     sub('tel', 'Total Equity, Borrowings & Non-current Liabilities', lambda c: f'={c}{R["teq"]}+{c}{R["debt"]}+{c}{R["tncl"]}')
@@ -303,8 +306,8 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     flat('cwip', 'Capital work-in-progress')
     flat('goodwill', 'Goodwill')
     hrow('hamfa', 'Receivable under service concession – HAM / annuity (NC + current)',
-         'Prior − principal recovered (valuation report change in financial asset). H1: non-SCA other financial assets held at Mar-26')
-    frow('hamfa', lambda fy, c, p: f'=MAX(0,{p}{R["hamfa"]}-({asum(fy, "principal")}))')
+         'Prior − principal recovered (valuation report, Oct–Mar in FY27E); FY27E also − Rs 2,434 mn H1 FY27 actual reduction (Mar-26 → Sep-26)')
+    frow('hamfa', lambda fy, c, p: f'=MAX(0,{p}{R["hamfa"]}' + (f'{ADJ["hamfa"]:+.2f}' if fy == FY0 else '') + f'-({asum(fy, "principal")}))')
     flat('onfa', 'Other financial assets – NC (excl. SCA receivable)')
     flat('dta', 'Deferred tax assets (net)')
     flat('ntax', 'Non-current tax assets (net)')
@@ -337,8 +340,8 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
 
     # ---------------- Cash flow (line by line, as reported) ----------------
     hdr('cf_hdr', 'Cash Flow Statement, Rs. mn')
-    label(ws, R['cf_a'], 'A. Cash flow from operating activities (FY27E = H1 actual + H2 forecast)', bold=True)
-    H1only = lambda key: (lambda fy, c, p: f'=$ZZ${R[key]}' if fy == FY0 else '=0')
+    label(ws, R['cf_a'], 'A. Cash flow from operating activities', bold=True)
+    H1only = lambda key: (lambda fy, c, p: '=0')
     dB = lambda keys, sign=-1: (lambda fy, c, p: '=' + hh(fy, KEYMAP[keys[0]]) + '(' + '+'.join(
         (f'{p}{R[k]}-{c}{R[k]}' if sign < 0 else f'{c}{R[k]}-{p}{R[k]}') for k in keys) + ')')
     ops = [('cf_pbt', 'Profit before tax', 'Reported CFS; forecast = P&L PBT', lambda fy, c, p: f'={c}{R["pbt"]}'),
@@ -369,8 +372,8 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         frow(k, dB(keys, sign))
     sub('cf_wc', 'Changes in working capital', lambda c: f'=SUM({c}{R["cf_recv"]}:{c}{R["cf_ol"]})')
     sub('cf_opwc', 'Cash generated from operations', lambda c: f'={c}{R["cf_op"]}+{c}{R["cf_wc"]}')
-    hrow('cf_tax', 'Income tax paid (net of refunds)', 'Forecast = − total tax')
-    frow('cf_tax', lambda fy, c, p: f'={hh(fy, "cf_tax")}-{d2(c, fy, "ttax")}')
+    hrow('cf_tax', 'Income tax paid (net of refunds)', 'Forecast = − current tax (deferred tax via DTL)')
+    frow('cf_tax', lambda fy, c, p: f'=-{c}{R["ctax"]}')
     sub('cfo', 'Net cash flow from operating activities (A)', lambda c: f'={c}{R["cf_opwc"]}+{c}{R["cf_tax"]}')
     label(ws, R['cf_b'], 'B. Cash flow from investing activities', bold=True)
     inv_ = [('cf_acq', 'Acquisition of subsidiaries / deferred consideration', 'Not forecast (no acquisitions assumed)', H1only('cf_acq')),
@@ -378,7 +381,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             ('cf_disp', 'Proceeds from disposal of PPE', 'Not forecast', H1only('cf_disp')),
             ('cf_bank', 'Bank deposits (net, incl. interest received)', 'Forecast = − Δ BS bank balances', dB(['bank'], -1)),
             ('cf_cinv', 'Current investments (net)', 'Forecast = − Δ BS current investments', dB(['cinv'], -1)),
-            ('cf_int', 'Interest received', 'Forecast = P&L other income (history: within bank deposits line)', lambda fy, c, p: f'={hh(fy, "cf_int")}{d2(c, fy, "oi")}')]
+            ('cf_int', 'Interest received', 'Forecast = P&L other income (history: within bank deposits line)', lambda fy, c, p: f'={c}{R["oi"]}')]
     for k, t, n, fn in inv_:
         hrow(k, t, n)
         frow(k, fn)
@@ -391,10 +394,10 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             ('cf_repay', 'Repayment of borrowings', 'Forecast: − debt schedule repayment', lambda fy, c, p: f'={hh(fy, "cf_repay")}-{c}{R["debt_rep"]}'),
             ('cf_procfee', 'Processing fees paid', 'Not forecast', H1only('cf_procfee')),
             ('cf_finpaid', 'Finance costs paid', 'Forecast = − P&L finance cost', lambda fy, c, p: f'={hh(fy, "cf_finpaid")}-{d2(c, fy, "fin")}'),
-            ('cf_dist', 'Distributions to unitholders', 'Forecast = − distribution (FY27E: H1 paid incl. Q4 FY26 + Q2–Q4 FY27 in H2)',
-             lambda fy, c, p: f'=$ZZ${R["cf_dist"]}-({c}{R["dist"]}-{Q1PAID})' if fy == FY0 else f'=-{c}{R["dist"]}'),
-            ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)', 'Forecast = − 43.2% × GRICL FCFF',
-             lambda fy, c, p: f"={hh(fy, 'cf_ncidist')}-(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')})")]
+            ('cf_dist', 'Distributions to unitholders', 'Forecast = − distribution',
+             lambda fy, c, p: f'=-{c}{R["dist"]}'),
+            ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)', 'Forecast = − 43.2% × GRICL FCFF (FY27E: + H1 actual paid)',
+             lambda fy, c, p: (f'=-$C${AS + 18}' if fy == FY0 else '=') + f"-(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')})")]
     for k, t, n, fn in fin_:
         hrow(k, t, n)
         frow(k, fn)
@@ -402,7 +405,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     sub('cf_net', 'Net change in cash and cash equivalents (A+B+C)', lambda c: f'={c}{R["cfo"]}+{c}{R["cfi"]}+{c}{R["cff"]}')
     hrow('cf_acqcash', 'Cash added on acquisition of subsidiaries', 'Not forecast')
     frow('cf_acqcash', H1only('cf_acqcash'))
-    hrow('cf_open', 'Opening cash and cash equivalents', 'FY27E opens at 31-Mar-26 (H1 + H2 flows)')
+    hrow('cf_open', 'Opening cash and cash equivalents')
     frow('cf_open', lambda fy, c, p: f'=$E${R["cash_ce"]}' if fy == FY0 else f'={p}{R["cash_ce"]}')
     sub('cf_close', 'Closing cash and cash equivalents', lambda c: f'={c}{R["cf_open"]}+{c}{R["cf_net"]}+{c}{R["cf_acqcash"]}')
     label(ws, R['cf_chk'], 'Check (vs balance sheet)', italic=True)
@@ -411,20 +414,20 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     # working capital days (as template)
     hdr('wc_hdr', 'Working Capital')
     for k, t, num, den in [('recv_d', 'Receivable Days', 'recv', 'rev'), ('inv_d', 'Inventory Days', 'inv', 'texp'), ('pay_d', 'Payable Days', 'pay', 'texp')]:
-        label(ws, R[k], t, note='History: BS ÷ P&L × 365 (H1 annualised); forecast held at H1 FY27 level')
+        label(ws, R[k], t, note='History: BS ÷ P&L × 365; FY27E input at H1 FY27 level (30-Sep-26 BS ÷ H1 P&L annualised); later = prior year')
         for c in ACT:
             put(ws, f'{c}{R[k]}', f'=IFERROR({c}{R[num]}/({c}{R[den]}*{2 if c == H1 else 1})*365,0)', fmt=NUM1)
         for fy, c in FC.items():
-            put(ws, f'{c}{R[k]}', f'=$ZZ${R[k]}', fmt=NUM1)
+            put(ws, f'{c}{R[k]}', ADJ['days'][k] if fy == FY0 else f'={prior(fy)}{R[k]}', fmt=NUM1)
     sub('wcd', 'Working Capital Days', lambda c: f'={c}{R["recv_d"]}+{c}{R["inv_d"]}-{c}{R["pay_d"]}', bold=False, fmt=NUM1)
 
     # ---------------- NDCF ----------------
-    label(ws, R['nd_hdr'], 'NDCF, Rs. mn (FY27E build-up rows = H2 only; H1 = reported)', bold=True, border_b=True)
+    label(ws, R['nd_hdr'], 'NDCF, Rs. mn', bold=True, border_b=True)
     for c in allc:
         put(ws, f'{c}{R["nd_hdr"]}', f'={c}$3', bold=True, border_b=True)
-    hrow('ndcf', 'NDCF Generated (Trust, as reported)', 'History: reported NDCF (DRHP key metrics; H1FY27A Trust NDCF after release, Rs 9,814.9 mn); FY27E = H1 reported + H2', bold=True)
+    hrow('ndcf', 'NDCF Generated (Trust)', 'History: reported NDCF; forecast: build-up below', bold=True)
     for k, t, fn in [('nd_ebitda', 'EBITDA', lambda fy, c, p: f'={d2(c, fy, "ebitda")}'),
-                     ('nd_oi', 'Other income', lambda fy, c, p: f'={d2(c, fy, "oi")}'),
+                     ('nd_oi', 'Other income (cash)', lambda fy, c, p: f'={c}{R["cf_int"]}'),
                      ('nd_wc', 'WC movement (excl. HAM principal)', lambda fy, c, p: f'={d2(c, fy, "cf_wc")}-{d2(c, fy, "cf_ham")}'),
                      ('nd_ham', 'HAM / annuity principal recovered', lambda fy, c, p: f'={d2(c, fy, "cf_ham")}'),
                      ('nd_capex', 'Capex', lambda fy, c, p: f'={d2(c, fy, "cf_capex")}'),
@@ -435,7 +438,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         label(ws, R[k], t)
         frow(k, fn)
     for fy, c in FC.items():
-        put(ws, f'{c}{R["ndcf"]}', f'={hh(fy, "ndcf")}SUM({c}{R["nd_ebitda"]}:{c}{R["nd_nci"]})', fmt=NUM, bold=True)
+        put(ws, f'{c}{R["ndcf"]}', f'=SUM({c}{R["nd_ebitda"]}:{c}{R["nd_nci"]})', fmt=NUM, bold=True)
 
     # ---------------- Distribution ----------------
     label(ws, R['di_hdr'], 'Distribution, Rs. mn', bold=True, border_b=True)
@@ -445,18 +448,15 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             ('di_ndcf', 'NDCF', None, lambda fy, c, p: f'={c}{R["ndcf"]}', NUM),
             ('di_raise', 'Add: Capital raise not used for debt prepayment', 'Offer proceeds − prepayment', lambda fy, c, p: f'={d2(c, fy, "cf_units")}-{c}{T0 + 2}', NUM),
             ('di_payout', 'Payout (% of NDCF)', 'Assumption', lambda fy, c, p: f'=$C${AS + 2}', PCT),
-            ('di_prop', 'Proposed Distribution', 'Payout × NDCF (FY27E: H1 declared + payout × H2 NDCF)',
-             lambda fy, c, p: (f'=$ZZ${R["dist"]}+MAX(0,{c}{R["di_payout"]}*{d2(c, fy, "di_ndcf")})' if fy == FY0 else f'=MAX(0,{c}{R["di_payout"]}*{c}{R["di_ndcf"]})'), NUM),
-            ('di_cash', 'Cash available (opening cash + NDCF + raise)', 'FY27E: 30-Sep-26 cash + H2 NDCF + raise',
+            ('di_prop', 'Proposed Distribution', 'Payout × NDCF', lambda fy, c, p: f'=MAX(0,{c}{R["di_payout"]}*{c}{R["di_ndcf"]})', NUM),
+            ('di_cash', 'Cash available (opening cash + NDCF + raise)', None,
              lambda fy, c, p: f'={p}{R["cash"]}+{d2(c, fy, "di_ndcf")}+{c}{R["di_raise"]}', NUM),
             ('di_act', 'Actual Distribution', 'Lower of proposed and cash available',
-             lambda fy, c, p: (f'=$ZZ${R["dist"]}+MAX(0,MIN({c}{R["di_prop"]}-$ZZ${R["dist"]},{c}{R["di_cash"]}))' if fy == FY0 else f'=MAX(0,MIN({c}{R["di_prop"]},{c}{R["di_cash"]}))'), NUM),
-            ('di_post', 'Distribution paid after 30-Sep-26 valuation date', 'FY27E = Q2–Q4 FY27 (FY27 distribution − Q1 paid in Aug-26); used in IRR',
-             lambda fy, c, p: f'={c}{R["di_act"]}-{Q1PAID}' if fy == FY0 else f'={c}{R["di_act"]}', NUM)]:
+             lambda fy, c, p: f'=MAX(0,MIN({c}{R["di_prop"]},{c}{R["di_cash"]}))', NUM),
+            ('di_post', 'Distribution after 30-Sep-26 valuation date (used in IRR)', 'FY27E = FY27 distribution − H1 FY27 declared (Qtrly Q1 + Q2)',
+             lambda fy, c, p: f'={c}{R["di_act"]}-{qh("di_amt")}' if fy == FY0 else f'={c}{R["di_act"]}', NUM)]:
         label(ws, R[k], t, note=note, bold=k == 'di_act')
         frow(k, fn, fmt=fmt, bold=k == 'di_act')
-    put(ws, f'{H1}{R["di_ndcf"]}', f'={H1}{R["ndcf"]}', fmt=NUM)
-    put(ws, f'{H1}{R["di_act"]}', f'={H1}{R["dist"]}', fmt=NUM, bold=True)
 
     # ---------------- AUM & NAV ----------------
     label(ws, R['aum_hdr'], 'AUM & NAV, Rs. mn', bold=True, border_b=True)
@@ -464,7 +464,6 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         put(ws, f'{c}{R["aum_hdr"]}', f'={c}$3', bold=True, border_b=True)
     label(ws, R['aum'], 'AUM – EV of SPVs attributable to the Trust (excl. cash)', bold=True,
           note='H1FY27A = valuation report EVs at 30-Sep-26 (GRICL at 56.8%); forecast = NPV of remaining SPV FCFF at each SPV WACC, mid-year, at FY end')
-    put(ws, f'{H1}{R["aum"]}', '=' + '+'.join(f"{AL}!$C${block_row(x['i'], 'ev_attr')}" for x in info), fmt=NUM, bold=True)
     for fy, c in FC.items():
         nxt = ACOL.get(fy + 1)
         if nxt is None:
@@ -481,17 +480,15 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
           note='GRICL consolidated at 100% but EV taken at 56.8% (valuation report / DRHP): remove 43.2% of GRICL NCDs and cash from Trust net debt')
     for fy, c in FC.items():
         put(ws, f'{c}{R["nci_adj"]}', f'=(1-{gint})*(MAX(0,$C${AS + 13}*(1-({fy}-2026)/($C${AS + 15}-2026)))-IF({fy}<={gr["last_fy"]},$C${AS + 14},0))', fmt=NUM)
-    put(ws, f'{H1}{R["nci_adj"]}', f'=(1-{gint})*($C${AS + 13}*(1-0.5/($C${AS + 15}-2026))-$C${AS + 14})', fmt=NUM)
-    tot('nav', 'NAV (Equity attributable to unitholders)', lambda c: f'={c}{R["aum"]}-{c}{R["netdebt"]}+{c}{R["nci_adj"]}', cols=[H1] + list(FC.values()))
-    tot('navpu', 'NAV, Rs./ unit (model)', lambda c: f'=IFERROR({c}{R["nav"]}/{c}{R["units"]},0)', cols=[H1] + list(FC.values()), fmt=NUM2)
+    tot('nav', 'NAV (Equity attributable to unitholders)', lambda c: f'={c}{R["aum"]}-{c}{R["netdebt"]}+{c}{R["nci_adj"]}', cols=list(FC.values()))
+    tot('navpu', 'NAV, Rs./ unit (model)', lambda c: f'=IFERROR({c}{R["nav"]}/{c}{R["units"]},0)', cols=list(FC.values()), fmt=NUM2)
     label(ws, R['navpu_rep'], 'NAV, Rs./ unit – reported (fair value)', note='Reported FV NAV incl. other net assets at book; H1FY27A 30-Sep-26 = Rs 106.43')
     for h, c in HC.items():
         v = hist.get('navpu', {}).get(h)
         if v is not None:
             put(ws, f'{c}{R["navpu_rep"]}', v, fmt=NUM2, fill=GREY_LAB)
-    put(ws, f'{H1}{R["navpu_rep"]}', h1['navpu'], fmt=NUM2, fill=GREY_LAB)
     tot('ndaum', 'Net Debt (attributable) / AUM, %', lambda c: f'=IFERROR(({c}{R["netdebt"]}-{c}{R["nci_adj"]})/{c}{R["aum"]},0)', bold=False,
-        cols=[H1] + list(FC.values()), fmt=PCT1)
+        cols=list(FC.values()), fmt=PCT1)
 
     # ---------------- History: distribution and AUM / NAV (as PGInvIT / IndiGrid) ----------------
     from qtrly import qsum
@@ -543,19 +540,21 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             (9, 'Issue price (Rs./ unit)', a['issue_price'], NUM2, 'DRHP: [●]; placeholder = reported FV NAV per unit at 30-Sep-26 (Rs 106.43)'),
             (10, 'DRHP AUM at 30-Jun-26 (incl. cash, Rs. mn)', a['aum_drhp'], NUM, 'DRHP key metrics'),
             (11, 'DRHP total borrowings at 30-Jun-26 (Rs. mn)', a['debt_drhp'], NUM, 'DRHP key metrics (GRICL debt at 56.8%)'),
-            (12, 'FY27 distribution paid in H1 (Q1 FY27, Rs. mn)', h1['q1_dist_paid'], NUM, 'Q2 FY27 results p.51: Rs 3.25/unit declared 31-Jul-26'),
+            (12, 'Memo: H1 FY27 modification gain in other income (Rs. mn)', a['h1_adj']['noncash_oi'], NUM, 'Non-cash; included in FY27E other income and offset in the HAM receivable movement (Sep-26 balance)'),
             (13, 'GRICL NCDs at 31-Mar-26 (100%, Rs. mn)', a['gricl_debt'], NUM, 'FY26 borrowings note: 9% NCDs, half-yearly instalments to Mar-2030'),
             (14, 'GRICL cash at 30-Sep-26 (100%, Rs. mn)', a['gricl_cash'], NUM, 'Valuation report: GRICL Adjusted EV 34,515 − EV 32,487; held to concession end'),
             (15, 'GRICL NCD final repayment (FY)', 2030, '0', 'Straight-line from Mar-26'),
-            (16, 'Tax calibration – base factor (actual ÷ valuation report tax)', f"=ROUND({HS}$C${R['ctax']}/({asum(FY0, 'tax')}),2)", PCT,
-             'H1 FY27 actual current tax ÷ valuation report SPV tax for the next six months (Oct–Mar); live formula'),
-            (17, 'Tax factor fades to 100% by (FY)', 2042, '0', 'Assumption: interest shield on Trust loans to SPVs runs off with Trust debt (final facility maturity FY42)')]
+            (16, 'Tax calibration – base factor (actual ÷ valuation report tax)', a['h1_adj']['tax_factor'], PCT,
+             'H1 FY27 actual current tax (Rs 1,114 mn) ÷ valuation report SPV tax for Oct–Mar (Rs 2,746 mn)'),
+            (17, 'Tax factor fades to 100% by (FY)', 2042, '0', 'Assumption: interest shield on Trust loans to SPVs runs off with Trust debt (final facility maturity FY42)'),
+            (18, 'Dividend paid to NCI (GRICL) in H1 FY27 (Rs. mn)', a['h1_adj']['nci_div'], NUM, 'Q2 FY27 results CFS'),
+            (19, 'Net borrowings drawn in H1 FY27 (Sep-26 − Mar-26, Rs. mn)', a['h1_adj']['net_draw'], NUM, 'Q2 FY27 results BS: borrowings Rs 126,464 mn vs Rs 115,740 mn')]
     for off, t, v, fmt, note in rows:
         label(ws, AS + off, t, note=note)
         put(ws, f'C{AS + off}', v, fmt=fmt)
 
     # ---------------- Debt schedule – facility wise ----------------
-    D0 = AS + 19
+    D0 = AS + 21
     label(ws, D0, 'Debt schedule – facility wise, Rs. mn (repayment)', bold=True, border_b=True)
     put(ws, f'C{D0}', 'Bal. 30-Jun-26', bold=True, border_b=True)
     put(ws, f'D{D0}', 'Final FY', bold=True, border_b=True)
@@ -571,7 +570,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         r = first + j
         label(ws, r, name, note=note)
         if bal is None:   # balancing line: borrowings drawn after 30-Jun-26 (terms not disclosed)
-            put(ws, f'C{r}', f'=${H1}${R["debt"]}-SUM(C{first}:C{r - 1})', fmt=NUM)
+            put(ws, f'C{r}', f'=$E${R["debt"]}+$C${AS + 19}-SUM(C{first}:C{r - 1})', fmt=NUM)
         else:
             put(ws, f'C{r}', bal, fmt=NUM)
         put(ws, f'D{r}', fin, fmt='0')
@@ -580,17 +579,17 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             put(ws, f'{c}{r}', f'=IF(AND({fy}>=$E{r},{fy}<=$D{r}),$C{r}/($D{r}-$E{r}+1-IF($E{r}={FY0},0.5,0))*IF({fy}={FY0},0.5,1),0)', fmt=NUM)
     r = first + len(fac)
     label(ws, r, 'Total (check: = 30-Sep-26 borrowings)', bold=True)
-    put(ws, f'C{r}', f'=SUM(C{first}:C{r - 1})-${H1}${R["debt"]}', fmt=NUM, bold=True)
+    put(ws, f'C{r}', f'=SUM(C{first}:C{r - 1})-$E${R["debt"]}-$C${AS + 19}', fmt=NUM, bold=True)
     for c in FC.values():
         put(ws, f'{c}{r}', f'=SUM({c}{first}:{c}{r - 1})', fmt=NUM, bold=True)
     lastr = r - 1
     assert lastr < T0, lastr
-    tots = [(0, 'Total – addition', lambda fy, c: '=0'),
-            (1, 'Total – scheduled repayment', lambda fy, c: f'=SUM({c}{first}:{c}{lastr})'),
+    tots = [(0, 'Total – addition', lambda fy, c: f'=$C${AS + 19}-{qh("nd_debt_repayment")}' if fy == FY0 else '=0'),
+            (1, 'Total – scheduled repayment', lambda fy, c: f'=SUM({c}{first}:{c}{lastr})' + (f'-{qh("nd_debt_repayment")}' if fy == FY0 else '')),
             (2, 'Offer-funded prepayment of debt', lambda fy, c: f'=IF({c}$3="FY27E",$C${AS + 8},0)'),
             (3, 'Total repayment', lambda fy, c: f'=MIN({c}{R["debt_open"]}+{c}{T0},{c}{T0 + 1}+{c}{T0 + 2})')]
     for off, t, fn in tots:
-        label(ws, T0 + off, t, bold=off in (1, 3))
+        label(ws, T0 + off, t, bold=off in (1, 3), note={0: 'FY27E: H1 net drawdown + H1 scheduled repayment (Qtrly NDCF)', 1: 'FY27E: Oct–Mar facility schedule + H1 actual scheduled repayment (Qtrly NDCF)'}.get(off))
         for fy, c in FC.items():
             put(ws, f'{c}{T0 + off}', fn(fy, c), fmt=NUM, bold=off in (1, 3))
     return dict(first=first, last=lastr, D0=D0)

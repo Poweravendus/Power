@@ -33,7 +33,11 @@ else:   # placeholder history for mechanics testing (balanced FY26 BS)
     q1, units = {}, {'FY26': 1600.0}
     assum_over = {}
 
-a = dict(facilities=[
+a = dict(h1_adj={'hamfa': -2433.53, 'nhai': 181.72, 'prov_nc': 1088.78, 'oncl_oth': -3.23, 'ntax': 175.47, 'onca': -665.56, 'oca': -90.18,
+                 'ocfl': -123.85, 'ocl': -110.91, 'prov_c': -848.91, 'ctl': -96.94, 'bank': 1991.70, 'cinv': -746.79,
+                 'days': {'recv_d': 10.0, 'inv_d': 6.3, 'pay_d': 66.1},
+                 'noncash_oi': 1063.05, 'tax_factor': 0.41, 'nci_div': 515.17, 'net_draw': 10724.30},
+         facilities=[
     ('RTL-I / II (Trust)', 14097.39, 2041, 2027, 'RTL-II: 66 quarterly instalments to 30-Jun-2040'),
     ('RTL-III (Trust)', 35151.87, 2040, 2027, '60 structured quarterly instalments to 31-Mar-2040'),
     ('RTL-IV (Trust)', 29117.61, 2042, 2027, '69 structured quarterly instalments to 31-Mar-2042'),
@@ -61,7 +65,6 @@ wt = wb.create_sheet('Assumptions')
 wa = wb.create_sheet('Asset Level - Estimate')
 wc = wb.create_sheet('Consolidated')
 wi = wb.create_sheet('IRR')
-wh = wb.create_sheet(HSHEET)
 wq = wb.create_sheet('Qtrly')
 from qtrly import merge as _qmerge, build_qtrly
 _Q = _qmerge([f'{SP}/qtr/qA.json', f'{SP}/qtr/qB.json', f'{SP}/qtr/qC.json'], json.load(open(f'{SP}/hist.json'))['other']['distributions_declared_by_quarter'])
@@ -75,25 +78,14 @@ _alrev = {}
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp, _alrev)
 from assumptions import link_revenue
 link_revenue(wt, trows, _alrev)
-build_consolidated(wc, hist, h1, info, units, a, wh)
-rng = build_consolidated_rest(wc, hist, h1, info, a, qx)
+import consol as _cs
+_cs.QX['cols'], _cs.QX['rows'] = qx
+build_consolidated(wc, hist, {}, info, units, a, None)
+rng = build_consolidated_rest(wc, hist, {}, info, a, qx)
 wc.freeze_panes = 'C4'
 build_irr(wi)
 build_finsumm(fs)
 format_consolidated(wc, R, T0, 3, CIX(FC[max(FC)]))
-# H1 backing sheet: same rows as Consolidated, labels copied
-from copy import copy as _cp
-from vstyle import sheet_setup as _ss
-_ss(wh, {'A': 2.7, 'B': 46, 'C': 11})
-for _r in range(1, R['ndaum'] + 1):
-    _s = wc.cell(_r, 2)
-    if _s.value is not None:
-        _d = wh.cell(_r, 2, _s.value); _d.font = _cp(_s.font)
-wh['B1'] = 'H1 FY27 actual (Apr–Sep 2026, unaudited Q2 FY27 results) – feeds FY27E in Consolidated (FY27E = H1 actual + H2 per valuation report)'
-wh['B1'].font = _cp(wc['B2'].font)
-wh['B2'] = 'Vertis Infrastructure Trust – H1 FY27 Actual'
-format_consolidated(wh, R, T0, 1, 3, main=False)
-wh.freeze_panes = 'C4'
 format_assets(wa, info, START, BLOCK, AR, meta['sum_first'], meta['sum_total'])
 format_irr(wi, [13, 23, 33, 43], wi.max_column)
 wb.save(OUT)

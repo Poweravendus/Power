@@ -40,7 +40,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
     label(ws, 3, 'Source: valuation report as on 30-Sep-2026 (Manish Gadia, Appendix 2.1–2.27) until the company valuation is received', italic=True)
     label(ws, 5, 'Financial year', bold=True, border_b=True)
     label(ws, 6, 'FY end date')
-    label(ws, 7, 'Months in forecast year', note='FY27 = 6 months (Oct-26 to Mar-27) after the 30-Sep-26 valuation date; H1 FY27 is actual (Consolidated)')
+    label(ws, 7, 'Months in forecast year', note='FY27 = 6 months (Oct-26 to Mar-27) after the 30-Sep-26 valuation date; Apr–Sep 26 actuals added in Consolidated (Qtrly)')
     label(ws, 9, 'Valuation date', note='Linked: Consolidated valuation date')
     put(ws, 'C9', val_link, fmt=DATE)
     for fy in COL:
