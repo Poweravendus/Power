@@ -124,7 +124,7 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                     put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
                 elif T and k == 'tax':
                     put(ws, f'{c}{rr(k)}', (f'=MAX(0,{c}{rr("vr_tax")}{MULX}+({c}{rr("toll_rev")}-{c}{rr("vr_toll")}{MULX})'
-                                            f'*(1-IFERROR({c}{rr("vr_prem")}/{c}{rr("vr_toll")},0))*{tinp["taxr"]})'), fmt=NUM)
+                                            f'*(1-IFERROR({c}{rr("vr_prem")}/{c}{rr("vr_toll")},0))*Assumptions!{ATC[fy]}{tinp["tax_row"]})'), fmt=NUM)
                 elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
                     put(ws, f'{c}{rr(k)}', f'={round(v, 2)}*{MUL}', fmt=NUM)
                 else:

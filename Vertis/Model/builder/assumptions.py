@@ -20,20 +20,10 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     allc = list(HCOL.values()) + list(TC.values())
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
-    label(ws, 3, 'Blue = input. Sections 2, 3 and 5 drive toll revenue on Asset Level – Estimate: '
+    label(ws, 3, 'Blue = input. Inflation / tax rows and sections 2, 3 and 5 drive toll revenue on Asset Level – Estimate: '
                  'revenue = prior full-year revenue × (1 + traffic growth) × (1 + toll-rate growth) × months of operation ÷ 12.', italic=True, fill=None)
-    r = 5
-    label(ws, r, 'Global inputs', bold=True)
-    put(ws, f'C{r}', 'Input', bold=True, color=BLACK)
     G = {}
-    for k, t, v, fmt, note in [('wpi', 'WPI inflation, % p.a.', 0.05, PCT1, 'Valuation report: WPI 3.9%–6.1% p.a. (path not disclosed)'),
-                               ('cpi', 'CPI inflation, % p.a.', 0.05, PCT1, 'GRICL toll rates indexed to city CPI'),
-                               ('taxr', 'Tax rate on change in toll EBITDA vs valuation report', 0.286, PCT1, 'Valuation report: new-regime effective rate')]:
-        r += 1
-        label(ws, r, t, note=note)
-        put(ws, f'C{r}', v, fmt=fmt)
-        G[k] = f'{SH}!$C${r}'
-    g_end = r
+    r = 3
     A_ = (hist or {}).get('annual', {})
     Qh = (hist or {}).get('h1', {})
     hv = lambda key, y, f: ((A_.get(key) or {}).get(y) or {}).get(f)
@@ -47,14 +37,19 @@ def build_assumptions(ws, vr, hist, al_rev=None):
 
     r += 2
     y0 = r
-    yhdr(r, 'Inflation indices, % p.a.')
-    label(ws, r + 1, 'WPI', note='Linked: global input')
-    label(ws, r + 2, 'CPI', note='Linked: global input')
-    for fy, c in TC.items():
-        put(ws, f'{c}{r + 1}', f'={G["wpi"]}', fmt=PCT1)
-        put(ws, f'{c}{r + 2}', f'={G["cpi"]}', fmt=PCT1)
+    yhdr(r, 'Inflation and tax, % p.a.')
+    for k_, (t, v, note) in enumerate([('WPI', 0.05, 'FY27E input (valuation report: WPI 3.9%–6.1% p.a.); later years = prior year'),
+                                       ('CPI', 0.05, 'FY27E input (GRICL toll rates indexed to city CPI); later years = prior year'),
+                                       ('Tax rate on change in toll EBITDA vs valuation report', 0.286, 'FY27E input (valuation report new-regime rate 28.6%); later years = prior year')]):
+        rr_ = r + 1 + k_
+        label(ws, rr_, t, note=note)
+        for fy, c in TC.items():
+            p = TC.get(fy - 1)
+            put(ws, f'{c}{rr_}', v if p is None else f'={p}{rr_}', fmt=PCT1)
     IW, IC = r + 1, r + 2
-    secs = [(y0, r + 2)]
+    G['tax_row'] = r + 3
+    secs = [(y0, r + 3)]
+    r += 1
     n = len(TOLL)
     s1 = r + 4
     s2, s3, s4, s5 = (s1 + k * (n + 2) for k in (1, 2, 3, 4))
@@ -121,15 +116,13 @@ def build_assumptions(ws, vr, hist, al_rev=None):
                 put(ws, f'{c}{rp}', f'={p}{rp}*(1+{c}{rt})', fmt=NUM1)
     for a, b in [(s1, s1 + n), (s2, s2 + n), (s3, s3 + n), (s4, s4 + n), (s5, s5 + n)]:
         secs.append((a, b))
-    for x in range(5, g_end + 1):
-        _fill_row(ws, x, [2], [3], hist_black=False)
     hist_cols = [2] + list(range(3, TC0))
     fc_cols = list(range(TC0, TC0 + len(TC)))
     for a, b in secs:
         for x in range(a, b + 1):
             _fill_row(ws, x, hist_cols, fc_cols, hist_black=False)
         _box(ws, a, range(2, TC0 + len(TC)))
-    ws.freeze_panes = 'C5'
+    ws.freeze_panes = 'C6'
     return rows, G
 
 
