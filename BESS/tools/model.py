@@ -195,49 +195,16 @@ for k, y in enumerate(FY_F):
 wf_.freeze_panes = 'D5'
 FA_CELL = lambda p, y: f"'{SH['FA']}'!{fcol(FY_F.index(y))}{P0 + PLAYERS.index(p)}"
 
-# ---------------------------------------------------------------- Calc: one source per table (built / still to build / future awards)
-wcl = wb.create_sheet('Calc'); std(wcl, {'B': 34, 'C': 4})
-title(wcl, 2, 'Calc – additions by source (feeds the Model; one simple formula per cell)')
-put(wcl, 4, 2, 'Fiscal year (formulas read this row)', FI)
-for j, y in enumerate(FYS): put(wcl, 4, YC0 + j, y, FI, '0')
 ASOF_FY = f'(YEAR(ASOF)+IF(MONTH(ASOF)>3,1,0))'
 def chead(ws, r, first):
     header(ws, r, 2, [first, ''] + [''] * NY)
     for j in range(NY):
         c = ycol(j); ws.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
-CR = {}
-r = 6
-for key, ttl in (('bMWh', 'A. Commissioned (Operational sheet), MWh'), ('bMW', 'A. Commissioned (Operational sheet), MW'),
-                 ('uMWh', 'B. Awarded, still to build (project sheets, by expected COD), MWh'), ('uMW', 'B. Awarded, still to build, MW'),
-                 ('fMWh', 'C. Future awards commissioning (Future Awards table 3: 50% award year +3, 50% +4), MWh'), ('fMW', 'C. Future awards commissioning, MW')):
-    section(wcl, r, ttl); r += 1; chead(wcl, r, 'Player'); r += 1; CR[key] = r
-    for p in MP:
-        put(wcl, r, 2, p)
-        for j, y in enumerate(FYS):
-            c = ycol(j)
-            if key in ('bMWh', 'bMW'):
-                m_ = 'OP_MWh' if key == 'bMWh' else 'OP_MW'
-                f_ = f'=SUMIFS({m_},OP_Incl,1,OP_Player,$B{r},OP_CODFY,{c}$4,OP_COD,"<="&ASOF)'
-            elif key in ('uMWh', 'uMW'):
-                f_ = ('=' + SN('ToBuild' if key == 'uMWh' else 'ToBuildMW', ('Dev', f'$B{r}'), ('COD', f'{c}$4'))) if j >= FUT0 else 0
-            elif key == 'fMWh':
-                terms = []
-                if p in PLAYERS and (y - 3) in FY_F: terms.append(f'Comm3*{FA_CELL(p, y - 3)}')
-                if p in PLAYERS and (y - 4) in FY_F: terms.append(f'(1-Comm3)*{FA_CELL(p, y - 4)}')
-                f_ = ('=(' + '+'.join(terms) + ')*1000') if terms else 0
-            else:
-                f_ = f'={c}{CR["fMWh"] + MP.index(p)}/NewAwardHours'
-            put(wcl, r, YC0 + j, f_, fmt=NUM)
-        r += 1
-    put(wcl, r, 2, 'Total', FB)
-    for j in range(NY): c = ycol(j); put(wcl, r, YC0 + j, f'=SUM({c}{CR[key]}:{c}{r-1})', FB, NUM)
-    r += 2
-wcl.freeze_panes = 'D5'
 
 # ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
 wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 4})
 title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
-put(wm, 3, 2, 'Additions = commissioned (A) + awarded still to build (B) + future awards (C) – see Calc sheet. Capacity = previous year + additions. Adani Green punched (red note).', FI)
+put(wm, 3, 2, 'Additions = commissioned (Operational) + awarded still to build (project sheets, by expected COD) + future awards (Future Awards table 3: 50% award year +3, 50% +4). Capacity = previous year + additions. Adani Green punched (red note).', FI)
 put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)
 for j, y in enumerate(FYS): put(wm, 4, YC0 + j, y, FI, '0')
 R = {'capMW': 5, 'capMWh': 5 + TB, 'addMW': 5 + 2 * TB, 'addMWh': 5 + 3 * TB, 'aw': 5 + 4 * TB}
@@ -256,8 +223,13 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
                     if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
                     else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
                     continue
-                i_ = MP.index(p)
-                f_ = f'=Calc!{c}{CR["b" + u] + i_}+Calc!{c}{CR["u" + u] + i_}+Calc!{c}{CR["f" + u] + i_}'
+                f_ = f'=SUMIFS(OP_{u},OP_Incl,1,OP_Player,$B{rr},OP_CODFY,{c}$4,OP_COD,"<="&ASOF)'      # commissioned
+                if j >= FUT0:
+                    f_ += '+' + SN('ToBuild' if u == 'MWh' else 'ToBuildMW', ('Dev', f'$B{rr}'), ('COD', f'{c}$4'))   # awarded, still to build
+                    terms = []
+                    if p in PLAYERS and (y - 3) in FY_F: terms.append(f'Comm3*{FA_CELL(p, y - 3)}')
+                    if p in PLAYERS and (y - 4) in FY_F: terms.append(f'(1-Comm3)*{FA_CELL(p, y - 4)}')
+                    if terms: f_ += '+(' + '+'.join(terms) + ')*1000' + ('' if u == 'MWh' else '/NewAwardHours')   # future awards
                 put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
             else:
                 add_ = f'{c}{prow("add" + u, p)}'
