@@ -3,8 +3,8 @@ wsp = wb.create_sheet('Splits')
 GREYBG = PatternFill('solid', fgColor='F2F2F2')
 thin = Side(style='thin', color='000000')
 YS = [2022, 2023, 2024, 2025, 2026, 2027]
-def YC(y): return '"<=2022"' if (FILLED and y == 2022) else y
-YSL = ['<=FY22' if FILLED else 'FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'FY27YTD']
+def YC(y): return '"<=2022"' if y == 2022 else y
+YSL = ['<=FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'FY27YTD']
 NCOL = 2 + len(YS) + 1                                   # B label, C..H years, I total
 wsp.sheet_view.showGridLines = False
 wsp.sheet_format.defaultRowHeight = 12; wsp.sheet_format.customHeight = True
@@ -37,34 +37,32 @@ def block(r, title_txt, rows, fn, fmt, total=True, total_col=True, total_col_fn=
         r += 1
     return r1, r
 sp(2, 2, 'India – storage tenders awarded, by award year (FY of LoA)', bold=True)
-note(3, 'Source: Renewable_All_Bids_Master (storage-linked awards), Avendus Spark Research. FY27 = YTD.')
+note(3, 'Source: Renewable_All_Bids_Master (storage-linked awards), Avendus Spark Research. FY27 = YTD. Award FY derived from award month.')
 r = 5
-MWF = lambda col: (lambda lab, y, rr, j_: f'=SUMIFS({RNG(col)},{RNG("Segment")},"{lab}",{RNG("Award FY")},{YC(y)})')
+def seg_sum(col, lab, y):
+    if lab == 'Standalone BESS': return f'=SUMIFS({RNG("SB", col)},{RNG("SB", "Award FY")},{YC(y)})'
+    return f'=SUMIFS({RNG("RS", col)},{RNG("RS", "Segment")},"{lab}",{RNG("RS", "Award FY")},{YC(y)})'
+MWF = lambda col: (lambda lab, y, rr, j_: seg_sum(col, lab, y))
 t1_0, r = block(r, '1) Storage awarded by category, MW', SEG_ORDER, MWF('Storage MW'), NUM)
-note(r, 'FDRE / RTC awards without storage in the tender: disclosed project size, else contracted MW x ratio (blue, Model!P14:P15); MW = MWh / 4h where only MWh known.'
-     if FILLED else 'Storage MW excludes awards where the tender states no storage size (some FDRE / RTC rounds).'); r += 2
+note(r, 'FDRE / RTC awards without storage in the tender: disclosed project size, else contracted MW x ratio (blue, Inputs D7:D8); MW = MWh / 4h where only MWh known.'); r += 2
 t2_0, r = block(r, '2) Storage awarded by category, MWh', SEG_ORDER, MWF('Storage MWh'), NUM); r += 1
-def _cond(lab, y):
-    seg = 'Standalone BESS' if (lab == 'Standalone BESS' or lab.startswith('of which')) else lab
-    c = f'({RNG("Segment")}="{seg}")'
-    if y: c += f'*({RNG("Award FY")}<=2022)' if (FILLED and y == 2022) else f'*({RNG("Award FY")}={y})'
-    if lab.endswith('2h'): c += f'*({RNG("Duration (h)")}<=2.6)'
-    if lab.endswith('4h'): c += f'*({RNG("Duration (h)")}>2.6)*({RNG("Duration (h)")}<=4.5)'
-    return c
 def _wavg(lab, y):
-    c = _cond(lab, y)
-    if lab == 'Standalone BESS' or lab.startswith('of which'):   # MWh-weighted storage cost (text "" counts as 0 in comma-separated SUMPRODUCT)
-        v, w = RNG("Storage cost (Rs/kWh)"), RNG("Storage MWh")
-    else:                                                        # contracted-MW-weighted energy tariff
-        v, w = RNG("Tariff"), RNG("Contracted MW")
+    sb = lab == 'Standalone BESS' or lab.startswith('of which')
+    k = 'SB' if sb else 'RS'
+    c = f'({RNG(k, "Award FY")}>0)' if sb else f'({RNG("RS", "Segment")}="{lab}")'
+    if y: c += f'*({RNG(k, "Award FY")}<=2022)' if y == 2022 else f'*({RNG(k, "Award FY")}={y})'
+    if lab.endswith('2h'): c += f'*({RNG("SB", "Duration (h)")}<=2.6)'
+    if lab.endswith('4h'): c += f'*({RNG("SB", "Duration (h)")}>2.6)*({RNG("SB", "Duration (h)")}<=4.5)'
+    if sb: v, w = RNG('SB', 'Storage cost (Rs/kWh)'), RNG('SB', 'Storage MWh')      # MWh-weighted storage cost
+    else: v, w = RNG('RS', 'Tariff (Rs/kWh)'), RNG('RS', 'Contracted MW')            # contracted-MW-weighted energy tariff
     return f'=IFERROR(SUMPRODUCT({c},{w},{v})/SUMPRODUCT({c}*ISNUMBER({v}),{w}),"")'
 def tar(lab, y, rr, j_):
     if lab == 'Standalone BESS – incl. charging':
-        return f'=IF(ISNUMBER({L(3+j_)}{rr-1}),{L(3+j_)}{rr-1}+Model!$P$10*(1+Model!$P$11),"")'
+        return f'=IF(ISNUMBER({L(3+j_)}{rr-1}),{L(3+j_)}{rr-1}+{IN["chg"]}*(1+{IN["loss"]}),"")'
     return _wavg(lab, y)
 def tar_all(lab, rr):
     if lab == 'Standalone BESS – incl. charging':
-        return f'=IF(ISNUMBER({L(3+len(YS))}{rr-1}),{L(3+len(YS))}{rr-1}+Model!$P$10*(1+Model!$P$11),"")'
+        return f'=IF(ISNUMBER({L(3+len(YS))}{rr-1}),{L(3+len(YS))}{rr-1}+{IN["chg"]}*(1+{IN["loss"]}),"")'
     return _wavg(lab, None)
 TROWS = ['Standalone BESS', 'Standalone BESS – incl. charging', 'of which 2h', 'of which 4h'] + SEG_ORDER[1:]
 sp(r, 2, '3) Avg tariff by category, Rs/unit', bold=True)
@@ -75,11 +73,11 @@ for lab in TROWS:
     for j_, y in enumerate(YS): sp(r, 3 + j_, tar(lab, y, r, j_), fmt=DEC)
     sp(r, 3 + len(YS), tar_all(lab, r), fmt=DEC); r += 1
 for txt in ('Standalone: capacity charge converted to Rs/unit of storage – (Rs/MW/month x 12) / (365 x 24 x hours/24 x 1,000), one cycle a day (BESS_PSP_Master method); MWh-weighted.',
-            'Incl. charging adds charging power at Rs 2.50/unit + 10% losses (Model!P10:P11). RE + storage: energy tariff as bid, weighted by contracted MW.',
-            'Blended standalone row mixes 2h and 4h awards, so read the 2h / 4h rows for the like-for-like trend.' + ('' if FILLED else ' RTC / peak tariffs include rounds with no stated storage size (0 MW in tables 1-2).')):
+            'Incl. charging adds charging power at Rs 2.50/unit + 10% losses (Inputs). RE + storage: energy tariff as bid, weighted by contracted MW.',
+            'Blended standalone row mixes 2h and 4h awards, so read the 2h / 4h rows for the like-for-like trend.'):
     note(r, txt); r += 1
 r += 1
-PMW = lambda col: (lambda lab, y, rr, j_: f'=SUMIFS({RNG(col)},{RNG("Developer")},"{lab}",{RNG("Award FY")},{YC(y)})')
+PMW = lambda col: (lambda lab, y, rr, j_: '=' + S2(col, ('Developer', f'"{lab}"'), ('Award FY', YC(y))))
 t4a_0, r = block(r, '4a) Player-wise storage awarded, MW', PLAYERS, PMW('Storage MW'), NUM); t4a_tot = r - 1; r += 1
 t4b_0, r = block(r, '4b) Player-wise storage awarded, MWh', PLAYERS, PMW('Storage MWh'), NUM); t4b_tot = r - 1; r += 1
 def share(src0, srctot):
@@ -91,7 +89,7 @@ _, r = block(r, '5b) Market share – storage MWh awarded', PLAYERS, share(t4b_0
 st_agg = collections.defaultdict(float)
 for x in won: st_agg[x['state']] += (x['smwh'] or ((x['smw'] or 0) * 4 if x['est'] else 0))
 STATES = [s for s, v in sorted(st_agg.items(), key=lambda t_: -t_[1])]
-SMW = lambda col: (lambda lab, y, rr, j_: f'=SUMIFS({RNG(col)},{RNG("State")},"{lab}",{RNG("Award FY")},{YC(y)})')
+SMW = lambda col: (lambda lab, y, rr, j_: '=' + S2(col, ('State', f'"{lab}"'), ('Award FY', YC(y))))
 _, r = block(r, '6a) State-wise storage awarded, MW', STATES, SMW('Storage MW'), NUM); r += 1
 _, r = block(r, '6b) State-wise storage awarded, MWh', STATES, SMW('Storage MWh'), NUM)
 note(r, 'Pan India (ISTS) = central-agency tenders (SECI / NTPC / NHPC / SJVN) with no single host state.'); r += 1

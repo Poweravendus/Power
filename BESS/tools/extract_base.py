@@ -14,7 +14,7 @@ for i, r in enumerate(rows, start=3):
     if 'Pumped Hydro' in name: continue
     mw = r[6] if isinstance(r[6], (int, float)) else None
     if r[19] != 'Won' or not mw or mw <= 0: continue
-    won.append(dict(src_row=i, scheme=name, seg=SEG[r[8]], bidder=(str(r[3]).strip() if r[3] else None), group=r[5], mw=mw, fy=(r[24] if isinstance(r[24], int) else None)))
+    won.append(dict(award=(r[14].strftime('%Y-%m-%d') if hasattr(r[14], 'strftime') else None), src_row=i, scheme=name, seg=SEG[r[8]], bidder=(str(r[3]).strip() if r[3] else None), group=r[5], mw=mw, fy=(r[24] if isinstance(r[24], int) else None)))
 won.sort(key=lambda x: (SEG_ORDER.index(x['seg']), -(x['fy'] or 0), x['scheme'], -(x['mw'] or 0)))
 wv = openpyxl.load_workbook(wbk, data_only=True)['Projects']; wf = openpyxl.load_workbook(wbk)['Projects']
 recs = []
@@ -23,7 +23,7 @@ for k, x in enumerate(won):
     assert v[2] == x['scheme'] and abs((v[5] or 0) - x['mw']) < 1e-6 and v[1] == x['seg'], (r, v[1:6], x)
     est = None
     if isinstance(f[7], str) and f[7].startswith('='): est = 'h_guvnl' if '$D$8' in f[7] else 'h_est'
-    recs.append(dict(seg=v[1], scheme=v[2], state=v[3], dev=v[4], bidder=x['bidder'], group=x['group'], src_row=x['src_row'], cmw=v[5],
+    recs.append(dict(award=x['award'], seg=v[1], scheme=v[2], state=v[3], dev=v[4], bidder=x['bidder'], group=x['group'], src_row=x['src_row'], cmw=v[5],
                      smw=(None if isinstance(f[6], str) else f[6]), smwh=(None if est else f[7]), est=est, tariff=v[9], fy_loa=v[13], scod_fy=v[14]))
 json.dump(recs, open(out, 'w'), indent=0, default=str)
 print('records', len(recs))

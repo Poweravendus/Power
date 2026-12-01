@@ -1,4 +1,4 @@
-# Storage for awards where the tender states none: disclosed (planned/built) > ratio (blue, Model!P14:P15) > zero (non-BESS)
+# Storage for awards where the tender states none: disclosed (planned/built) > ratio (blue, Inputs!D7:D8) > zero (non-BESS)
 # Agreed with user Nov-26: bid configurations in CERC orders are tender floors (0.25 MWh/MW) and are not used.
 T_NTPC2 = 'NTPC, 3000 MW, FDRE, ISTS-Connected RE Power Projects (Tranche II),Pan India, Oct 2023'
 T_NTPC1 = 'NTPC, 1200 MW, RE Power (FDRE), May 2024'
@@ -60,8 +60,11 @@ FILL = {
  (T_RTC5, 'Rays Power Infra'): ('ratio', 'RTC_NEW', 'Not disclosed'),
  (T_RTC5, 'Resolven Four Energy'): ('ratio', 'RTC_NEW', 'Not disclosed'),
 }
-RATIO_CELL = {'FDRE': 'Model!$P$14', 'RTC_NEW': 'Model!$P$15'}
+RATIO_CELL = {'FDRE': 'Inputs!$D$7', 'RTC_NEW': 'Inputs!$D$8'}
 RATIO_VAL = {'FDRE': 2.46, 'RTC_NEW': 4.0}
 FY_FIX = {T_NTPC2: 2025, T_SJ3: 2026}             # LoA dates 22-Apr-24 and 01-May-25
 SEG_FIX = {T_RTC4: 'RTC'}                         # SECI RTC-IV filed as FDRE in master
 TARIFF_FIX = {(T_NTPC1, 'Acme Solar'): 4.37}      # Marigold PPA (press, Oct-26) vs 4.70 in ACME deck
+AWARD_FIX = {T_NTPC2: ('2024-04-22', 'LoA date 22-Apr-24 (CERC 226/AT/2024); master shows auction date'),
+             T_SJ3: ('2025-05-01', 'LoA date 01-May-25 (CERC 233/AT/2026); master shows auction date'),
+             T_RTC1: ('2020-06-01', 'Award date not in master; approx. (SECI RTC-I auction May-20, FY21 per master)')}

@@ -22,7 +22,7 @@ for c in range(3, 13): put(wc, 20, c, f'=SUM({L(c)}14:{L(c)}19)', FB, NUM)
 put(wc, 21, 2, 'Check: total MWh ties to table 1 (should be 0)', FI); put(wc, 21, 12, '=L20-E9', FI, NUM)
 put(wc, 23, 2, 'Source: CEA, "Status of development and deployment of BESS in India as on 30.09.2026" (cea.nic.in dashboard report). Aggregate only – no project list.', FI)
 put(wc, 25, 2, 'Reconciliation with the tender database (MWh)', FB)
-put(wc, 26, 2, 'Database – awarded storage MWh (Projects)'); put(wc, 26, 5, f'=SUM({RNG("Storage MWh")})', fmt=NUM)
+put(wc, 26, 2, 'Database – awarded storage MWh (Projects)'); put(wc, 26, 5, f'=SUM({RNG("SB", "Storage MWh")})+SUM({RNG("RS", "Storage MWh")})', fmt=NUM)
 put(wc, 27, 2, 'CEA – in operation + under construction + awarded'); put(wc, 27, 5, '=E5+E6+E7', fmt=NUM)
 put(wc, 28, 2, 'Gap (CEA less database)', FB); put(wc, 28, 5, '=E27-E26', FB, NUM)
 put(wc, 29, 2, 'Gap: merchant / C&I BESS outside tenders, FDRE storage above the tender minimum, and tenders missing from the master.', FI)
@@ -30,23 +30,20 @@ put(wc, 29, 2, 'Gap: merchant / C&I BESS outside tenders, FDRE storage above the
 # ================================================================ 6. Notes
 wn = wb.create_sheet('Notes'); std(wn, {'B': 140})
 title(wn, 2, 'Notes – how the database and model are built')
-FILL_NOTE = [('Awards with no storage in the tender (11 FDRE/RTC/peak tenders): (1) disclosed planned/built size – IPO prospectus, 20-F, CERC LoA extracts, company releases (cell comment gives source); (2) else contracted MW x ratio (FDRE 2.46, RTC FY26-27 4.0 MWh/MW, Model!P14:P15, blue); (3) zero where supply is not BESS (ReNew SJVN FDRE-3 RE-only; Adani MSEDCL RTC inferred thermal-bundled). Bid configurations in CERC orders are tender floors (0.25 MWh/MW) and are not used. Greenko ISTS-VII peak (pumped hydro) and ACME NTPC FDRE-II 54 MW (declined) removed.', False)] if FILLED else []
-lines = [('Projects', True),
- ('One row per winning bid in storage-linked tenders (standalone BESS, Solar/Hybrid + ESS, FDRE, peak power, RTC) from Renewable_All_Bids_Master. Pumped hydro excluded.', False),
- ('Developer: top 10 by storage MWh awarded are named; all others grouped as "Others". Contracted MW = RE / delivery capacity won (standalone: = storage MW).', False),
- ('Storage MWh: standalone = MW won x tender duration; RE + storage = MW won x (tender MWh / tender MW). Where the tender states no storage, MW from the master x assumed hours (blue, Model!D7).', False),
- ] + FILL_NOTE + [
- ('Tariff: standalone in Rs lakh/MW/month (normalised from mixed formats in the master); RE + storage in Rs/kWh as bid.', False),
- ('Standalone Rs/unit: converted with the BESS_PSP_Master method (sheet BESS rows 56-70) – storage cost and incl.-charging cost; inputs at Model!N6:P11.', False),
+lines = [('Project sheets', True),
+ ('Standalone BESS and RE + Storage (solar/hybrid + ESS, FDRE, peak, RTC): one row per winning bid from Renewable_All_Bids_Master. Pumped hydro excluded (Greenko ISTS-VII peak removed); ACME NTPC FDRE-II 54 MW removed (declined).', False),
+ ('Developer: top 10 groups by storage MWh across both sheets are named; all others are "Others".', False),
+ ('Storage MWh: standalone = MW x tender duration; RE + storage = MW won x (tender MWh / tender MW). Tender gives storage MW only: MW x hours (Inputs D5, blue).', False),
+ ('No storage in tender (11 FDRE/RTC/peak tenders): disclosed planned/built size (cell comment gives source) > contracted MW x ratio (Inputs D7:D8, blue) > zero where supply is not BESS (ReNew SJVN FDRE-3 RE-only; Adani MSEDCL RTC inferred thermal-bundled).', False),
+ ('Award month from the master (NTPC FDRE-II, SJVN FDRE-3 corrected to LoA date; RTC-1 approximated). Award FY, SCOD and SCOD FY are formulas: SCOD = award month + 6-month PPA/BESPA signing lag + 18 months (standalone) / 24 months (RE + storage), Inputs D19:D22.', False),
+ ('Tariff: standalone in Rs lakh/MW/month, converted to Rs/unit with the BESS_PSP_Master method (Inputs D11:D15); RE + storage in Rs/kWh as bid.', False),
  ('', False), ('Operational', True),
- ('Commissioned BESS project / phase-wise from company exchange filings (ACME Reg.30), results releases, 6-K (ReNew) and trade press (Mercom, JMK/IEEFA, pv magazine). CEA operational figure not used.', False),
- ('"In tender DB? = Y" rows are tender-linked and knock off that player\'s awarded pipeline; merchant, utility-owned and discom pilots do not. Include flag (blue) lets you drop low-confidence rows.', False),
+ ('Commissioned BESS project / phase-wise from company exchange filings, results releases, 6-K (ReNew) and trade press (Mercom, JMK/IEEFA, pv magazine). CEA operational figure not used.', False),
+ ('"In tender DB? = Y" rows are tender-linked and reduce that player\'s awarded pipeline in Model; merchant, utility-owned and discom pilots do not.', False),
  ('', False), ('Model', True),
- ('Installed base = commissioned to 12-Nov-26 + forecast. Forecast = remaining awarded storage (FIFO by SCOD) x completion % x delay profile (blue), separately for standalone and RE + storage.', False),
- ('Outside tenders: Adani Khavda merchant build (guidance-based, blue) and other merchant / C&I / discom-owned (blue). Unawarded tenders use CEA tender-stage volumes by CEA expected year; winners unknown.', False),
- ('MW: stated storage MW; where only MWh is known, MW = MWh / assumed hours (blue). ACME pipeline uses the company-stated ~17 GWh contracted (database has FDRE tender minimum).', False),
+ ('Historical = Operational by COD. Future = awarded storage not yet built, added in its Expected COD FY (SCOD; if SCOD has passed, as-of + 6 months). Nothing else is assumed: no new tenders, no further merchant build, no delay or completion haircuts.', False),
+ ('So FY29E-FY30E show only today\'s awarded pipeline; Adani Green stays at its built merchant capacity.', False),
  ('', False), ('Caveats', True),
- ('FDRE storage in tenders is a minimum; developers often install more (ACME: ~17 GWh contracted vs ~9 GWh in this database).', False),
- ('No project-level status (PPA/BESPA, commissioning) exists in the master or the CEA report; the delay profiles stand in for it until status is researched.', False),
- ('House format: Arial 9, 12pt rows, width 8, gridlines off, #,##0; text columns widened and tariffs at 2 decimals by design. Black = data, blue = assumptions, green = links to CEA_Status.', False)]
+ ('FDRE storage in tenders is a minimum; developers often install more (ACME: ~17 GWh contracted vs ~10.5 GWh in this database).', False),
+ ('House format: Arial 9, 12pt rows, gridlines off. Black = data, blue = assumptions / estimates, green = links.', False)]
 for i, (t_, b) in enumerate(lines): put(wn, 4 + i, 2, t_, FB if b else F)

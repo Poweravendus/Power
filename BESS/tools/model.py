@@ -48,7 +48,7 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
 OWN2GRP = {'ACME Solar': 'Acme', 'ReNew': 'ReNew', 'Serentica': 'Serentica', 'NLC India': 'NLC', 'Juniper Green': 'Juniper',
            'Tata Power': 'Tata Power', 'Tata Power (Mumbai discom)': 'Tata Power', 'IndiGrid': 'IndiGrid', 'Pace Digitek': 'Pace Digitek'}
 wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 8, 'N': 10, 'Q': 8, 'R': 52})
-title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – to 12-Nov-26')
+title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – as of 01-Dec-26')
 put(wo, 3, 2, 'CEA operational figure is NOT used. Blue = judgement (hours where MW not disclosed; include flag). MWh on discharge basis.', FI)
 OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'In tender DB?', 'MW (stated)', 'Hours if MW n.a.', 'MW', 'MWh', 'COD', 'COD FY', 'Include (1/0)', 'Confidence', 'Source']
 header(wo, 4, 2, OC); OCc = {n: 2 + i for i, n in enumerate(OC)}
@@ -77,214 +77,97 @@ wo.freeze_panes = 'E5'; wo.auto_filter.ref = f'B4:{L(OCc["Source"])}{o1}'
 def OR(n): return f"Operational!${L(OCc[n])}${o0}:${L(OCc[n])}${o1}"
 def ops_sum(metric, extra='', upto=None):
     s = f'SUMIFS({OR(metric)},{OR("Include (1/0)")},1{extra}'
-    if upto: s += f',{OR("COD")},"<="&DATE({upto[0]},{upto[1]},{upto[2]})'
+    if upto == 'ASOF': s += f',{OR("COD")},"<="&{IN["asof"]}'
+    elif upto: s += f',{OR("COD")},"<="&DATE({upto[0]},{upto[1]},{upto[2]})'
     return s + ')'
-CUT = (2026, 11, 12)
 
-# ---------------------------------------------------------------- Model
-wm = wb.create_sheet('Model'); std(wm, {'B': 50, 'C': 14})
-title(wm, 2, 'India BESS – installed base (open-source actuals) and forecast to FY32E, player-wise, MWh and MW')
-put(wm, 3, 2, 'Blue = assumption; green = link. Actuals = Operational sheet (bottom-up, not CEA). Forecast = each player\'s remaining awarded pipeline (Projects) x completion x delay, + merchant build + tenders not yet awarded.', FI)
-section(wm, 5, 'A. Assumptions')
-header(wm, 6, 2, ['Item', 'Unit', 'Value', 'Comment'])
-put(wm, 7, 2, 'Storage hours where tender does not state MWh (FDRE/RTC/Hybrid)'); put(wm, 7, 3, 'hours'); put(wm, 7, 4, 4, FBLUE, DEC1); put(wm, 7, 5, 'Projects blue MWh; also MW where only MWh known', FI)
-put(wm, 8, 2, 'Storage hours, GUVNL 250 MW BESS (FY24), duration not stated'); put(wm, 8, 3, 'hours'); put(wm, 8, 4, 2, FBLUE, DEC1); put(wm, 8, 5, 'All stated GUVNL phases are 2-hour', FI)
-put(wm, 9, 2, 'Adani Khavda – hours (MW not disclosed)'); put(wm, 9, 3, 'hours'); put(wm, 9, 4, 3, FBLUE, DEC1); put(wm, 9, 5, 'JMK basis', FI)
-header(wm, 10, 2, ['Completion and delay vs SCOD year', 'Completion %', 'On time', '+1 year', '+2 years', '+3 years', 'Check'])
-PROF = {'Standalone BESS': 11, 'RE + storage': 12, 'TN': 13, 'Acme': 14}
-for rr, lab, vals in ((11, 'Awarded – standalone BESS', (0.95, 0.45, 0.40, 0.15, 0.00)),
-                      (12, 'Awarded – RE + storage (FDRE / solar+ESS / RTC / peak)', (0.85, 0.05, 0.30, 0.40, 0.25)),
-                      (13, 'Tenders not yet awarded (CEA tender stage, CEA expected year)', (0.60, 0.00, 0.40, 0.40, 0.20)),
-                      (14, 'ACME – all awarded (builds ahead of SCOD: 5.2 GWh in Feb–Nov-26)', (1.00, 0.70, 0.30, 0.00, 0.00))):
-    put(wm, rr, 2, lab)
-    for k, v in enumerate(vals): put(wm, rr, 3 + k, v, FBLUE, PCT)
-    put(wm, rr, 8, f'=SUM(D{rr}:G{rr})', FI, PCT)
-put(wm, 17, 2, 'FY27E – share of on-time FY27 volume still deliverable after 12-Nov-26 (rest to FY28E)'); put(wm, 17, 3, '%'); put(wm, 17, 4, 0.38, FBLUE, PCT); put(wm, 17, 5, '140 of 365 days left; overdue awards (SCOD by FY27) are treated as due FY27E', FI)
-header(wm, 15, 2, ['Company-stated contracted storage (overrides database)', 'Player', 'MWh', 'Comment'])
-put(wm, 16, 2, 'ACME – contracted storage (signed PPAs)'); put(wm, 16, 3, 'Acme'); put(wm, 16, 4, 17000, FBLUE, NUM)
-put(wm, 16, 5, 'Q2FY27 pres. ~17 GWh signed; database holds FDRE tender minimum. Applied to RE + storage as an uplift.', FI)
-YL = ['FY25A', 'FY26A', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY31E', 'FY32E']; YC0 = 4
+# ---------------------------------------------------------------- Model: simple – historical (commissioned) + future (awarded, not yet built)
+wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 12})
+title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
+put(wm, 3, 2, 'Historical = commissioned projects (Operational). Future = awarded storage not yet built, added in its expected COD year (award + signing lag + standard construction period; '
+             'overdue = as-of + 6 months – Inputs). Only awarded projects: no new tenders, no further merchant build.', FI)
+YL = ['FY24A', 'FY25A', 'FY26A', 'FY27E', 'FY28E', 'FY29E', 'FY30E']; YC0 = 4; NY = len(YL)
+HIST = [(2024, 3, 31), (2025, 3, 31), (2026, 3, 31)]
+FUT = [2027, 2028, 2029, 2030]                        # FY30E bucket also takes anything later
 def ycol(j): return L(YC0 + j)
-header(wm, 18, 2, ['Build outside tenders (MWh added in year)', 'Unit'] + YL)
-put(wm, 19, 2, 'Adani Green – cumulative target FY27E (guidance >10 GWh)'); put(wm, 19, 3, 'MWh'); put(wm, 19, 6, 10000, FBLUE, NUM)
-put(wm, 20, 2, 'Adani Green – additions FY28E onwards'); put(wm, 20, 3, 'MWh')
-for j in range(3, 8): put(wm, 20, YC0 + j, 3000, FBLUE, NUM)
-put(wm, 21, 2, 'Other merchant / C&I / discom-owned additions'); put(wm, 21, 3, 'MWh')
-put(wm, 21, 6, 540, FBLUE, NUM)
-for j in range(3, 8): put(wm, 21, YC0 + j, 1000, FBLUE, NUM)
-put(wm, 22, 2, 'FY27E others: Bihar Kajra Ph-II 241 + Tata Mumbai balance 140 + MSEDCL pilot balance 160. Adani\'s tender awards sit in "Others" pipeline.', FI)
-wm.column_dimensions['N'].width = 34; wm.column_dimensions['O'].width = 9; wm.column_dimensions['P'].width = 9
-header(wm, 6, 14, ['Standalone tariff -> Rs/unit (BESS_PSP_Master method)', 'Unit', 'Value'])
-for rr, lab, unit, v, fmt in ((7, 'Days per year (360 to match tender table col J)', 'days', 365, '0'), (8, 'Availability', '%', 1.0, PCT),
-                              (9, 'Cycles per day', 'cycles', 1, DEC1), (10, 'Charging (variable) cost', 'Rs/unit', 2.5, DEC),
-                              (11, 'Efficiency losses on charging', '%', 0.10, PCT)):
-    put(wm, rr, 14, lab); put(wm, rr, 15, unit); put(wm, rr, 16, v, FBLUE, fmt)
-if FILLED:
-    header(wm, 13, 14, ['Storage where award discloses none', 'Unit', 'Value'])
-    put(wm, 14, 14, 'FDRE – MWh per contracted MW'); put(wm, 14, 15, 'MWh/MW'); put(wm, 14, 16, 2.46, FBLUE, DEC)
-    put(wm, 15, 14, 'RTC (FY26-27 awards) – MWh per contracted MW'); put(wm, 15, 15, 'MWh/MW'); put(wm, 15, 16, 4.0, FBLUE, DEC)
-    put(wm, 16, 14, 'FDRE: awards stating storage in tender; RTC: 6h night peak at 90% less wind, cf. disclosed 2.5-9.6', FI)
-
-MP = PLAYERS[:-1] + ['Adani Green', 'Others']          # installed-base rows
-MET = (('MWh', 'MWh', 'Storage MWh'), ('MW', 'MW', 'Storage MW'))
-# ---------------- B. existing capacity
-r = 24; section(wm, r, 'B. Existing capacity – commissioned, from open sources (Operational sheet)'); r += 1
-CUTS = [((2025, 3, 31), 'Mar-25'), ((2026, 3, 31), 'Mar-26'), ((2026, 9, 30), 'Sep-26'), (CUT, '12-Nov-26')]
-exist = {}
-for unit, opsm, _ in MET:
-    header(wm, r, 2, [f'Player ({unit})', 'Source'] + [c[1] for c in CUTS]); r += 1
-    r1 = r
-    for p in MP:
-        put(wm, r, 2, p, FB if p == 'Acme' else F); put(wm, r, 3, 'Operational', FI)
-        for k, (d, _) in enumerate(CUTS): put(wm, r, 4 + k, '=' + ops_sum(opsm, f',{OR("Player")},"{p}"', d), FG, NUM)
-        exist[(unit, p)] = r; r += 1
-    exist[(unit, 'tot')] = r; put(wm, r, 2, f'India – bottom-up ({unit})', FB)
-    for k in range(4): c = L(4 + k); put(wm, r, 4 + k, f'=SUM({c}{r1}:{c}{r-1})', FB, NUM)
-    r += 2
-put(wm, r, 2, 'Cross-check (not used in model)', FB); r += 1
-put(wm, r, 2, 'CEA – in operation, MWh (30-Sep-26)'); put(wm, r, 3, 'CEA', FI); put(wm, r, 6, '=CEA_Status!E5', FG, NUM); r += 1
-put(wm, r, 2, 'CEA – in operation, MW (30-Sep-26)'); put(wm, r, 3, 'CEA', FI); put(wm, r, 6, '=CEA_Status!D5', FG, NUM); r += 1
-put(wm, r, 2, '  Bottom-up as % of CEA (MWh)', FI); put(wm, r, 6, f'=F{exist[("MWh","tot")]}/F{r-2}', FI, PCT); r += 1
-put(wm, r, 2, 'JMK/IEEFA – operational MWh, end-Sep-26 (excludes Adani 3,081 MWh added Sep)'); put(wm, r, 3, 'JMK', FI); put(wm, r, 6, 10200, fmt=NUM); r += 1
-put(wm, r, 2, 'Mercom – operational MWh, Mar-26 / Jun-26'); put(wm, r, 3, 'Mercom', FI); put(wm, r, 5, 5900, fmt=NUM); put(wm, r, 6, 9300, fmt=NUM); put(wm, r, 7, 'Jun-26 in Sep-26 column', FI); r += 1
-put(wm, r, 2, 'CEA Mar-26 (0.8 GWh) books most FY26 builds into FY27 – bottom-up Mar-26 used instead.', FI); r += 2
-
-# ---------------- C. pipeline FIFO
-section(wm, r, 'C. Awarded tender pipeline by SCOD year (Projects) less tender-linked capacity already built (FIFO) – remaining to build'); r += 1
-BK = ['Due by FY27', 'FY28', 'FY29', 'FY30+']
-SCR = RNG('SCOD FY')
+MP = PLAYERS[:-1] + ['Adani Green', 'Others']          # Adani Green = Khavda merchant (its tender awards sit in Others)
+# fixed layout so the output tables (top) can point at the workings (below)
+r_mw, r_mwh = 5, 11
+r_pmwh = 18; r_pmw = r_pmwh + len(MP) + 4
+r_work = r_pmw + len(MP) + 4
+# ---------------- workings: pipeline by expected COD FY, less tender-linked capacity already built (FIFO)
+r = r_work; section(wm, r, '5. Workings – awarded storage not yet built, by expected COD FY'); r += 1
+put(wm, r, 2, 'Built to date = Operational rows flagged "In tender DB? = Y" (merchant / utility-owned assets do not reduce the pipeline); it is knocked off the earliest expected year first.', FI); r += 1
 rem = {}
-for unit, opsm, pcol in MET:
-    header(wm, r, 2, [f'Developer ({unit})', 'Group'] + BK + ['Awarded', 'Uplift x', 'Built to date'] + [f'Rem. {b}' for b in BK] + ['Remaining']); r += 1
+for unit, col in (('MWh', 'Storage MWh'), ('MW', 'Storage MW')):
+    header(wm, r, 2, [f'Developer ({unit})', 'Built to date'] + [f'Awarded {y}' for y in ('FY27', 'FY28', 'FY29', 'FY30+')] + ['Awarded total']
+           + [f'To build {y}' for y in ('FY27', 'FY28', 'FY29', 'FY30+')] + ['To build total']); r += 1
     for p in PLAYERS:
-        for g, crit in (('Standalone BESS', '"Standalone BESS"'), ('RE + storage', '"<>Standalone BESS"')):
-            put(wm, r, 2, p); put(wm, r, 3, g, FI)
-            def aw(extra):
-                b = f'{RNG(pcol)},{RNG("Developer")},"{p}",{RNG("Segment")},{crit}'
-                s = f'SUMIFS({b}{extra})'
-                if unit == 'MW':
-                    s += f'+SUMIFS({RNG("Storage MWh")},{RNG("Developer")},"{p}",{RNG("Segment")},{crit},{RNG("Storage MW")},"="{extra})/$D$7'
-                return s
-            put(wm, r, 4, f'=({aw("")})-({aw(f",{SCR},\">2027\"")})', fmt=NUM)
-            put(wm, r, 5, f'={aw(f",{SCR},2028")}', fmt=NUM)
-            put(wm, r, 6, f'={aw(f",{SCR},2029")}', fmt=NUM)
-            put(wm, r, 7, f'={aw(f",{SCR},\">2029\"")}', fmt=NUM)
-            put(wm, r, 8, f'=SUM(D{r}:G{r})', FB, NUM)
-            if p == 'Acme' and g == 'RE + storage':
-                if unit == 'MWh': put(wm, r, 9, f'=IF(H{r}>0,MAX(1,($D$16-H{r-1})/H{r}),1)', fmt='0.00"x"')
-                else: put(wm, r, 9, f'=I{rem[("MWh", p, g)]}', FG, '0.00"x"')
-            else: put(wm, r, 9, 1, fmt='0.00"x"')
-            put(wm, r, 10, '=' + ops_sum(opsm, f',{OR("Player")},"{p}",{OR("Model group")},"{g}",{OR("In tender DB?")},"Y"', CUT), FG, NUM)
-            cum = lambda k: '(' + '+'.join(f'{L(4+q)}{r}' for q in range(k + 1)) + f')*I{r}'
-            for k in range(4):
-                f_ = f'MAX(0,{cum(k)}-J{r})' + (f'-MAX(0,{cum(k-1)}-J{r})' if k else '')
-                put(wm, r, 11 + k, '=' + f_, fmt=NUM)
-            put(wm, r, 15, f'=SUM(K{r}:N{r})', FB, NUM)
-            rem[(unit, p, g)] = r; r += 1
-    r += 1
-put(wm, r, 2, 'Built to date = Operational rows flagged "In tender DB? = Y" (merchant / utility-owned assets do not reduce the tender pipeline). FIFO: built capacity knocks off the earliest SCOD first.', FI); r += 2
-
-# ---------------- D. forecast additions from awarded pipeline
-section(wm, r, 'D. Forecast commissioning from awarded pipeline (remaining x completion x delay profile)'); r += 1
-adds = {}
-for unit, _, _ in MET:
-    header(wm, r, 2, [f'Developer ({unit})', ''] + YL); r += 1
-    r1 = r
-    for p in PLAYERS:
-        put(wm, r, 2, p)
-        for j in range(2, 8):
-            jj = j - 2; parts = []
-            for g in ('Standalone BESS', 'RE + storage'):
-                rr_, pr = rem[(unit, p, g)], PROF['Acme' if p == 'Acme' else g]
-                for k in range(4):
-                    d = jj - k
-                    if not 0 <= d <= 3: continue
-                    if k == 0 and d == 0: sh = f'$D${pr}*$D$17'                       # FY27E: only the part of the year left
-                    elif k == 0 and d == 1: sh = f'($D${pr}*(1-$D$17)+$E${pr})'      # spill-over into FY28E
-                    else: sh = f'${L(4+d)}${pr}'
-                    parts.append(f'$C${pr}*{sh}*{L(11+k)}{rr_}')
-            put(wm, r, YC0 + j, '=' + ('+'.join(parts) if parts else '0'), fmt=NUM)
-        adds[(unit, p)] = r; r += 1
-    adds[(unit, 'tot')] = r; put(wm, r, 2, f'Total awarded pipeline additions ({unit})', FB)
-    for j in range(2, 8): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{r1}:{c}{r-1})', FB, NUM)
-    r += 2
-
-# ---------------- E. installed base
-section(wm, r, 'E. Installed base, end of year – player-wise (FY25A/FY26A actual from Operational; FY27E = 12-Nov-26 actual + rest-of-year additions)'); r += 1
-inst = {}
-for unit, opsm, _ in MET:
-    header(wm, r, 2, [f'Player ({unit})', 'Basis'] + YL); r += 1
-    r1 = r
-    for p in MP + ['Not yet awarded (winners unknown)']:
         put(wm, r, 2, p, FB if p == 'Acme' else F)
-        if p == 'Not yet awarded (winners unknown)':
-            put(wm, r, 3, 'CEA tender stage', FI)
-            put(wm, r, YC0, 0, fmt=NUM); put(wm, r, YC0 + 1, 0, fmt=NUM)
-            cea_c = 'J' if unit == 'MWh' else 'I'; CR = {2027: 16, 2028: 17, 2029: 18, 2030: 19}
-            for j in range(2, 8):
-                terms = []
-                for k in range(4):
-                    yy = 2027 + (j - 2) - k
-                    if yy in CR: terms.append(f'$C$13*${L(4+k)}$13*CEA_Status!{cea_c}{CR[yy]}')
-                put(wm, r, YC0 + j, f'={ycol(j-1)}{r}+' + ('+'.join(terms) if terms else '0'), fmt=NUM)
-        else:
-            put(wm, r, 3, 'Ops + pipeline', FI)
-            put(wm, r, YC0, '=' + ops_sum(opsm, f',{OR("Player")},"{p}"', (2025, 3, 31)), FG, NUM)
-            put(wm, r, YC0 + 1, '=' + ops_sum(opsm, f',{OR("Player")},"{p}"', (2026, 3, 31)), FG, NUM)
-            for j in range(2, 8):
-                prev = f'G{exist[(unit, p)]}' if j == 2 else f'{ycol(j-1)}{r}'      # FY27E starts from 12-Nov-26 actual
-                a = f'{ycol(j)}{adds[(unit, p)]}' if p in PLAYERS else '0'
-                if p == 'Adani Green':
-                    if unit == 'MWh': mer = f'MAX(0,$F$19-G{exist[("MWh", p)]})' if j == 2 else f'{ycol(j)}$20'
-                    else: mer = (f'MAX(0,$F$19-G{exist[("MWh", p)]})' if j == 2 else f'{ycol(j)}$20') + '/$D$9'
-                    a = mer
-                elif p == 'Others':
-                    a += f'+{ycol(j)}$21' + ('' if unit == 'MWh' else '/$D$7')
-                put(wm, r, YC0 + j, f'={prev}+{a}', FB if p == 'Acme' else F, NUM)
-        inst[(unit, p)] = r; r += 1
-    inst[(unit, 'tot')] = r; put(wm, r, 2, f'India – installed BESS ({unit})', FB)
-    for j in range(8): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{r1}:{c}{r-1})', FB, NUM)
-    r += 1
-    put(wm, r, 2, '  Additions in year', FI)
-    for j in range(1, 8): put(wm, r, YC0 + j, f'={ycol(j)}{r-1}-{ycol(j-1)}{r-1}', FI, NUM)
-    r += 1
-    if unit == 'MWh':
-        put(wm, r, 2, '  Installed GWh', FI)
-        for j in range(8): put(wm, r, YC0 + j, f'={ycol(j)}{inst[(unit,"tot")]}/1000', FI, DEC1)
-        r += 1
-        put(wm, r, 2, 'Benchmark: CEA NEP 2022-32 BESS requirement by FY32 (236,220 MWh) – verify before publishing', FI); put(wm, r, YC0 + 7, 236220, FBLUE, NUM); nep = r; r += 1
-        put(wm, r, 2, '  Model FY32E vs NEP requirement', FI); put(wm, r, YC0 + 7, f'={ycol(7)}{inst[(unit,"tot")]}/{ycol(7)}{nep}', FI, PCT); r += 1
-        put(wm, r, 2, 'CEA – installed if all of today\'s pipeline meets CEA\'s expected year (cross-check)', FI)
-        cea_add = {2027: 'L16', 2028: 'L17', 2029: 'L18', 2030: 'L19'}
-        put(wm, r, YC0 + 1, '=CEA_Status!L14+CEA_Status!L15', FG, NUM)
-        for j in range(2, 8):
-            y = 2025 + j; put(wm, r, YC0 + j, f'={ycol(j-1)}{r}' + (f'+CEA_Status!{cea_add[y]}' if y in cea_add else ''), FG, NUM)
-        r += 1
-    put(wm, r, 2, f'  Duration of installed base (h)' if unit == 'MW' else '', FI)
-    if unit == 'MW':
-        for j in range(8): put(wm, r, YC0 + j, f'=IF({ycol(j)}{inst[("MW","tot")]}>0,{ycol(j)}{inst[("MWh","tot")]}/{ycol(j)}{inst[("MW","tot")]},"")', FI, DEC1)
-    r += 2
-
-# ---------------- F. market share
-section(wm, r, 'F. Market share of installed base (share of India total)'); r += 1
-for unit, _, _ in MET:
-    header(wm, r, 2, [f'Player – share of {unit}', ''] + YL[1:]); r += 1
-    r1 = r
-    for p in MP + ['Not yet awarded (winners unknown)']:
-        put(wm, r, 2, p, FB if p == 'Acme' else F)
-        for j in range(1, 8): c = ycol(j); put(wm, r, YC0 + j - 1, f'=IF(N({c}${inst[(unit,"tot")]})>0,{c}{inst[(unit,p)]}/{c}${inst[(unit,"tot")]},"")', FB if p == 'Acme' else F, '0.0%_);(0.0%);"–"_)')
-        r += 1
+        put(wm, r, 3, '=' + ops_sum(col.split()[1], f',{OR("Player")},"{p}",{OR("In tender DB?")},"Y"', 'ASOF'), FG, NUM)
+        for k, crit in enumerate(('"<=2027"', 2028, 2029, '">=2030"')):
+            put(wm, r, 4 + k, '=' + S2(col, ('Developer', f'"{p}"'), ('Expected COD FY', crit)), fmt=NUM)
+        put(wm, r, 8, f'=SUM(D{r}:G{r})', FB, NUM)
+        cum = lambda k: '(' + '+'.join(f'{L(4+q)}{r}' for q in range(k + 1)) + ')'
+        for k in range(4):
+            put(wm, r, 9 + k, f'=MAX(0,{cum(k)}-C{r})' + (f'-MAX(0,{cum(k-1)}-C{r})' if k else ''), fmt=NUM)
+        put(wm, r, 13, f'=SUM(I{r}:L{r})', FB, NUM)
+        rem[(unit, p)] = r; r += 1
     put(wm, r, 2, 'Total', FB)
-    for j in range(1, 8): c = L(YC0 + j - 1); put(wm, r, YC0 + j - 1, f'=SUM({c}{r1}:{c}{r-1})', FB, '0%')
+    for c in range(3, 14): put(wm, r, c, f'=SUM({L(c)}{r-len(PLAYERS)}:{L(c)}{r-1})', FB, NUM)
     r += 2
-
-# ---------------- G. checks
-section(wm, r, 'G. Checks'); r += 1
-header(wm, r, 2, ['Line', 'Source', 'Value', 'Comment']); r += 1
-put(wm, r, 2, 'ACME – commissioned to 12-Nov-26 (filings, MWh)'); put(wm, r, 3, 'Operational', FI); put(wm, r, 4, f'=G{exist[("MWh","Acme")]}', FG, NUM); put(wm, r, 5, 'Company: ~5.24 GWh (Q2FY27, quarter to date)', FI); r += 1
-put(wm, r, 2, 'ACME – model FY27E (MWh)'); put(wm, r, 4, f'=F{inst[("MWh","Acme")]}', fmt=NUM); r += 1
-put(wm, r, 2, 'ACME – company guidance FY27 cumulative (MWh)'); put(wm, r, 3, 'Q2FY27 pres.', FI); put(wm, r, 4, 12000, FBLUE, NUM); put(wm, r, 5, '"10 GWh -> 12+ GWh"', FI); r += 1
-put(wm, r, 2, '  Model less guidance', FB); put(wm, r, 4, f'=D{r-2}-D{r-1}', FB, NUM); r += 1
-put(wm, r, 2, 'India FY26A installed = Operational sum to Mar-26 (should be 0)', FI); put(wm, r, 4, f'=E{inst[("MWh","tot")]}-E{exist[("MWh","tot")]}', FI, NUM); r += 1
-put(wm, r, 2, 'Operational total (included) less bottom-up 12-Nov-26 (should be 0)', FI); put(wm, r, 4, f'=Operational!{L(OCc["MWh"])}{tr}-G{exist[("MWh","tot")]}', FI, NUM); r += 1
+# ---------------- player tables
+def player_table(r, unit, col):
+    section(wm, r, f'{3 if unit == "MWh" else 4}. Player-wise installed capacity, {unit} (end of year)'); r += 1
+    header(wm, r, 2, ['Player', ''] + YL); r += 1; r1 = r
+    for p in MP:
+        put(wm, r, 2, p, FB if p == 'Acme' else F)
+        for j, d in enumerate(HIST): put(wm, r, YC0 + j, '=' + ops_sum(col, f',{OR("Player")},"{p}"', d), FG, NUM)
+        for k, y in enumerate(FUT):
+            j = 3 + k
+            prev = ops_sum(col, f',{OR("Player")},"{p}"', 'ASOF') if k == 0 else f'{ycol(j-1)}{r}'
+            add = f'+{L(9+k)}{rem[(unit, p)]}' if p in PLAYERS else ''
+            put(wm, r, YC0 + j, f'={prev}{add}', FB if p == 'Acme' else F, NUM)
+        r += 1
+    put(wm, r, 2, 'India', FB)
+    for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{r1}:{c}{r-1})', FB, NUM)
+    return r
+tot_mwh = player_table(r_pmwh, 'MWh', 'MWh')
+tot_mw = player_table(r_pmw, 'MW', 'MW')
+# ---------------- India tables
+for r, unit, tot in ((r_mw, 'MW', tot_mw), (r_mwh, 'MWh', tot_mwh)):
+    section(wm, r, f'{1 if unit == "MW" else 2}. India – installed BESS capacity, {unit}'); r += 1
+    header(wm, r, 2, ['', ''] + YL); r += 1
+    put(wm, r, 2, f'Installed, end of year ({unit})', FB)
+    for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{tot}', FB, NUM)
+    r += 1; put(wm, r, 2, 'Additions in year')
+    for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{r-1}' + (f'-{ycol(j-1)}{r-1}' if j else f'-{ops_sum(unit, "", (2023, 3, 31))}'), fmt=NUM)
+    r += 1; put(wm, r, 2, 'of which commissioned to as-of date', FI)
+    put(wm, r, YC0 + 3, f'={ops_sum(unit, "", "ASOF")}-{ycol(2)}{r-2}', FI, NUM)
+    if unit == 'MWh':
+        r += 1; put(wm, r, 2, 'Average duration (h)', FI)
+        for j in range(NY): put(wm, r, YC0 + j, f'=IF({ycol(j)}{r_mw+2}>0,{ycol(j)}{r-3}/{ycol(j)}{r_mw+2},"")', FI, DEC1)
 wm.freeze_panes = 'D5'
+
+# ---------------------------------------------------------------- Inputs
+wi = wb.create_sheet('Inputs'); std(wi, {'B': 62, 'C': 10, 'D': 11, 'E': 70})
+title(wi, 2, 'Inputs – every assumption in the workbook (blue)')
+def ihead(r, t): header(wi, r, 2, [t, 'Unit', 'Value', 'Comment'])
+ihead(4, 'Storage sizing')
+for r, lab, unit, v, fmt, cm in ((5, 'Hours where the tender gives storage MW but no MWh (FDRE / RTC / hybrid)', 'hours', 4, DEC1, 'Blue MWh in project sheets; MW where only MWh known'),
+                                  (6, 'GUVNL 250 MW BESS (FY24) – duration not stated', 'hours', 2, DEC1, 'All stated GUVNL phases are 2-hour'),
+                                  (7, 'FDRE – MWh per contracted MW where nothing disclosed', 'MWh/MW', 2.46, DEC, 'Average of FDRE awards that state storage in the tender'),
+                                  (8, 'RTC (FY26-27 awards) – MWh per contracted MW where nothing disclosed', 'MWh/MW', 4.0, DEC, '6h night peak at 90% less wind; disclosed RTC awards 2.5-9.6')):
+    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
+ihead(10, 'Standalone tariff -> Rs/unit (BESS_PSP_Master method)')
+for r, lab, unit, v, fmt, cm in ((11, 'Days per year', 'days', 365, '0', 'Your BESS_PSP_Master tender table uses 360'), (12, 'Availability', '%', 1.0, PCT, ''),
+                                  (13, 'Cycles per day', 'cycles', 1, DEC1, ''), (14, 'Charging (variable) cost', 'Rs/unit', 2.5, DEC, ''),
+                                  (15, 'Efficiency losses on charging', '%', 0.10, PCT, '')):
+    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
+ihead(17, 'Timing')
+for r, lab, unit, v, fmt, cm in ((18, 'As-of date (Operational cut-off)', 'date', ASOF, 'dd-mmm-yy', ''),
+                                  (19, 'Construction period – standalone BESS', 'months', 18, '0', 'MoP BESS guidelines / VGF: 18 months – counted from BESPA, here from award'),
+                                  (20, 'Construction period – RE + storage (FDRE, RTC, solar/hybrid + ESS, peak)', 'months', 24, '0', 'MoP FDRE / RTC guidelines: 24 months – counted from PPA, here from award'),
+                                  (21, 'Overdue awards not yet built – expected COD = as-of date + ', 'months', 6, '0', 'Applies where derived SCOD is before the as-of date'),
+                                  (22, 'Award to PPA / BESPA signing (construction periods run from signing)', 'months', 6, '0', 'Typical 3-12 months; 0 = count construction from award')):
+    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
