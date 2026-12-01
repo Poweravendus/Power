@@ -36,6 +36,7 @@ const sections = [
   ]],
   ['Offer', [
     ['Offer terms', 'Please confirm the Offer size (fresh issue and offer for sale), use of proceeds including any debt prepayment, and the issue price range.'],
+    ['ROFO / acquisition pipeline', 'Is there a right of first offer (ROFO) or similar agreement with the Sponsor (KKR), its affiliates or any developer for road assets? The DRHP business section and investor presentations cite only the NMP 2.0 / NHAI monetisation pipeline and past third-party acquisitions. Please share any signed or targeted pipeline, expected size, and how acquisitions would be funded (debt headroom vs new units).'],
     ['DRHP key metrics', 'Please confirm the bracketed DRHP metrics: AUM for FY24 and FY25 (Rs [190,000] mn), net debt to AUM for FY25 (25%*), and net borrowings for all periods.'],
   ]],
   ['Valuation, costs and HAM assets', [
