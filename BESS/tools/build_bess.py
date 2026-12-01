@@ -70,11 +70,12 @@ won.sort(key=lambda x: (SEG_ORDER.index(x['seg']), -x['award'].timestamp(), x['s
 wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'Standalone BESS', 'RS': 'RE + Storage'}
-COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'],
-        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY']}
+XCOLS = ['Already built MWh', 'Still to build MWh', 'Still to build MW', 'Master row #']   # filled in model.py once Operational exists
+COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS,
+        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS}
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
-CMAP, LAST = {}, {}
+CMAP, LAST, PROWS = {}, {}, {}
 r0 = 5
 for key in ('SB', 'RS'):
     ws = wb.create_sheet(SH[key])
@@ -83,7 +84,7 @@ for key in ('SB', 'RS'):
     put(ws, 3, 2 if key == 'RS' else 2, 'SCOD = award month + PPA/BESPA signing lag + standard construction period (Inputs); Expected COD FY = SCOD, or as-of + 6 months if SCOD has passed (used for future capacity in Model). Blue = estimate.', FI)
     cols = COLS[key]; C = {n: 2 + i for i, n in enumerate(cols)}; CMAP[key] = C
     header(ws, 4, 2, cols)
-    rows = [x for x in won if (x['seg'] == 'Standalone BESS') == (key == 'SB')]
+    rows = [x for x in won if (x['seg'] == 'Standalone BESS') == (key == 'SB')]; PROWS[key] = rows
     for i, x in enumerate(rows):
         r = r0 + i
         if 'Segment' in C: put(ws, r, C['Segment'], x['seg'])
@@ -119,6 +120,7 @@ for key in ('SB', 'RS'):
         put(ws, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
         ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
         put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
+        put(ws, r, C['Master row #'], x['src_row'], FI, '0')
     LAST[key] = r0 + len(rows) - 1
     ws.freeze_panes = 'C5' if key == 'RS' else 'B5'; ws.auto_filter.ref = f'B4:{L(1 + len(cols))}{LAST[key]}'
 def RNG(key, n): return f"'{SH[key]}'!${L(CMAP[key][n])}${r0}:${L(CMAP[key][n])}${LAST[key]}"
