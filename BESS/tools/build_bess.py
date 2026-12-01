@@ -71,9 +71,9 @@ won.sort(key=lambda x: (SEG_ORDER.index(x['seg']), -x['award'].timestamp(), x['s
 wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'Standalone BESS', 'RS': 'RE + Storage'}
-COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MW', 'Storage MWh', 'Duration (h)', 'Tariff (Rs lakh/MW/month)', 'Storage cost (Rs/kWh)',
+COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Tariff (Rs lakh/MW/month)', 'Storage cost (Rs/kWh)',
                'Incl. charging (Rs/kWh)', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'],
-        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MW', 'Storage MWh', 'Duration (h)', 'Tariff (Rs/kWh)',
+        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Tariff (Rs/kWh)',
                'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY']}
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
@@ -92,11 +92,26 @@ for key in ('SB', 'RS'):
         if 'Segment' in C: put(ws, r, C['Segment'], x['seg'])
         put(ws, r, C['Tender'], x['scheme']); put(ws, r, C['State'], x['state']); put(ws, r, C['Developer'], x['dev'])
         if 'Contracted MW' in C: put(ws, r, C['Contracted MW'], float(x['cmw']), fmt=NUM)
-        put(ws, r, C['Storage MW'], x['smw'] if key == 'RS' else float(x['cmw']), fmt=NUM)
-        sm = f"{L(C['Storage MW'])}{r}"; sh = f"{L(C['Storage MWh'])}{r}"
-        if x['est']: put(ws, r, C['Storage MWh'], f"={sm}*{IN['hrs'] if x['est'] == 'h_est' else IN['guvnl']}", FBLUE, NUM)
-        else: put(ws, r, C['Storage MWh'], x['smwh'], fmt=NUM)
-        put(ws, r, C['Duration (h)'], f'=IF(AND(N({sm})>0,N({sh})>0),{sh}/{sm},"")', fmt=DEC1)
+        # storage: punch MWh (whole numbers) and duration; MW = MWh / hours
+        sm = f"{L(C['Storage MW'])}{r}"; sh = f"{L(C['Storage MWh'])}{r}"; hh = f"{L(C['Duration (h)'])}{r}"
+        kind = x['fill'][0] if x['fill'] else None
+        if key == 'SB':
+            hrs = 2 if x['est'] == 'h_guvnl' else round(x['smwh'] / float(x['cmw']), 2)   # GUVNL 250 MW: 2h (IndiGrid share commissioned 180/360)
+            mwh, mwh_f, hrs_f = float(x['cmw']) * hrs, F, F
+        elif kind == 'ratio':
+            mwh, mwh_f, hrs, hrs_f = f"=ROUND({L(C['Contracted MW'])}{r}*{RATIO_CELL[x['fill'][1]]},0)", FBLUE, f"={IN['hrs']}", FBLUE
+        elif kind == 'zero':
+            mwh, mwh_f, hrs, hrs_f = 0, F, None, F
+        elif kind == 'disc':
+            mwh, mwh_f = round(x['fill'][2]), F
+            hrs, hrs_f = (round(x['fill'][2] / x['fill'][1], 2), F) if x['fill'][1] else (f"={IN['hrs']}", FBLUE)
+        elif x['est'] == 'h_est':                       # tender gives storage MW only: MWh = MW x assumed hours
+            mwh, mwh_f, hrs, hrs_f = f"={round(x['smw'])}*{hh}", FBLUE, f"={IN['hrs']}", FBLUE
+        else:
+            mwh, mwh_f, hrs, hrs_f = round(x['smwh']), F, round(x['smwh'] / x['smw'], 2), F
+        put(ws, r, C['Storage MWh'], mwh, mwh_f, NUM)
+        put(ws, r, C['Duration (h)'], hrs, hrs_f, DEC1)
+        put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
         tcol = 'Tariff (Rs lakh/MW/month)' if key == 'SB' else 'Tariff (Rs/kWh)'
         put(ws, r, C[tcol], x['tariff'], fmt=DEC)
         if key == 'SB':
@@ -105,12 +120,6 @@ for key in ('SB', 'RS'):
             put(ws, r, C['Storage cost (Rs/kWh)'], f'=IF(AND(ISNUMBER({tf_}),N({du_})>0),{tf_}*100000*12/({IN["days"]}*24*{IN["avail"]}*({du_}/24)*{IN["cyc"]}*1000),"")', fmt=DEC)
             put(ws, r, C['Incl. charging (Rs/kWh)'], f'=IF(ISNUMBER({sc_}),{sc_}+{IN["chg"]}*(1+{IN["loss"]}),"")', fmt=DEC)
         if x['fill']:
-            kind, cm_ = x['fill'][0], f"{L(C['Contracted MW'])}{r}"
-            if kind == 'ratio':
-                put(ws, r, C['Storage MWh'], f"={cm_}*{RATIO_CELL[x['fill'][1]]}", FBLUE, NUM)
-                put(ws, r, C['Storage MW'], f"={sh}/{IN['hrs']}", FBLUE, NUM)
-            elif kind == 'disc' and x['fill'][1] is None:
-                put(ws, r, C['Storage MW'], f"={sh}/{IN['hrs']}", FBLUE, NUM)
             ws.cell(row=r, column=C['Storage MWh']).comment = Comment(x['fill'][-1], 'Spark')
         am = put(ws, r, C['Award month'], x['award'], FBLUE if x['award_note'] else F, MON)
         if x['award_note']: am.comment = Comment(x['award_note'], 'Spark')

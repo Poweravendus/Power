@@ -33,7 +33,7 @@ title(wn, 2, 'Notes – how the database and model are built')
 lines = [('Project sheets', True),
  ('Standalone BESS and RE + Storage (solar/hybrid + ESS, FDRE, peak, RTC): one row per winning bid from Renewable_All_Bids_Master. Pumped hydro excluded (Greenko ISTS-VII peak removed); ACME NTPC FDRE-II 54 MW removed (declined).', False),
  ('Developer: top 10 groups by storage MWh across both sheets are named; all others are "Others".', False),
- ('Storage MWh: standalone = MW x tender duration; RE + storage = MW won x (tender MWh / tender MW). Tender gives storage MW only: MW x hours (Inputs D5, blue).', False),
+ ('Storage: MWh and duration (hours) are entered; MW = MWh / hours. Standalone = MW won x tender duration; RE + storage = MW won x (tender MWh / tender MW), rounded to whole MWh. Tender gives storage MW only: MWh = MW x 4h (Inputs D5, blue).', False),
  ('No storage in tender (11 FDRE/RTC/peak tenders): disclosed planned/built size (cell comment gives source) > contracted MW x ratio (Inputs D7:D8, blue) > zero where supply is not BESS (ReNew SJVN FDRE-3 RE-only; Adani MSEDCL RTC inferred thermal-bundled).', False),
  ('Award month from the master (NTPC FDRE-II, SJVN FDRE-3 corrected to LoA date; RTC-1 approximated). Award FY, SCOD and SCOD FY are formulas: SCOD = award month + 6-month PPA/BESPA signing lag + 18 months (standalone) / 24 months (RE + storage), Inputs D19:D22.', False),
  ('Tariff: standalone in Rs lakh/MW/month, converted to Rs/unit with the BESS_PSP_Master method (Inputs D11:D15); RE + storage in Rs/kWh as bid.', False),

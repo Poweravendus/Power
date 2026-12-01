@@ -167,8 +167,7 @@ wi = wb.create_sheet('Inputs'); std(wi, {'B': 62, 'C': 10, 'D': 11, 'E': 70})
 title(wi, 2, 'Inputs – every assumption in the workbook (blue)')
 def ihead(r, t): header(wi, r, 2, [t, 'Unit', 'Value', 'Comment'])
 ihead(4, 'Storage sizing')
-for r, lab, unit, v, fmt, cm in ((5, 'Hours where the tender gives storage MW but no MWh (FDRE / RTC / hybrid)', 'hours', 4, DEC1, 'Blue MWh in project sheets; MW where only MWh known'),
-                                  (6, 'GUVNL 250 MW BESS (FY24) – duration not stated', 'hours', 2, DEC1, 'All stated GUVNL phases are 2-hour'),
+for r, lab, unit, v, fmt, cm in ((5, 'Hours where the tender gives storage MW but no MWh (FDRE / RTC / hybrid)', 'hours', 4, DEC1, 'Used where storage hours are not stated or disclosed (blue)'),
                                   (7, 'FDRE – MWh per contracted MW where nothing disclosed', 'MWh/MW', 2.46, DEC, 'Average of FDRE awards that state storage in the tender'),
                                   (8, 'RTC (FY26-27 awards) – MWh per contracted MW where nothing disclosed', 'MWh/MW', 4.0, DEC, '6h night peak at 90% less wind; disclosed RTC awards 2.5-9.6')):
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
