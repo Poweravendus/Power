@@ -127,29 +127,40 @@ def ycol(j): return L(YC0 + j)
 NYA = 'Not yet awarded'
 MP = PLAYERS[:-1] + ['Adani Green', 'Others', NYA]   # Adani Green = Khavda merchant (its tender awards sit in Others)
 NP = len(MP)
-r_mw, r_mwh, r_aw = 5, 11, 18                        # 1 India MW, 2 India MWh, 3 awarding
-AW_EST_ROW = r_aw + 3
-r_add = {'MWh': r_aw + 7}; r_cap = {'MWh': r_add['MWh'] + NP + 4}
+r_aw, r_mw, r_mwh = 5, 11, 17                        # 1 awarding (GWh, GW), 2 India MW, 3 India MWh
+AW_GWH_ROW, AW_GW_ROW = r_aw + 2, r_aw + 3
+r_add = {'MWh': r_mwh + 7}; r_cap = {'MWh': r_add['MWh'] + NP + 4}
 r_add['MW'] = r_cap['MWh'] + NP + 4; r_cap['MW'] = r_add['MW'] + NP + 4
-AW_EST = {2027: (14000, 'Rest of FY27 (Dec-Mar): ~69.5 GWh still in tender (CEA Sep-26 less awards since) x 80% awarded x ~25% before Mar-27'),
-          2028: (42000, 'FY28: balance of the tender pipeline (69.5 GWh x 80% x 75%)'),
-          2029: (40000, 'Run-rate: awards ran ~50 GWh/yr FY25-27; 40 GWh/yr assumes a slower pace once VGF tranche-2 and the PPA backlog clear'),
-          2030: (40000, 'Run-rate'), 2031: (40000, 'Run-rate'), 2032: (40000, 'Run-rate')}
+AW_EST = {2027: (42.5, 'FY27 total: 28.5 GWh awarded to date + ~14 GWh in Dec-Mar (~69.5 GWh still in tender x 80% x ~25%). Future part = this total less awards to date.'),
+          2028: (42.0, 'FY28: balance of the tender pipeline (69.5 GWh x 80% x 75%)'),
+          2029: (40.0, 'Run-rate: awards ran ~50 GWh/yr FY25-27; 40 GWh/yr assumes a slower pace once VGF tranche-2 and the PPA backlog clear'),
+          2030: (40.0, 'Run-rate'), 2031: (40.0, 'Run-rate'), 2032: (40.0, 'Run-rate')}   # GWh, total awarded in the year
 
 # ---------------------------------------------------------------- Future Awards: estimated awards as project-like rows (feed Model via the same lookup)
 SH['FA'] = 'Future Awards'
 wf_ = wb.create_sheet(SH['FA']); std(wf_, {'B': 9, 'C': 12, 'D': 11, 'E': 16, 'J': 11})
 title(wf_, 2, 'Future awards (not yet awarded) – estimated awards from Model section 3, laid out like the project sheets')
-put(wf_, 3, 2, 'MWh = Model awarding estimate (split H1 / H2); SCOD = award month + signing lag + average construction period (Inputs); Expected COD FY as in project sheets.', FI)
+put(wf_, 3, 2, 'MWh = future awards (table at right: Model total less already awarded), split H1 / H2; SCOD = award month + signing lag + average construction period (Inputs); Expected COD FY as in project sheets.', FI)
 FAC = ['Award FY', 'Tranche', 'Award month', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY', 'Still to build MWh', 'Still to build MW']
 header(wf_, 4, 2, FAC); CMAP['FA'] = {n: 2 + i for i, n in enumerate(FAC)}; C = CMAP['FA']
+# split of each year's total award estimate: future = total (Model) - already awarded (project sheets)
+SPC = 15; header(wf_, 4, SPC, ['Award FY', 'Total awarded (MWh, Model)', 'Already awarded (MWh)', 'Future awards (MWh)'])
+for c_, w_ in ((SPC, 9), (SPC + 1, 13), (SPC + 2, 13), (SPC + 3, 13)): wf_.column_dimensions[L(c_)].width = w_
+SPLIT = {}
+for k, y in enumerate(sorted(AW_EST)):
+    rr = r0 + k; SPLIT[y] = rr
+    put(wf_, rr, SPC, y, fmt='0')
+    put(wf_, rr, SPC + 1, f'=Model!{ycol(FYS.index(y))}${AW_GWH_ROW}*1000', FG, NUM)
+    put(wf_, rr, SPC + 2, '=' + S2('Storage MWh', ('Award FY', f'{L(SPC)}{rr}')), fmt=NUM)
+    put(wf_, rr, SPC + 3, f'=MAX(0,{L(SPC+1)}{rr}-{L(SPC+2)}{rr})', FB, NUM)
+put(wf_, r0 + len(AW_EST), SPC, 'Future = total less awards already in the project sheets, so new awards reduce it and the year total stays.', FI)
 fa_rows = [(2027, 'Dec-Mar', datetime.datetime(2027, 2, 1), 1.0)]
 for y in range(2028, 2033): fa_rows += [(y, 'H1', datetime.datetime(y - 1, 7, 1), 0.5), (y, 'H2', datetime.datetime(y, 1, 1), 0.5)]
 for i, (y, tr_, am, share) in enumerate(fa_rows):
     r = r0 + i
     put(wf_, r, C['Award FY'], f'={fy(L(C["Award month"]) + str(r))}', fmt='0'); put(wf_, r, C['Tranche'], tr_)
     put(wf_, r, C['Award month'], am, fmt=MON); put(wf_, r, C['Developer'], NYA)
-    put(wf_, r, C['Storage MWh'], f'=Model!{ycol(FYS.index(y))}${AW_EST_ROW}*{share}', FG, NUM)
+    put(wf_, r, C['Storage MWh'], f'={L(SPC+3)}${SPLIT[y]}*{share}', fmt=NUM)
     put(wf_, r, C['Duration (h)'], f'={IN["nh"]}', FBLUE, DEC1)
     sh_, hh_, a_, s_ = (f'{L(C[n])}{r}' for n in ('Storage MWh', 'Duration (h)', 'Award month', 'SCOD (derived)'))
     put(wf_, r, C['Storage MW'], f'=IF(N({hh_})>0,{sh_}/{hh_},0)', fmt=NUM)
@@ -207,21 +218,24 @@ for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 4
     put(wm, r, 2, 'India', FB)
     for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{rc}:{c}{r-1})', FB, NUM)
     TOT[('cap', unit)] = r
-# ---------------- 3. awarding: actual (project sheets) + estimate (punched)
-r = r_aw; section(wm, r, '3. Storage awarded, MWh (actual from project sheets; estimate punched – feeds the Future Awards sheet)'); r += 1
+# ---------------- 1. awarding: total awarded per year (actual for past years; punched total for current / future years)
+r = r_aw; section(wm, r, '1. India – storage awarded (actual to FY26; FY27 onwards = punched total incl. awards to date)'); r += 1
 yhead(r, ''); r += 1
-put(wm, r, 2, 'Awarded – actual')
-for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, '=' + S2('Storage MWh', ('Award FY', f'{c}$4')), fmt=NUM)
-r += 1; put(wm, r, 2, 'Awarded – estimate (not yet awarded)')
+put(wm, AW_GWH_ROW, 2, 'Total awarded, GWh', FB); put(wm, AW_GW_ROW, 2, 'Total awarded, GW', FB)
 for j, y in enumerate(FYS):
+    c = ycol(j)
+    act_mwh = S2('Storage MWh', ('Award FY', f'{c}$4')); act_mw = S2('Storage MW', ('Award FY', f'{c}$4'))
     if y in AW_EST:
-        cell = put(wm, r, YC0 + j, AW_EST[y][0], FBLUE, NUM); cell.comment = Comment(AW_EST[y][1], 'Spark')
-r += 1; put(wm, r, 2, 'Total awarded', FB)
-for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, f'={c}{r-2}+{c}{r-1}', FB, NUM)
-r += 1; put(wm, r, 2, 'FY27: actual = awards to date; estimate = Dec-Mar. Future awards commission via the Future Awards sheet (H1 awards ~FY+2, H2 ~FY+3).', FI)
+        cell = put(wm, AW_GWH_ROW, YC0 + j, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
+        fut = f"'{SH['FA']}'!{L(SPC+3)}{SPLIT[y]}"
+        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw}+{fut}/{IN["nh"]})/1000', FB, DEC1)
+    else:
+        put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
+        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
+put(wm, AW_GW_ROW + 1, 2, 'Blue = punched total for the year. The not-yet-awarded part (total less awards already in the project sheets) feeds the Future Awards sheet; GW = awarded MW + future MWh / 4h.', FI)
 # ---------------- India summary
 for r, unit in ((r_mw, 'MW'), (r_mwh, 'MWh')):
-    section(wm, r, f'{1 if unit == "MW" else 2}. India – installed BESS capacity, {unit}'); r += 1
+    section(wm, r, f'{2 if unit == "MW" else 3}. India – installed BESS capacity, {unit}'); r += 1
     yhead(r, ''); r += 1
     put(wm, r, 2, f'Installed, end of year ({unit})', FB)
     for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{TOT[("cap", unit)]}', FB, NUM)
