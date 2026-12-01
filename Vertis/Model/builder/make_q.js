@@ -10,6 +10,7 @@ const sections = [
     ['DRHP borrowings', 'Please reconcile DRHP total borrowings of Rs 115,483 mn (June 2026, adjusted for the GRICL stake) with consolidated borrowings of Rs 114,291 mn at 30 June 2026.'],
   ]],
   ['Asset-wise financials', [
+    ['Intangibles and amortisation by SPV', 'Please share the toll concession intangible (and TOT upfront fee) carrying value by SPV at 31 March 2026 and the amortisation method (straight-line vs revenue-based). H1 FY27 D&A of Rs 5.7 bn annualises to ~Rs 11.3 bn, while the model amortises FY26 intangibles straight-line at ~Rs 8.4 bn p.a.; part of the gap is BETPL / UEPL ending, but the rest affects forecast PAT.'],
     ['SPV-wise H1 FY27 financials', 'Please share SPV-wise financials for H1 FY27 (April–September 2026): toll revenue (split into toll collections, annual pass compensation and NTEPL compensation), O&M and other operating expenses, major maintenance, EBITDA, tax paid, capex and closing debt / cash. Only Q1 FY27 toll revenue by asset (DRHP) and H1 YoY growth rates (investor presentation) are available; H1 toll revenue is disclosed only at portfolio level (Rs 14,037 mn).'],
   ]],
   ['Tax', [

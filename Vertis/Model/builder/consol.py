@@ -36,7 +36,8 @@ _SEQ = ['bs_hdr', 'unitcap', 'oeq', 'roc', 'eq_u', 'nci', 'teq', None,
         'cf_b', 'cf_acq', 'cf_capex', 'cf_disp', 'cf_bank', 'cf_cinv', 'cf_int', 'cfi', None,
         'cf_c', 'cf_units', 'cf_pref', 'cf_borr', 'cf_repay', 'cf_procfee', 'cf_finpaid', 'cf_dist', 'cf_ncidist', 'cff', None,
         'cf_net', 'cf_acqcash', 'cf_open', 'cf_close', 'cf_chk', 'wc_hdr', 'recv_d', 'inv_d', 'pay_d', 'wcd', None,
-        'nd_hdr', 'nd_ebitda', 'nd_oi', 'nd_wc', 'nd_ham', 'nd_capex', 'nd_tax', 'nd_fin', 'nd_rep', 'nd_nci', 'ndcf', None,
+        'nd_hdr', 'nd_toll', 'nd_ann', 'nd_rev', 'nd_opex', 'nd_ebitda', 'nd_tre', 'nd_oth', 'nd_tax', 'nd_mm', 'nd_spvdebt', 'nd_spvoth', 'nd_spv',
+        'nd_ttre', 'nd_texp', 'nd_tres', 'nd_tdebt', 'ndcf', None,
         'di_hdr', 'di_ndcf', 'di_raise', 'di_payout', 'di_prop', 'di_cash', 'di_act', 'di_post', None,
         'aum_hdr', 'aum', 'netdebt', 'nav', 'navpu', 'navpu_rep', 'ndaum', None, 'as_hdr']
 R = dict(_PL)
@@ -393,8 +394,9 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             ('cf_finpaid', 'Finance costs paid', 'Forecast = − P&L finance cost', lambda fy, c, p: f'={hh(fy, "cf_finpaid")}-{d2(c, fy, "fin")}'),
             ('cf_dist', 'Distributions to unitholders', 'Forecast = − distribution',
              lambda fy, c, p: f'=-{c}{R["dist"]}'),
-            ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)', 'Forecast = − 43.2% × GRICL FCFF (FY27E: + H1 actual paid)',
-             lambda fy, c, p: (f'=-$C${AS + 11}' if fy == FY0 else '=') + f"-(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')})")]
+            ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)',
+             'Forecast = − 43.2% × GRICL FCFF (FY27E: + H1 actual paid), capped at opening NCI + NCI share of PAT (dividends limited to distributable profits)',
+             lambda fy, c, p: f"=-MIN(" + (f'$C${AS + 11}+' if fy == FY0 else '') + f"(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')}),MAX(0,{p}{R['nci']}+{c}{R['nci_pat']}))")]
     for k, t, n, fn in fin_:
         hrow(k, t, n)
         frow(k, fn)
@@ -422,20 +424,71 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     label(ws, R['nd_hdr'], 'NDCF, Rs. mn', bold=True, border_b=True)
     for c in allc:
         put(ws, f'{c}{R["nd_hdr"]}', f'={c}$3', bold=True, border_b=True)
-    hrow('ndcf', 'NDCF Generated (Trust)', 'History: reported NDCF; forecast: build-up below', bold=True)
-    for k, t, fn in [('nd_ebitda', 'EBITDA', lambda fy, c, p: f'={d2(c, fy, "ebitda")}'),
-                     ('nd_oi', 'Other income (cash)', lambda fy, c, p: f'={c}{R["cf_int"]}'),
-                     ('nd_wc', 'WC movement (excl. HAM principal)', lambda fy, c, p: f'={d2(c, fy, "cf_wc")}-{d2(c, fy, "cf_ham")}'),
-                     ('nd_ham', 'HAM / annuity principal recovered', lambda fy, c, p: f'={d2(c, fy, "cf_ham")}'),
-                     ('nd_capex', 'Capex', lambda fy, c, p: f'={d2(c, fy, "cf_capex")}'),
-                     ('nd_tax', 'Tax paid', lambda fy, c, p: f'={d2(c, fy, "cf_tax")}'),
-                     ('nd_fin', 'Finance cost paid', lambda fy, c, p: f'={d2(c, fy, "cf_finpaid")}'),
-                     ('nd_rep', 'Scheduled debt repayment (facility-wise proxy; refinanced bullets excluded)', lambda fy, c, p: f'=-{c}{T0 + 1}'),
-                     ('nd_nci', 'Cash attributable to non-controlling interest (GRICL)', lambda fy, c, p: f'={d2(c, fy, "cf_ncidist")}')]:
-        label(ws, R[k], t)
-        frow(k, fn)
+    hrow('ndcf', 'NDCF (Trust level)', bold=True)
+    # management presentation format (investor presentation "Distribution from SPV to Trust" bridge); GRICL pro-rata 56.8%
+    MB = a.get('mgmt_ndcf', {})                       # {'FY25': {...}, 'FY26': {...}, 'H1FY27': {...}}
+    H1B = MB.get('H1FY27', {})
+
+    def wsum(fy, keys, cls=None, sign=''):
+        ac = ACOL[fy]
+        parts = []
+        for x in info:
+            if cls == 'toll' and x['cls'] != 'Toll':
+                continue
+            if cls == 'nontoll' and x['cls'] == 'Toll':
+                continue
+            inner = '+'.join(f"{AL}!{ac}{block_row(x['i'], k)}" for k in keys)
+            parts.append(f"{AL}!$C${block_row(x['i'], 'interest')}*({inner})")
+        return f"{sign}({'+'.join(parts)})"
+
+    def h1(k):
+        v = H1B.get(k)
+        return f'{v:g}+' if v else ''
+
+    def h1only(k):
+        return lambda fy, c, p: (f'={H1B.get(k, 0):g}' if fy == FY0 else '=0')
+
+    nd = [('nd_toll', 'Toll revenue (GRICL pro-rata)', 'Σ SPV toll revenue × Trust interest; FY27E = H1 actual (investor presentation) + 6MFY27',
+           lambda fy, c, p: f'={h1("nd_toll") if fy == FY0 else ""}{wsum(fy, ["toll_rev"], "toll")}'),
+          ('nd_ann', 'Annuity revenue (HAM / annuity, cash received)', 'Finance income + O&M income + principal recovered',
+           lambda fy, c, p: f'={h1("nd_ann") if fy == FY0 else ""}{wsum(fy, ["fin_inc", "om_inc", "principal"], "nontoll")}'),
+          ('nd_rev', 'Total revenue', None, lambda fy, c, p: f'={c}{R["nd_toll"]}+{c}{R["nd_ann"]}'),
+          ('nd_opex', 'Operating expenses (O&M, premium, PM fee; excl. major maintenance)', None,
+           lambda fy, c, p: f'={h1("nd_opex") if fy == FY0 else ""}{wsum(fy, ["opex", "prem"], None, "-")}'),
+          ('nd_ebitda', 'EBITDA', None, lambda fy, c, p: f'={c}{R["nd_rev"]}+{c}{R["nd_opex"]}'),
+          ('nd_tre', 'Treasury income', 'Forecast = P&L other income (FY27E: H1 actual + Oct–Mar yield on cash)',
+           lambda fy, c, p: (f'={h1("nd_tre")}{c}{R["oi"]}-{qh("m_oi")}' if fy == FY0 else f'={c}{R["oi"]}')),
+          ('nd_oth', 'Other receipts (incl. prior-period annuity)', 'Not forecast', h1only('nd_oth')),
+          ('nd_tax', 'Income tax paid', 'Σ SPV tax (valuation report) × Trust interest',
+           lambda fy, c, p: f'={h1("nd_tax") if fy == FY0 else ""}{wsum(fy, ["tax"], None, "-")}'),
+          ('nd_mm', 'Major maintenance, capex & WC changes', 'Σ SPV MMR + capex + ΔWC (valuation report) × Trust interest',
+           lambda fy, c, p: f'={h1("nd_mm") if fy == FY0 else ""}{wsum(fy, ["mmr", "capex", "wc"], None, "-")}'),
+          ('nd_spvdebt', 'Debt servicing (SPV level)', 'Not forecast: all debt serviced at Trust level', h1only('nd_spvdebt')),
+          ('nd_spvoth', 'Other SPV items (GST credit, toll receivables, reserves, cash trap)', 'Not forecast', h1only('nd_spvoth')),
+          ('nd_spv', 'NDCF (SPV level)', None, lambda fy, c, p: f'=SUM({c}{R["nd_ebitda"]}:{c}{R["nd_spvoth"]})'),
+          ('nd_ttre', 'Treasury income (Trust)', 'Not forecast separately (in treasury income above)', h1only('nd_ttre')),
+          ('nd_texp', 'Trust expenses (IM fee, trustee, rating, etc.)', 'Forecast = − (IM fee + other Trust expenses)',
+           lambda fy, c, p: (f'={h1("nd_texp")}-({c}{R["imfee"]}+{c}{R["trustexp"]}-{qh("m_imfee")}-{qh("m_trust")})' if fy == FY0
+                             else f'=-({c}{R["imfee"]}+{c}{R["trustexp"]})')),
+          ('nd_tres', 'Reserves released / (created) at Trust', 'Not forecast', h1only('nd_tres')),
+          ('nd_tdebt', 'Debt servicing (Trust: interest + scheduled repayment)', 'Forecast = − (finance cost + facility-wise scheduled repayment proxy)',
+           lambda fy, c, p: (f'={h1("nd_tdebt")}-({c}{R["fin"]}-{qh("m_fin")})-({c}{T0 + 1}+{qh("nd_debt_repayment")})' if fy == FY0
+                             else f'=-({c}{R["fin"]}+{c}{T0 + 1})'))]
+    for k, t, note, fn in nd:
+        bold = k in ('nd_rev', 'nd_ebitda', 'nd_spv')
+        label(ws, R[k], t, note=note, bold=bold)
+        frow(k, fn, bold=bold)
+        for h, c in HC.items():
+            v = MB.get(h, {}).get(k)
+            if v is not None:
+                put(ws, f'{c}{R[k]}', v, fmt=NUM, fill=GREY_LAB)
+    for c in ACT:
+        if MB.get([h for h, cc in HC.items() if cc == c][0]):
+            put(ws, f'{c}{R["nd_rev"]}', f'={c}{R["nd_toll"]}+{c}{R["nd_ann"]}', fmt=NUM, bold=True, fill=GREY_LAB)
+            put(ws, f'{c}{R["nd_ebitda"]}', f'={c}{R["nd_rev"]}+{c}{R["nd_opex"]}', fmt=NUM, bold=True, fill=GREY_LAB)
+            put(ws, f'{c}{R["nd_spv"]}', f'=SUM({c}{R["nd_ebitda"]}:{c}{R["nd_spvoth"]})', fmt=NUM, bold=True, fill=GREY_LAB)
     for fy, c in FC.items():
-        put(ws, f'{c}{R["ndcf"]}', f'=SUM({c}{R["nd_ebitda"]}:{c}{R["nd_nci"]})', fmt=NUM, bold=True)
+        put(ws, f'{c}{R["ndcf"]}', f'={c}{R["nd_spv"]}+SUM({c}{R["nd_ttre"]}:{c}{R["nd_tdebt"]})', fmt=NUM, bold=True)
 
     # ---------------- Distribution ----------------
     label(ws, R['di_hdr'], 'Distribution, Rs. mn', bold=True, border_b=True)
@@ -481,7 +534,9 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     for h, c in HCOLS:
         fy = h
         f_nd = qsum(qcols, qrows.get('nd_rep'), fy, qrows.get('_have_nd')) if qrows else None
-        if f_nd:
+        if (a.get('mgmt_ndcf') or {}).get(fy):
+            put(ws, f'{c}{R["ndcf"]}', f'={c}{R["nd_spv"]}+SUM({c}{R["nd_ttre"]}:{c}{R["nd_tdebt"]})', fmt=NUM, bold=True, fill=GREY_LAB)
+        elif f_nd:
             put(ws, f'{c}{R["ndcf"]}', f'={f_nd}', fmt=NUM, bold=True, fill=GREY_LAB)
         f_dpu = qsum(qcols, qrows.get('di_dpu_total'), fy, qrows.get('_have_di')) if qrows else None
         if f_dpu:
@@ -502,8 +557,9 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         put(ws, f'{c}{R["ndaum"]}', f'=IFERROR({c}{R["netdebt"]}/{c}{R["aum"]},0)', fmt=PCT1)
     label(ws, R['aum'], 'AUM – EV of SPVs attributable to the Trust (excl. cash)', bold=True,
           note='History: valuation report fair EV at 31-Mar (GRICL 56.8%; FY24 = 12 SPVs pre-BETPL); forecast: Σ ownership × SPV EV at FY end (Asset Level)')
-    label(ws, R['ndcf'], 'NDCF Generated (Trust, as reported)', bold=True,
-          note='History: Σ quarterly Trust NDCF after retention (Qtrly); FY24 per AR/DRHP. DRHP shows FY26 at Rs 18,991.81 mn vs 18,119.81 mn audited')
+    label(ws, R['ndcf'], 'NDCF (Trust level)', bold=True,
+          note='Management presentation format (investor presentation distribution bridge; GRICL pro-rata). FY25–FY26: annual bridges (May-25, May-26 decks); FY24: reported NDCF after retention (no bridge). FY27E: H1 bridge (Nov-26 deck) + Oct–Mar forecast. Before cash retained at SPV / Trust')
+    label(ws, R['nd_hdr'], 'NDCF, Rs. mn (management presentation format)', bold=True, border_b=True)
     label(ws, R['dpu'], 'DPU, Rs./ unit', bold=True, note='History: Σ quarterly DPU declared (Qtrly)')
     label(ws, R['di_payout'], 'Payout (% of NDCF)', note='History: actual distribution ÷ NDCF; forecast: assumption')
 

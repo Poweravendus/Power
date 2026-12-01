@@ -33,7 +33,14 @@ else:   # placeholder history for mechanics testing (balanced FY26 BS)
     q1, units = {}, {'FY26': 1600.0}
     assum_over = {}
 
-a = dict(h1_adj={'hamfa': -2433.53, 'nhai': 181.72, 'prov_nc': 1088.78, 'oncl_oth': -3.23, 'ntax': 175.47, 'onca': -665.56, 'oca': -90.18,
+MGMT_NDCF = {
+    'FY25': dict(nd_toll=17049, nd_ann=3014, nd_opex=-3005, nd_tre=851, nd_oth=82, nd_tax=-1126, nd_mm=-3106, nd_spvdebt=-272,
+                 nd_spvoth=4019, nd_ttre=142, nd_texp=-409, nd_tres=0, nd_tdebt=-3461),
+    'FY26': dict(nd_toll=25249, nd_ann=14796, nd_opex=-4895, nd_tre=569, nd_oth=691, nd_tax=-2457, nd_mm=-1334, nd_spvdebt=-1611,
+                 nd_spvoth=-1911, nd_ttre=271, nd_texp=-812, nd_tres=-256, nd_tdebt=-9615),
+    'H1FY27': dict(nd_toll=14037, nd_ann=8158, nd_opex=-2417, nd_tre=275, nd_oth=121, nd_tax=-1160, nd_mm=-407, nd_spvdebt=-95,
+                   nd_spvoth=-1817, nd_ttre=72, nd_texp=-461, nd_tres=519, nd_tdebt=-6697)}
+a = dict(mgmt_ndcf=MGMT_NDCF, h1_adj={'hamfa': -2433.53, 'nhai': 181.72, 'prov_nc': 1088.78, 'oncl_oth': -3.23, 'ntax': 175.47, 'onca': -665.56, 'oca': -90.18,
                  'ocfl': -123.85, 'ocl': -110.91, 'prov_c': -848.91, 'ctl': -96.94, 'bank': 1991.70, 'cinv': -746.79,
                  'days': {'recv_d': 10.0, 'inv_d': 6.3, 'pay_d': 66.1},
                  'noncash_oi': 1063.05, 'tax_factor': 0.41, 'nci_div': 515.17, 'net_draw': 10724.30},

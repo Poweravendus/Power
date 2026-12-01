@@ -120,18 +120,8 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
             for k, v in vals.items():
                 if T and k == 'toll_rev':
                     put(ws, f'{c}{rr(k)}', trv, fmt=NUM, bold=True)
-                elif T and k == 'prem':
-                    put(ws, f'{c}{rr(k)}', f'=IF({c}{rr("vr_toll")}=0,0,{c}{rr("vr_prem")}*{c}{rr("toll_rev")}/{c}{rr("vr_toll")})', fmt=NUM)
-                elif T and k == 'tax':
-                    put(ws, f'{c}{rr(k)}', f'=IFERROR({c}{rr("vr_tax")}*{c}{rr("ebitda")}/({c}{rr("vr_toll")}-{c}{rr("opex")}),0)', fmt=NUM)
-                elif T and k in ('opex', 'mmr', 'capex', 'wc') and v:
-                    put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
                 else:
                     put(ws, f'{c}{rr(k)}', round(v, 2), fmt=NUM)
-            if T:
-                put(ws, f'{c}{rr("vr_toll")}', round(vals['toll_rev'], 2), fmt=NUM)
-                put(ws, f'{c}{rr("vr_prem")}', round(vals['prem'], 2), fmt=NUM)
-                put(ws, f'{c}{rr("vr_tax")}', round(vals['tax'], 2), fmt=NUM)
             put(ws, f'{c}{rr("rev")}', f'={c}{rr("toll_rev")}+{c}{rr("fin_inc")}+{c}{rr("om_inc")}', fmt=NUM, bold=True)
             put(ws, f'{c}{rr("ebitda")}', f'={c}{rr("rev")}-{c}{rr("opex")}', fmt=NUM, bold=True)
             put(ws, f'{c}{rr("margin")}', f'=IFERROR({c}{rr("ebitda")}/{c}{rr("rev")},0)', fmt=PCT, color=RED, italic=True)
@@ -154,9 +144,6 @@ def build_assets(ws, vr, val_link, trows=None, tinp=None, al_rev=None):
                 ('adj_ev', 'Adjusted EV attributable (EV + cash)', f'=(C{rr("ev")}+C{rr("cash")})*C{rr("interest")}', None, True),
                 ('drhp', 'Memo: DRHP key sheet AUM (30-Jun-26)', f'={KEY}!$O${krow}', 'Linked: Asset Key (DRHP, Jun-26 valuation) – reference only', False)]
         if (trows or {}).get(code):
-            label(ws, rr('vr_toll'), 'Memo: toll revenue – valuation report', note=src, italic=True)
-            label(ws, rr('vr_prem'), 'Memo: premium – valuation report', note=src, italic=True)
-            label(ws, rr('vr_tax'), 'Memo: taxation – valuation report', note=src + '; model tax = VR tax × model EBITDA ÷ VR EBITDA', italic=True)
             label(ws, rr('tg'), 'Traffic growth, %', note='Linked: Assumptions section 2')
             label(ws, rr('rg'), 'Toll-rate growth, %', note='Linked: Assumptions section 3')
             label(ws, rr('toll_rev'), 'Toll revenue', bold=True,
