@@ -10,8 +10,12 @@ FY0, FYN = 2027, 2044
 SH = 'Assumptions'
 HY = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 HCOL = {y: L(3 + i) for i, y in enumerate(HY)}                       # C..J
-TC0 = 3 + len(HY)                                                      # K = FY28 (no FY27 column: full-year FY27 not available)
-TC = {fy: L(TC0 + fy - FY0 - 1) for fy in range(FY0 + 1, FYN + 1)}   # K..AA
+TC0 = 3 + len(HY)                                                      # K = FY27 (only VR expected traffic growth shown)
+TC = {fy: L(TC0 + fy - FY0) for fy in range(FY0, FYN + 1)}           # K..AB
+# FY27 traffic growth as per valuation report (Q2 FY27 investor presentation); split stretches PCU-weighted (FY26 PCU)
+VR27 = {'NTEPL': {'NTEPL': 0.036}, 'GEPL': {'GEPL': 0.062}, 'DBCPL': {'DBCPL': 0.030},
+        'GRICL': {'GRICL_AM': 0.056, 'GRICL_VH': 0.011}, 'STPL': {'STPL_TN': 0.052, 'STPL_NI': 0.046},
+        'UTPL': {'UTPL': 0.046}, 'JPEPL': {'JPEPL': -0.013}, 'BNHPL': {'BNHPL': 0.044}}
 FY26C = HCOL['FY26']
 
 
@@ -21,7 +25,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
     label(ws, 3, 'Blue = input. History FY19A–FY26A. Toll revenue for 6MFY27 and FY28E is taken from the valuation report (Asset Level); '
-                 'growth assumptions start FY29E: revenue = prior year × (1 + traffic) × (1 + toll rate); last concession year × months ÷ 12.', italic=True, fill=None)
+                 'FY27E shows the valuation report traffic growth (memo). Growth assumptions start FY29E: revenue = prior year × (1 + traffic) × (1 + toll rate); last concession year × months ÷ 12.', italic=True, fill=None)
     G = {}
     r = 3
     A_ = (hist or {}).get('annual', {})
@@ -43,7 +47,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         rr_ = r + 1 + k_
         label(ws, rr_, t, note=note)
         for fy, c in TC.items():
-            if fy == FY0 + 1:
+            if fy <= FY0 + 1:
                 continue
             p = TC.get(fy - 1) if fy - 1 > FY0 + 1 else None
             put(ws, f'{c}{rr_}', v if p is None else f'={p}{rr_}', fmt=PCT1)
@@ -66,7 +70,8 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv)
         nm = code + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else '')
         label(ws, rp, nm, note='Investor presentation Historical Traffic Summary')
-        label(ws, rt, nm, note='Forecast from FY29E: input, pre-filled = implied by valuation report revenue ÷ toll-rate formula (not an independent traffic forecast; VR gives portfolio traffic growth of 4.23% only). FY28E: blank – revenue from valuation report')
+        label(ws, rt, nm, note=('FY27E: traffic growth as per valuation report (Q2 FY27 investor presentation)' + (' – ' + ' / '.join(f"{k.split('_')[1]} {v:.1%}" for k, v in VR27[code].items()) + ', weighted by FY26 PCU' if len(VR27[code]) > 1 else '') + ' – memo, not used (FY28E revenue from valuation report). '
+                     'FY29E+: input, pre-filled = implied by valuation report revenue ÷ toll-rate formula (not an independent traffic forecast)'))
         label(ws, rr_, f'{nm} – {ftxt}', note=f'C = fixed %, D = share of {idx} (concession formula). History (FY23A–): (1 + revenue growth) ÷ (1 + traffic growth) − 1. Forecast: = C + D × {idx}')
         label(ws, rv, nm, note='Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust table. Forecast: linked from Asset Level')
         for j, (y, c) in enumerate(hcs):
@@ -85,8 +90,15 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         lf, lm, of_, om = LASTFY[code]
         vrq = {q['fy']: q['revenue'] for q in vr[code]['rows']}
         fye_prev = vrq.get(FY0 + 1, 0.0)            # FY28E revenue (valuation report) = base for FY29E
+        g27 = VR27[code]
+        if len(g27) == 1:
+            v27 = list(g27.values())[0]
+        else:
+            wts = {k: hv(k, 'FY26', 'pcu') for k in g27}
+            v27 = round(sum(g27[k] * wts[k] for k in g27) / sum(wts.values()), 4)
+        put(ws, f'{TC[FY0]}{rt}', v27, fmt=PCT1)
         for fy, c in TC.items():
-            if fy > lf or fy == FY0 + 1:
+            if fy > lf or fy <= FY0 + 1:
                 continue
             put(ws, f'{c}{rr_}', f'=$C{rr_}+$D{rr_}*{c}${IC if idx == "CPI" else IW}', fmt=PCT1)
             rv_ = fx + sh * 0.05
