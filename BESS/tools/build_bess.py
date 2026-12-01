@@ -39,7 +39,7 @@ def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
 IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
-      'nh': 'Inputs!$D$17', 'acme_k': 'Inputs!$D$21'}
+      'nh': 'Inputs!$D$17', 'c3': 'Inputs!$D$18', 'acme_k': 'Inputs!$D$21'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
@@ -151,7 +151,6 @@ def S2(col, *crit):
     return '+'.join('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in crit]) + ')' for k in ('SB', 'RS'))
 
 exec(open(os.path.join(HERE, 'splits.py')).read())
-OWN_PLUGS = json.load(open(os.path.join(HERE, '..', 'data', 'own_plugs.json'))) if os.path.exists(os.path.join(HERE, '..', 'data', 'own_plugs.json')) else []
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
 wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]
