@@ -78,3 +78,5 @@ COD_FIX = {47: (2028, 'ReNew Q1/Q2FY27 calls: FY27 BESS commissioning unlikely, 
            1159: (2028, 'ReNew: no FY27 BESS commissioning guided'),
            1184: (2028, 'ReNew: no FY27 BESS commissioning guided'),
            3: (2030, 'Reliance NU Suntech: Kurnool-IV grid connection from 30-May-2029 (Reliance Power FY26 annual report)')}
+# Award size corrections (master row #): contracted MW, storage MW, storage MWh, source
+SIZE_FIX = {986: (200, 200, 800, 'SECI FDRE-VI: only 200 MW (800 MWh) of the 2,000 MW / 8,000 MWh tender was awarded to Altra Xergi (O2 Power, JSW) at Rs 8.50/kWh – Mercom / Saur Energy / Renewable Watch, Jan-25. Master showed the full tender size.')}

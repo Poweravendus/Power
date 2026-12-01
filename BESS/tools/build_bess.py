@@ -52,6 +52,9 @@ for x in won:
     if x['scheme'] in SEG_FIX: x['seg'] = SEG_FIX[x['scheme']]
     if (x['scheme'], x['bidder']) in TARIFF_FIX: x['tariff'] = TARIFF_FIX[(x['scheme'], x['bidder'])]
     x['fill'] = FILL.get((x['scheme'], x['bidder']))
+    if x['src_row'] in SIZE_FIX:
+        cmw_, smw_, smwh_, note_ = SIZE_FIX[x['src_row']]
+        x['cmw'] = cmw_; x['fill'] = ('disc', smw_, smwh_, note_)
     if x['fill']:
         kind = x['fill'][0]; x['est'] = None; mw = float(x['cmw'])
         if kind == 'disc': x['smw'], x['smwh'] = x['fill'][1], x['fill'][2]
