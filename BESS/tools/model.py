@@ -189,7 +189,7 @@ def chead(ws, r, first):
         c = ycol(j); ws.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
 
 # ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
-wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 4})
+wm = wb.create_sheet('BESS Estimates'); std(wm, {'B': 34, 'C': 4})
 title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
 put(wm, 3, 2, 'Additions = commissioned (Operational) + still to build by expected COD (project sheets, incl. future-award rows at the bottom of RE + Storage). Capacity = previous year + additions. Adani Green punched (red note).', FI)
 put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)

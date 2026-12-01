@@ -1,7 +1,7 @@
 """India BESS database + model builder.
 usage: python3 -I tools/build_bess.py data/projects_base.json out.xlsx
   projects_base.json : one record per winning storage-linked award (see tools/extract_base.py)
-Sheets: Standalone BESS -> RE + Storage -> Splits -> Operational -> Model -> Inputs -> CEA_Status -> Notes."""
+Sheets: UC - Stnd. BESS, UC - Hybrid Storage, Future Awards, Operational, Historical Analysis, BESS Estimates, Inputs, CEA."""
 import json, sys, os, collections, datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
@@ -84,7 +84,7 @@ ACME_K = round((ACME_PORTFOLIO - ACME_MERCHANT - _fixed) / _scal, 2)
 print('ACME fixed', round(_fixed), 'scaled base', round(_scal), 'factor', ACME_K)
 wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
-SH = {'SB': 'Standalone BESS', 'RS': 'RE + Storage'}
+SH = {'SB': 'UC - Stnd. BESS', 'RS': 'UC - Hybrid Storage'}
 XCOLS = ['Already built MWh', 'Still to build MWh', 'Still to build MW', 'Master row #']   # filled in model.py once Operational exists
 COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS,
         'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS}
@@ -187,6 +187,26 @@ def S2all(col, *crit):
 exec(open(os.path.join(HERE, 'splits.py')).read())
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
-wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]
+ORDER = [(SH['SB'], '1F4E79'), (SH['RS'], '1F4E79'), (SH['FA'], 'C55A11'), ('Operational', '548235'),
+         ('Historical Analysis', '7030A0'), ('BESS Estimates', 'C00000'), ('Inputs', 'FFC000'), ('CEA', '7F7F7F')]
+wb._sheets = [wb[n] for n, _ in ORDER]
+# house look: grey background, black text, black bold headers with a rule (blue kept only for punched inputs, red for notes)
+from copy import copy
+GREYBG = PatternFill('solid', fgColor='F2F2F2'); RULE = Side(style='thin', color='000000')
+for n, tab in ORDER:
+    ws = wb[n]; ws.sheet_properties.tabColor = tab
+    mr, mc = ws.max_row + 3, min(ws.max_column + 1, 40)
+    for row in ws.iter_rows(min_row=1, max_row=mr, min_col=1, max_col=mc):
+        for cell in row:
+            fg = (cell.fill.fgColor.rgb or '')[-6:] if cell.fill and cell.fill.fill_type else ''
+            col = (cell.font.color.rgb or '')[-6:] if cell.font and cell.font.color and isinstance(cell.font.color.rgb, str) else ''
+            if fg == '336699':                                  # header row
+                cell.font = copy(cell.font); cell.font = Font(name='Arial', size=9, bold=True, color='000000')
+                cell.border = Border(bottom=RULE)
+            elif fg == 'DCE6F2':                                # section bar
+                cell.font = Font(name='Arial', size=9, bold=True, color='000000')
+            elif col in ('FFFFFF', '008000'):
+                f = copy(cell.font); f.color = '000000'; cell.font = f
+            cell.fill = GREYBG
 wb.save(OUT)
 print('saved', OUT, 'standalone', LAST['SB'] - r0 + 1, 'RE+storage', LAST['RS'] - r0 + 1, 'players', PLAYERS)
