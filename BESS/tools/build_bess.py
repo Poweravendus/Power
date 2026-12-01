@@ -39,14 +39,14 @@ def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
 IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
-      'nh': 'Inputs!$D$17'}
+      'nh': 'Inputs!$D$17', 'acme_k': 'Inputs!$D$21'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
 exec(open(os.path.join(HERE, 'storage_fill.py')).read())
-won = [dict(x) for x in BASE if FILL.get((x['scheme'], x['bidder']), ('',))[0] != 'drop' and x['src_row'] not in DROP_ROWS]
+won = [dict(x) for x in BASE + ADD_ROWS if FILL.get((x['scheme'], x['bidder']), ('',))[0] != 'drop' and x['src_row'] not in DROP_ROWS]
 for x in won:
-    x['award_note'] = None
+    x['award_note'] = x.get('award_note')
     if x['scheme'] in AWARD_FIX: x['award'], x['award_note'] = AWARD_FIX[x['scheme']]
     x['award'] = datetime.datetime.strptime(x['award'], '%Y-%m-%d')
     if x['scheme'] in SEG_FIX: x['seg'] = SEG_FIX[x['scheme']]
@@ -71,6 +71,17 @@ PLAYERS = TOP + ['Others']
 SEG_ORDER = ['Standalone BESS', 'Solar + ESS', 'Hybrid + ESS', 'FDRE', 'Peak power', 'RTC']
 won.sort(key=lambda x: (SEG_ORDER.index(x['seg']), -x['award'].timestamp(), x['scheme'], -(x['cmw'] or 0)))
 
+# ACME scale factor: (portfolio total - merchant built - fixed ACME rows) / base of scaled rows
+_acme = [x for x in won if x['dev'] == 'Acme']
+def _base(x):
+    if x['fill'] and x['fill'][0] == 'ratio': return round(float(x['cmw']) * RATIO_VAL[x['fill'][1]])
+    if x['fill'] and x['fill'][0] in ('disc', 'zero'): return x['fill'][2] if x['fill'][0] == 'disc' else 0
+    if x['est'] == 'h_est': return round(x['smw']) * 4
+    return x['smwh'] or 0
+ACME_MERCHANT = 1243.884   # Suryodaya merchant MWh in Operational (not tender-linked)
+_fixed = sum(_base(x) for x in _acme if x['src_row'] not in ACME_SCALE); _scal = sum(_base(x) for x in _acme if x['src_row'] in ACME_SCALE)
+ACME_K = round((ACME_PORTFOLIO - ACME_MERCHANT - _fixed) / _scal, 2)
+print('ACME fixed', round(_fixed), 'scaled base', round(_scal), 'factor', ACME_K)
 wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'Standalone BESS', 'RS': 'RE + Storage'}
@@ -111,7 +122,12 @@ for key in ('SB', 'RS'):
             mwh, mwh_f, hrs, hrs_f = f"={round(x['smw'])}*{hh}", FBLUE, f"={IN['hrs']}", FBLUE
         else:
             mwh, mwh_f, hrs, hrs_f = round(x['smwh']), F, round(x['smwh'] / x['smw'], 2), F
+        if x['src_row'] in ACME_SCALE:                  # undisclosed ACME FDRE storage, scaled so ACME ties to its Q2FY27 portfolio total
+            expr = mwh[1:] if isinstance(mwh, str) else str(round(mwh))
+            mwh, mwh_f = f"=({expr})*{IN['acme_k']}", FBLUE
         put(ws, r, C['Storage MWh'], mwh, mwh_f, NUM)
+        if x['src_row'] in ACME_SCALE:
+            ws.cell(row=r, column=C['Storage MWh']).comment = Comment(f"{ACME_SCALE[x['src_row']]}: storage not disclosed per project; scaled by Inputs factor so ACME total ties to ~20 GWh BESS in ACME Q2FY27 presentation", 'Spark')
         put(ws, r, C['Duration (h)'], hrs, hrs_f, DEC1)
         put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
         if x['fill']:

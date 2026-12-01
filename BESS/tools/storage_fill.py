@@ -80,3 +80,27 @@ COD_FIX = {47: (2028, 'ReNew Q1/Q2FY27 calls: FY27 BESS commissioning unlikely, 
            3: (2030, 'Reliance NU Suntech: Kurnool-IV grid connection from 30-May-2029 (Reliance Power FY26 annual report)')}
 # Award size corrections (master row #): contracted MW, storage MW, storage MWh, source
 SIZE_FIX = {986: (200, 200, 800, 'SECI FDRE-VI: only 200 MW (800 MWh) of the 2,000 MW / 8,000 MWh tender was awarded to Altra Xergi (O2 Power, JSW) at Rs 8.50/kWh – Mercom / Saur Energy / Renewable Watch, Jan-25. Master showed the full tender size.')}
+# ---- ACME reconciliation to Q2FY27 presentation (Dec-26)
+T_SJ1 = 'SJVN 1500MW, RE with ESS (FDRE), Pan India, June 2023'
+ADD_ROWS = [  # awards in ACME's Q2FY27 portfolio table but missing from the master
+ dict(seg='FDRE', scheme=T_SJ1, state='Pan India (ISTS)', bidder='ACME Sun Power (not in master)', group='Acme', src_row=90001, cmw=320, smw=None, smwh=None, est=None,
+      tariff=4.38, fy_loa=None, scod_fy=None, award='2023-11-15', award_note='Not in master: ACME Q2FY27 PPT lists ACME Sun Power 320 MW SJVN FDRE at Rs 4.38; award date taken as SJVN FDRE-I'),
+ dict(seg='FDRE', scheme='NHPC FDRE (ACME Urja One 250 MW, not in master)', state='Pan India (ISTS)', bidder='ACME Urja One (not in master)', group='Acme', src_row=90002, cmw=250, smw=None, smwh=None, est=None,
+      tariff=4.33, fy_loa=None, scod_fy=None, award='2025-06-15', award_note='Not in master: ACME Q2FY27 PPT lists ACME Urja One 250 MW NHPC FDRE at Rs 4.33 (tariff adoption order reserved); award date approximated'),
+]
+FILL[('NHPC FDRE (ACME Urja One 250 MW, not in master)', 'ACME Urja One (not in master)')] = ('ratio', 'FDRE', 'Storage not disclosed – FDRE ratio, then scaled to ACME portfolio total')
+SIZE_FIX.update({
+ 90001: (320, 300, 1404.32, 'ACME Sun Power built 300 MW / 1,404 MWh (ACME Reg.30 filings Mar-Jun-26)'),
+ 1210: (250, 245.54, 1103.39, 'ACME Surya Power built 245.5 MW / 1,103 MWh (ACME Reg.30 filings Mar-May-26); master had 500 MWh'),
+ 1016: (250, 250, 1069, 'ACME Sigma Urja Neemri 250 MW / 1,069 MWh (ACME Reg.30); master had 500 MWh'),
+ 904: (50, 50.36, 209.03, 'ACME Sigma Urja Neemri – Tata Power-D FDRE built 50 MW / 209 MWh (Nov-26 filings)'),
+ 896: (220, 161.33, 322.67, 'ACME Q2FY27 PPT: Greentech Sixteen 220 MW (master 300 MW); storage pro-rata 600 MW + 440 MW / 880 MWh tender'),
+})
+TARIFF_FIX[('TPDDL, 250 MW, RE with ESS, Pan India, April 2025', 'ACME Solar Holdings')] = 4.43
+DROP_ROWS[1187] = 'REMCL 750 MW RTC ACME 100 MW: not in ACME Q2FY27 portfolio (not signed / lapsed)'
+ACME_SCALE = {1160: 'NHPC 680 MW (Venus + Hybrid Urja)', 1023: 'NTPC 400 MW (Marigold)', 73: 'SECI hybrid 380 MW (Urja One)', 90002: 'NHPC 250 MW (Urja One)',
+              25: 'SECI 350 MW solar + ESS (Platinum Urja)', 896: 'MPPMCL 220 MW (Greentech Sixteen)'}
+ACME_PORTFOLIO = 20000   # MWh, ACME Q2FY27 PPT: ~14 GWp + ~20 GWh (17 GWh PPA-signed UC + 2.3 GWh LoA, incl. merchant Suryodaya)
+COD_FIX.update({883: (2027, 'ACME Greentech Seventh (Kelan + Sanawara) commissioning in tranches – Nov-26 filings; balance expected in FY27 (ACME plan 8+ GWh Q3, 12+ GWh Q4FY27)'),
+                1016: (2027, 'ACME Sigma Urja Neemri: 883 of 1,069 MWh commissioned by 2-Dec-26; balance in FY27'),
+                1160: (2027, 'ACME Kharnai + Mehar Nagar (NHPC FDRE) commissioning from Nov-26; ACME plans 12+ GWh by Mar-27')})

@@ -23,8 +23,8 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
  ('Acme','ACME Solar','Greentech Seventh, Kelan – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.23,None,68.92,D_(2026,11,29),1,'Med','SAHI 28-Nov-26 (ACME Reg.30)'),
  ('Acme','ACME Solar','Greentech Seventh, Sanawara (Pokhran) – Ph 1 of 150 / 600 (SJVN FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',52.96,None,211.84,D_(2026,11,29),1,'Med','SAHI 28-Nov-26; vyqon.in'),
  ('Acme','ACME Solar','Sigma Urja, Kharnai (Chittorgarh) – Ph 1 of 250 MW (NHPC FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',57.69,None,265.38,D_(2026,11,21),1,'Med','SolarQuarter 20-Nov-26'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 1','Rajasthan','FDRE (bilateral)','RE + storage','Bilateral','N',35.81,None,148.645,D_(2026,11,22),1,'Med','SolarQuarter 21-Nov-26 (bilateral PPA with Tata Power – not in tender DB)'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 2 (50 / 209 complete)','Rajasthan','FDRE (bilateral)','RE + storage','Bilateral','N',14.55,None,60.387,D_(2026,11,26),1,'Med','SolarQuarter 26-Nov-26'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 1','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',35.81,None,148.645,D_(2026,11,22),1,'Med','SolarQuarter 21-Nov-26 (TPDDL FDRE tender award, ACME Q2FY27 PPT: Sigma Urja 50 MW Tata Power-D)'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 2 (50 / 209 complete)','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',14.55,None,60.387,D_(2026,11,26),1,'Med','SolarQuarter 26-Nov-26'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',16.06,None,69.678,D_(2026,11,22),1,'Med','SolarQuarter 21-Nov-26'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.91,None,74.323,D_(2026,11,26),1,'Med','SolarQuarter 26-Nov-26'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – tranche (cum. 211.03 / 882.6)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.40,None,74.323,D_(2026,12,2),1,'Med','ACME announcement 30-Nov-26 (COD 2-Dec – after as-of date)'),
@@ -61,11 +61,11 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
 OWN2GRP = {'ACME Solar': 'Acme', 'ReNew': 'ReNew', 'Serentica': 'Serentica', 'NLC India': 'NLC', 'Juniper Green': 'Juniper',
            'Tata Power': 'Tata Power', 'Tata Power (Mumbai discom)': 'Tata Power', 'IndiGrid': 'IndiGrid', 'Pace Digitek': 'Pace Digitek'}
 # commissioned tranche -> award row (master row #). Judgement calls flagged: Sun/Surya Power (press: SJVN Rs 4.38), Serentica Bikaner (earliest award)
-LINKS = [('Sun Power', 'ACME', 1210), ('Surya Power', 'ACME', 1210), ('Greentech Seventh', 'ACME', 883), ('Sigma Urja, Neemri', 'ACME', 1016),
+LINKS = [('Sun Power', 'ACME', 90001), ('Sigma Urja, Neemri – Tata Power', 'ACME', 904), ('Surya Power', 'ACME', 1210), ('Greentech Seventh', 'ACME', 883), ('Sigma Urja, Neemri', 'ACME', 1016),
          ('Sigma Urja, Kharnai', 'ACME', 1160), ('Hybrid Urja', 'ACME', 1160), ('Not disclosed (FY26 addition)', 'ReNew', 687),
          ('Balance to 100 MW', 'ReNew', 114), ('Bikaner – Ph 1', 'Serentica', 46), ('Gujarat BESS (GUVNL', 'IndiGrid', 1134),
          ('Rajasthan BESS (NVVN', 'IndiGrid', 1033), ('Mulleria', 'Opera', 899), ('Kalasar', 'Tata Power', 1212)]
-JUDGEMENT = {1210: 'Link is a judgement call: press puts Sun Power and Surya Power at SJVN Rs 4.38; part may belong to NHPC 680 MW award',
+JUDGEMENT = {
              46: 'Link is a judgement call: no source ties Serentica Bikaner to a specific award; linked to its earliest award'}
 wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 9, 'M': 10, 'P': 8, 'Q': 52})
 title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – as of 01-Dec-26')
@@ -150,11 +150,9 @@ def fhead(r, first):
 # own build grid (GWh by COD FY) from company guidance
 OWN = [('Adani Green', 'Khavda own build (group offtake AESL)', 2027, 3368, 3), ('Adani Green', '', 2028, 10000, 3), ('Adani Green', '', 2029, 10000, 3),
        ('Adani Green', '', 2030, 10000, 3), ('Adani Green', '', 2031, 10000, 3), ('Adani Green', '', 2032, 10000, 3),
-       ('Serentica', 'Bikaner C&I RTC', 2028, 800, 4)] + [(p[0], '', p[2], p[3], p[4]) for p in OWN_PLUGS]
+      ]
 OWN_P = [('Adani Green', 'Own build – Adani Green (Khavda, group offtake)', 3),
-         ('Acme', 'Own build – ACME (FDRE oversizing / peak sales, beyond database)', 4),
-         ('Juniper', 'Own build – Juniper (merchant + beyond database)', 4),
-         ('Serentica', 'Own build – Serentica (Bikaner C&I)', 4)]
+        ]
 WK0 = 60                                                          # workings start row (grouped)
 # ---- 1. future pipeline
 r = 5; section(wf_, r, '1. Future pipeline (GWh) – tender awards not yet made + own build outside tenders'); r += 1
@@ -166,8 +164,7 @@ R1['own'] = {}
 for p, lab, h in OWN_P:
     R1['own'][p] = r; put(wf_, r, 2, lab); put(wf_, r, 3, h, FBLUE, '0'); r += 1
 R1['tot'] = r; put(wf_, r, 2, 'Total future pipeline (commissioning)', FB); r += 1
-put(wf_, r, 2, 'Column C = battery hours (for GW). Own build sources: AGEL Q1/Q2FY27 calls ("10+ GWh FY27", "40-50 GWh by FY30"); ACME Q2FY27 (12+ GWh FY27, 17 GWh UC); '
-               'Juniper Q2FY27 (1.7 GWh FY27, 10 GWh by Mar-28, haircut); Serentica Aug-26. Tender commissioning: award + signing lag + ~21-month build (workings below).', FI); r += 2
+put(wf_, r, 2, 'Column C = battery hours (for GW). Own build source: AGEL Q1/Q2FY27 calls ("10+ GWh FY27", "40-50 GWh by FY30"); 10 GWh/yr held after FY30. Tender commissioning: award + signing lag + ~21-month build (workings below).', FI); r += 2
 # ---- 2. final table: by player
 for unit in ('GWh', 'GW'):
     section(wf_, r, f'{2 if unit == "GWh" else 3}. Future pipeline by player, {unit} (commissioning year) – feeds the Model'); r += 1
@@ -345,3 +342,8 @@ for r, lab, unit, v, fmt, cm in ((10, 'As-of date (Operational cut-off)', 'date'
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
 ihead(16, 'Future awards (not yet awarded)')
 put(wi, 17, 2, 'Duration of new awards'); put(wi, 17, 3, 'hours'); put(wi, 17, 4, 4, FBLUE, DEC1); put(wi, 17, 5, 'Recent tenders mostly 4h; MW = MWh / hours. Award estimates are punched in Model section 3.', FI)
+ihead(19, 'ACME portfolio reconciliation (Q2FY27 presentation)')
+put(wi, 20, 2, 'ACME BESS portfolio per Q2FY27 presentation (incl. merchant Suryodaya)'); put(wi, 20, 3, 'MWh'); put(wi, 20, 4, ACME_PORTFOLIO, FBLUE, NUM); put(wi, 20, 5, '~14 GWp + ~20 GWh: 17 GWh PPA-signed UC + 2.3 GWh LoA (slides 21, 29-30)', FI)
+put(wi, 21, 2, 'Scale factor on ACME FDRE rows with undisclosed storage'); put(wi, 21, 3, 'x'); put(wi, 21, 4, ACME_K, FBLUE, '0.00'); put(wi, 21, 5, 'Set so ACME total = portfolio; applies to 6 rows (blue, comment)', FI)
+put(wi, 22, 2, 'Check: ACME in project sheets + merchant built (should be ~portfolio)'); put(wi, 22, 3, 'MWh')
+put(wi, 22, 4, '=' + S2('Storage MWh', ('Developer', '"Acme"')) + f'+{ACME_MERCHANT}', fmt=NUM)
