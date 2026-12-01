@@ -67,10 +67,10 @@ LINKS = [('Sun Power', 'ACME', 1210), ('Surya Power', 'ACME', 1210), ('Greentech
          ('Rajasthan BESS (NVVN', 'IndiGrid', 1033), ('Mulleria', 'Opera', 899), ('Kalasar', 'Tata Power', 1212)]
 JUDGEMENT = {1210: 'Link is a judgement call: press puts Sun Power and Surya Power at SJVN Rs 4.38; part may belong to NHPC 680 MW award',
              46: 'Link is a judgement call: no source ties Serentica Bikaner to a specific award; linked to its earliest award'}
-wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 8, 'N': 10, 'Q': 8, 'R': 52})
+wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 9, 'M': 10, 'P': 8, 'Q': 52})
 title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – as of 01-Dec-26')
-put(wo, 3, 2, 'CEA operational figure is NOT used. Blue = judgement (hours where MW not disclosed; include flag). MWh on discharge basis.', FI)
-OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'Award (master row #)', 'MW (stated)', 'Hours if MW n.a.', 'MW', 'MWh', 'COD', 'COD FY', 'Include (1/0)', 'Confidence', 'Source']
+put(wo, 3, 2, 'CEA operational figure is NOT used. MWh and hours entered, MW = MWh / hours (hours from filed MW, 2 dp). Blue = judgement (hours where MW not disclosed; include flag). MWh on discharge basis.', FI)
+OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'Award (master row #)', 'MWh', 'Hours', 'MW', 'COD', 'COD FY', 'Include (1/0)', 'Confidence', 'Source']
 header(wo, 4, 2, OC); OCc = {n: 2 + i for i, n in enumerate(OC)}
 o0 = 5
 for i, rw in enumerate(OPS):
@@ -82,11 +82,15 @@ for i, rw in enumerate(OPS):
     pl = grp if grp in TOP else ('Adani Green' if own == 'Adani Green' else 'Others')
     for n, v in (('Player', pl), ('Owner / group', own), ('Project / phase', prj), ('State', st), ('Type', ty), ('Model group', mg), ('Route', route), ('Award (master row #)', link), ('Confidence', conf), ('Source', src)):
         put(wo, rr, OCc[n], v)
-    put(wo, rr, OCc['MW (stated)'], mw, fmt=NUM)
-    put(wo, rr, OCc['Hours if MW n.a.'], hrs, FBLUE, DEC1)
+    # enter MWh and hours; MW = MWh / hours (hours from filed MW/MWh, rounded to 2 dp; blue where MW not disclosed; blank for energy-only add-ons)
+    if mw: hval, hfont = round(mwh / mw, 2), F
+    elif mw == 0: hval, hfont = None, F
+    else: hval, hfont = hrs, FBLUE
     put(wo, rr, OCc['MWh'], mwh, fmt=NUM)
-    j_, k_, m_ = (f"{L(OCc[n])}{rr}" for n in ('MW (stated)', 'Hours if MW n.a.', 'MWh'))
-    put(wo, rr, OCc['MW'], f'=IF(ISNUMBER({j_}),{j_},IF(N({k_})>0,{m_}/{k_},0))', fmt=NUM)
+    put(wo, rr, OCc['Hours'], hval, hfont, DEC1)
+    m_, h_ = f"{L(OCc['MWh'])}{rr}", f"{L(OCc['Hours'])}{rr}"
+    put(wo, rr, OCc['MW'], f'=IF(N({h_})>0,{m_}/{h_},0)', fmt=NUM)
+    if mw == 0: wo.cell(row=rr, column=OCc['Hours']).comment = Comment('Energy-only add-on (MWh added to existing MW) – no MW added', 'Spark')
     put(wo, rr, OCc['COD'], cod, fmt='dd-mmm-yy')
     put(wo, rr, OCc['COD FY'], f'=YEAR({L(OCc["COD"])}{rr})+IF(MONTH({L(OCc["COD"])}{rr})>3,1,0)', fmt='0')
     put(wo, rr, OCc['Include (1/0)'], inc, FBLUE, '0')
