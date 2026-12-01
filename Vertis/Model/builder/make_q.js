@@ -9,6 +9,9 @@ const sections = [
     ['Cost of debt', 'The DRHP weighted average rate is 7.32% (June 2026); H1 FY27 finance cost annualises to ~7.6% including other finance costs. What rate should we use going forward, and what share of debt is floating?'],
     ['DRHP borrowings', 'Please reconcile DRHP total borrowings of Rs 115,483 mn (June 2026, adjusted for the GRICL stake) with consolidated borrowings of Rs 114,291 mn at 30 June 2026.'],
   ]],
+  ['Asset-wise financials', [
+    ['SPV-wise H1 FY27 financials', 'Please share SPV-wise financials for H1 FY27 (April–September 2026): toll revenue (split into toll collections, annual pass compensation and NTEPL compensation), O&M and other operating expenses, major maintenance, EBITDA, tax paid, capex and closing debt / cash. Only Q1 FY27 toll revenue by asset (DRHP) and H1 YoY growth rates (investor presentation) are available; H1 toll revenue is disclosed only at portfolio level (Rs 14,037 mn).'],
+  ]],
   ['Tax', [
     ['Actual tax vs valuation report tax', 'Actual current tax was Rs 2.3 bn in FY26 and Rs 1.1 bn in H1 FY27, while the valuation report projects SPV tax of ~Rs 5.0 bn in FY28 and ~Rs 2.7 bn for October 2026 to March 2027. Is the difference due to interest on Trust loans being deductible at the SPV level and Section 138 benefits? What tax should we expect in each of the next five years? (The model currently uses the valuation report tax.)'],
     ['Tax regime by SPV', 'NTEPL, GRICL, STPL, UTPL and BNHPL are valued under the new regime at 28.6%. When does each remaining SPV move to the new regime?'],
