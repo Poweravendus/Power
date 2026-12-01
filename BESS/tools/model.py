@@ -136,78 +136,125 @@ AW_EST = {2027: (42.5, 'FY27 total: 28.5 GWh awarded to date + ~14 GWh in Dec-Ma
           2029: (40.0, 'Run-rate: awards ran ~50 GWh/yr FY25-27; 40 GWh/yr assumes a slower pace once VGF tranche-2 and the PPA backlog clear'),
           2030: (40.0, 'Run-rate'), 2031: (40.0, 'Run-rate'), 2032: (40.0, 'Run-rate')}   # GWh, total awarded in the year
 
-# ---------------------------------------------------------------- Future Awards: estimated awards as project-like rows (feed Model via the same lookup)
+# ---------------------------------------------------------------- Future Awards: future pipeline not in the project sheets (clean layout)
 SH['FA'] = 'Future Awards'
-wf_ = wb.create_sheet(SH['FA']); std(wf_, {'B': 9, 'C': 12, 'D': 11, 'E': 16, 'J': 11})
-title(wf_, 2, 'Future awards (not yet awarded) – estimated awards from Model section 3, laid out like the project sheets')
-put(wf_, 3, 2, 'MWh = future awards (table at right: Model total less already awarded), split H1 / H2; SCOD = award month + signing lag + average construction period (Inputs); Expected COD FY as in project sheets.', FI)
-FAC = ['Award FY', 'Tranche', 'Award month', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY', 'Still to build MWh', 'Still to build MW']
-header(wf_, 4, 2, FAC); CMAP['FA'] = {n: 2 + i for i, n in enumerate(FAC)}; C = CMAP['FA']
-# split of each year's total award estimate: future = total (Model) - already awarded (project sheets)
-SPC = 15; header(wf_, 4, SPC, ['Award FY', 'Total awarded (MWh, Model)', 'Already awarded (MWh)', 'Future awards (MWh)'])
-for c_, w_ in ((SPC, 9), (SPC + 1, 13), (SPC + 2, 13), (SPC + 3, 13)): wf_.column_dimensions[L(c_)].width = w_
+wf_ = wb.create_sheet(SH['FA']); std(wf_, {'B': 46, 'C': 4})
+FY_F = [2027, 2028, 2029, 2030, 2031, 2032]; FC0 = 4             # FY27E..FY32E in D..I
+def fcol(k): return L(FC0 + k)
+title(wf_, 2, 'Future Awards – future pipeline not in the project sheets (GWh, by commissioning year unless stated)')
+put(wf_, 3, 2, 'Fiscal year (formulas read this row)', FI)
+for k, y in enumerate(FY_F): put(wf_, 3, FC0 + k, y, FI, '0')
+def fhead(r, first):
+    header(wf_, r, 2, [first, ''] + [''] * len(FY_F))
+    for k in range(len(FY_F)): wf_.cell(row=r, column=FC0 + k).value = f'="FY"&RIGHT({fcol(k)}$3,2)&"E"'
+# own build grid (GWh by COD FY) from company guidance
+OWN = [('Adani Green', 'Khavda own build (group offtake AESL)', 2027, 3368, 3), ('Adani Green', '', 2028, 10000, 3), ('Adani Green', '', 2029, 10000, 3),
+       ('Adani Green', '', 2030, 10000, 3), ('Adani Green', '', 2031, 10000, 3), ('Adani Green', '', 2032, 10000, 3),
+       ('Serentica', 'Bikaner C&I RTC', 2028, 800, 4)] + [(p[0], '', p[2], p[3], p[4]) for p in OWN_PLUGS]
+OWN_P = [('Adani Green', 'Own build – Adani Green (Khavda, group offtake)', 3),
+         ('Acme', 'Own build – ACME (FDRE oversizing / peak sales, beyond database)', 4),
+         ('Juniper', 'Own build – Juniper (merchant + beyond database)', 4),
+         ('Serentica', 'Own build – Serentica (Bikaner C&I)', 4)]
+WK0 = 60                                                          # workings start row (grouped)
+# ---- 1. future pipeline
+r = 5; section(wf_, r, '1. Future pipeline (GWh) – tender awards not yet made + own build outside tenders'); r += 1
+fhead(r, 'GWh'); r += 1
+R1 = {}
+R1['aw'] = r; put(wf_, r, 2, 'Tender awards not yet made – by award year (memo)', FI); r += 1
+R1['tc'] = r; put(wf_, r, 2, 'Future tender awards – commissioning', FB); r += 1
+R1['own'] = {}
+for p, lab, h in OWN_P:
+    R1['own'][p] = r; put(wf_, r, 2, lab); put(wf_, r, 3, h, FBLUE, '0'); r += 1
+R1['tot'] = r; put(wf_, r, 2, 'Total future pipeline (commissioning)', FB); r += 1
+put(wf_, r, 2, 'Column C = battery hours (for GW). Own build sources: AGEL Q1/Q2FY27 calls ("10+ GWh FY27", "40-50 GWh by FY30"); ACME Q2FY27 (12+ GWh FY27, 17 GWh UC); '
+               'Juniper Q2FY27 (1.7 GWh FY27, 10 GWh by Mar-28, haircut); Serentica Aug-26. Tender commissioning: award + signing lag + ~21-month build (workings below).', FI); r += 2
+# ---- 2. final table: by player
+for unit in ('GWh', 'GW'):
+    section(wf_, r, f'{2 if unit == "GWh" else 3}. Future pipeline by player, {unit} (commissioning year) – feeds the Model'); r += 1
+    fhead(r, 'Player'); r += 1; R1[('p0', unit)] = r
+    for p in MP:
+        put(wf_, r, 2, p, FB if p == 'Acme' else F); r += 1
+    R1[('p1', unit)] = r - 1
+    R1[('ptot', unit)] = r; put(wf_, r, 2, 'Total', FB); r += 1
+    put(wf_, r, 2, '  Check vs table 1 (should be 0)', FI); R1[('chk', unit)] = r; r += 2
+# ---- workings (grouped)
+section(wf_, WK0 - 1, 'Workings (grouped – expand with + on the left)')
+# market share
+put(wf_, WK0, 2, 'Market share used to split future tender awards (share of storage MWh awarded FY25 to date; overwrite to test a view)', FB)
+header(wf_, WK0 + 1, 2, ['Player', '', 'Awarded FY25+ (MWh)', 'Share'])
+SH0 = WK0 + 2
+for k, p in enumerate(PLAYERS):
+    rr = SH0 + k; put(wf_, rr, 2, p)
+    put(wf_, rr, 4, '=' + S2('Storage MWh', ('Developer', f'$B{rr}'), ('Award FY', '">=2025"')), fmt=NUM)
+    put(wf_, rr, 5, f'=D{rr}/D${SH0 + len(PLAYERS)}', fmt='0.0%')
+SH1 = SH0 + len(PLAYERS) - 1
+put(wf_, SH1 + 1, 2, 'Total', FB); put(wf_, SH1 + 1, 4, f'=SUM(D{SH0}:D{SH1})', FB, NUM); put(wf_, SH1 + 1, 5, f'=SUM(E{SH0}:E{SH1})', FB, '0%')
+# split of each year's total award: future = total (Model) - already awarded
+SP0 = SH1 + 4
+put(wf_, SP0 - 1, 2, 'Future tender awards = Model total less awards already in the project sheets (MWh)', FB)
+header(wf_, SP0, 2, ['Award FY', '', 'Total (Model)', 'Already awarded', 'Not yet awarded'])
 SPLIT = {}
 for k, y in enumerate(sorted(AW_EST)):
-    rr = r0 + k; SPLIT[y] = rr
-    put(wf_, rr, SPC, y, fmt='0')
-    put(wf_, rr, SPC + 1, f'=Model!{ycol(FYS.index(y))}${AW_GWH_ROW}*1000', FG, NUM)
-    put(wf_, rr, SPC + 2, '=' + S2('Storage MWh', ('Award FY', f'{L(SPC)}{rr}')), fmt=NUM)
-    put(wf_, rr, SPC + 3, f'=MAX(0,{L(SPC+1)}{rr}-{L(SPC+2)}{rr})', FB, NUM)
-put(wf_, r0 + len(AW_EST), SPC, 'Future = total less awards already in the project sheets, so new awards reduce it and the year total stays.', FI)
+    rr = SP0 + 1 + k; SPLIT[y] = rr
+    put(wf_, rr, 2, y, fmt='0')
+    put(wf_, rr, 4, f'=Model!{ycol(FYS.index(y))}${AW_GWH_ROW}*1000', FG, NUM)
+    put(wf_, rr, 5, '=' + S2('Storage MWh', ('Award FY', f'$B{rr}')), fmt=NUM)
+    put(wf_, rr, 6, f'=MAX(0,D{rr}-E{rr})', FB, NUM)
+# half-year award rows -> commissioning year
+HY0 = SP0 + len(AW_EST) + 3
+put(wf_, HY0 - 1, 2, 'Future tender awards in half-year tranches -> expected COD (same rules as project sheets)', FB)
+header(wf_, HY0, 2, ['Award FY / tranche', '', 'Award month', 'MWh', 'SCOD', 'Expected COD FY'])
 fa_rows = [(2027, 'Dec-Mar', datetime.datetime(2027, 2, 1), 1.0)]
 for y in range(2028, 2033): fa_rows += [(y, 'H1', datetime.datetime(y - 1, 7, 1), 0.5), (y, 'H2', datetime.datetime(y, 1, 1), 0.5)]
-for i, (y, tr_, am, share) in enumerate(fa_rows):
-    r = r0 + i
-    put(wf_, r, C['Award FY'], f'={fy(L(C["Award month"]) + str(r))}', fmt='0'); put(wf_, r, C['Tranche'], tr_)
-    put(wf_, r, C['Award month'], am, fmt=MON); put(wf_, r, C['Developer'], NYA)
-    put(wf_, r, C['Storage MWh'], f'={L(SPC+3)}${SPLIT[y]}*{share}', fmt=NUM)
-    put(wf_, r, C['Duration (h)'], f'={IN["nh"]}', FBLUE, DEC1)
-    sh_, hh_, a_, s_ = (f'{L(C[n])}{r}' for n in ('Storage MWh', 'Duration (h)', 'Award month', 'SCOD (derived)'))
-    put(wf_, r, C['Storage MW'], f'=IF(N({hh_})>0,{sh_}/{hh_},0)', fmt=NUM)
-    put(wf_, r, C['SCOD (derived)'], f'=EDATE({a_},{IN["lag"]}+ROUND(({IN["m_sa"]}+{IN["m_re"]})/2,0))', fmt=MON)
-    put(wf_, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
-    ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
-    put(wf_, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
-    put(wf_, r, C['Still to build MWh'], f'={sh_}', fmt=NUM)
-    put(wf_, r, C['Still to build MW'], f'={L(C["Storage MW"])}{r}', fmt=NUM)
-LAST['FA'] = r0 + len(fa_rows) - 1
-tr2 = LAST['FA'] + 1; put(wf_, tr2, 2, 'Total', FB)
-for n in ('Storage MWh', 'Storage MW'): c = L(C[n]); put(wf_, tr2, C[n], f'=SUM({c}{r0}:{c}{LAST["FA"]})', FB, NUM)
-wf_.freeze_panes = 'B5'
-# ---- market share used to allocate future awards (formula: share of storage MWh awarded FY25 to date; overwrite to change)
-SH0 = r0 + len(AW_EST) + 3
-header(wf_, SH0 - 1, SPC, ['Player', 'Awarded FY25-FY27 YTD (MWh)', 'Share of future awards', ''])
-for k, p in enumerate(PLAYERS):
-    rr = SH0 + k
-    put(wf_, rr, SPC, p); put(wf_, rr, SPC + 1, '=' + S2('Storage MWh', ('Developer', f'{L(SPC)}{rr}'), ('Award FY', '">=2025"')), fmt=NUM)
-    put(wf_, rr, SPC + 2, f'={L(SPC+1)}{rr}/{L(SPC+1)}${SH0 + len(PLAYERS)}', fmt='0.0%')
-SH1 = SH0 + len(PLAYERS) - 1
-put(wf_, SH1 + 1, SPC, 'Total', FB); put(wf_, SH1 + 1, SPC + 1, f'=SUM({L(SPC+1)}{SH0}:{L(SPC+1)}{SH1})', FB, NUM); put(wf_, SH1 + 1, SPC + 2, f'=SUM({L(SPC+2)}{SH0}:{L(SPC+2)}{SH1})', FB, '0%')
-put(wf_, SH1 + 2, SPC, 'Future awards (left table) are allocated to players by these shares in the Model. Overwrite a share to test a view.', FI)
-SHR = (f"'{SH['FA']}'!${L(SPC)}${SH0}:${L(SPC)}${SH1}", f"'{SH['FA']}'!${L(SPC+2)}${SH0}:${L(SPC+2)}${SH1}")
-# ---- own build outside tenders (merchant / captive / group offtake / bilateral) – company-guided, punched
-OWN = [('Adani Green', 'Khavda own build (group offtake AESL) – to >10 GWh by FY27 guidance', 2027, 3368, 3, 'AGEL Q2FY27 call 22-Oct-26: ">10 GWh" FY27; 6,632 MWh at 30-Sep-26'),
-       ('Adani Green', 'Khavda own build – FY28 (guidance 15+ GWh/yr, haircut to 10 for transmission delays)', 2028, 10000, 3, 'AGEL Q1/Q2FY27 calls: "15 or higher" GWh/yr; Phase-3 transmission slipped to Mar-27'),
-       ('Adani Green', 'Khavda own build – FY29', 2029, 10000, 3, 'AGEL: "40-50 GWh" by FY29-30'),
-       ('Adani Green', 'Khavda own build – FY30', 2030, 10000, 3, 'AGEL: "50 GWh of batteries till FY30" (Q1); "nearer to 40, 50" (Q2)'),
-       ('Adani Green', 'Khavda / Rajasthan own build – FY31', 2031, 10000, 3, 'No guidance beyond FY30 – held at 10 GWh/yr'),
-       ('Adani Green', 'Khavda / Rajasthan own build – FY32', 2032, 10000, 3, 'No guidance beyond FY30 – held at 10 GWh/yr'),
-       ('Serentica', 'Bikaner C&I RTC – balance of 1 GWh (phase 1 200 MWh built)', 2028, 800, 4, 'Saur Energy / pv magazine Aug-26; C&I, outside tenders'),
-      ] + OWN_PLUGS
-OB0 = tr2 + 4
-section(wf_, OB0 - 2, 'Own build outside tenders (merchant / captive / group offtake) – company-guided, blue = punched')
-header(wf_, OB0 - 1, 2, ['Player', 'Description', 'COD FY', 'MWh', 'Hours', 'MW', 'Source'])
-for k, (p, d, y, mwh, h, src) in enumerate(OWN):
-    rr = OB0 + k
-    put(wf_, rr, 2, p); put(wf_, rr, 3, d); put(wf_, rr, 4, y, fmt='0'); put(wf_, rr, 5, mwh, FBLUE, NUM); put(wf_, rr, 6, h, FBLUE, DEC1)
-    put(wf_, rr, 7, f'=IF(N(F{rr})>0,E{rr}/F{rr},0)', fmt=NUM); put(wf_, rr, 8, src, FI)
-OB1 = OB0 + len(OWN) - 1
-put(wf_, OB1 + 1, 2, 'Total', FB); put(wf_, OB1 + 1, 5, f'=SUM(E{OB0}:E{OB1})', FB, NUM); put(wf_, OB1 + 1, 7, f'=SUM(G{OB0}:G{OB1})', FB, NUM)
-wf_.column_dimensions['C'].width = 16
-OWNR = {'player': f"'{SH['FA']}'!$B${OB0}:$B${OB1}", 'fy': f"'{SH['FA']}'!$D${OB0}:$D${OB1}", 'MWh': f"'{SH['FA']}'!$E${OB0}:$E${OB1}", 'MW': f"'{SH['FA']}'!$G${OB0}:$G${OB1}"}
-def S3(col, *crit):
-    """SUMIFS over the two project sheets + Future Awards."""
-    return '+'.join('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in crit]) + ')' for k in ('SB', 'RS', 'FA'))
+for k, (y, tr_, am, share) in enumerate(fa_rows):
+    rr = HY0 + 1 + k
+    put(wf_, rr, 2, f'FY{str(y)[2:]} {tr_}'); put(wf_, rr, 4, am, fmt=MON)
+    put(wf_, rr, 5, f'=F${SPLIT[y]}*{share}', fmt=NUM)
+    put(wf_, rr, 6, f'=EDATE(D{rr},{IN["lag"]}+ROUND(({IN["m_sa"]}+{IN["m_re"]})/2,0))', fmt=MON)
+    ex = f"IF(F{rr}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),F{rr})"
+    put(wf_, rr, 7, '=' + fy(ex), fmt='0')
+HY1 = HY0 + len(fa_rows)
+# own build list (MWh, punched) – grid in table 1 sums it
+OB0 = HY1 + 3
+put(wf_, OB0 - 1, 2, 'Own build outside tenders – punched, MWh by COD FY (sources in table 1 note)', FB)
+header(wf_, OB0, 2, ['Player', '', 'COD FY', 'MWh'])
+for k, (p, d, y, mwh, h) in enumerate(OWN):
+    rr = OB0 + 1 + k; put(wf_, rr, 2, p); put(wf_, rr, 4, y, fmt='0'); put(wf_, rr, 5, mwh, FBLUE, NUM)
+OB1 = OB0 + len(OWN)
+wf_.row_dimensions.group(WK0, OB1, hidden=True, outline_level=1)
+# ---- fill table 1
+for k, y in enumerate(FY_F):
+    c = fcol(k)
+    put(wf_, R1['aw'], FC0 + k, f'=F{SPLIT[y]}/1000', FI, DEC1)
+    put(wf_, R1['tc'], FC0 + k, f'=SUMIFS($E${HY0+1}:$E${HY1},$G${HY0+1}:$G${HY1},{c}$3)/1000', FB, DEC1)
+    for p, lab, h in OWN_P:
+        put(wf_, R1['own'][p], FC0 + k, f'=SUMIFS($E${OB0+1}:$E${OB1},$B${OB0+1}:$B${OB1},"{p}",$D${OB0+1}:$D${OB1},{c}$3)/1000', FBLUE, DEC1)
+    put(wf_, R1['tot'], FC0 + k, f'=SUM({c}{R1["tc"]}:{c}{R1["tot"]-1})', FB, DEC1)
+# ---- fill final tables
+OWN_ROWS = f'$B${R1["own"]["Adani Green"]}:$B${R1["tot"]-1}'
+for unit in ('GWh', 'GW'):
+    p0, p1 = R1[('p0', unit)], R1[('p1', unit)]
+    for i_, p in enumerate(MP):
+        rr = p0 + i_
+        for k, y in enumerate(FY_F):
+            c = fcol(k)
+            share = f'SUMIFS($E${SH0}:$E${SH1},$B${SH0}:$B${SH1},$B{rr})'
+            own_rng = f'{c}${R1["own"]["Adani Green"]}:{c}${R1["tot"]-1}'
+            lab_match = f'ISNUMBER(SEARCH($B{rr},{OWN_ROWS}))'
+            if unit == 'GWh':
+                f_ = f'={share}*{c}${R1["tc"]}+SUMPRODUCT(--{lab_match},{own_rng})'
+            else:
+                f_ = f'={share}*{c}${R1["tc"]}/{IN["nh"]}+SUMPRODUCT(--{lab_match},{own_rng}/$C${R1["own"]["Adani Green"]}:$C${R1["tot"]-1})'
+            put(wf_, rr, FC0 + k, f_, FB if p == 'Acme' else F, DEC1)
+    for k in range(len(FY_F)):
+        c = fcol(k)
+        put(wf_, R1[('ptot', unit)], FC0 + k, f'=SUM({c}{p0}:{c}{p1})', FB, DEC1)
+        tgt = f'{c}{R1["tot"]}' if unit == 'GWh' else f'({c}{R1["tc"]}/{IN["nh"]}+SUMPRODUCT({c}${R1["own"]["Adani Green"]}:{c}${R1["tot"]-1},1/$C${R1["own"]["Adani Green"]}:$C${R1["tot"]-1}))'
+        put(wf_, R1[('chk', unit)], FC0 + k, f'={c}{R1[("ptot", unit)]}-{tgt}', FI, DEC1)
+wf_.freeze_panes = 'D5'
+FA_FINAL = {u: (f"'{SH['FA']}'!$D${R1[('p0', u)]}:$I${R1[('p1', u)]}", f"'{SH['FA']}'!$B${R1[('p0', u)]}:$B${R1[('p1', u)]}") for u in ('GWh', 'GW')}
+FA_YEARS = f"'{SH['FA']}'!$D$3:$I$3"
+FA_FUT_GWH = {y: f"'{SH['FA']}'!{fcol(k)}${R1['aw']}" for k, y in enumerate(FY_F)}
 
 # ---------------------------------------------------------------- Model: base (Operational) + additions (built + still to build, incl. future awards)
 wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 12})
@@ -231,9 +278,9 @@ for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 4
         for j in range(NY):
             c = ycol(j)
             built = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
-            fa_ = f'SUMIFS({RNG("FA", uccol)},{RNG("FA", "Expected COD FY")},{c}$4)*SUMIFS({SHR[1]},{SHR[0]},$B{r})'
-            own_ = f'SUMIFS({OWNR[unit]},{OWNR["player"]},$B{r},{OWNR["fy"]},{c}$4)'
-            ucf = ('+' + S2(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', f'{c}$4')) + '+' + fa_ + '+' + own_) if j >= FUT0 else ''
+            fu = 'GWh' if unit == 'MWh' else 'GW'
+            fa_ = f'IFERROR(INDEX({FA_FINAL[fu][0]},MATCH($B{r},{FA_FINAL[fu][1]},0),MATCH({c}$4,{FA_YEARS},0))*1000,0)'
+            ucf = ('+' + S2(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', f'{c}$4')) + '+' + fa_) if j >= FUT0 else ''
             put(wm, r, YC0 + j, f'={built}{ucf}', FB if p == 'Acme' else F, NUM)
         r += 1
     put(wm, r, 2, 'India', FB)
@@ -260,8 +307,7 @@ for j, y in enumerate(FYS):
     act_mwh = S2('Storage MWh', ('Award FY', f'{c}$4')); act_mw = S2('Storage MW', ('Award FY', f'{c}$4'))
     if y in AW_EST:
         cell = put(wm, AW_GWH_ROW, YC0 + j, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
-        fut = f"'{SH['FA']}'!{L(SPC+3)}{SPLIT[y]}"
-        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw}+{fut}/{IN["nh"]})/1000', FB, DEC1)
+        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000+{FA_FUT_GWH[y]}/{IN["nh"]}', FB, DEC1)
     else:
         put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
         put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
