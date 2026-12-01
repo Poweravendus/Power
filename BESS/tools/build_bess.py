@@ -38,7 +38,8 @@ def section(ws, r, txt): put(ws, r, 2, txt, FB, fill=SUB)
 def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
-IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14'}
+IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
+      'tp_rem': 'Inputs!$D$19', 'conv': 'Inputs!$D$20', 'sh27': 'Inputs!$D$21', 'rr': 'Inputs!$D$22', 'step': 'Inputs!$D$23', 'nh': 'Inputs!$D$24', 'c2': 'Inputs!$D$25'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
