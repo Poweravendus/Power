@@ -212,8 +212,8 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
                     continue
                 ops_ = f'SUMIFS({OR(u)},{OR("Include (1/0)")},1,{OR("Player")},$B{rr},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
                 stb_ = S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('Expected COD FY', f'{c}$4'))
-                # history: commissioned only; as-of year: commissioned + still to build; later years: still to build only
-                f_ = '=' + (ops_ if j < FUT0 else (ops_ + '+' + stb_ if j == FUT0 else stb_))
+                # history: commissioned only; forecast years: commissioned + still to build (safe whatever the as-of date)
+                f_ = '=' + (ops_ if j < FUT0 else ops_ + '+' + stb_)
                 put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
             else:
                 add_ = f'{c}{prow("add" + u, p)}'
