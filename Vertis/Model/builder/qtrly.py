@@ -110,7 +110,7 @@ def _v(q, sec, key):
     return v
 
 
-def build_qtrly(ws, Q, tq=None):
+def build_qtrly(ws, Q, tq=None, bs=None):
     qs = [q for q in QORDER if q in Q and (Q[q].get('pl') or Q[q].get('distribution'))]
     cols = {q: L(3 + i) for i, q in enumerate(qs)}
     last = 2 + len(qs)
@@ -301,6 +301,50 @@ def build_qtrly(ws, Q, tq=None):
     s3e = r - 1
 
     secs = [(s0, s0e), (s1, s1e), (s2, s2e), (s3, s3e)]
+    # ---------------- Consolidated balance sheet: 31-Mar-26 and 30-Sep-26 (H1 FY27) ----------------
+    if bs:
+        r += 1
+        s5 = r
+        label(ws, r, 'Consolidated balance sheet, Rs. mn (Q2 FY27 results)', bold=True)
+        bcols = {'Q4FY26': '31-Mar-26', 'Q2FY27': '30-Sep-26'}
+        for q, t in bcols.items():
+            put(ws, f'{cols[q]}{r}', t, bold=True, color=BLACK, align='right')
+        r += 1
+        cN, cP = cols['Q4FY26'], cols['Q2FY27']
+        tots = {}
+        for item in bs['lines']:
+            if item[0] == 'sub':
+                _, key, t, members = item
+                label(ws, r, t, bold=True)
+                for c in (cN, cP):
+                    put(ws, f'{c}{r}', '=' + '+'.join(f'{c}{rows[m]}' for m in members), fmt=NUM, bold=True, color=BLACK)
+                rows[key] = r
+            elif item[0] == 'chk':
+                _, key, t, a_, b_ = item
+                label(ws, r, t, italic=True)
+                for c in (cN, cP):
+                    put(ws, f'{c}{r}', f'=ROUND({c}{rows[a_]}-{c}{rows[b_]},0)', fmt=NUM, color=BLACK)
+                rows[key] = r
+            else:
+                key, t, v26, v27 = item
+                label(ws, r, t)
+                put(ws, f'{cN}{r}', v26, fmt=NUM, color=BLACK)
+                put(ws, f'{cP}{r}', v27, fmt=NUM, color=BLACK)
+                rows['bs_' + key] = r
+            r += 1
+        r += 1
+        label(ws, r, 'H1 FY27 items used in Consolidated FY27E', bold=True)
+        r += 1
+        label(ws, r, 'Net borrowings drawn in H1 FY27 (30-Sep-26 − 31-Mar-26)', note='Used in Consolidated: FY27E debt addition, debt schedule, interest on cash')
+        put(ws, f'{cP}{r}', f'={cP}{rows["bs_debt"]}-{cN}{rows["bs_debt"]}', fmt=NUM, color=BLACK)
+        rows['h1_netdraw'] = r
+        r += 1
+        label(ws, r, 'Dividend paid to non-controlling interest (GRICL), H1 FY27', note='Q2 FY27 results – cash flow statement; used in Consolidated FY27E NCI dividend')
+        put(ws, f'{cP}{r}', bs['nci_div'], fmt=NUM, color=BLACK)
+        rows['h1_ncidiv'] = r
+        r += 1
+        secs.append((s5, r - 1))
+        _check_style(ws, rows['bs_chk'], range(3, last + 1))
     # ---------------- Toll traffic (YoY, per investor presentations) ----------------
     if tq and tq.get('quarterly'):
         r += 1

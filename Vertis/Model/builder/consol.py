@@ -13,6 +13,11 @@ M27 = "'Asset Level - Estimate'!$C$7/12"          # share of FY27 after the valu
 QX = {'cols': {}, 'rows': {}}
 
 
+def qp(key):
+    """Single cell in the Q2 FY27 column of the Qtrly sheet (H1 balance sheet block)."""
+    return f"Qtrly!${QX['cols']['Q2FY27']}${QX['rows'][key]}"
+
+
 def qh(key):
     """Sum of Q1 + Q2 FY27 actuals on the Qtrly sheet."""
     c1, c2, r = QX['cols']['Q1FY27'], QX['cols']['Q2FY27'], QX['rows'][key]
@@ -161,7 +166,7 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
     label(ws, R['oi_yld'], 'Yield on prior-period cash & bank, %', note='Assumption (Assumptions block)')
     frow('oi_yld', lambda fy, c, p: f'=$C${AS + 4}', fmt=PCT1)
     hrow('oi', 'Other Income', 'FY27E = H1 actual (Qtrly; incl. Rs 1,063 mn non-cash modification gain) + H2 yield × (Mar-26 cash + H1 borrowings drawn); later yield × prior cash')
-    frow('oi', lambda fy, c, p: f'={qh("m_oi")}+{c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]}+$C${AS + 12})*{M27}' if fy == FY0 else f'={c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]})')
+    frow('oi', lambda fy, c, p: f'={qh("m_oi")}+{c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]}+{qp('h1_netdraw')})*{M27}' if fy == FY0 else f'={c}{R["oi_yld"]}*MAX(0,{p}{R["cash"]})')
     hrow('da', 'Depreciation and Amortisation', 'Forecast: FY26 toll-rights block amortised straight-line over AUM-weighted toll residual life (H2 only in FY27E)')
     frow('da', lambda fy, c, p: (f'={qh("m_da")}+$E${R["intang"]}/$C${AS + 6}*{M27}' if fy == FY0
                                  else f'=MIN($E${R["intang"]}/$C${AS + 6},{p}{R["intang"]}+({asum(fy, "capex")}))'))
@@ -396,7 +401,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
              lambda fy, c, p: f'=-{c}{R["dist"]}'),
             ('cf_ncidist', 'Dividend paid to non-controlling interest (GRICL)',
              'Forecast = − 43.2% × GRICL FCFF (FY27E: + H1 actual paid), capped at opening NCI + NCI share of PAT (dividends limited to distributable profits)',
-             lambda fy, c, p: f"=-MIN(" + (f'$C${AS + 11}+' if fy == FY0 else '') + f"(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')}),MAX(0,{p}{R['nci']}+{c}{R['nci_pat']}))")]
+             lambda fy, c, p: f"=-MIN(" + (f'{qp('h1_ncidiv')}+' if fy == FY0 else '') + f"(1-{gint})*MAX(0,{AL}!{ACOL[fy]}{block_row(gr['i'], 'fcff')}),MAX(0,{p}{R['nci']}+{c}{R['nci_pat']}))")]
     for k, t, n, fn in fin_:
         hrow(k, t, n)
         frow(k, fn)
@@ -575,15 +580,13 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             (7, 'Offer – fresh issue of units (Rs. mn)', a['offer'], NUM, 'DRHP: [●] – to be updated'),
             (8, 'Offer proceeds used to repay / prepay debt (Rs. mn)', a['offer_debt'], NUM, 'DRHP use of proceeds: [●]'),
             (9, 'Issue price (Rs./ unit)', a['issue_price'], NUM2, 'DRHP: [●]; placeholder = reported FV NAV per unit at 30-Sep-26 (Rs 106.43)'),
-            (10, 'DRHP total borrowings at 30-Jun-26 (Rs. mn)', a['debt_drhp'], NUM, 'Memo: DRHP key metrics (GRICL debt at 56.8%)'),
-            (11, 'Dividend paid to NCI (GRICL) in H1 FY27 (Rs. mn)', a['h1_adj']['nci_div'], NUM, 'Q2 FY27 results CFS'),
-            (12, 'Net borrowings drawn in H1 FY27 (Sep-26 − Mar-26, Rs. mn)', a['h1_adj']['net_draw'], NUM, 'Q2 FY27 results BS: borrowings Rs 126,464 mn vs Rs 115,740 mn')]
+            ]
     for off, t, v, fmt, note in rows:
         label(ws, AS + off, t, note=note)
         put(ws, f'C{AS + off}', v, fmt=fmt)
 
     # ---------------- Debt schedule – facility wise ----------------
-    D0 = AS + 14
+    D0 = AS + 11
     label(ws, D0, 'Debt schedule – facility wise, Rs. mn (repayment)', bold=True, border_b=True)
     put(ws, f'C{D0}', 'Bal. 30-Jun-26', bold=True, border_b=True)
     put(ws, f'D{D0}', 'Final FY', bold=True, border_b=True)
@@ -599,7 +602,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
         r = first + j
         label(ws, r, name, note=note)
         if bal is None:   # balancing line: borrowings drawn after 30-Jun-26 (terms not disclosed)
-            put(ws, f'C{r}', f'=$E${R["debt"]}+$C${AS + 12}-SUM(C{first}:C{r - 1})', fmt=NUM)
+            put(ws, f'C{r}', f'=$E${R["debt"]}+{qp('h1_netdraw')}-SUM(C{first}:C{r - 1})', fmt=NUM)
         else:
             put(ws, f'C{r}', bal, fmt=NUM)
         put(ws, f'D{r}', fin, fmt='0')
@@ -608,12 +611,12 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             put(ws, f'{c}{r}', f'=IF(AND({c}${D0}>=$E{r},{c}${D0}<=$D{r}),$C{r}/($D{r}-$E{r}+1-IF($E{r}=${FL}${D0},1-{M27},0))*IF({c}${D0}=${FL}${D0},{M27},1),0)', fmt=NUM)
     r = first + len(fac)
     label(ws, r, 'Total (check: = 30-Sep-26 borrowings)', bold=True)
-    put(ws, f'C{r}', f'=SUM(C{first}:C{r - 1})-$E${R["debt"]}-$C${AS + 12}', fmt=NUM, bold=True)
+    put(ws, f'C{r}', f'=SUM(C{first}:C{r - 1})-$E${R["debt"]}-{qp('h1_netdraw')}', fmt=NUM, bold=True)
     for c in FC.values():
         put(ws, f'{c}{r}', f'=SUM({c}{first}:{c}{r - 1})', fmt=NUM, bold=True)
     lastr = r - 1
     assert lastr < T0, lastr
-    tots = [(0, 'Total – addition', lambda fy, c: f'=$C${AS + 12}-{qh("nd_debt_repayment")}' if fy == FY0 else '=0'),
+    tots = [(0, 'Total – addition', lambda fy, c: f'={qp('h1_netdraw')}-{qh("nd_debt_repayment")}' if fy == FY0 else '=0'),
             (1, 'Total – scheduled repayment', lambda fy, c: f'=SUM({c}{first}:{c}{lastr})' + (f'-{qh("nd_debt_repayment")}' if fy == FY0 else '')),
             (2, 'Offer-funded prepayment of debt', lambda fy, c: f'=IF({c}${D0}=${FL}${D0},$C${AS + 8},0)'),
             (3, 'Total repayment', lambda fy, c: f'=MIN({c}{R["debt_open"]}+{c}{T0},{c}{T0 + 1}+{c}{T0 + 2})')]

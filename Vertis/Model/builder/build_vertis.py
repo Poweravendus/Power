@@ -76,7 +76,30 @@ wq = wb.create_sheet('Qtrly')
 from qtrly import merge as _qmerge, build_qtrly
 _Q = _qmerge([f'{SP}/qtr/qA.json', f'{SP}/qtr/qB.json', f'{SP}/qtr/qC.json'], json.load(open(f'{SP}/hist.json'))['other']['distributions_declared_by_quarter'])
 _tq = json.load(open(f'{SP}/traffic/traffic.json')) if os.path.exists(f'{SP}/traffic/traffic.json') else None
-qx = build_qtrly(wq, _Q, _tq)
+QBS = dict(nci_div=515.17, lines=[
+    ('unitcap', 'Unit capital', 128610.63, 128610.63), ('oeq', 'Other equity (retained earnings)', -47446.16, -50600.94),
+    ('roc', 'Distribution – repayment of capital', -16993.34, -18257.95), ('nci', 'Non-controlling interest (GRICL)', 3559.85, 3535.23),
+    ('sub', 'bs_teq', 'Total equity', ['bs_unitcap', 'bs_oeq', 'bs_roc', 'bs_nci']),
+    ('debt_lt', 'Long-term borrowings', 100163.40, 97868.71), ('debt_st', 'Short-term borrowings (incl. current maturities, CP)', 15576.41, 28595.40),
+    ('sub', 'bs_debt', 'Total borrowings', ['bs_debt_lt', 'bs_debt_st']),
+    ('nhai', 'Other financial liabilities – NC (NHAI / PWD deferred payments)', 1631.88, 1813.60),
+    ('prov_nc', 'Provisions – non-current (major maintenance)', 1717.63, 2806.41), ('dtl', 'Deferred tax liabilities (net)', 5721.91, 6343.77),
+    ('oncl_oth', 'Other non-current liabilities', 30.16, 26.93),
+    ('pay', 'Trade payables', 1681.48, 1433.94), ('ocfl', 'Other financial liabilities – current', 1923.03, 1799.18),
+    ('ocl', 'Other current liabilities', 521.48, 410.57), ('prov_c', 'Provisions – current (incl. major maintenance)', 3684.02, 2835.11),
+    ('ctl', 'Current tax liabilities (net)', 111.67, 14.73),
+    ('sub', 'bs_tel', 'Total equity and liabilities', ['bs_teq', 'bs_debt', 'bs_nhai', 'bs_prov_nc', 'bs_dtl', 'bs_oncl_oth', 'bs_pay', 'bs_ocfl', 'bs_ocl', 'bs_prov_c', 'bs_ctl']),
+    ('intang', 'Intangible assets – toll concession rights (net)', 113676.06, 108249.45), ('ppe', 'Property, plant & equipment (incl. CWIP)', 791.18, 751.06),
+    ('hamfa', 'Receivable under service concession – HAM / annuity', 63775.25, 61341.72),
+    ('onfa', 'Other financial assets – NC (excl. SCA receivable)', 669.44, 669.44), ('dta', 'Deferred tax assets (net)', 1014.83, 1014.70),
+    ('ntax', 'Non-current tax assets (net)', 1243.77, 1419.24), ('onca', 'Other non-current assets', 1461.52, 795.96),
+    ('inv', 'Inventories', 114.13, 137.59), ('recv', 'Trade receivables', 886.82, 1134.14),
+    ('cash_ce', 'Cash and cash equivalents', 7670.48, 21376.72), ('bank', 'Bank balances other than cash (deposits)', 4966.00, 6957.70),
+    ('cinv', 'Current investments (liquid funds)', 1863.28, 1116.49), ('ocfa', 'Other financial assets – current (excl. SCA receivable)', 294.09, 294.09),
+    ('oca', 'Other current assets', 2067.20, 1977.02),
+    ('sub', 'bs_ta', 'Total assets', ['bs_intang', 'bs_ppe', 'bs_hamfa', 'bs_onfa', 'bs_dta', 'bs_ntax', 'bs_onca', 'bs_inv', 'bs_recv', 'bs_cash_ce', 'bs_bank', 'bs_cinv', 'bs_ocfa', 'bs_oca']),
+    ('chk', 'bs_chk', 'Check (equity & liabilities − assets)', 'bs_tel', 'bs_ta')])
+qx = build_qtrly(wq, _Q, _tq, QBS)
 from assumptions import build_assumptions
 _vrmap = {k: {r['fy']: (r.get('revenue', 0.0), r.get('premium', 0.0)) for r in vv['rows']} for k, vv in vr.items() if isinstance(vv, dict) and 'rows' in vv}
 _th = json.load(open(f'{SP}/traffic/traffic_model.json')) if os.path.exists(f'{SP}/traffic/traffic_model.json') else {}
