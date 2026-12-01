@@ -121,20 +121,35 @@ for key in ('SB', 'RS'):
     ws.auto_filter.ref = f'B4:{L(1 + len(COLS[key]))}{LAST[key]}'
     ws.column_dimensions[L(C['Already built MWh'])].width = 9; ws.column_dimensions[L(C['Still to build MWh'])].width = 9
 
-# ---------------------------------------------------------------- layout constants shared by Future Awards and Model
+# ---------------------------------------------------------------- named ranges – keep formulas short and readable
+from openpyxl.workbook.defined_name import DefinedName
+def NAME(nm, ref): wb.defined_names[nm] = DefinedName(nm, attr_text=ref)
+for nm, col in (('OP_MWh', 'MWh'), ('OP_MW', 'MW'), ('OP_Player', 'Player'), ('OP_CODFY', 'COD FY'), ('OP_COD', 'COD'), ('OP_Incl', 'Include (1/0)')):
+    NAME(nm, OR(col))
+for key in ('SB', 'RS'):
+    for nm, col in (('Dev', 'Developer'), ('COD', 'Expected COD FY'), ('ToBuild', 'Still to build MWh'), ('ToBuildMW', 'Still to build MW'),
+                    ('AwardFY', 'Award FY'), ('MWh', 'Storage MWh'), ('MW', 'Storage MW')):
+        NAME(f'{key}_{nm}', RNG(key, col))
+for nm, ref in (('ASOF', IN['asof']), ('NewAwardHours', IN['nh']), ('Comm3', IN['c3'])): NAME(nm, ref)
+def SN(col, *crit):
+    """SUMIFS over both project sheets using named ranges, e.g. SN('ToBuild', ('Dev', '$B10'), ('COD', 'D$4'))."""
+    return '+'.join(f'SUMIFS({k}_{col},' + ','.join(f'{k}_{c},{v}' for c, v in crit) + ')' for k in ('SB', 'RS'))
+
+# ---------------------------------------------------------------- layout constants
 FYS = list(range(2024, 2033)); YC0 = 4; NY = len(FYS)
 def ycol(j): return L(YC0 + j)
-NYA = 'Not yet awarded'
+FUT0 = FYS.index(2027)                               # first forecast column
 MP = PLAYERS[:-1] + ['Adani Green', 'Others']       # Adani Green = Khavda own build (its tender awards sit in Others)
-NP = len(MP)
-r_aw, r_mw, r_mwh = 5, 11, 17                        # 1 awarding (GWh, GW), 2 India MW, 3 India MWh
-AW_GWH_ROW, AW_GW_ROW = r_aw + 2, r_aw + 3
-r_add = {'MWh': r_mwh + 7}; r_cap = {'MWh': r_add['MWh'] + NP + 4}
-r_add['MW'] = r_cap['MWh'] + NP + 4; r_cap['MW'] = r_add['MW'] + NP + 4
-AW_EST = {2027: (42.5, 'FY27 total: 28.5 GWh awarded to date + ~14 GWh in Dec-Mar (~69.5 GWh still in tender x 80% x ~25%). Future part = this total less awards to date.'),
+NP = len(MP); TB = NP + 4                             # rows per table: section, header, players, India, note/blank
+AW_EST = {2027: (42.5, 'FY27 total: 28.5 GWh awarded to date + ~14 GWh in Dec-Mar (~69.5 GWh still in tender x 80% x ~25%).'),
           2028: (42.0, 'FY28: balance of the tender pipeline (69.5 GWh x 80% x 75%)'),
           2029: (40.0, 'Run-rate: awards ran ~50 GWh/yr FY25-27; 40 GWh/yr assumes a slower pace once VGF tranche-2 and the PPA backlog clear'),
           2030: (40.0, 'Run-rate'), 2031: (40.0, 'Run-rate'), 2032: (40.0, 'Run-rate')}   # GWh, total awarded in the year
+ADANI_ADD = {2027: 8624, 2028: 10000, 2029: 10000, 2030: 10000, 2031: 10000, 2032: 10000}   # MWh added per year (FY27 = to 10 GWh)
+ADANI_H = 3
+ADANI_NOTE = ('Adani Green – additions punched (outside tenders: Khavda batteries sold to group company AESL). Guidance >10 GWh by FY27 and 40-50 GWh by FY30 '
+              '(AGEL Q1/Q2FY27 calls): FY27 to 10 GWh, then +10 GWh/yr (40 GWh FY30, low end); MW at 3h.')
+RED = Font(name='Arial', size=8, italic=True, color='C00000')
 
 # ---------------------------------------------------------------- Future Awards: pipeline only (award year) – 3 tables
 SH['FA'] = 'Future Awards'
@@ -148,9 +163,9 @@ def fhead(r, first):
     header(wf_, r, 2, [first, ''] + [''] * len(FY_F))
     for k in range(len(FY_F)): wf_.cell(row=r, column=FC0 + k).value = f'="FY"&RIGHT({fcol(k)}$3,2)&"E"'
 R1 = {}
-r = 5; section(wf_, r, '1. Tender awards, GWh (by award year)'); r += 1
+r = 5; section(wf_, r, '1. Tender awards, GWh (by award year) – blue = punched estimate'); r += 1
 fhead(r, ''); r += 1
-R1['tot'] = r; put(wf_, r, 2, 'Total awarded (Model section 1)'); r += 1
+R1['tot'] = r; put(wf_, r, 2, 'Total awarded in the year', FB); r += 1
 R1['done'] = r; put(wf_, r, 2, 'Less: already awarded (project sheets)'); r += 1
 R1['fut'] = r; put(wf_, r, 2, 'Not yet awarded', FB); r += 2
 section(wf_, r, '2. Market share of future awards (FY27 = share of FY25-FY27 YTD awards; later years carry forward – overwrite to change)'); r += 1
@@ -165,105 +180,107 @@ R1['chk'] = r; put(wf_, r, 2, '  Check vs table 1 (should be 0)', FI); r += 2
 put(wf_, r, 2, 'The Model turns these awards into commissioning: 50% in award year + 3, 50% in award year + 4 (Inputs) – 18-month signing lag + ~21-month build.', FI)
 for k, y in enumerate(FY_F):
     c = fcol(k)
-    put(wf_, R1['tot'], FC0 + k, f'=Model!{ycol(FYS.index(y))}${AW_GWH_ROW}', FG, DEC1)
-    put(wf_, R1['done'], FC0 + k, '=(' + S2('Storage MWh', ('Award FY', f'{c}$3')) + ')/1000', fmt=DEC1)
+    cell = put(wf_, R1['tot'], FC0 + k, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
+    put(wf_, R1['done'], FC0 + k, f'=({SN("MWh", ("AwardFY", f"{c}$3"))})/1000', fmt=DEC1)
     put(wf_, R1['fut'], FC0 + k, f'=MAX(0,{c}{R1["tot"]}-{c}{R1["done"]})', FB, DEC1)
     for i_ in range(len(PLAYERS)):
         rr = S0 + i_
-        if k == 0:
-            f_ = '=(' + S2('Storage MWh', ('Developer', f'$B{rr}'), ('Award FY', '">=2025"')) + ')/(' + S2('Storage MWh', ('Award FY', '">=2025"')) + ')'
-        else: f_ = f'={fcol(k-1)}{rr}'
+        f_ = (f'=({SN("MWh", ("Dev", f"$B{rr}"), ("AwardFY", chr(34) + ">=2025" + chr(34)))})/({SN("MWh", ("AwardFY", chr(34) + ">=2025" + chr(34)))})'
+              if k == 0 else f'={fcol(k-1)}{rr}')
         put(wf_, rr, FC0 + k, f_, fmt='0.0%')
         put(wf_, P0 + i_, FC0 + k, f'={c}${R1["fut"]}*{c}{rr}', FB if PLAYERS[i_] == 'Acme' else F, DEC1)
     put(wf_, R1['stot'], FC0 + k, f'=SUM({c}{S0}:{c}{S1})', FB, '0%')
     put(wf_, R1['ptot'], FC0 + k, f'=SUM({c}{P0}:{c}{P1})', FB, DEC1)
     put(wf_, R1['chk'], FC0 + k, f'={c}{R1["ptot"]}-{c}{R1["fut"]}', FI, DEC1)
 wf_.freeze_panes = 'D5'
-FA_P = (f"'{SH['FA']}'!$D${P0}:$I${P1}", f"'{SH['FA']}'!$B${P0}:$B${P1}")
-FA_YEARS = f"'{SH['FA']}'!$D$3:$I$3"
-FA_FUT_GWH = {y: f"'{SH['FA']}'!{fcol(k)}${R1['fut']}" for k, y in enumerate(FY_F)}
-# Adani Green: installed capacity punched in the Model (company guidance), MWh; MW at 3h
-ADANI_CAP = {2027: 10000, 2028: 20000, 2029: 30000, 2030: 40000, 2031: 50000, 2032: 60000}
-ADANI_NOTE = ('Adani Green (punched, outside tenders – Khavda batteries sold to group company AESL): >10 GWh by FY27 and 40-50 GWh by FY30 per AGEL Q1/Q2FY27 calls; '
-              'modelled at 40 GWh FY30 (low end), then +10 GWh/yr; MW at 3h.')
+FA_CELL = lambda p, y: f"'{SH['FA']}'!{fcol(FY_F.index(y))}{P0 + PLAYERS.index(p)}"
 
-# ---------------------------------------------------------------- Model: base (Operational) + additions (built + still to build, incl. future awards)
-wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 12})
+# ---------------------------------------------------------------- Calc: one source per table (built / still to build / future awards)
+wcl = wb.create_sheet('Calc'); std(wcl, {'B': 34, 'C': 4})
+title(wcl, 2, 'Calc – additions by source (feeds the Model; one simple formula per cell)')
+put(wcl, 4, 2, 'Fiscal year (formulas read this row)', FI)
+for j, y in enumerate(FYS): put(wcl, 4, YC0 + j, y, FI, '0')
+ASOF_FY = f'(YEAR(ASOF)+IF(MONTH(ASOF)>3,1,0))'
+def chead(ws, r, first):
+    header(ws, r, 2, [first, ''] + [''] * NY)
+    for j in range(NY):
+        c = ycol(j); ws.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
+CR = {}
+r = 6
+for key, ttl in (('bMWh', 'A. Commissioned (Operational sheet), MWh'), ('bMW', 'A. Commissioned (Operational sheet), MW'),
+                 ('uMWh', 'B. Awarded, still to build (project sheets, by expected COD), MWh'), ('uMW', 'B. Awarded, still to build, MW'),
+                 ('fMWh', 'C. Future awards commissioning (Future Awards table 3: 50% award year +3, 50% +4), MWh'), ('fMW', 'C. Future awards commissioning, MW')):
+    section(wcl, r, ttl); r += 1; chead(wcl, r, 'Player'); r += 1; CR[key] = r
+    for p in MP:
+        put(wcl, r, 2, p)
+        for j, y in enumerate(FYS):
+            c = ycol(j)
+            if key in ('bMWh', 'bMW'):
+                m_ = 'OP_MWh' if key == 'bMWh' else 'OP_MW'
+                f_ = f'=SUMIFS({m_},OP_Incl,1,OP_Player,$B{r},OP_CODFY,{c}$4,OP_COD,"<="&ASOF)'
+            elif key in ('uMWh', 'uMW'):
+                f_ = ('=' + SN('ToBuild' if key == 'uMWh' else 'ToBuildMW', ('Dev', f'$B{r}'), ('COD', f'{c}$4'))) if j >= FUT0 else 0
+            elif key == 'fMWh':
+                terms = []
+                if p in PLAYERS and (y - 3) in FY_F: terms.append(f'Comm3*{FA_CELL(p, y - 3)}')
+                if p in PLAYERS and (y - 4) in FY_F: terms.append(f'(1-Comm3)*{FA_CELL(p, y - 4)}')
+                f_ = ('=(' + '+'.join(terms) + ')*1000') if terms else 0
+            else:
+                f_ = f'={c}{CR["fMWh"] + MP.index(p)}/NewAwardHours'
+            put(wcl, r, YC0 + j, f_, fmt=NUM)
+        r += 1
+    put(wcl, r, 2, 'Total', FB)
+    for j in range(NY): c = ycol(j); put(wcl, r, YC0 + j, f'=SUM({c}{CR[key]}:{c}{r-1})', FB, NUM)
+    r += 2
+wcl.freeze_panes = 'D5'
+
+# ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
+wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 4})
 title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
-put(wm, 3, 2, 'Additions = commissioned in the year (Operational) + still-to-build storage by Expected COD FY (project sheets; future awards on the Future Awards sheet, fed by section 3). '
-             'Capacity = previous year + additions.', FI)
-TOT = {}
+put(wm, 3, 2, 'Additions = commissioned (A) + awarded still to build (B) + future awards (C) – see Calc sheet. Capacity = previous year + additions. Adani Green punched (red note).', FI)
 put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)
 for j, y in enumerate(FYS): put(wm, 4, YC0 + j, y, FI, '0')
-ASOF_FY = f'(YEAR({IN["asof"]})+IF(MONTH({IN["asof"]})>3,1,0))'
-def yhead(r, first='Player'):
-    header(wm, r, 2, [first, ''] + [''] * NY)
-    for j in range(NY):
-        c = ycol(j); wm.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
-FUT0 = FYS.index(2027)                               # first column that adds still-to-build
-for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 4, 5), ('MW', 'MW', 'Still to build MW', 6, 7)):
-    r = r_add[unit]; section(wm, r, f'{n_add}. Additions by player, {unit} (A = commissioned; E = commissioned to date + still to build by expected COD)'); r += 1
-    yhead(r); r += 1; ra = r
-    for k_p, p in enumerate(MP):
-        put(wm, r, 2, p, FB if p == 'Acme' else F)
-        for j in range(NY):
+R = {'capMW': 5, 'capMWh': 5 + TB, 'addMW': 5 + 2 * TB, 'addMWh': 5 + 3 * TB, 'aw': 5 + 4 * TB}
+def prow(key, p): return R[key] + 2 + MP.index(p)
+TITLES_M = {'capMW': '1. Installed capacity by player, MW (end of year)', 'capMWh': '2. Installed capacity by player, MWh (end of year)',
+            'addMW': '3. Additions by player, MW', 'addMWh': '4. Additions by player, MWh'}
+for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
+    r = R[key]; section(wm, r, TITLES_M[key]); chead(wm, r + 1, 'Player')
+    u = 'MWh' if key.endswith('MWh') else 'MW'
+    for p in MP:
+        rr = prow(key, p); put(wm, rr, 2, p, FB if p == 'Acme' else F)
+        for j, y in enumerate(FYS):
             c = ycol(j)
-            built = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
-            div = '' if unit == 'MWh' else f'/{IN["nh"]}'
-            fa_ = (f'(IFERROR(INDEX({FA_P[0]},MATCH($B{r},{FA_P[1]},0),MATCH({c}$4-3,{FA_YEARS},0)),0)*{IN["c3"]}'
-                   f'+IFERROR(INDEX({FA_P[0]},MATCH($B{r},{FA_P[1]},0),MATCH({c}$4-4,{FA_YEARS},0)),0)*(1-{IN["c3"]}))*1000{div}')
-            ucf = ('+' + S2(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', f'{c}$4')) + '+' + fa_) if j >= FUT0 else ''
-            if p == 'Adani Green' and j >= FUT0:
-                put(wm, r, YC0 + j, f'={c}{r_cap[unit] + 2 + k_p}-{ycol(j-1)}{r_cap[unit] + 2 + k_p}', fmt=NUM); continue
-            put(wm, r, YC0 + j, f'={built}{ucf}', FB if p == 'Acme' else F, NUM)
-        r += 1
-    put(wm, r, 2, 'India', FB)
-    for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{ra}:{c}{r-1})', FB, NUM)
-    TOT[('add', unit)] = r
-    r = r_cap[unit]; section(wm, r, f'{n_cap}. Installed capacity by player, {unit} (end of year) = previous year + additions'); r += 1
-    yhead(r); r += 1; rc = r
-    for k, p in enumerate(MP):
-        put(wm, r, 2, p, FB if p == 'Acme' else F)
-        base = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},"<"&$D$4)'
-        for j in range(NY):
-            prev = base if j == 0 else f'{ycol(j-1)}{r}'
-            if p == 'Adani Green' and j >= FUT0:
-                if unit == 'MWh': put(wm, r, YC0 + j, ADANI_CAP[FYS[j]], FBLUE, NUM)
-                else: put(wm, r, YC0 + j, f'={ycol(j)}{r_cap["MWh"] + 2 + k}/3', fmt=NUM)
-                continue
-            put(wm, r, YC0 + j, f'={prev}+{ycol(j)}{ra + k}', FB if p == 'Acme' else F, NUM)
-        r += 1
-    put(wm, r, 2, 'India', FB)
-    for j in range(NY): c = ycol(j); put(wm, r, YC0 + j, f'=SUM({c}{rc}:{c}{r-1})', FB, NUM)
-    TOT[('cap', unit)] = r
-    put(wm, r + 1, 2, ADANI_NOTE, Font(name='Arial', size=8, italic=True, color='C00000'))
-# ---------------- 1. awarding: total awarded per year (actual for past years; punched total for current / future years)
-r = r_aw; section(wm, r, '1. India – storage awarded (actual to FY26; FY27 onwards = punched total incl. awards to date)'); r += 1
-yhead(r, ''); r += 1
+            if key.startswith('add'):
+                if p == 'Adani Green' and j >= FUT0:
+                    if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
+                    else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
+                    continue
+                i_ = MP.index(p)
+                f_ = f'=Calc!{c}{CR["b" + u] + i_}+Calc!{c}{CR["u" + u] + i_}+Calc!{c}{CR["f" + u] + i_}'
+                put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
+            else:
+                add_ = f'{c}{prow("add" + u, p)}'
+                prev = f'SUMIFS(OP_{u},OP_Incl,1,OP_Player,$B{rr},OP_CODFY,"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
+                put(wm, rr, YC0 + j, f'={prev}+{add_}', FB if p == 'Acme' else F, NUM)
+    rt = R[key] + 2 + NP; put(wm, rt, 2, 'India', FB)
+    for j in range(NY): c = ycol(j); put(wm, rt, YC0 + j, f'=SUM({c}{R[key]+2}:{c}{rt-1})', FB, NUM)
+    if key in ('capMWh', 'addMWh'): put(wm, rt + 1, 2, ADANI_NOTE, RED)
+# 5. awarding
+r = R['aw']; section(wm, r, '5. India – storage awarded (actual; FY27 onwards from Future Awards table 1)'); chead(wm, r + 1, '')
+AW_GWH_ROW, AW_GW_ROW = r + 2, r + 3
 put(wm, AW_GWH_ROW, 2, 'Total awarded, GWh', FB); put(wm, AW_GW_ROW, 2, 'Total awarded, GW', FB)
 for j, y in enumerate(FYS):
     c = ycol(j)
-    act_mwh = S2('Storage MWh', ('Award FY', f'{c}$4')); act_mw = S2('Storage MW', ('Award FY', f'{c}$4'))
-    if y in AW_EST:
-        cell = put(wm, AW_GWH_ROW, YC0 + j, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
-        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000+{FA_FUT_GWH[y]}/{IN["nh"]}', FB, DEC1)
+    act_mwh, act_mw = SN('MWh', ('AwardFY', f'{c}$4')), SN('MW', ('AwardFY', f'{c}$4'))
+    if y in FY_F:
+        k = FY_F.index(y)
+        put(wm, AW_GWH_ROW, YC0 + j, f"='{SH['FA']}'!{fcol(k)}{R1['tot']}", FG, DEC1)
+        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/NewAwardHours", FB, DEC1)
     else:
         put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
         put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
-put(wm, AW_GW_ROW + 1, 2, 'Blue = punched total for the year. The not-yet-awarded part (total less awards already in the project sheets) feeds the Future Awards sheet; GW = awarded MW + future MWh / 4h.', FI)
-# ---------------- India summary
-for r, unit in ((r_mw, 'MW'), (r_mwh, 'MWh')):
-    section(wm, r, f'{2 if unit == "MW" else 3}. India – installed BESS capacity, {unit}'); r += 1
-    yhead(r, ''); r += 1
-    put(wm, r, 2, f'Installed, end of year ({unit})', FB)
-    for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{TOT[("cap", unit)]}', FB, NUM)
-    r += 1; put(wm, r, 2, 'Additions in year')
-    for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{TOT[("add", unit)]}', fmt=NUM)
-    r += 1; put(wm, r, 2, '  of which commissioned to as-of date', FI)
-    put(wm, r, YC0 + FUT0, '=' + ops_sum(unit, f',{OR("COD FY")},{ycol(FUT0)}$4', 'ASOF'), FI, NUM)
-    if unit == 'MWh':
-        r += 1; put(wm, r, 2, 'Average duration (h)', FI)
-        for j in range(NY): put(wm, r, YC0 + j, f'=IF({ycol(j)}{r_mw+2}>0,{ycol(j)}{r_mwh+2}/{ycol(j)}{r_mw+2},"")', FI, DEC1)
+put(wm, AW_GW_ROW + 1, 2, 'GW = awarded MW + not-yet-awarded GWh / 4h. Punch estimates on the Future Awards sheet (table 1).', FI)
 wm.freeze_panes = 'D5'
 
 # ---------------------------------------------------------------- Inputs

@@ -153,6 +153,6 @@ def S2(col, *crit):
 exec(open(os.path.join(HERE, 'splits.py')).read())
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
-wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]
+wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Calc', 'Inputs', 'CEA_Status', 'Notes')]
 wb.save(OUT)
 print('saved', OUT, 'standalone', LAST['SB'] - r0 + 1, 'RE+storage', LAST['RS'] - r0 + 1, 'players', PLAYERS)
