@@ -121,20 +121,6 @@ for key in ('SB', 'RS'):
     ws.auto_filter.ref = f'B4:{L(1 + len(COLS[key]))}{LAST[key]}'
     ws.column_dimensions[L(C['Already built MWh'])].width = 9; ws.column_dimensions[L(C['Still to build MWh'])].width = 9
 
-# ---------------------------------------------------------------- named ranges – keep formulas short and readable
-from openpyxl.workbook.defined_name import DefinedName
-def NAME(nm, ref): wb.defined_names[nm] = DefinedName(nm, attr_text=ref)
-for nm, col in (('OP_MWh', 'MWh'), ('OP_MW', 'MW'), ('OP_Player', 'Player'), ('OP_CODFY', 'COD FY'), ('OP_COD', 'COD'), ('OP_Incl', 'Include (1/0)')):
-    NAME(nm, OR(col))
-for key in ('SB', 'RS'):
-    for nm, col in (('Dev', 'Developer'), ('COD', 'Expected COD FY'), ('ToBuild', 'Still to build MWh'), ('ToBuildMW', 'Still to build MW'),
-                    ('AwardFY', 'Award FY'), ('MWh', 'Storage MWh'), ('MW', 'Storage MW')):
-        NAME(f'{key}_{nm}', RNG(key, col))
-for nm, ref in (('ASOF', IN['asof']), ('NewAwardHours', IN['nh']), ('Comm3', IN['c3'])): NAME(nm, ref)
-def SN(col, *crit):
-    """SUMIFS over both project sheets using named ranges, e.g. SN('ToBuild', ('Dev', '$B10'), ('COD', 'D$4'))."""
-    return '+'.join(f'SUMIFS({k}_{col},' + ','.join(f'{k}_{c},{v}' for c, v in crit) + ')' for k in ('SB', 'RS'))
-
 # ---------------------------------------------------------------- layout constants
 FYS = list(range(2024, 2033)); YC0 = 4; NY = len(FYS)
 def ycol(j): return L(YC0 + j)
@@ -176,16 +162,17 @@ section(wf_, r, '3. Future awards by player, GWh (by award year) = not yet award
 fhead(r, 'Player'); r += 1; P0 = r
 for p in PLAYERS: put(wf_, r, 2, p, FB if p == 'Acme' else F); r += 1
 P1 = r - 1; R1['ptot'] = r; put(wf_, r, 2, 'Total', FB); r += 1
+assert P0 == FA_P0, (P0, FA_P0)
 R1['chk'] = r; put(wf_, r, 2, '  Check vs table 1 (should be 0)', FI); r += 2
-put(wf_, r, 2, 'The Model turns these awards into commissioning: 50% in award year + 3, 50% in award year + 4 (Inputs) – 18-month signing lag + ~21-month build.', FI)
+put(wf_, r, 2, 'Table 3 feeds the future-award rows at the bottom of the RE + Storage sheet, where COD is derived like any other project (award + signing lag + average build).', FI)
 for k, y in enumerate(FY_F):
     c = fcol(k)
     cell = put(wf_, R1['tot'], FC0 + k, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
-    put(wf_, R1['done'], FC0 + k, f'=({SN("MWh", ("AwardFY", f"{c}$3"))})/1000', fmt=DEC1)
+    put(wf_, R1['done'], FC0 + k, f'=({S2("Storage MWh", ("Award FY", f"{c}$3"))})/1000', fmt=DEC1)
     put(wf_, R1['fut'], FC0 + k, f'=MAX(0,{c}{R1["tot"]}-{c}{R1["done"]})', FB, DEC1)
     for i_ in range(len(PLAYERS)):
         rr = S0 + i_
-        f_ = (f'=({SN("MWh", ("Dev", f"$B{rr}"), ("AwardFY", chr(34) + ">=2025" + chr(34)))})/({SN("MWh", ("AwardFY", chr(34) + ">=2025" + chr(34)))})'
+        f_ = (f'=({S2("Storage MWh", ("Developer", f"$B{rr}"), ("Award FY", chr(34) + ">=2025" + chr(34)))})/({S2("Storage MWh", ("Award FY", chr(34) + ">=2025" + chr(34)))})'
               if k == 0 else f'={fcol(k-1)}{rr}')
         put(wf_, rr, FC0 + k, f_, fmt='0.0%')
         put(wf_, P0 + i_, FC0 + k, f'={c}${R1["fut"]}*{c}{rr}', FB if PLAYERS[i_] == 'Acme' else F, DEC1)
@@ -195,7 +182,7 @@ for k, y in enumerate(FY_F):
 wf_.freeze_panes = 'D5'
 FA_CELL = lambda p, y: f"'{SH['FA']}'!{fcol(FY_F.index(y))}{P0 + PLAYERS.index(p)}"
 
-ASOF_FY = f'(YEAR(ASOF)+IF(MONTH(ASOF)>3,1,0))'
+ASOF_FY = f'(YEAR({IN["asof"]})+IF(MONTH({IN["asof"]})>3,1,0))'
 def chead(ws, r, first):
     header(ws, r, 2, [first, ''] + [''] * NY)
     for j in range(NY):
@@ -204,7 +191,7 @@ def chead(ws, r, first):
 # ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
 wm = wb.create_sheet('Model'); std(wm, {'B': 34, 'C': 4})
 title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
-put(wm, 3, 2, 'Additions = commissioned (Operational) + awarded still to build (project sheets, by expected COD) + future awards (Future Awards table 3: 50% award year +3, 50% +4). Capacity = previous year + additions. Adani Green punched (red note).', FI)
+put(wm, 3, 2, 'Additions = commissioned (Operational) + still to build by expected COD (project sheets, incl. future-award rows at the bottom of RE + Storage). Capacity = previous year + additions. Adani Green punched (red note).', FI)
 put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)
 for j, y in enumerate(FYS): put(wm, 4, YC0 + j, y, FI, '0')
 R = {'capMW': 5, 'capMWh': 5 + TB, 'addMW': 5 + 2 * TB, 'addMWh': 5 + 3 * TB, 'aw': 5 + 4 * TB}
@@ -223,17 +210,12 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
                     if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
                     else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
                     continue
-                f_ = f'=SUMIFS(OP_{u},OP_Incl,1,OP_Player,$B{rr},OP_CODFY,{c}$4,OP_COD,"<="&ASOF)'      # commissioned
-                if j >= FUT0:
-                    f_ += '+' + SN('ToBuild' if u == 'MWh' else 'ToBuildMW', ('Dev', f'$B{rr}'), ('COD', f'{c}$4'))   # awarded, still to build
-                    terms = []
-                    if p in PLAYERS and (y - 3) in FY_F: terms.append(f'Comm3*{FA_CELL(p, y - 3)}')
-                    if p in PLAYERS and (y - 4) in FY_F: terms.append(f'(1-Comm3)*{FA_CELL(p, y - 4)}')
-                    if terms: f_ += '+(' + '+'.join(terms) + ')*1000' + ('' if u == 'MWh' else '/NewAwardHours')   # future awards
+                f_ = f'=SUMIFS({OR(u)},{OR("Include (1/0)")},1,{OR("Player")},$B{rr},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
+                if j >= FUT0: f_ += '+' + S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('Expected COD FY', f'{c}$4'))
                 put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
             else:
                 add_ = f'{c}{prow("add" + u, p)}'
-                prev = f'SUMIFS(OP_{u},OP_Incl,1,OP_Player,$B{rr},OP_CODFY,"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
+                prev = f'SUMIFS({OR(u)},{OR("Include (1/0)")},1,{OR("Player")},$B{rr},{OR("COD FY")},"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
                 put(wm, rr, YC0 + j, f'={prev}+{add_}', FB if p == 'Acme' else F, NUM)
     rt = R[key] + 2 + NP; put(wm, rt, 2, 'India', FB)
     for j in range(NY): c = ycol(j); put(wm, rt, YC0 + j, f'=SUM({c}{R[key]+2}:{c}{rt-1})', FB, NUM)
@@ -244,11 +226,11 @@ AW_GWH_ROW, AW_GW_ROW = r + 2, r + 3
 put(wm, AW_GWH_ROW, 2, 'Total awarded, GWh', FB); put(wm, AW_GW_ROW, 2, 'Total awarded, GW', FB)
 for j, y in enumerate(FYS):
     c = ycol(j)
-    act_mwh, act_mw = SN('MWh', ('AwardFY', f'{c}$4')), SN('MW', ('AwardFY', f'{c}$4'))
+    act_mwh, act_mw = S2('Storage MWh', ('Award FY', f'{c}$4')), S2('Storage MW', ('Award FY', f'{c}$4'))
     if y in FY_F:
         k = FY_F.index(y)
         put(wm, AW_GWH_ROW, YC0 + j, f"='{SH['FA']}'!{fcol(k)}{R1['tot']}", FG, DEC1)
-        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/NewAwardHours", FB, DEC1)
+        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/{IN['nh']}", FB, DEC1)
     else:
         put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
         put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
@@ -273,7 +255,6 @@ for r, lab, unit, v, fmt, cm in ((10, 'As-of date (Operational cut-off)', 'date'
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
 ihead(16, 'Future awards (not yet awarded)')
 put(wi, 17, 2, 'Duration of new awards'); put(wi, 17, 3, 'hours'); put(wi, 17, 4, 4, FBLUE, DEC1); put(wi, 17, 5, 'Recent tenders mostly 4h; MW = MWh / hours. Award estimates are punched in Model section 3.', FI)
-put(wi, 18, 2, 'Future awards: share commissioning in award year + 3 (rest in + 4)'); put(wi, 18, 3, '%'); put(wi, 18, 4, 0.5, FBLUE, PCT); put(wi, 18, 5, '18-month signing lag + ~21-month build: H1 awards land ~+3 years, H2 awards ~+4 years', FI)
 ihead(19, 'ACME portfolio reconciliation (Q2FY27 presentation)')
 put(wi, 20, 2, 'ACME BESS portfolio per Q2FY27 presentation (incl. merchant Suryodaya)'); put(wi, 20, 3, 'MWh'); put(wi, 20, 4, ACME_PORTFOLIO, FBLUE, NUM); put(wi, 20, 5, '~14 GWp + ~20 GWh: 17 GWh PPA-signed UC + 2.3 GWh LoA (slides 21, 29-30)', FI)
 put(wi, 21, 2, 'Scale factor on ACME FDRE rows with undisclosed storage'); put(wi, 21, 3, 'x'); put(wi, 21, 4, ACME_K, FBLUE, '0.00'); put(wi, 21, 5, 'Set so ACME total = portfolio; applies to 6 rows (blue, comment)', FI)

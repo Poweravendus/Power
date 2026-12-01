@@ -22,7 +22,7 @@ for c in range(3, 13): put(wc, 20, c, f'=SUM({L(c)}14:{L(c)}19)', FB, NUM)
 put(wc, 21, 2, 'Check: total MWh ties to table 1 (should be 0)', FI); put(wc, 21, 12, '=L20-E9', FI, NUM)
 put(wc, 23, 2, 'Source: CEA, "Status of development and deployment of BESS in India as on 30.09.2026" (cea.nic.in dashboard report). Aggregate only – no project list.', FI)
 put(wc, 25, 2, 'Reconciliation with the tender database (MWh)', FB)
-put(wc, 26, 2, 'Database – awarded storage MWh (Projects)'); put(wc, 26, 5, f'=SUM({RNG("SB", "Storage MWh")})+SUM({RNG("RS", "Storage MWh")})', fmt=NUM)
+put(wc, 26, 2, 'Database – awarded storage MWh (Projects)'); put(wc, 26, 5, '=' + S2('Storage MWh'), fmt=NUM)
 put(wc, 27, 2, 'CEA – in operation + under construction + awarded'); put(wc, 27, 5, '=E5+E6+E7', fmt=NUM)
 put(wc, 28, 2, 'Gap (CEA less database)', FB); put(wc, 28, 5, '=E27-E26', FB, NUM)
 put(wc, 29, 2, 'Gap: merchant / C&I BESS outside tenders, FDRE storage above the tender minimum, and tenders missing from the master.', FI)
@@ -43,7 +43,7 @@ lines = [('Project sheets', True),
  ('Historical = Operational by COD. Future = awarded storage not yet built, added in its Expected COD FY (SCOD; if SCOD has passed, as-of + 6 months). No delay or completion haircuts; no further merchant build.', False),
  ('Data fixes (Dec-26): O2 Power SECI FDRE-VI corrected to 200 MW / 800 MWh (master had full 2,000 MW / 8,000 MWh tender); duplicate SECI ISTS-XVII entry, cancelled Reliance SECI BESS-2 award and Greenko NTPC 3 GWh pumped hydro removed. Company-guided COD overrides in blue with comments (ReNew FY27 -> FY28; Reliance ISTS-XVII -> FY30 on grid date).', False),
  ('ACME reconciled to its Q2FY27 presentation: 2 awards added (Sun Power 320 MW SJVN FDRE; Urja One 250 MW NHPC FDRE), built sizes from filings (SJVN FDRE-I, NHPC Neemri, TPDDL), RUMSL 300 -> 220 MW, REMCL 100 MW removed; undisclosed FDRE storage scaled (Inputs D21) so ACME ties to ~20 GWh.', False),
- ('Future Awards sheet = pipeline only: tender awards not yet made (Model total less already awarded) x market share (FY25-FY27 YTD, carried forward) = future awards by player by award year. The Model commissions them 50% in award year + 3 and 50% in + 4 (Inputs D18).', False),
+ ('Future awards: punched totals on the Future Awards sheet less awards already made, split by market share (FY25-FY27 YTD), become estimate rows at the bottom of RE + Storage (Segment = Future award) with COD derived like other projects (average 21-month build). They are excluded from all award analysis (Splits, shares, already awarded).', False),
  ('Adani Green: installed capacity punched in the Model (red note) – company guidance, outside tenders.', False),
  ('', False), ('Caveats', True),
  ('FDRE storage in tenders is a minimum; developers often install more (ACME: ~17 GWh contracted vs ~10.5 GWh in this database).', False),

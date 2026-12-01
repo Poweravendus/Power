@@ -39,7 +39,7 @@ def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
 IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
-      'nh': 'Inputs!$D$17', 'c3': 'Inputs!$D$18', 'acme_k': 'Inputs!$D$21'}
+      'nh': 'Inputs!$D$17', 'acme_k': 'Inputs!$D$21'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
@@ -91,6 +91,8 @@ COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'S
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
 CMAP, LAST, PROWS = {}, {}, {}
+FUT_SEG = 'Future award'; FUT_YEARS = [2027, 2028, 2029, 2030, 2031, 2032]
+FA_P0 = 13 + len(PLAYERS) + 4   # first player row of Future Awards table 3 (asserted in model.py)
 r0 = 5
 for key in ('SB', 'RS'):
     ws = wb.create_sheet(SH[key])
@@ -144,10 +146,42 @@ for key in ('SB', 'RS'):
         else: put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
         put(ws, r, C['Master row #'], x['src_row'], FI, '0')
     LAST[key] = r0 + len(rows) - 1
+    if key == 'RS':                                   # future awards as project rows (estimates; split by market share on Future Awards sheet)
+        r = LAST[key] + 1
+        put(ws, r, C['Tender'], 'Future awards – estimates (not yet awarded): Future Awards table 3 x 1,000, one row per player per award year', FB); r += 1
+        for y in FUT_YEARS:
+            for p in PLAYERS:
+                put(ws, r, C['Segment'], FUT_SEG, FI); put(ws, r, C['Tender'], f'Future award FY{str(y)[2:]} (estimate)', FI)
+                put(ws, r, C['State'], 'n/a', FI); put(ws, r, C['Developer'], p)
+                put(ws, r, C['Storage MWh'], f"='Future Awards'!{L(4 + FUT_YEARS.index(y))}{FA_P0 + PLAYERS.index(p)}*1000", FG, NUM)
+                put(ws, r, C['Duration (h)'], f"={IN['nh']}", FBLUE, DEC1)
+                sh, hh = f"{L(C['Storage MWh'])}{r}", f"{L(C['Duration (h)'])}{r}"
+                put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
+                am = datetime.datetime(2027, 2, 1) if y == 2027 else datetime.datetime(y - 1, 10, 1)
+                put(ws, r, C['Award month'], am, FBLUE, MON)
+                a_, s_ = f"{L(C['Award month'])}{r}", f"{L(C['SCOD (derived)'])}{r}"
+                put(ws, r, C['Award FY'], '=' + fy(a_), fmt='0')
+                put(ws, r, C['SCOD (derived)'], f"=EDATE({a_},{IN['lag']}+ROUND(({IN['m_sa']}+{IN['m_re']})/2,0))", fmt=MON)
+                put(ws, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
+                ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
+                put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
+                put(ws, r, C['Already built MWh'], 0, fmt=NUM)
+                put(ws, r, C['Still to build MWh'], f'={sh}', fmt=NUM)
+                put(ws, r, C['Still to build MW'], f"={L(C['Storage MW'])}{r}", fmt=NUM)
+                r += 1
+        LAST[key] = r - 1
     ws.freeze_panes = 'C5' if key == 'RS' else 'B5'; ws.auto_filter.ref = f'B4:{L(1 + len(cols))}{LAST[key]}'
 def RNG(key, n): return f"'{SH[key]}'!${L(CMAP[key][n])}${r0}:${L(CMAP[key][n])}${LAST[key]}"
 def S2(col, *crit):
-    """SUMIFS over both project sheets; crit = (column name, criterion) pairs."""
+    """SUMIFS over both project sheets – actual awards only (excludes the future-award estimate rows)."""
+    ex = {'SB': [], 'RS': [('Segment', f'"<>{FUT_SEG}"')]}
+    parts = []
+    for k in ('SB', 'RS'):
+        cr = list(crit) + ex[k]
+        parts.append('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in cr]) + ')' if cr else f'SUM({RNG(k, col)})')
+    return '+'.join(parts)
+def S2all(col, *crit):
+    """SUMIFS over both project sheets incl. future-award rows (used for still-to-build in the Model)."""
     return '+'.join('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in crit]) + ')' for k in ('SB', 'RS'))
 
 exec(open(os.path.join(HERE, 'splits.py')).read())
