@@ -131,16 +131,27 @@ r_mw, r_mwh = 5, 11
 r_add = {'MWh': 18}; r_cap = {'MWh': r_add['MWh'] + NP + 4}
 r_add['MW'] = r_cap['MWh'] + NP + 4; r_cap['MW'] = r_add['MW'] + NP + 4
 TOT = {}
+# row 4: fiscal year as a number – every formula below reads its year from here and its player from column B
+put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)
+for j, y in enumerate(FYS): put(wm, 4, YC0 + j, y, FI, '0')
+ASOF_FY = f'(YEAR({IN["asof"]})+IF(MONTH({IN["asof"]})>3,1,0))'
+def yhead(r, first='Player'):
+    header(wm, r, 2, [first, ''] + [''] * NY)
+    for j in range(NY):
+        c = ycol(j); wm.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
+def ycrit(j):                                        # last column also takes anything later
+    c = ycol(j); return f'">="&{c}$4' if j == NY - 1 else f'{c}$4'
+FUT0 = FYS.index(2027)                               # first column that adds still-to-build
 for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 3, 4), ('MW', 'MW', 'Still to build MW', 5, 6)):
     # additions
     r = r_add[unit]; section(wm, r, f'{n_add}. Additions by player, {unit} (A = commissioned; E = commissioned to date + still to build by expected COD)'); r += 1
-    header(wm, r, 2, ['Player', ''] + YL); r += 1; ra = r
+    yhead(r); r += 1; ra = r
     for p in MP:
         put(wm, r, 2, p, FB if p == 'Acme' else F)
-        for j, y in enumerate(FYS):
-            built = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},"{p}",{OR("COD FY")},{y},{OR("COD")},"<="&{IN["asof"]})'
-            crit = '"<=2027"' if y == 2027 else ('">=2030"' if y == 2030 else y)
-            ucf = ('+' + S2(uccol, ('Developer', f'"{p}"'), ('Expected COD FY', crit))) if (p in PLAYERS and y >= 2027) else ''
+        for j in range(NY):
+            c = ycol(j)
+            built = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
+            ucf = ('+' + S2(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', ycrit(j)))) if j >= FUT0 else ''
             put(wm, r, YC0 + j, f'={built}{ucf}', FB if p == 'Acme' else F, NUM)
         r += 1
     put(wm, r, 2, 'India', FB)
@@ -148,10 +159,10 @@ for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 3
     TOT[('add', unit)] = r
     # capacity
     r = r_cap[unit]; section(wm, r, f'{n_cap}. Installed capacity by player, {unit} (end of year) = previous year + additions'); r += 1
-    header(wm, r, 2, ['Player', ''] + YL); r += 1; rc = r
+    yhead(r); r += 1; rc = r
     for k, p in enumerate(MP):
         put(wm, r, 2, p, FB if p == 'Acme' else F)
-        base = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},"{p}",{OR("COD FY")},"<=2023")'
+        base = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},"<"&$D$4)'
         for j in range(NY):
             prev = base if j == 0 else f'{ycol(j-1)}{r}'
             put(wm, r, YC0 + j, f'={prev}+{ycol(j)}{ra + k}', FB if p == 'Acme' else F, NUM)
@@ -162,13 +173,13 @@ for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 3
 # India summary
 for r, unit in ((r_mw, 'MW'), (r_mwh, 'MWh')):
     section(wm, r, f'{1 if unit == "MW" else 2}. India – installed BESS capacity, {unit}'); r += 1
-    header(wm, r, 2, ['', ''] + YL); r += 1
+    yhead(r, ''); r += 1
     put(wm, r, 2, f'Installed, end of year ({unit})', FB)
     for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{TOT[("cap", unit)]}', FB, NUM)
     r += 1; put(wm, r, 2, 'Additions in year')
     for j in range(NY): put(wm, r, YC0 + j, f'={ycol(j)}{TOT[("add", unit)]}', fmt=NUM)
     r += 1; put(wm, r, 2, 'of which commissioned to as-of date', FI)
-    put(wm, r, YC0 + 3, '=' + ops_sum(unit, f',{OR("COD FY")},2027', 'ASOF'), FI, NUM)
+    put(wm, r, YC0 + FUT0, '=' + ops_sum(unit, f',{OR("COD FY")},{ycol(FUT0)}$4', 'ASOF'), FI, NUM)
     if unit == 'MWh':
         r += 1; put(wm, r, 2, 'Average duration (h)', FI)
         for j in range(NY): put(wm, r, YC0 + j, f'=IF({ycol(j)}{r_mw+2}>0,{ycol(j)}{r-3}/{ycol(j)}{r_mw+2},"")', FI, DEC1)
