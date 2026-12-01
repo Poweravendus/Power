@@ -64,12 +64,13 @@ a = dict(mgmt_ndcf=MGMT_NDCF, h1_adj={'hamfa': -2433.53, 'nhai': 181.72, 'prov_n
 a.update(assum_over)
 
 wb = openpyxl.load_workbook(KEYBOOK)
-for n in ('FinSumm', 'Traffic', 'Assumptions', 'Sensitivity', 'Asset Level - Estimate', 'Consolidated', 'IRR', 'H1 FY27 Actual', 'Qtrly'):
+for n in ('FinSumm', 'Traffic', 'Assumptions', 'SegmentWise', 'Sensitivity', 'Asset Level - Estimate', 'Consolidated', 'IRR', 'H1 FY27 Actual', 'Qtrly'):
     if n in wb.sheetnames:
         del wb[n]
 fs = wb.create_sheet('FinSumm', 0)
 wt = wb.create_sheet('Assumptions')
 wa = wb.create_sheet('Asset Level - Estimate')
+wsg = wb.create_sheet('SegmentWise')
 wc = wb.create_sheet('Consolidated')
 wi = wb.create_sheet('IRR')
 wq = wb.create_sheet('Qtrly')
@@ -111,8 +112,12 @@ _alrev = {}
 info, meta = build_assets(wa, vr, f'=Consolidated!$C${R["as_hdr"] + 1}', trows, tinp, _alrev)
 from assumptions import link_revenue
 link_revenue(wt, trows, _alrev)
+from seg import build_asset_lines, build_segment
+from assumptions import TC as _TC
+_lines = build_asset_lines(wt, info, wt.max_row + 3, _TC)
 import consol as _cs
 _cs.QX['cols'], _cs.QX['rows'] = qx
+_cs.SEG.update(build_segment(wsg, _lines))
 build_consolidated(wc, hist, {}, info, units, a, None)
 rng = build_consolidated_rest(wc, hist, {}, info, a, qx)
 wc.freeze_panes = 'C4'

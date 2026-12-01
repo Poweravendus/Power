@@ -11,6 +11,12 @@ FL, LASTC = FC[FY0], FC[FYN]
 ACT = list(HC.values())
 M27 = "'Asset Level - Estimate'!$C$7/12"          # share of FY27 after the valuation date (months ÷ 12)
 QX = {'cols': {}, 'rows': {}}
+SEG = {}
+
+
+def seg(fy, key):
+    """Total of a line item on the SegmentWise sheet (same column letters as Asset Level)."""
+    return f"SegmentWise!{ACOL[fy]}{SEG[key]}"
 
 
 def qp(key):
@@ -125,8 +131,7 @@ def build_consolidated(ws, hist, h1, info, units_hist, a, wsh):
             put(ws, f'{c}{R[key]}', fn(fy, c, prior(fy)), fmt=fmt, bold=bold, color=color, italic=italic)
 
     def asum(fy, key):
-        c = ACOL[fy]
-        return '+'.join(f"{AL}!{c}{block_row(x['i'], key)}" for x in info)
+        return seg(fy, key)
 
     def growth(key):
         for c in ['D', 'E'] + list(FC.values()):
@@ -251,8 +256,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
             put(ws, f'{c}{R[key]}', expr(c), fmt=fmt, bold=bold)
 
     def asum(fy, key):
-        c = ACOL[fy]
-        return '+'.join(f"{AL}!{c}{block_row(x['i'], key)}" for x in info)
+        return seg(fy, key)
 
     gr = [x for x in info if x['code'] == 'GRICL'][0]
     gint = f"{AL}!$C${block_row(gr['i'], 'interest')}"
@@ -434,18 +438,6 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     MB = a.get('mgmt_ndcf', {})                       # {'FY25': {...}, 'FY26': {...}, 'H1FY27': {...}}
     H1B = MB.get('H1FY27', {})
 
-    def wsum(fy, keys, cls=None, sign=''):
-        ac = ACOL[fy]
-        parts = []
-        for x in info:
-            if cls == 'toll' and x['cls'] != 'Toll':
-                continue
-            if cls == 'nontoll' and x['cls'] == 'Toll':
-                continue
-            inner = '+'.join(f"{AL}!{ac}{block_row(x['i'], k)}" for k in keys)
-            parts.append(f"{AL}!$C${block_row(x['i'], 'interest')}*({inner})")
-        return f"{sign}({'+'.join(parts)})"
-
     def h1(k):
         v = H1B.get(k)
         return f'{v:g}+' if v else ''
@@ -453,21 +445,21 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     def h1only(k):
         return lambda fy, c, p: (f'={H1B.get(k, 0):g}' if fy == FY0 else '=0')
 
-    nd = [('nd_toll', 'Toll revenue (GRICL pro-rata)', 'Σ SPV toll revenue × Trust interest; FY27E = H1 actual (investor presentation) + 6MFY27',
-           lambda fy, c, p: f'={h1("nd_toll") if fy == FY0 else ""}{wsum(fy, ["toll_rev"], "toll")}'),
+    nd = [('nd_toll', 'Toll revenue (GRICL pro-rata)', 'SegmentWise Trust-share toll revenue; FY27E = H1 actual (investor presentation) + 6MFY27',
+           lambda fy, c, p: f'={h1("nd_toll") if fy == FY0 else ""}{seg(fy, "t_toll")}'),
           ('nd_ann', 'Annuity revenue (HAM / annuity, cash received)', 'Finance income + O&M income + principal recovered',
-           lambda fy, c, p: f'={h1("nd_ann") if fy == FY0 else ""}{wsum(fy, ["fin_inc", "om_inc", "principal"], "nontoll")}'),
+           lambda fy, c, p: f'={h1("nd_ann") if fy == FY0 else ""}{seg(fy, "t_ann")}'),
           ('nd_rev', 'Total revenue', None, lambda fy, c, p: f'={c}{R["nd_toll"]}+{c}{R["nd_ann"]}'),
           ('nd_opex', 'Operating expenses (O&M, premium, PM fee; excl. major maintenance)', None,
-           lambda fy, c, p: f'={h1("nd_opex") if fy == FY0 else ""}{wsum(fy, ["opex", "prem"], None, "-")}'),
+           lambda fy, c, p: f'={h1("nd_opex") if fy == FY0 else ""}-{seg(fy, "t_opex")}'),
           ('nd_ebitda', 'EBITDA', None, lambda fy, c, p: f'={c}{R["nd_rev"]}+{c}{R["nd_opex"]}'),
           ('nd_tre', 'Treasury income', 'Forecast = P&L other income (FY27E: H1 actual + Oct–Mar yield on cash)',
            lambda fy, c, p: (f'={h1("nd_tre")}{c}{R["oi"]}-{qh("m_oi")}' if fy == FY0 else f'={c}{R["oi"]}')),
           ('nd_oth', 'Other receipts (incl. prior-period annuity)', 'Not forecast', h1only('nd_oth')),
           ('nd_tax', 'Income tax paid', 'Σ SPV tax (valuation report) × Trust interest',
-           lambda fy, c, p: f'={h1("nd_tax") if fy == FY0 else ""}{wsum(fy, ["tax"], None, "-")}'),
+           lambda fy, c, p: f'={h1("nd_tax") if fy == FY0 else ""}-{seg(fy, "t_tax")}'),
           ('nd_mm', 'Major maintenance, capex & WC changes', 'Σ SPV MMR + capex + ΔWC (valuation report) × Trust interest',
-           lambda fy, c, p: f'={h1("nd_mm") if fy == FY0 else ""}{wsum(fy, ["mmr", "capex", "wc"], None, "-")}'),
+           lambda fy, c, p: f'={h1("nd_mm") if fy == FY0 else ""}-{seg(fy, "t_mm")}'),
           ('nd_spvdebt', 'Debt servicing (SPV level)', 'Not forecast: all debt serviced at Trust level', h1only('nd_spvdebt')),
           ('nd_spvoth', 'Other SPV items (GST credit, toll receivables, reserves, cash trap)', 'Not forecast', h1only('nd_spvoth')),
           ('nd_spv', 'NDCF (SPV level)', None, lambda fy, c, p: f'=SUM({c}{R["nd_ebitda"]}:{c}{R["nd_spvoth"]})'),
@@ -520,7 +512,7 @@ def build_consolidated_rest(ws, hist, h1, info, a, qx=None):
     label(ws, R['aum'], 'AUM – EV of SPVs attributable to the Trust (excl. cash)', bold=True,
           note='H1FY27A = valuation report EVs at 30-Sep-26 (GRICL at 56.8%); forecast = NPV of remaining SPV FCFF at each SPV WACC, mid-year, at FY end')
     for fy, c in FC.items():
-        put(ws, f'{c}{R["aum"]}', '=' + '+'.join(f"{AL}!$C${block_row(x['i'], 'interest')}*{AL}!{ACOL[fy]}{block_row(x['i'], 'ev_fy')}" for x in info), fmt=NUM, bold=True)
+        put(ws, f'{c}{R["aum"]}', f'={seg(fy, "t_aum")}', fmt=NUM, bold=True)
     tot('netdebt', 'Less: Net Debt (consolidated borrowings − cash)', lambda c: f'={c}{R["debt"]}-{c}{R["cash"]}', bold=False)
     tot('nav', 'NAV (Equity attributable to unitholders)', lambda c: f'={c}{R["aum"]}-{c}{R["netdebt"]}', cols=list(FC.values()))
     tot('navpu', 'NAV, Rs./ unit (model)', lambda c: f'=IFERROR({c}{R["nav"]}/{c}{R["units"]},0)', cols=list(FC.values()), fmt=NUM2)
