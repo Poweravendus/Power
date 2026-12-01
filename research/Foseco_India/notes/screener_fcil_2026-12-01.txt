@@ -1,0 +1,76 @@
+RATIO Market Cap | ₹ 1,075 Cr.
+RATIO Current Price | ₹ 1,920
+RATIO High / Low | ₹ 2,115 / 1,155
+RATIO Stock P/E | 24.0
+RATIO Book Value | ₹ 281
+RATIO Dividend Yield | 0.65 %
+RATIO ROCE | 33.2 %
+RATIO ROE | 21.8 %
+RATIO Face Value | ₹ 5.00
+===== quarters
+ | Sep 2023 | Dec 2023 | Mar 2024 | Jun 2024 | Sep 2024 | Dec 2024 | Mar 2025 | Jun 2025 | Sep 2025 | Dec 2025 | Mar 2026 | Jun 2026 | Sep 2026
+Sales + | 45 | 40 | 40 | 43 | 44 | 45 | 42 | 43 | 46 | 46 | 37 | 49 | 53
+YoY Sales growth | +17% | -4% | +17% | +0% | -2% | +12% | +6% | -1% | +4% | +3% | -12% | +14% | +16%
+Expenses + | 33 | 32 | 34 | 32 | 31 | 34 | 36 | 33 | 33 | 32 | 28 | 30 | 34
+Operating Profit | 13 | 8 | 6 | 11 | 13 | 10 | 7 | 9 | 13 | 14 | 10 | 18 | 19
+OPM % | 28% | 21% | 14% | 25% | 29% | 23% | 15% | 21% | 28% | 31% | 26% | 37% | 36%
+Other Income + | 1 | 3 | -2 | 2 | 2 | 3 | 2 | 2 | 3 | -2 | -10 | -1 | 2
+Interest | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+Depreciation | 2 | 2 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3
+Profit before tax | 12 | 9 | 1 | 11 | 12 | 11 | 5 | 8 | 12 | 9 | -3 | 15 | 18
+Tax % | 29% | 27% | 47% | 26% | 28% | 28% | 47% | 32% | 29% | 37% | -57% | 31% | 21%
+Net Profit + | 8 | 7 | 1 | 8 | 9 | 8 | 3 | 6 | 9 | 6 | -1 | 10 | 14
+EPS in Rs | 14.84 | 11.91 | 1.25 | 14.11 | 15.93 | 14.02 | 5.14 | 10.30 | 15.68 | 9.95 | -2.50 | 18.38 | 25.39
+Raw PDF |  |  |  |  |  |  |  |  |  |  |  |  | 
+===== profit-loss
+ | Mar 2015 | Mar 2016 | Mar 2017 | Mar 2018 | Mar 2019 | Mar 2020 | Mar 2021 | Mar 2022 | Mar 2023 | Mar 2024 | Mar 2025 | Mar 2026 | TTM
+Sales + | 89 | 89 | 111 | 109 | 120 | 129 | 107 | 152 | 155 | 168 | 174 | 172 | 185
+Sales growth | +10% | -0% | +26% | -2% | +10% | +7% | -17% | +43% | +1% | +9% | +4% | -1% | +6%
+Expenses + | 70 | 68 | 83 | 86 | 100 | 111 | 96 | 122 | 129 | 129 | 133 | 126 | 124
+Operating Profit | 18 | 20 | 29 | 23 | 20 | 17 | 10 | 30 | 25 | 39 | 41 | 46 | 61
+OPM % | 21% | 23% | 26% | 21% | 17% | 13% | 10% | 20% | 16% | 23% | 24% | 27% | 33%
+Other Income + | 0 | 2 | 2 | 3 | 6 | 7 | 1 | 32 | 5 | 3 | 8 | -8 | -11
+Interest | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+Depreciation | 8 | 7 | 5 | 4 | 4 | 5 | 6 | 7 | 8 | 8 | 9 | 12 | 11
+Profit before tax | 11 | 16 | 26 | 21 | 22 | 18 | 6 | 54 | 22 | 33 | 39 | 26 | 39
+Tax % | 44% | 36% | 37% | 35% | 30% | 29% | 116% | 20% | 28% | 28% | 30% | 29% | 
+Net Profit + | 6 | 10 | 17 | 14 | 15 | 13 | -1 | 43 | 16 | 23 | 28 | 19 | 29
+EPS in Rs | 10.75 | 17.64 | 29.64 | 24.79 | 27.45 | 23.43 | -1.66 | 77.48 | 28.79 | 41.95 | 49.18 | 33.43 | 51.22
+Dividend Payout % | 5% | 11% | 13% | 32% | 29% | 34% | 0% | 70% | 69% | 95% | 100% | 37% | 
+===== balance-sheet
+ | Mar 2015 | Mar 2016 | Mar 2017 | Mar 2018 | Mar 2019 | Mar 2020 | Mar 2021 | Mar 2022 | Mar 2023 | Mar 2024 | Mar 2025 | Mar 2026 | Sep 2026
+Equity Capital | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3
+Reserves | 58 | 67 | 77 | 88 | 96 | 105 | 100 | 120 | 124 | 126 | 129 | 137 | 155
+Borrowings + | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1
+Other Liabilities + | 14 | 18 | 38 | 23 | 28 | 32 | 37 | 32 | 34 | 45 | 38 | 28 | 35
+Total Liabilities | 75 | 88 | 118 | 114 | 127 | 139 | 139 | 155 | 161 | 174 | 170 | 169 | 193
+Fixed Assets + | 18 | 15 | 25 | 27 | 31 | 32 | 30 | 38 | 53 | 62 | 81 | 64 | 62
+CWIP | 1 | 3 | 2 | 0 | 4 | 19 | 22 | 15 | 1 | 0 | 4 | 3 | 2
+Investments | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+Other Assets + | 51 | 65 | 91 | 87 | 93 | 88 | 87 | 102 | 106 | 112 | 86 | 102 | 128
+Total Assets | 75 | 88 | 118 | 114 | 127 | 139 | 139 | 155 | 161 | 174 | 170 | 169 | 193
+===== cash-flow
+ | Mar 2015 | Mar 2016 | Mar 2017 | Mar 2018 | Mar 2019 | Mar 2020 | Mar 2021 | Mar 2022 | Mar 2023 | Mar 2024 | Mar 2025 | Mar 2026
+Cash from Operating Activity + | 3 | 18 | 25 | 17 | 21 | 11 | 19 | 26 | 32 | 43 | 25 | 36
+Cash from Investing Activity + | -2 | -15 | -8 | -10 | -29 | 1 | -7 | -2 | -10 | -17 | -29 | -9
+Cash from Financing Activity + | -0 | -0 | -1 | -3 | -7 | -4 | -4 | -24 | -12 | -22 | -24 | -11
+Net Cash Flow | 1 | 2 | 16 | 4 | -15 | 7 | 7 | 0 | 9 | 4 | -28 | 16
+Free Cash Flow | 2 | 13 | 18 | 13 | 10 | -13 | 13 | 25 | 21 | 26 | -5 | 26
+CFO/EBITDA Share of operating profit converting into cash: CFO (before tax) / Operating Profit | 54% | 115% | 121% | 117% | 140% | 94% | 225% | 128% | 157% | 143% | 90% | 98%
+===== ratios
+ | Mar 2015 | Mar 2016 | Mar 2017 | Mar 2018 | Mar 2019 | Mar 2020 | Mar 2021 | Mar 2022 | Mar 2023 | Mar 2024 | Mar 2025 | Mar 2026
+Debtor Days | 50 | 59 | 60 | 57 | 52 | 66 | 76 | 75 | 64 | 58 | 65 | 54
+Inventory Days | 142 | 149 | 158 | 179 | 159 | 158 | 143 | 136 | 124 | 116 | 100 | 135
+Days Payable | 116 | 119 | 129 | 176 | 161 | 145 | 178 | 154 | 146 | 185 | 164 | 99
+Cash Conversion Cycle | 75 | 89 | 89 | 60 | 49 | 78 | 41 | 57 | 42 | -11 | 2 | 90
+Working Capital Days | 69 | 67 | 5 | 60 | 44 | 62 | 33 | 71 | 48 | 16 | 39 | 54
+ROCE % | 19% | 24% | 36% | 25% | 23% | 18% | 8% | 39% | 18% | 28% | 30% | 33%
+===== shareholding
+ | Dec 2023 | Mar 2024 | Jun 2024 | Sep 2024 | Dec 2024 | Mar 2025 | Jun 2025 | Sep 2025 | Dec 2025 | Mar 2026 | Jun 2026 | Sep 2026
+Promoters + | 75.00% | 75.00% | 75.00% | 75.00% | 75.00% | 75.00% | 75.00% | 75.00% | 75.00% | 76.77% | 75.00% | 75.00%
+FIIs + | 0.00% | 0.00% | 0.13% | 0.18% | 0.18% | 0.18% | 0.18% | 0.18% | 0.16% | 0.16% | 0.16% | 0.16%
+DIIs + | 0.02% | 0.02% | 0.55% | 0.62% | 0.93% | 1.02% | 1.13% | 1.13% | 1.19% | 0.24% | 0.02% | 0.02%
+Public + | 24.97% | 24.98% | 24.32% | 24.20% | 23.88% | 23.80% | 23.70% | 23.70% | 23.64% | 22.83% | 24.83% | 24.82%
+No. of Shareholders | 6,318 | 6,270 | 6,191 | 6,695 | 7,049 | 7,078 | 7,035 | 7,455 | 6,866 | 6,613 | 3,225 | 7,774
+ABOUT Incorporated in 1986, Morganite Crucible (India) Ltd manufactures and sells silicon carbide and clay graphite crucibles and its accessories [1]
+KEYPTS Business Overview: [1] MCIL is a part of Morgan Advanced Materials Plc, a UK-based Group. It is a manufacturer of high-performance crucibles, foundry consumables, and allied refractory products. It supplies crucibles to non-ferrous metals industries and specializes in providing melting solutions to foundries, die-casters, and metal melting facilities covering applications including Zinc, Precious Metals, Aluminium, Copper/Brass/Bronze, and other non-ferrous metals
