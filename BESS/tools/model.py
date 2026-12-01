@@ -125,7 +125,7 @@ for key in ('SB', 'RS'):
 FYS = list(range(2024, 2033)); YC0 = 4; NY = len(FYS)
 def ycol(j): return L(YC0 + j)
 NYA = 'Not yet awarded'
-MP = PLAYERS[:-1] + ['Adani Green', 'Others', NYA]   # Adani Green = Khavda merchant (its tender awards sit in Others)
+MP = PLAYERS[:-1] + ['Adani Green', 'Others']       # Adani Green = Khavda own build (its tender awards sit in Others)
 NP = len(MP)
 r_aw, r_mw, r_mwh = 5, 11, 17                        # 1 awarding (GWh, GW), 2 India MW, 3 India MWh
 AW_GWH_ROW, AW_GW_ROW = r_aw + 2, r_aw + 3
@@ -174,6 +174,37 @@ LAST['FA'] = r0 + len(fa_rows) - 1
 tr2 = LAST['FA'] + 1; put(wf_, tr2, 2, 'Total', FB)
 for n in ('Storage MWh', 'Storage MW'): c = L(C[n]); put(wf_, tr2, C[n], f'=SUM({c}{r0}:{c}{LAST["FA"]})', FB, NUM)
 wf_.freeze_panes = 'B5'
+# ---- market share used to allocate future awards (formula: share of storage MWh awarded FY25 to date; overwrite to change)
+SH0 = r0 + len(AW_EST) + 3
+header(wf_, SH0 - 1, SPC, ['Player', 'Awarded FY25-FY27 YTD (MWh)', 'Share of future awards', ''])
+for k, p in enumerate(PLAYERS):
+    rr = SH0 + k
+    put(wf_, rr, SPC, p); put(wf_, rr, SPC + 1, '=' + S2('Storage MWh', ('Developer', f'{L(SPC)}{rr}'), ('Award FY', '">=2025"')), fmt=NUM)
+    put(wf_, rr, SPC + 2, f'={L(SPC+1)}{rr}/{L(SPC+1)}${SH0 + len(PLAYERS)}', fmt='0.0%')
+SH1 = SH0 + len(PLAYERS) - 1
+put(wf_, SH1 + 1, SPC, 'Total', FB); put(wf_, SH1 + 1, SPC + 1, f'=SUM({L(SPC+1)}{SH0}:{L(SPC+1)}{SH1})', FB, NUM); put(wf_, SH1 + 1, SPC + 2, f'=SUM({L(SPC+2)}{SH0}:{L(SPC+2)}{SH1})', FB, '0%')
+put(wf_, SH1 + 2, SPC, 'Future awards (left table) are allocated to players by these shares in the Model. Overwrite a share to test a view.', FI)
+SHR = (f"'{SH['FA']}'!${L(SPC)}${SH0}:${L(SPC)}${SH1}", f"'{SH['FA']}'!${L(SPC+2)}${SH0}:${L(SPC+2)}${SH1}")
+# ---- own build outside tenders (merchant / captive / group offtake / bilateral) – company-guided, punched
+OWN = [('Adani Green', 'Khavda own build (group offtake AESL) – to >10 GWh by FY27 guidance', 2027, 3368, 3, 'AGEL Q2FY27 call 22-Oct-26: ">10 GWh" FY27; 6,632 MWh at 30-Sep-26'),
+       ('Adani Green', 'Khavda own build – FY28 (guidance 15+ GWh/yr, haircut to 10 for transmission delays)', 2028, 10000, 3, 'AGEL Q1/Q2FY27 calls: "15 or higher" GWh/yr; Phase-3 transmission slipped to Mar-27'),
+       ('Adani Green', 'Khavda own build – FY29', 2029, 10000, 3, 'AGEL: "40-50 GWh" by FY29-30'),
+       ('Adani Green', 'Khavda own build – FY30', 2030, 10000, 3, 'AGEL: "50 GWh of batteries till FY30" (Q1); "nearer to 40, 50" (Q2)'),
+       ('Adani Green', 'Khavda / Rajasthan own build – FY31', 2031, 10000, 3, 'No guidance beyond FY30 – held at 10 GWh/yr'),
+       ('Adani Green', 'Khavda / Rajasthan own build – FY32', 2032, 10000, 3, 'No guidance beyond FY30 – held at 10 GWh/yr'),
+       ('Serentica', 'Bikaner C&I RTC – balance of 1 GWh (phase 1 200 MWh built)', 2028, 800, 4, 'Saur Energy / pv magazine Aug-26; C&I, outside tenders'),
+      ] + OWN_PLUGS
+OB0 = tr2 + 4
+section(wf_, OB0 - 2, 'Own build outside tenders (merchant / captive / group offtake) – company-guided, blue = punched')
+header(wf_, OB0 - 1, 2, ['Player', 'Description', 'COD FY', 'MWh', 'Hours', 'MW', 'Source'])
+for k, (p, d, y, mwh, h, src) in enumerate(OWN):
+    rr = OB0 + k
+    put(wf_, rr, 2, p); put(wf_, rr, 3, d); put(wf_, rr, 4, y, fmt='0'); put(wf_, rr, 5, mwh, FBLUE, NUM); put(wf_, rr, 6, h, FBLUE, DEC1)
+    put(wf_, rr, 7, f'=IF(N(F{rr})>0,E{rr}/F{rr},0)', fmt=NUM); put(wf_, rr, 8, src, FI)
+OB1 = OB0 + len(OWN) - 1
+put(wf_, OB1 + 1, 2, 'Total', FB); put(wf_, OB1 + 1, 5, f'=SUM(E{OB0}:E{OB1})', FB, NUM); put(wf_, OB1 + 1, 7, f'=SUM(G{OB0}:G{OB1})', FB, NUM)
+wf_.column_dimensions['C'].width = 16
+OWNR = {'player': f"'{SH['FA']}'!$B${OB0}:$B${OB1}", 'fy': f"'{SH['FA']}'!$D${OB0}:$D${OB1}", 'MWh': f"'{SH['FA']}'!$E${OB0}:$E${OB1}", 'MW': f"'{SH['FA']}'!$G${OB0}:$G${OB1}"}
 def S3(col, *crit):
     """SUMIFS over the two project sheets + Future Awards."""
     return '+'.join('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in crit]) + ')' for k in ('SB', 'RS', 'FA'))
@@ -200,7 +231,9 @@ for unit, opscol, uccol, n_add, n_cap in (('MWh', 'MWh', 'Still to build MWh', 4
         for j in range(NY):
             c = ycol(j)
             built = f'SUMIFS({OR(opscol)},{OR("Include (1/0)")},1,{OR("Player")},$B{r},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
-            ucf = ('+' + S3(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', f'{c}$4'))) if j >= FUT0 else ''
+            fa_ = f'SUMIFS({RNG("FA", uccol)},{RNG("FA", "Expected COD FY")},{c}$4)*SUMIFS({SHR[1]},{SHR[0]},$B{r})'
+            own_ = f'SUMIFS({OWNR[unit]},{OWNR["player"]},$B{r},{OWNR["fy"]},{c}$4)'
+            ucf = ('+' + S2(uccol, ('Developer', f'$B{r}'), ('Expected COD FY', f'{c}$4')) + '+' + fa_ + '+' + own_) if j >= FUT0 else ''
             put(wm, r, YC0 + j, f'={built}{ucf}', FB if p == 'Acme' else F, NUM)
         r += 1
     put(wm, r, 2, 'India', FB)
@@ -261,7 +294,7 @@ ihead(9, 'Timing')
 for r, lab, unit, v, fmt, cm in ((10, 'As-of date (Operational cut-off)', 'date', ASOF, 'dd-mmm-yy', ''),
                                   (11, 'Construction period – standalone BESS', 'months', 18, '0', 'MoP BESS guidelines / VGF: 18 months from BESPA signing'),
                                   (12, 'Construction period – RE + storage (FDRE, RTC, solar/hybrid + ESS, peak)', 'months', 24, '0', 'MoP FDRE / RTC guidelines: 24 months from PPA signing'),
-                                  (13, 'Award to PPA / BESPA signing', 'months', 6, '0', 'Typical 3-12 months; 0 = count construction from award'),
+                                  (13, 'Award to PPA / BESPA signing (incl. typical slippage)', 'months', 12, '0', 'Companies report 6-13 month PPA / PSA and transmission slippage (NTPC, NLC, Juniper, Reliance, CRISIL); 0 = count construction from award'),
                                   (14, 'Overdue awards not yet built – expected COD = as-of date + ', 'months', 6, '0', 'Applies where derived SCOD is before the as-of date')):
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
 ihead(16, 'Future awards (not yet awarded)')

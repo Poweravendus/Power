@@ -44,7 +44,7 @@ ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
 exec(open(os.path.join(HERE, 'storage_fill.py')).read())
-won = [dict(x) for x in BASE if FILL.get((x['scheme'], x['bidder']), ('',))[0] != 'drop']
+won = [dict(x) for x in BASE if FILL.get((x['scheme'], x['bidder']), ('',))[0] != 'drop' and x['src_row'] not in DROP_ROWS]
 for x in won:
     x['award_note'] = None
     if x['scheme'] in AWARD_FIX: x['award'], x['award_note'] = AWARD_FIX[x['scheme']]
@@ -120,7 +120,9 @@ for key in ('SB', 'RS'):
         put(ws, r, C['SCOD (derived)'], f"=EDATE({a_},{IN['lag']}+{IN['m_sa'] if key == 'SB' else IN['m_re']})", fmt=MON)
         put(ws, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
         ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
-        put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
+        if x['src_row'] in COD_FIX:
+            cf = put(ws, r, C['Expected COD FY'], COD_FIX[x['src_row']][0], FBLUE, '0'); cf.comment = Comment(COD_FIX[x['src_row']][1], 'Spark')
+        else: put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
         put(ws, r, C['Master row #'], x['src_row'], FI, '0')
     LAST[key] = r0 + len(rows) - 1
     ws.freeze_panes = 'C5' if key == 'RS' else 'B5'; ws.auto_filter.ref = f'B4:{L(1 + len(cols))}{LAST[key]}'
@@ -130,6 +132,7 @@ def S2(col, *crit):
     return '+'.join('SUMIFS(' + ','.join([RNG(k, col)] + [f'{RNG(k, c)},{v}' for c, v in crit]) + ')' for k in ('SB', 'RS'))
 
 exec(open(os.path.join(HERE, 'splits.py')).read())
+OWN_PLUGS = json.load(open(os.path.join(HERE, '..', 'data', 'own_plugs.json'))) if os.path.exists(os.path.join(HERE, '..', 'data', 'own_plugs.json')) else []
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
 wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]

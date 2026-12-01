@@ -68,3 +68,13 @@ TARIFF_FIX = {(T_NTPC1, 'Acme Solar'): 4.37}      # Marigold PPA (press, Oct-26)
 AWARD_FIX = {T_NTPC2: ('2024-04-22', 'LoA date 22-Apr-24 (CERC 226/AT/2024); master shows auction date'),
              T_SJ3: ('2025-05-01', 'LoA date 01-May-25 (CERC 233/AT/2026); master shows auction date'),
              T_RTC1: ('2020-06-01', 'Award date not in master; approx. (SECI RTC-I auction May-20, FY21 per master)')}
+# Data fixes agreed Dec-26: rows removed from the database (master row #)
+DROP_ROWS = {11: 'Duplicate of SECI ISTS-XVII (rows 3-7): same auction entered twice',
+             12: 'Duplicate of SECI ISTS-XVII', 13: 'Duplicate of SECI ISTS-XVII', 14: 'Duplicate of SECI ISTS-XVII', 15: 'Duplicate of SECI ISTS-XVII',
+             1056: 'Reliance SECI BESS-2 award cancelled (Reliance NU BESS debarred over fake bank guarantee)',
+             1543: 'Greenko NTPC 500 MW / 3,000 MWh is pumped hydro, not BESS'}
+# Company-guided timing overrides (Expected COD FY), Dec-26 research
+COD_FIX = {47: (2028, 'ReNew Q1/Q2FY27 calls: FY27 BESS commissioning unlikely, "some amount" next year'),
+           1159: (2028, 'ReNew: no FY27 BESS commissioning guided'),
+           1184: (2028, 'ReNew: no FY27 BESS commissioning guided'),
+           3: (2030, 'Reliance NU Suntech: Kurnool-IV grid connection from 30-May-2029 (Reliance Power FY26 annual report)')}
