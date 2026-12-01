@@ -167,19 +167,14 @@ wi = wb.create_sheet('Inputs'); std(wi, {'B': 62, 'C': 10, 'D': 11, 'E': 70})
 title(wi, 2, 'Inputs – every assumption in the workbook (blue)')
 def ihead(r, t): header(wi, r, 2, [t, 'Unit', 'Value', 'Comment'])
 ihead(4, 'Storage sizing')
-for r, lab, unit, v, fmt, cm in ((5, 'Hours where the tender gives storage MW but no MWh (FDRE / RTC / hybrid)', 'hours', 4, DEC1, 'Used where storage hours are not stated or disclosed (blue)'),
-                                  (7, 'FDRE – MWh per contracted MW where nothing disclosed', 'MWh/MW', 2.46, DEC, 'Average of FDRE awards that state storage in the tender'),
-                                  (8, 'RTC (FY26-27 awards) – MWh per contracted MW where nothing disclosed', 'MWh/MW', 4.0, DEC, '6h night peak at 90% less wind; disclosed RTC awards 2.5-9.6')):
+for r, lab, unit, v, fmt, cm in ((5, 'Hours where storage duration is not stated or disclosed', 'hours', 4, DEC1, 'Blue hours in the project sheets (MW = MWh / hours)'),
+                                  (6, 'FDRE – MWh per contracted MW where nothing disclosed', 'MWh/MW', 2.46, DEC, 'Average of FDRE awards that state storage in the tender'),
+                                  (7, 'RTC (FY26-27 awards) – MWh per contracted MW where nothing disclosed', 'MWh/MW', 4.0, DEC, '6h night peak at 90% less wind; disclosed RTC awards 2.5-9.6')):
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
-ihead(10, 'Standalone tariff -> Rs/unit (BESS_PSP_Master method)')
-for r, lab, unit, v, fmt, cm in ((11, 'Days per year', 'days', 365, '0', 'Your BESS_PSP_Master tender table uses 360'), (12, 'Availability', '%', 1.0, PCT, ''),
-                                  (13, 'Cycles per day', 'cycles', 1, DEC1, ''), (14, 'Charging (variable) cost', 'Rs/unit', 2.5, DEC, ''),
-                                  (15, 'Efficiency losses on charging', '%', 0.10, PCT, '')):
-    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
-ihead(17, 'Timing')
-for r, lab, unit, v, fmt, cm in ((18, 'As-of date (Operational cut-off)', 'date', ASOF, 'dd-mmm-yy', ''),
-                                  (19, 'Construction period – standalone BESS', 'months', 18, '0', 'MoP BESS guidelines / VGF: 18 months – counted from BESPA, here from award'),
-                                  (20, 'Construction period – RE + storage (FDRE, RTC, solar/hybrid + ESS, peak)', 'months', 24, '0', 'MoP FDRE / RTC guidelines: 24 months – counted from PPA, here from award'),
-                                  (21, 'Overdue awards not yet built – expected COD = as-of date + ', 'months', 6, '0', 'Applies where derived SCOD is before the as-of date'),
-                                  (22, 'Award to PPA / BESPA signing (construction periods run from signing)', 'months', 6, '0', 'Typical 3-12 months; 0 = count construction from award')):
+ihead(9, 'Timing')
+for r, lab, unit, v, fmt, cm in ((10, 'As-of date (Operational cut-off)', 'date', ASOF, 'dd-mmm-yy', ''),
+                                  (11, 'Construction period – standalone BESS', 'months', 18, '0', 'MoP BESS guidelines / VGF: 18 months from BESPA signing'),
+                                  (12, 'Construction period – RE + storage (FDRE, RTC, solar/hybrid + ESS, peak)', 'months', 24, '0', 'MoP FDRE / RTC guidelines: 24 months from PPA signing'),
+                                  (13, 'Award to PPA / BESPA signing', 'months', 6, '0', 'Typical 3-12 months; 0 = count construction from award'),
+                                  (14, 'Overdue awards not yet built – expected COD = as-of date + ', 'months', 6, '0', 'Applies where derived SCOD is before the as-of date')):
     put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)

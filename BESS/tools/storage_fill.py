@@ -1,4 +1,4 @@
-# Storage for awards where the tender states none: disclosed (planned/built) > ratio (blue, Inputs!D7:D8) > zero (non-BESS)
+# Storage for awards where the tender states none: disclosed (planned/built) > ratio (blue, Inputs!D6:D7) > zero (non-BESS)
 # Agreed with user Nov-26: bid configurations in CERC orders are tender floors (0.25 MWh/MW) and are not used.
 T_NTPC2 = 'NTPC, 3000 MW, FDRE, ISTS-Connected RE Power Projects (Tranche II),Pan India, Oct 2023'
 T_NTPC1 = 'NTPC, 1200 MW, RE Power (FDRE), May 2024'
@@ -60,7 +60,7 @@ FILL = {
  (T_RTC5, 'Rays Power Infra'): ('ratio', 'RTC_NEW', 'Not disclosed'),
  (T_RTC5, 'Resolven Four Energy'): ('ratio', 'RTC_NEW', 'Not disclosed'),
 }
-RATIO_CELL = {'FDRE': 'Inputs!$D$7', 'RTC_NEW': 'Inputs!$D$8'}
+RATIO_CELL = {'FDRE': 'Inputs!$D$6', 'RTC_NEW': 'Inputs!$D$7'}
 RATIO_VAL = {'FDRE': 2.46, 'RTC_NEW': 4.0}
 FY_FIX = {T_NTPC2: 2025, T_SJ3: 2026}             # LoA dates 22-Apr-24 and 01-May-25
 SEG_FIX = {T_RTC4: 'RTC'}                         # SECI RTC-IV filed as FDRE in master

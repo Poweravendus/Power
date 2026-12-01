@@ -38,8 +38,7 @@ def section(ws, r, txt): put(ws, r, 2, txt, FB, fill=SUB)
 def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
-IN = {'hrs': 'Inputs!$D$5', 'guvnl': 'Inputs!$D$6', 'days': 'Inputs!$D$11', 'avail': 'Inputs!$D$12', 'cyc': 'Inputs!$D$13',
-      'chg': 'Inputs!$D$14', 'loss': 'Inputs!$D$15', 'asof': 'Inputs!$D$18', 'm_sa': 'Inputs!$D$19', 'm_re': 'Inputs!$D$20', 'm_late': 'Inputs!$D$21', 'lag': 'Inputs!$D$22'}
+IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
@@ -71,10 +70,8 @@ won.sort(key=lambda x: (SEG_ORDER.index(x['seg']), -x['award'].timestamp(), x['s
 wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'Standalone BESS', 'RS': 'RE + Storage'}
-COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Tariff (Rs lakh/MW/month)', 'Storage cost (Rs/kWh)',
-               'Incl. charging (Rs/kWh)', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'],
-        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Tariff (Rs/kWh)',
-               'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY']}
+COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'],
+        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY']}
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
 CMAP, LAST = {}, {}
@@ -112,13 +109,6 @@ for key in ('SB', 'RS'):
         put(ws, r, C['Storage MWh'], mwh, mwh_f, NUM)
         put(ws, r, C['Duration (h)'], hrs, hrs_f, DEC1)
         put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
-        tcol = 'Tariff (Rs lakh/MW/month)' if key == 'SB' else 'Tariff (Rs/kWh)'
-        put(ws, r, C[tcol], x['tariff'], fmt=DEC)
-        if key == 'SB':
-            tf_, du_, sc_ = f"{L(C[tcol])}{r}", f"{L(C['Duration (h)'])}{r}", f"{L(C['Storage cost (Rs/kWh)'])}{r}"
-            # BESS_PSP_Master BESS!O56:R70: (Rs/MW/month x 12) / (days x 24 x availability x hours/24 x cycles x 1000)
-            put(ws, r, C['Storage cost (Rs/kWh)'], f'=IF(AND(ISNUMBER({tf_}),N({du_})>0),{tf_}*100000*12/({IN["days"]}*24*{IN["avail"]}*({du_}/24)*{IN["cyc"]}*1000),"")', fmt=DEC)
-            put(ws, r, C['Incl. charging (Rs/kWh)'], f'=IF(ISNUMBER({sc_}),{sc_}+{IN["chg"]}*(1+{IN["loss"]}),"")', fmt=DEC)
         if x['fill']:
             ws.cell(row=r, column=C['Storage MWh']).comment = Comment(x['fill'][-1], 'Spark')
         am = put(ws, r, C['Award month'], x['award'], FBLUE if x['award_note'] else F, MON)
