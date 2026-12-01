@@ -18,7 +18,7 @@ const sections = [
     ['Vadodara–Halol diversion', 'GRICL Vadodara–Halol traffic fell 10.6% in H1 FY27 after the Delhi–Mumbai Expressway opened. When do you expect traffic to stabilise, and is the diversion fully reflected in the valuation (traffic −4.5% in FY28)?'],
   ]],
   ['Traffic, toll rates and concessions', [
-    ['Traffic studies', 'Please share SPV-wise traffic and toll-rate projections from the Ramboll / IBI traffic studies used for the valuation.'],
+    ['Traffic studies', 'The valuation report gives only portfolio traffic growth (4.23%) and a WPI range (3.9%–6.1%). Please share SPV-wise, year-wise traffic and toll-rate projections from the Ramboll / IBI traffic studies. The model currently backs out traffic growth from valuation report revenue, which gives implausible splits: NTEPL −0.9% in FY29 and −0.6% in FY30 (revenue growth ~4% vs ~5% toll-rate formula), and GRICL +0.1% in FY29 but +14.3% in FY31 (suggesting periodic, not annual, CPI toll revisions).'],
     ['Pending concession extensions', 'JPEPL and BNHPL each include a five-year extension under the target-traffic clause (worth ~Rs 4.1 bn of EV) that is pending approval. What is the status and timeline? For BNHPL the target date was October 2025: why is the test described as not yet triggered?'],
     ['H1 FY27 traffic above valuation', 'H1 FY27 traffic is well above the valuation report for several assets (GEPL +14.7% vs 6.2%; UTPL +13.9% vs 4.6%; BNHPL +11.9% vs 4.4%; NTEPL +13.1% vs 3.6%). What is driving this, is it sustainable, and will the next valuation reflect it?'],
     ['NTEPL', 'Please explain the concession reduction from FY45 to FY42 (toll revenue above target), the Manoharabad plaza toll compensation from NHAI, and the six-laning capex and timeline.'],

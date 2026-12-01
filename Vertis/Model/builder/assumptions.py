@@ -20,8 +20,8 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     allc = list(HCOL.values()) + list(TC.values())
     sheet_setup(ws, {'A': 2.7, 'B': 46, **{c: 9.4 for c in allc}})
     label(ws, 2, 'Vertis Infrastructure Trust – Assumptions (toll assets)', bold=True, fill=None)
-    label(ws, 3, 'Blue = input. History FY19A–FY26A; forecast from FY28E (asset-wise FY27 not available – 6MFY27 on Asset Level is the valuation report Oct-26–Mar-27). '
-                 'Toll revenue on Asset Level: FY28E = 6MFY27 × 12/6 × (1 + traffic) × (1 + toll rate); later = prior year × growth; last concession year × months ÷ 12.', italic=True, fill=None)
+    label(ws, 3, 'Blue = input. History FY19A–FY26A. Toll revenue for 6MFY27 and FY28E is taken from the valuation report (Asset Level); '
+                 'growth assumptions start FY29E: revenue = prior year × (1 + traffic) × (1 + toll rate); last concession year × months ÷ 12.', italic=True, fill=None)
     G = {}
     r = 3
     A_ = (hist or {}).get('annual', {})
@@ -38,12 +38,14 @@ def build_assumptions(ws, vr, hist, al_rev=None):
     r += 2
     y0 = r
     yhdr(r, 'Inflation, % p.a.')
-    for k_, (t, v, note) in enumerate([('WPI', 0.05, 'FY28E input (valuation report: WPI 3.9%–6.1% p.a.); later years = prior year'),
-                                       ('CPI', 0.05, 'FY28E input (GRICL toll rates indexed to city CPI); later years = prior year')]):
+    for k_, (t, v, note) in enumerate([('WPI', 0.05, 'FY29E input (valuation report: WPI 3.9%–6.1% p.a.); later years = prior year'),
+                                       ('CPI', 0.05, 'FY29E input (GRICL toll rates indexed to city CPI); later years = prior year')]):
         rr_ = r + 1 + k_
         label(ws, rr_, t, note=note)
         for fy, c in TC.items():
-            p = TC.get(fy - 1)
+            if fy == FY0 + 1:
+                continue
+            p = TC.get(fy - 1) if fy - 1 > FY0 + 1 else None
             put(ws, f'{c}{rr_}', v if p is None else f'={p}{rr_}', fmt=PCT1)
     IW, IC = r + 1, r + 2
     secs = [(y0, r + 2)]
@@ -64,7 +66,7 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         rows[code] = dict(pcu=rp, tg=rt, rg=rr_, rev=rv)
         nm = code + (' (AM + VH)' if code == 'GRICL' else ' (TN + NI)' if code == 'STPL' else '')
         label(ws, rp, nm, note='Investor presentation Historical Traffic Summary')
-        label(ws, rt, nm, note='Forecast: input, pre-filled = implied by valuation report revenue (FY28E vs 6MFY27 annualised)')
+        label(ws, rt, nm, note='Forecast from FY29E: input, pre-filled = implied by valuation report revenue ÷ toll-rate formula (not an independent traffic forecast; VR gives portfolio traffic growth of 4.23% only). FY28E: blank – revenue from valuation report')
         label(ws, rr_, f'{nm} – {ftxt}', note=f'C = fixed %, D = share of {idx} (concession formula). History (FY23A–): (1 + revenue growth) ÷ (1 + traffic growth) − 1. Forecast: = C + D × {idx}')
         label(ws, rv, nm, note='Annual reports (asset pages; GRICL at 100%); UTPL FY25 per Trust table. Forecast: linked from Asset Level')
         for j, (y, c) in enumerate(hcs):
@@ -82,10 +84,9 @@ def build_assumptions(ws, vr, hist, al_rev=None):
         put(ws, f'D{rr_}', sh, fmt='0%')
         lf, lm, of_, om = LASTFY[code]
         vrq = {q['fy']: q['revenue'] for q in vr[code]['rows']}
-        fye_prev = vrq.get(FY0, 0.0) / 0.5          # 6MFY27 (valuation report Oct–Mar) annualised = base for FY28E
+        fye_prev = vrq.get(FY0 + 1, 0.0)            # FY28E revenue (valuation report) = base for FY29E
         for fy, c in TC.items():
-            p = TC.get(fy - 1) or FY26C
-            if fy > lf:
+            if fy > lf or fy == FY0 + 1:
                 continue
             put(ws, f'{c}{rr_}', f'=$C{rr_}+$D{rr_}*{c}${IC if idx == "CPI" else IW}', fmt=PCT1)
             rv_ = fx + sh * 0.05
