@@ -39,7 +39,7 @@ def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
 # ---------------------------------------------------------------- Inputs (every assumption in one place)
 IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
-      'tp_rem': 'Inputs!$D$19', 'conv': 'Inputs!$D$20', 'sh27': 'Inputs!$D$21', 'rr': 'Inputs!$D$22', 'step': 'Inputs!$D$23', 'nh': 'Inputs!$D$24', 'c2': 'Inputs!$D$25'}
+      'nh': 'Inputs!$D$17'}
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
@@ -132,6 +132,6 @@ def S2(col, *crit):
 exec(open(os.path.join(HERE, 'splits.py')).read())
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
-wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]
+wb._sheets = [wb[n] for n in (SH['SB'], SH['RS'], SH['FA'], 'Splits', 'Operational', 'Model', 'Inputs', 'CEA_Status', 'Notes')]
 wb.save(OUT)
 print('saved', OUT, 'standalone', LAST['SB'] - r0 + 1, 'RE+storage', LAST['RS'] - r0 + 1, 'players', PLAYERS)
