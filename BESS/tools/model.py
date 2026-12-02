@@ -89,8 +89,10 @@ for i, rw in enumerate(OPS):
     put(wo, rr, OCc['MWh'], mwh, fmt=NUM)
     put(wo, rr, OCc['Hours'], hval, hfont, DEC1)
     m_, h_ = f"{L(OCc['MWh'])}{rr}", f"{L(OCc['Hours'])}{rr}"
-    put(wo, rr, OCc['MW'], f'=IF(N({h_})>0,{m_}/{h_},0)', fmt=NUM)
-    if mw == 0: wo.cell(row=rr, column=OCc['Hours']).comment = Comment('Energy-only add-on (MWh added to existing MW) – no MW added', 'Spark')
+    if mw == 0:                                   # energy-only add-on: MW typed as 0 (no hours to divide by)
+        put(wo, rr, OCc['MW'], 0, FBLUE, NUM)
+        wo.cell(row=rr, column=OCc['MW']).comment = Comment('Energy-only add-on (MWh added to existing MW) – no MW added', 'Spark')
+    else: put(wo, rr, OCc['MW'], f'={m_}/{h_}', fmt=NUM)
     put(wo, rr, OCc['COD'], cod, fmt='dd-mmm-yy')
     put(wo, rr, OCc['COD FY'], f'=YEAR({L(OCc["COD"])}{rr})+IF(MONTH({L(OCc["COD"])}{rr})>3,1,0)', fmt='0')
     put(wo, rr, OCc['Include (1/0)'], inc, FBLUE, '0')
