@@ -120,8 +120,10 @@ for key in ('SB', 'RS'):
 
 # ---------------------------------------------------------------- layout constants
 FYS = list(range(2024, 2033)); YC0 = 4; NY = len(FYS)
-def ycol(j): return L(YC0 + j)
 FUT0 = FYS.index(2027)                               # first forecast column
+YTDC = YC0 + FUT0                                    # 'FY27YTD' column (operational today) sits between FY26A and FY27E
+def yc(j): return YC0 + j + (1 if j >= FUT0 else 0)
+def ycol(j): return L(yc(j))
 MP = PLAYERS[:-1] + ['Adani Green', 'Others']       # Adani Green = Khavda own build (its tender awards sit in Others)
 NP = len(MP); TB = NP + 4                             # rows per table: section, header, players, India, note/blank
 AW_EST = {2027: (42.5, 'FY27 total: 28.5 GWh awarded to date + ~14 GWh in Dec-Mar (~69.5 GWh still in tender x 80% x ~25%).'),
@@ -182,14 +184,16 @@ FA_CELL = lambda p, y: f"'{SH['FA']}'!{fcol(FY_F.index(y))}{P0 + PLAYERS.index(p
 def chead(ws, r, first):
     header(ws, r, 2, [first, ''] + [''] * NY)
     for j in range(NY):
-        ws.cell(row=r, column=YC0 + j).value = f'FY{str(FYS[j])[2:]}' + ('A' if FYS[j] < 2027 else 'E')
+        ws.cell(row=r, column=yc(j)).value = f'FY{str(FYS[j])[2:]}' + ('A' if FYS[j] < 2027 else 'E')
+    ws.cell(row=r, column=YTDC).value = 'FY27YTD'
 
 # ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
 wm = wb.create_sheet('BESS Estimates'); std(wm, {'B': 34, 'C': 4})
 title(wm, 2, 'India BESS installed capacity – historical and future (MW, MWh, player-wise)')
-put(wm, 3, 2, 'Additions = commissioned (Operational) + still to build by expected COD (project sheets, incl. future-award rows at the bottom of RE + Storage). Capacity = previous year + additions. Adani Green punched (red note).', FI)
+put(wm, 3, 2, 'Additions = commissioned (Operational) + still to build by expected COD (project sheets, incl. future-award rows at the bottom of RE + Storage). Capacity = previous year + additions. Adani Green punched (red note). FY27YTD = actual position today: installed = all Operational rows, additions = commissioned so far in FY27, awarded = awarded so far in FY27.', FI)
 put(wm, 4, 2, 'Fiscal year (formulas read this row)', FI)
-for j, y in enumerate(FYS): put(wm, 4, YC0 + j, y, FI, '0')
+for j, y in enumerate(FYS): put(wm, 4, yc(j), y, FI, '0')
+put(wm, 4, YTDC, 2027, FI, '0')
 R = {'capMW': 5, 'capMWh': 5 + TB, 'addMW': 5 + 2 * TB, 'addMWh': 5 + 3 * TB, 'aw': 5 + 4 * TB}
 def prow(key, p): return R[key] + 2 + MP.index(p)
 TITLES_M = {'capMW': '1. Installed capacity by player, MW (end of year)', 'capMWh': '2. Installed capacity by player, MWh (end of year)',
@@ -203,20 +207,22 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
             c = ycol(j)
             if key.startswith('add'):
                 if p == 'Adani Green' and j >= FUT0:
-                    if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
-                    else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
+                    if u == 'MWh': put(wm, rr, yc(j), ADANI_ADD[y], FBLUE, NUM)
+                    else: put(wm, rr, yc(j), f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
                     continue
                 ops_ = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},{c}$4)'
                 stb_ = S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('COD FY', f'{c}$4'))
                 # history: commissioned only; forecast years: commissioned + still to build (safe whatever the as-of date)
                 f_ = '=' + (ops_ if j < FUT0 else ops_ + '+' + stb_)
-                put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
+                put(wm, rr, yc(j), f_, FB if p == 'Acme' else F, NUM)
             else:
                 add_ = f'{c}{prow("add" + u, p)}'
                 prev = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
-                put(wm, rr, YC0 + j, f'={prev}+{add_}', FB if p == 'Acme' else F, NUM)
+                put(wm, rr, yc(j), f'={prev}+{add_}', FB if p == 'Acme' else F, NUM)
+        cond = f'"<="&{L(YTDC)}$4' if key.startswith('cap') else f'{L(YTDC)}$4'   # installed today / commissioned so far in FY27
+        put(wm, rr, YTDC, f'=SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},{cond})', FB if p == 'Acme' else F, NUM)
     rt = R[key] + 2 + NP; put(wm, rt, 2, 'India', FB)
-    for j in range(NY): c = ycol(j); put(wm, rt, YC0 + j, f'=SUM({c}{R[key]+2}:{c}{rt-1})', FB, NUM)
+    for cc in [yc(j) for j in range(NY)] + [YTDC]: c = L(cc); put(wm, rt, cc, f'=SUM({c}{R[key]+2}:{c}{rt-1})', FB, NUM)
     if key in ('capMWh', 'addMWh'): put(wm, rt + 1, 2, ADANI_NOTE, RED)
 # 5. awarding
 r = R['aw']; section(wm, r, '5. India – storage awarded (actual; FY27 onwards from Future Awards table 1)'); chead(wm, r + 1, '')
@@ -227,11 +233,14 @@ for j, y in enumerate(FYS):
     act_mwh, act_mw = S2('Storage MWh', ('Award FY', f'{c}$4')), S2('Storage MW', ('Award FY', f'{c}$4'))
     if y in FY_F:
         k = FY_F.index(y)
-        put(wm, AW_GWH_ROW, YC0 + j, f"='{SH['FA']}'!{fcol(k)}{R1['tot']}", FG, DEC1)
-        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/{DEF_HRS}", FB, DEC1)
+        put(wm, AW_GWH_ROW, yc(j), f"='{SH['FA']}'!{fcol(k)}{R1['tot']}", FG, DEC1)
+        put(wm, AW_GW_ROW, yc(j), f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/{DEF_HRS}", FB, DEC1)
     else:
-        put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
-        put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
+        put(wm, AW_GWH_ROW, yc(j), f'=({act_mwh})/1000', FB, DEC1)
+        put(wm, AW_GW_ROW, yc(j), f'=({act_mw})/1000', FB, DEC1)
+yt = f'{L(YTDC)}$4'
+put(wm, AW_GWH_ROW, YTDC, f"=({S2('Storage MWh', ('Award FY', yt))})/1000", FB, DEC1)
+put(wm, AW_GW_ROW, YTDC, f"=({S2('Storage MW', ('Award FY', yt))})/1000", FB, DEC1)
 put(wm, AW_GW_ROW + 1, 2, 'GW = awarded MW + not-yet-awarded GWh / 4h. Punch estimates on the Future Awards sheet (table 1).', FI)
 wm.freeze_panes = 'D5'
 
