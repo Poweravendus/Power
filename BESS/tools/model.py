@@ -103,8 +103,7 @@ wo.freeze_panes = 'E5'; wo.auto_filter.ref = f'B4:{L(OCc["Source"])}{o1}'
 def OR(n): return f"Operational!${L(OCc[n])}${o0}:${L(OCc[n])}${o1}"
 def ops_sum(metric, extra='', upto=None):
     s = f'SUMIFS({OR(metric)},{OR("Include (1/0)")},1{extra}'
-    if upto == 'ASOF': s += f',{OR("COD")},"<="&{IN["asof"]}'
-    elif upto: s += f',{OR("COD")},"<="&DATE({upto[0]},{upto[1]},{upto[2]})'
+    if upto: s += f',{OR("COD")},"<="&DATE({upto[0]},{upto[1]},{upto[2]})'
     return s + ')'
 
 # ---------------------------------------------------------------- project sheets: already built / still to build (needs Operational)
@@ -114,9 +113,9 @@ for key in ('SB', 'RS'):
         r = r0 + i
         mr, sh, hh = (f"{L(C[n])}{r}" for n in ('Master row #', 'Storage MWh', 'Duration (h)'))
         b_, u_ = f"{L(C['Already built MWh'])}{r}", f"{L(C['Still to build MWh'])}{r}"
-        put(ws, r, C['Already built MWh'], f'=SUMIFS({OR("MWh")},{OR("Award (master row #)")},{mr},{OR("Include (1/0)")},1,{OR("COD")},"<="&{IN["asof"]})', FG, NUM)
+        put(ws, r, C['Already built MWh'], f'=SUMIF({OR("Award (master row #)")},{mr},{OR("MWh")})', fmt=NUM)
         put(ws, r, C['Still to build MWh'], f'=MAX(0,{sh}-{b_})', fmt=NUM)
-        put(ws, r, C['Still to build MW'], f'=IF(N({hh})>0,{u_}/{hh},0)', fmt=NUM)
+        put(ws, r, C['Still to build MW'], f'={u_}/{hh}', fmt=NUM)
         if x['src_row'] in JUDGEMENT: ws.cell(row=r, column=C['Already built MWh']).comment = Comment(JUDGEMENT[x['src_row']], 'Spark')
     ws.auto_filter.ref = f'B4:{L(1 + len(COLS[key]))}{LAST[key]}'
     ws.column_dimensions[L(C['Already built MWh'])].width = 9; ws.column_dimensions[L(C['Still to build MWh'])].width = 9
@@ -182,11 +181,10 @@ for k, y in enumerate(FY_F):
 wf_.freeze_panes = 'D5'
 FA_CELL = lambda p, y: f"'{SH['FA']}'!{fcol(FY_F.index(y))}{P0 + PLAYERS.index(p)}"
 
-ASOF_FY = f'(YEAR({IN["asof"]})+IF(MONTH({IN["asof"]})>3,1,0))'
 def chead(ws, r, first):
     header(ws, r, 2, [first, ''] + [''] * NY)
     for j in range(NY):
-        c = ycol(j); ws.cell(row=r, column=YC0 + j).value = f'="FY"&RIGHT({c}$4,2)&IF({c}$4<{ASOF_FY},"A","E")'
+        ws.cell(row=r, column=YC0 + j).value = f'FY{str(FYS[j])[2:]}' + ('A' if FYS[j] < 2027 else 'E')
 
 # ---------------------------------------------------------------- Model: 1 capacity MW, 2 capacity MWh, 3 additions MW, 4 additions MWh, 5 awarding
 wm = wb.create_sheet('BESS Estimates'); std(wm, {'B': 34, 'C': 4})
@@ -210,8 +208,8 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
                     if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
                     else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
                     continue
-                ops_ = f'SUMIFS({OR(u)},{OR("Include (1/0)")},1,{OR("Player")},$B{rr},{OR("COD FY")},{c}$4,{OR("COD")},"<="&{IN["asof"]})'
-                stb_ = S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('Expected COD FY', f'{c}$4'))
+                ops_ = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},{c}$4,{OR("Include (1/0)")},1)'
+                stb_ = S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('COD FY', f'{c}$4'))
                 # history: commissioned only; forecast years: commissioned + still to build (safe whatever the as-of date)
                 f_ = '=' + (ops_ if j < FUT0 else ops_ + '+' + stb_)
                 put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
@@ -232,33 +230,10 @@ for j, y in enumerate(FYS):
     if y in FY_F:
         k = FY_F.index(y)
         put(wm, AW_GWH_ROW, YC0 + j, f"='{SH['FA']}'!{fcol(k)}{R1['tot']}", FG, DEC1)
-        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/{IN['nh']}", FB, DEC1)
+        put(wm, AW_GW_ROW, YC0 + j, f"=({act_mw})/1000+'{SH['FA']}'!{fcol(k)}{R1['fut']}/{DEF_HRS}", FB, DEC1)
     else:
         put(wm, AW_GWH_ROW, YC0 + j, f'=({act_mwh})/1000', FB, DEC1)
         put(wm, AW_GW_ROW, YC0 + j, f'=({act_mw})/1000', FB, DEC1)
 put(wm, AW_GW_ROW + 1, 2, 'GW = awarded MW + not-yet-awarded GWh / 4h. Punch estimates on the Future Awards sheet (table 1).', FI)
 wm.freeze_panes = 'D5'
 
-# ---------------------------------------------------------------- Inputs
-wi = wb.create_sheet('Inputs'); std(wi, {'B': 62, 'C': 10, 'D': 11, 'E': 70})
-title(wi, 2, 'Inputs – every assumption in the workbook (blue)')
-def ihead(r, t): header(wi, r, 2, [t, 'Unit', 'Value', 'Comment'])
-ihead(4, 'Storage sizing')
-for r, lab, unit, v, fmt, cm in ((5, 'Hours where storage duration is not stated or disclosed', 'hours', 4, DEC1, 'Blue hours in the project sheets (MW = MWh / hours)'),
-                                  (6, 'FDRE – MWh per contracted MW where nothing disclosed', 'MWh/MW', 2.46, DEC, 'Average of FDRE awards that state storage in the tender'),
-                                  (7, 'RTC (FY26-27 awards) – MWh per contracted MW where nothing disclosed', 'MWh/MW', 4.0, DEC, '6h night peak at 90% less wind; disclosed RTC awards 2.5-9.6')):
-    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
-ihead(9, 'Timing')
-for r, lab, unit, v, fmt, cm in ((10, 'As-of date (Operational cut-off)', 'date', ASOF, 'dd-mmm-yy', ''),
-                                  (11, 'Construction period – standalone BESS', 'months', 18, '0', 'MoP BESS guidelines / VGF: 18 months from BESPA signing'),
-                                  (12, 'Construction period – RE + storage (FDRE, RTC, solar/hybrid + ESS, peak)', 'months', 24, '0', 'MoP FDRE / RTC guidelines: 24 months from PPA signing'),
-                                  (13, 'Award to PPA / BESPA signing (incl. typical slippage)', 'months', 18, '0', 'Companies report 6-13 month PPA / PSA and transmission slippage (NTPC, NLC, Juniper, Reliance, CRISIL); 0 = count construction from award'),
-                                  (14, 'Overdue awards not yet built – expected COD = as-of date + ', 'months', 6, '0', 'Applies where derived SCOD is before the as-of date')):
-    put(wi, r, 2, lab); put(wi, r, 3, unit); put(wi, r, 4, v, FBLUE, fmt); put(wi, r, 5, cm, FI)
-ihead(16, 'Future awards (not yet awarded)')
-put(wi, 17, 2, 'Duration of new awards'); put(wi, 17, 3, 'hours'); put(wi, 17, 4, 4, FBLUE, DEC1); put(wi, 17, 5, 'Recent tenders mostly 4h; MW = MWh / hours. Award estimates are punched in Model section 3.', FI)
-ihead(19, 'ACME portfolio reconciliation (Q2FY27 presentation)')
-put(wi, 20, 2, 'ACME BESS portfolio per Q2FY27 presentation (incl. merchant Suryodaya)'); put(wi, 20, 3, 'MWh'); put(wi, 20, 4, ACME_PORTFOLIO, FBLUE, NUM); put(wi, 20, 5, '~14 GWp + ~20 GWh: 17 GWh PPA-signed UC + 2.3 GWh LoA (slides 21, 29-30)', FI)
-put(wi, 21, 2, 'Scale factor on ACME FDRE rows with undisclosed storage'); put(wi, 21, 3, 'x'); put(wi, 21, 4, ACME_K, FBLUE, '0.00'); put(wi, 21, 5, 'Set so ACME total = portfolio; applies to 6 rows (blue, comment)', FI)
-put(wi, 22, 2, 'Check: ACME in project sheets + merchant built (should be ~portfolio)'); put(wi, 22, 3, 'MWh')
-put(wi, 22, 4, '=' + S2('Storage MWh', ('Developer', '"Acme"')) + f'+{ACME_MERCHANT}', fmt=NUM)

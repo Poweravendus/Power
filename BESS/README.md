@@ -1,6 +1,6 @@
 # India BESS database and model
 
-`India_BESS_Database_Model.xlsx` – sheets: Projects (awards), Splits (6 tables), Operational (commissioned, open sources), Model (player-wise MW/MWh to FY32E), CEA_Status, Notes.
+`India_BESS_Database_Model.xlsx` – 7 sheets: UC - Stnd. BESS, UC - Hybrid Storage (awards + future-award rows), Future Awards, Operational, Historical Analysis, BESS Estimates, CEA. No Inputs sheet: hours, ratios and 'Months to COD' are punched per row (blue); COD = EDATE(award month, months to COD).
 
 Rebuild:
 ```

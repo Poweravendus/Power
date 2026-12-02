@@ -1,7 +1,7 @@
 """India BESS database + model builder.
 usage: python3 -I tools/build_bess.py data/projects_base.json out.xlsx
   projects_base.json : one record per winning storage-linked award (see tools/extract_base.py)
-Sheets: UC - Stnd. BESS, UC - Hybrid Storage, Future Awards, Operational, Historical Analysis, BESS Estimates, Inputs, CEA."""
+Sheets: UC - Stnd. BESS, UC - Hybrid Storage, Future Awards, Operational, Historical Analysis, BESS Estimates, CEA."""
 import json, sys, os, collections, datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
@@ -37,9 +37,9 @@ def title(ws, r, txt): put(ws, r, 2, txt, FT)
 def section(ws, r, txt): put(ws, r, 2, txt, FB, fill=SUB)
 def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
-# ---------------------------------------------------------------- Inputs (every assumption in one place)
-IN = {'hrs': 'Inputs!$D$5', 'asof': 'Inputs!$D$10', 'm_sa': 'Inputs!$D$11', 'm_re': 'Inputs!$D$12', 'lag': 'Inputs!$D$13', 'm_late': 'Inputs!$D$14',
-      'nh': 'Inputs!$D$17', 'acme_k': 'Inputs!$D$21'}
+# ---------------------------------------------------------------- timing defaults used to pre-fill 'Months to COD' (punched per row; edit a row to delay it)
+M_SB, M_RS, M_FUT = 36, 42, 39          # 18-month signing lag + 18 / 24 / ~21-month build
+DEF_HRS = 4                              # hours where storage duration is not stated / disclosed
 ASOF = datetime.datetime(2026, 12, 1)
 
 # ---------------------------------------------------------------- records + storage fill (decisions of Nov-26, see storage_fill.py)
@@ -86,19 +86,31 @@ wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'UC - Stnd. BESS', 'RS': 'UC - Hybrid Storage'}
 XCOLS = ['Already built MWh', 'Still to build MWh', 'Still to build MW', 'Master row #']   # filled in model.py once Operational exists
-COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS,
-        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'SCOD (derived)', 'SCOD FY', 'Expected COD FY'] + XCOLS}
+COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'Months to COD', 'COD', 'COD FY'] + XCOLS,
+        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'Months to COD', 'COD', 'COD FY'] + XCOLS}
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
 CMAP, LAST, PROWS = {}, {}, {}
 FUT_SEG = 'Future award'; FUT_YEARS = [2027, 2028, 2029, 2030, 2031, 2032]
 FA_P0 = 13 + len(PLAYERS) + 4   # first player row of Future Awards table 3 (asserted in model.py)
 r0 = 5
+def addm(d, m):
+    y, mo = divmod(d.month - 1 + m, 12); return datetime.datetime(d.year + y, mo + 1, min(d.day, 28))
+def mdiff(a, t): return (t.year - a.year) * 12 + (t.month - a.month)
+LATE = datetime.datetime(2027, 6, 1)     # overdue & unbuilt -> ~6 months after 1-Dec-26
+def months_to_cod(x, key):
+    m = M_SB if key == 'SB' else M_RS
+    if x['src_row'] in COD_FIX:
+        f = COD_FIX[x['src_row']][0]
+        return mdiff(x['award'], datetime.datetime(2027, 3, 1) if f == 2027 else datetime.datetime(f - 1, 10, 1)), COD_FIX[x['src_row']][1]
+    if addm(x['award'], m) < ASOF:
+        return mdiff(x['award'], LATE), f'Overdue: standard {m} months had passed by Dec-26 and project not fully built – pushed to ~Jun-27'
+    return m, None
 for key in ('SB', 'RS'):
     ws = wb.create_sheet(SH[key])
-    std(ws, {'B': 58, 'C': 16, 'D': 16, 'H': 11, 'I': 11, 'J': 11, 'K': 9} if key == 'SB' else {'B': 15, 'C': 58, 'D': 16, 'E': 16, 'J': 9, 'K': 9})
+    std(ws, {'B': 58, 'C': 16, 'D': 16, 'H': 11, 'I': 9, 'J': 9, 'K': 9} if key == 'SB' else {'B': 15, 'C': 58, 'D': 16, 'E': 16, 'J': 11, 'K': 9, 'L': 9})
     title(ws, 2, TITLES[key])
-    put(ws, 3, 2 if key == 'RS' else 2, 'SCOD = award month + PPA/BESPA signing lag + standard construction period (Inputs); Expected COD FY = SCOD, or as-of + 6 months if SCOD has passed (used for future capacity in Model). Blue = estimate.', FI)
+    put(ws, 3, 2, f'COD = award month + months to COD (blue: {M_SB if key == "SB" else M_RS} = 18-month signing lag + {18 if key == "SB" else 24}-month build; overdue / company-guided rows adjusted – edit a row to delay it). Blue = estimate or judgement.', FI)
     cols = COLS[key]; C = {n: 2 + i for i, n in enumerate(cols)}; CMAP[key] = C
     header(ws, 4, 2, cols)
     rows = [x for x in won if (x['seg'] == 'Standalone BESS') == (key == 'SB')]; PROWS[key] = rows
@@ -107,43 +119,41 @@ for key in ('SB', 'RS'):
         if 'Segment' in C: put(ws, r, C['Segment'], x['seg'])
         put(ws, r, C['Tender'], x['scheme']); put(ws, r, C['State'], x['state']); put(ws, r, C['Developer'], x['dev'])
         if 'Contracted MW' in C: put(ws, r, C['Contracted MW'], float(x['cmw']), fmt=NUM)
-        # storage: punch MWh (whole numbers) and duration; MW = MWh / hours
-        sm = f"{L(C['Storage MW'])}{r}"; sh = f"{L(C['Storage MWh'])}{r}"; hh = f"{L(C['Duration (h)'])}{r}"
+        sh = f"{L(C['Storage MWh'])}{r}"; hh = f"{L(C['Duration (h)'])}{r}"
         kind = x['fill'][0] if x['fill'] else None
         if key == 'SB':
-            hrs = 2 if x['est'] == 'h_guvnl' else round(x['smwh'] / float(x['cmw']), 2)   # GUVNL 250 MW: 2h (IndiGrid share commissioned 180/360)
+            hrs = 2 if x['est'] == 'h_guvnl' else round(x['smwh'] / float(x['cmw']), 2)
             mwh, mwh_f, hrs_f = float(x['cmw']) * hrs, F, F
         elif kind == 'ratio':
-            mwh, mwh_f, hrs, hrs_f = f"=ROUND({L(C['Contracted MW'])}{r}*{RATIO_CELL[x['fill'][1]]},0)", FBLUE, f"={IN['hrs']}", FBLUE
+            mwh, mwh_f, hrs, hrs_f = round(float(x['cmw']) * RATIO_VAL[x['fill'][1]]), FBLUE, DEF_HRS, FBLUE
         elif kind == 'zero':
-            mwh, mwh_f, hrs, hrs_f = 0, F, None, F
+            mwh, mwh_f, hrs, hrs_f = 0, F, DEF_HRS, F
         elif kind == 'disc':
             mwh, mwh_f = round(x['fill'][2]), F
-            hrs, hrs_f = (round(x['fill'][2] / x['fill'][1], 2), F) if x['fill'][1] else (f"={IN['hrs']}", FBLUE)
-        elif x['est'] == 'h_est':                       # tender gives storage MW only: MWh = MW x assumed hours
-            mwh, mwh_f, hrs, hrs_f = f"={round(x['smw'])}*{hh}", FBLUE, f"={IN['hrs']}", FBLUE
+            hrs, hrs_f = (round(x['fill'][2] / x['fill'][1], 2), F) if x['fill'][1] else (DEF_HRS, FBLUE)
+        elif x['est'] == 'h_est':
+            mwh, mwh_f, hrs, hrs_f = round(x['smw']) * DEF_HRS, FBLUE, DEF_HRS, FBLUE
         else:
             mwh, mwh_f, hrs, hrs_f = round(x['smwh']), F, round(x['smwh'] / x['smw'], 2), F
-        if x['src_row'] in ACME_SCALE:                  # undisclosed ACME FDRE storage, scaled so ACME ties to its Q2FY27 portfolio total
-            expr = mwh[1:] if isinstance(mwh, str) else str(round(mwh))
-            mwh, mwh_f = f"=({expr})*{IN['acme_k']}", FBLUE
-        put(ws, r, C['Storage MWh'], mwh, mwh_f, NUM)
+        note = x['fill'][-1] if x['fill'] else None
+        if kind == 'ratio': note = f"{note}. Estimate: contracted MW x {RATIO_VAL[x['fill'][1]]} MWh/MW ({'FDRE' if x['fill'][1] == 'FDRE' else 'RTC'} ratio)"
+        if x['est'] == 'h_est': note = f'Tender gives storage MW only: {round(x["smw"])} MW x {DEF_HRS}h'
         if x['src_row'] in ACME_SCALE:
-            ws.cell(row=r, column=C['Storage MWh']).comment = Comment(f"{ACME_SCALE[x['src_row']]}: storage not disclosed per project; scaled by Inputs factor so ACME total ties to ~20 GWh BESS in ACME Q2FY27 presentation", 'Spark')
+            mwh, mwh_f = round(mwh * ACME_K), FBLUE
+            note = f"{ACME_SCALE[x['src_row']]}: storage not disclosed per project; x{ACME_K} so ACME total ties to ~20 GWh BESS in ACME Q2FY27 presentation"
+        put(ws, r, C['Storage MWh'], mwh, mwh_f, NUM)
+        if note: ws.cell(row=r, column=C['Storage MWh']).comment = Comment(note, 'Spark')
         put(ws, r, C['Duration (h)'], hrs, hrs_f, DEC1)
-        put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
-        if x['fill']:
-            ws.cell(row=r, column=C['Storage MWh']).comment = Comment(x['fill'][-1], 'Spark')
+        put(ws, r, C['Storage MW'], f'={sh}/{hh}', fmt=NUM)
         am = put(ws, r, C['Award month'], x['award'], FBLUE if x['award_note'] else F, MON)
         if x['award_note']: am.comment = Comment(x['award_note'], 'Spark')
-        a_, s_ = f"{L(C['Award month'])}{r}", f"{L(C['SCOD (derived)'])}{r}"
+        a_, mo_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'Months to COD', 'COD'))
         put(ws, r, C['Award FY'], '=' + fy(a_), fmt='0')
-        put(ws, r, C['SCOD (derived)'], f"=EDATE({a_},{IN['lag']}+{IN['m_sa'] if key == 'SB' else IN['m_re']})", fmt=MON)
-        put(ws, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
-        ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
-        if x['src_row'] in COD_FIX:
-            cf = put(ws, r, C['Expected COD FY'], COD_FIX[x['src_row']][0], FBLUE, '0'); cf.comment = Comment(COD_FIX[x['src_row']][1], 'Spark')
-        else: put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
+        m, mnote = months_to_cod(x, key)
+        mc = put(ws, r, C['Months to COD'], m, FBLUE, '0')
+        if mnote: mc.comment = Comment(mnote, 'Spark')
+        put(ws, r, C['COD'], f'=EDATE({a_},{mo_})', fmt=MON)
+        put(ws, r, C['COD FY'], '=' + fy(k_), fmt='0')
         put(ws, r, C['Master row #'], x['src_row'], FI, '0')
     LAST[key] = r0 + len(rows) - 1
     if key == 'RS':                                   # future awards as project rows (estimates; split by market share on Future Awards sheet)
@@ -154,17 +164,16 @@ for key in ('SB', 'RS'):
                 put(ws, r, C['Segment'], FUT_SEG, FI); put(ws, r, C['Tender'], f'Future award FY{str(y)[2:]} (estimate)', FI)
                 put(ws, r, C['State'], 'n/a', FI); put(ws, r, C['Developer'], p)
                 put(ws, r, C['Storage MWh'], f"='Future Awards'!{L(4 + FUT_YEARS.index(y))}{FA_P0 + PLAYERS.index(p)}*1000", FG, NUM)
-                put(ws, r, C['Duration (h)'], f"={IN['nh']}", FBLUE, DEC1)
+                put(ws, r, C['Duration (h)'], DEF_HRS, FBLUE, DEC1)
                 sh, hh = f"{L(C['Storage MWh'])}{r}", f"{L(C['Duration (h)'])}{r}"
-                put(ws, r, C['Storage MW'], f'=IF(N({hh})>0,{sh}/{hh},0)', fmt=NUM)
+                put(ws, r, C['Storage MW'], f'={sh}/{hh}', fmt=NUM)
                 am = datetime.datetime(2027, 2, 1) if y == 2027 else datetime.datetime(y - 1, 10, 1)
                 put(ws, r, C['Award month'], am, FBLUE, MON)
-                a_, s_ = f"{L(C['Award month'])}{r}", f"{L(C['SCOD (derived)'])}{r}"
+                a_, mo_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'Months to COD', 'COD'))
                 put(ws, r, C['Award FY'], '=' + fy(a_), fmt='0')
-                put(ws, r, C['SCOD (derived)'], f"=EDATE({a_},{IN['lag']}+ROUND(({IN['m_sa']}+{IN['m_re']})/2,0))", fmt=MON)
-                put(ws, r, C['SCOD FY'], '=' + fy(s_), fmt='0')
-                ex = f"IF({s_}<{IN['asof']},EDATE({IN['asof']},{IN['m_late']}),{s_})"
-                put(ws, r, C['Expected COD FY'], '=' + fy(ex), fmt='0')
+                put(ws, r, C['Months to COD'], M_FUT, FBLUE, '0')
+                put(ws, r, C['COD'], f'=EDATE({a_},{mo_})', fmt=MON)
+                put(ws, r, C['COD FY'], '=' + fy(k_), fmt='0')
                 put(ws, r, C['Already built MWh'], 0, fmt=NUM)
                 put(ws, r, C['Still to build MWh'], f'={sh}', fmt=NUM)
                 put(ws, r, C['Still to build MW'], f"={L(C['Storage MW'])}{r}", fmt=NUM)
@@ -188,7 +197,7 @@ exec(open(os.path.join(HERE, 'splits.py')).read())
 exec(open(os.path.join(HERE, 'model.py')).read())
 exec(open(os.path.join(HERE, 'cea_notes.py')).read())
 ORDER = [(SH['SB'], '1F4E79'), (SH['RS'], '1F4E79'), (SH['FA'], 'C55A11'), ('Operational', '548235'),
-         ('Historical Analysis', '7030A0'), ('BESS Estimates', 'C00000'), ('Inputs', 'FFC000'), ('CEA', '7F7F7F')]
+         ('Historical Analysis', '7030A0'), ('BESS Estimates', 'C00000'), ('CEA', '7F7F7F')]
 wb._sheets = [wb[n] for n, _ in ORDER]
 # house look: grey background, black text, black bold headers with a rule (blue kept only for punched inputs, red for notes)
 from copy import copy

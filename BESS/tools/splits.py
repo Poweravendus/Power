@@ -25,7 +25,7 @@ def block(r, title_txt, rows, fn, fmt, total=True, total_col=True, total_col_fn=
     sp(r, 2, title_txt, bold=True)
     for j_, lab in enumerate(YSL + (['Total'] if total_col else [])):
         c = L(3 + j_)
-        v = lab if lab == 'Total' else f'=IF({j_}=0,"<=","")&"FY"&RIGHT({c}$4,2)&IF({c}$4={ASOF_FY},"YTD","")'
+        v = lab
         sp(r, 3 + j_, v, bold=True, align='right', bottom=True)
     wsp.cell(row=r, column=2).border = Border(bottom=thin)
     r += 1; r1 = r
@@ -41,7 +41,6 @@ def block(r, title_txt, rows, fn, fmt, total=True, total_col=True, total_col_fn=
         r += 1
     return r1, r
 sp(2, 2, 'India – storage tenders awarded, by award year (FY of LoA)', bold=True)
-ASOF_FY = f'(YEAR({IN["asof"]})+IF(MONTH({IN["asof"]})>3,1,0))'
 sp(4, 2, 'Fiscal year (formulas read this row)'); wsp.cell(row=4, column=2).font = Font(name='Arial', size=8, italic=True, color='595959')
 for j_, y in enumerate(YS):
     cc = sp(4, 3 + j_, y, fmt='0'); cc.font = Font(name='Arial', size=8, italic=True, color='595959')
@@ -52,7 +51,7 @@ def seg_sum(col, lab, rr, j_):
     return f'=SUMIFS({RNG("RS", col)},{RNG("RS", "Segment")},$B{rr},{RNG("RS", "Award FY")},{YREF(j_)})'
 MWF = lambda col: (lambda lab, y, rr, j_: seg_sum(col, lab, rr, j_))
 t1_0, r = block(r, '1) Storage awarded by category, MW', SEG_ORDER, MWF('Storage MW'), NUM)
-note(r, 'FDRE / RTC awards without storage in the tender: disclosed project size, else contracted MW x ratio (blue, Inputs D6:D7); MW = MWh / 4h where only MWh known.'); r += 2
+note(r, 'FDRE / RTC awards without storage in the tender: disclosed project size, else contracted MW x ratio (blue, FDRE 2.46 / RTC 4.0 MWh per MW, see cell comments); MW = MWh / 4h where only MWh known.'); r += 2
 t2_0, r = block(r, '2) Storage awarded by category, MWh', SEG_ORDER, MWF('Storage MWh'), NUM); r += 1
 PMW = lambda col: (lambda lab, y, rr, j_: '=' + S2(col, ('Developer', f'$B{rr}'), ('Award FY', YREF(j_))))
 t4a_0, r = block(r, '3a) Player-wise storage awarded, MW', PLAYERS, PMW('Storage MW'), NUM); t4a_tot = r - 1; r += 1
