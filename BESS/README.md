@@ -1,6 +1,6 @@
 # India BESS database and model
 
-`India_BESS_Database_Model.xlsx` – 7 sheets: UC - Stnd. BESS, UC - Hybrid Storage (awards + future-award rows), Future Awards, Operational, Historical Analysis, BESS Estimates, CEA. No Inputs sheet: hours, ratios and 'Months to COD' are punched per row (blue); COD = EDATE(award month, months to COD).
+`India_BESS_Database_Model.xlsx` – 7 sheets: UC - Stnd. BESS, UC - Hybrid Storage (awards + future-award rows), Future Awards, Operational, Historical Analysis, BESS Estimates, CEA. No Inputs sheet: hours, ratios and months to COD are typed inside each COD formula (blue), e.g. =EDATE(J5,42).
 
 Rebuild:
 ```

@@ -37,7 +37,7 @@ def title(ws, r, txt): put(ws, r, 2, txt, FT)
 def section(ws, r, txt): put(ws, r, 2, txt, FB, fill=SUB)
 def fy(ref): return f'YEAR({ref})+IF(MONTH({ref})>3,1,0)'
 
-# ---------------------------------------------------------------- timing defaults used to pre-fill 'Months to COD' (punched per row; edit a row to delay it)
+# ---------------------------------------------------------------- timing defaults typed into each COD formula =EDATE(award, months); edit a row to delay it
 M_SB, M_RS, M_FUT = 36, 42, 39          # 18-month signing lag + 18 / 24 / ~21-month build
 DEF_HRS = 4                              # hours where storage duration is not stated / disclosed
 ASOF = datetime.datetime(2026, 12, 1)
@@ -86,8 +86,8 @@ wb = Workbook(); wb.remove(wb.active)
 # ================================================================ 1. Projects – two sheets
 SH = {'SB': 'UC - Stnd. BESS', 'RS': 'UC - Hybrid Storage'}
 XCOLS = ['Already built MWh', 'Still to build MWh', 'Still to build MW', 'Master row #']   # filled in model.py once Operational exists
-COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'Months to COD', 'COD', 'COD FY'] + XCOLS,
-        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'Months to COD', 'COD', 'COD FY'] + XCOLS}
+COLS = {'SB': ['Tender', 'State', 'Developer', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'COD', 'COD FY'] + XCOLS,
+        'RS': ['Segment', 'Tender', 'State', 'Developer', 'Contracted MW', 'Storage MWh', 'Duration (h)', 'Storage MW', 'Award month', 'Award FY', 'COD', 'COD FY'] + XCOLS}
 TITLES = {'SB': 'Standalone BESS awards – one row per winning bidder (Renewable_All_Bids_Master)',
           'RS': 'RE + storage awards (solar/hybrid + ESS, FDRE, peak, RTC) – one row per winning bidder (Renewable_All_Bids_Master)'}
 CMAP, LAST, PROWS = {}, {}, {}
@@ -108,9 +108,9 @@ def months_to_cod(x, key):
     return m, None
 for key in ('SB', 'RS'):
     ws = wb.create_sheet(SH[key])
-    std(ws, {'B': 58, 'C': 16, 'D': 16, 'H': 11, 'I': 9, 'J': 9, 'K': 9} if key == 'SB' else {'B': 15, 'C': 58, 'D': 16, 'E': 16, 'J': 11, 'K': 9, 'L': 9})
+    std(ws, {'B': 58, 'C': 16, 'D': 16, 'H': 11, 'I': 9, 'J': 9} if key == 'SB' else {'B': 15, 'C': 58, 'D': 16, 'E': 16, 'J': 11, 'K': 9})
     title(ws, 2, TITLES[key])
-    put(ws, 3, 2, f'COD = award month + months to COD (blue: {M_SB if key == "SB" else M_RS} = 18-month signing lag + {18 if key == "SB" else 24}-month build; overdue / company-guided rows adjusted – edit a row to delay it). Blue = estimate or judgement.', FI)
+    put(ws, 3, 2, f'COD = EDATE(award month, months) – months typed inside the formula (default {M_SB if key == "SB" else M_RS} = 18-month signing lag + {18 if key == "SB" else 24}-month build; overdue / company-guided rows adjusted, see cell comment). To delay a project, edit the number in its COD cell. Blue = estimate or judgement.', FI)
     cols = COLS[key]; C = {n: 2 + i for i, n in enumerate(cols)}; CMAP[key] = C
     header(ws, 4, 2, cols)
     rows = [x for x in won if (x['seg'] == 'Standalone BESS') == (key == 'SB')]; PROWS[key] = rows
@@ -147,12 +147,11 @@ for key in ('SB', 'RS'):
         put(ws, r, C['Storage MW'], f'={sh}/{hh}', fmt=NUM)
         am = put(ws, r, C['Award month'], x['award'], FBLUE if x['award_note'] else F, MON)
         if x['award_note']: am.comment = Comment(x['award_note'], 'Spark')
-        a_, mo_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'Months to COD', 'COD'))
+        a_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'COD'))
         put(ws, r, C['Award FY'], '=' + fy(a_), fmt='0')
         m, mnote = months_to_cod(x, key)
-        mc = put(ws, r, C['Months to COD'], m, FBLUE, '0')
+        mc = put(ws, r, C['COD'], f'=EDATE({a_},{m})', FBLUE, MON)
         if mnote: mc.comment = Comment(mnote, 'Spark')
-        put(ws, r, C['COD'], f'=EDATE({a_},{mo_})', fmt=MON)
         put(ws, r, C['COD FY'], '=' + fy(k_), fmt='0')
         put(ws, r, C['Master row #'], x['src_row'], FI, '0')
     LAST[key] = r0 + len(rows) - 1
@@ -169,10 +168,9 @@ for key in ('SB', 'RS'):
                 put(ws, r, C['Storage MW'], f'={sh}/{hh}', fmt=NUM)
                 am = datetime.datetime(2027, 2, 1) if y == 2027 else datetime.datetime(y - 1, 10, 1)
                 put(ws, r, C['Award month'], am, FBLUE, MON)
-                a_, mo_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'Months to COD', 'COD'))
+                a_, k_ = (f"{L(C[n])}{r}" for n in ('Award month', 'COD'))
                 put(ws, r, C['Award FY'], '=' + fy(a_), fmt='0')
-                put(ws, r, C['Months to COD'], M_FUT, FBLUE, '0')
-                put(ws, r, C['COD'], f'=EDATE({a_},{mo_})', fmt=MON)
+                put(ws, r, C['COD'], f'=EDATE({a_},{M_FUT})', FBLUE, MON)
                 put(ws, r, C['COD FY'], '=' + fy(k_), fmt='0')
                 put(ws, r, C['Already built MWh'], 0, fmt=NUM)
                 put(ws, r, C['Still to build MWh'], f'={sh}', fmt=NUM)
