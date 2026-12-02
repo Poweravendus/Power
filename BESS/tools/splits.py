@@ -57,9 +57,9 @@ PMW = lambda col: (lambda lab, y, rr, j_: '=' + S2(col, ('Developer', f'$B{rr}')
 t4a_0, r = block(r, '3a) Player-wise storage awarded, MW', PLAYERS, PMW('Storage MW'), NUM); t4a_tot = r - 1; r += 1
 t4b_0, r = block(r, '3b) Player-wise storage awarded, MWh', PLAYERS, PMW('Storage MWh'), NUM); t4b_tot = r - 1; r += 1
 def share(src0, srctot):
-    return lambda lab, y, rr, j_: f'=IF(N({L(3+j_)}${srctot})>0,{L(3+j_)}{src0 + PLAYERS.index(lab)}/{L(3+j_)}${srctot},"")'
+    return lambda lab, y, rr, j_: f'={L(3+j_)}{src0 + PLAYERS.index(lab)}/{L(3+j_)}${srctot}'
 def share_tot(src0, srctot):
-    return lambda lab, rr: f'=IF(N({L(3+len(YS))}${srctot})>0,{L(3+len(YS))}{src0 + PLAYERS.index(lab)}/{L(3+len(YS))}${srctot},"")'
+    return lambda lab, rr: f'={L(3+len(YS))}{src0 + PLAYERS.index(lab)}/{L(3+len(YS))}${srctot}'
 _, r = block(r, '4a) Market share – storage MW awarded', PLAYERS, share(t4a_0, t4a_tot), PCT1, total_col_fn=share_tot(t4a_0, t4a_tot)); r += 1
 _, r = block(r, '4b) Market share – storage MWh awarded', PLAYERS, share(t4b_0, t4b_tot), PCT1, total_col_fn=share_tot(t4b_0, t4b_tot)); r += 1
 st_agg = collections.defaultdict(float)
