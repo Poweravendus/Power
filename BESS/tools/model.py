@@ -67,12 +67,13 @@ LINKS = [('Sun Power', 'ACME', 90001), ('Sigma Urja, Neemri – Tata Power', 'AC
          ('Rajasthan BESS (NVVN', 'IndiGrid', 1033), ('Mulleria', 'Opera', 899), ('Kalasar', 'Tata Power', 1212)]
 JUDGEMENT = {
              46: 'Link is a judgement call: no source ties Serentica Bikaner to a specific award; linked to its earliest award'}
-wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 9, 'M': 10, 'P': 8, 'Q': 52})
+wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 9, 'M': 10, 'O': 60})
 title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – as of 01-Dec-26')
-put(wo, 3, 2, 'CEA operational figure is NOT used. MWh and hours entered, MW = MWh / hours (hours from filed MW, 2 dp). Blue = judgement (hours where MW not disclosed; include flag). MWh on discharge basis.', FI)
-OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'Award (master row #)', 'MWh', 'Hours', 'MW', 'COD', 'COD FY', 'Include (1/0)', 'Confidence', 'Source']
+put(wo, 3, 2, 'CEA operational figure is NOT used. MWh and hours entered, MW = MWh / hours (hours from filed MW, 2 dp). Blue = judgement (hours where MW not disclosed). MWh on discharge basis. Excluded: TPREL ~60 MWh C&I for unnamed customers (owner unknown, double-count risk).', FI)
+OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'Award (master row #)', 'MWh', 'Hours', 'MW', 'COD', 'COD FY', 'Source']
 header(wo, 4, 2, OC); OCc = {n: 2 + i for i, n in enumerate(OC)}
 o0 = 5
+OPS = [rw for rw in OPS if rw[12] == 1]          # only included rows are shown (no include / confidence columns)
 for i, rw in enumerate(OPS):
     rr = o0 + i
     pl, own, prj, st, ty, mg, route, indb, mw, hrs, mwh, cod, inc, conf, src = rw
@@ -80,7 +81,7 @@ for i, rw in enumerate(OPS):
     link = next((v for k, ow, v in LINKS if k in prj and own.startswith(ow)), None) if indb == 'Y' else None
     assert indb != 'Y' or link, ('unlinked tender row', prj)
     pl = grp if grp in TOP else ('Adani Green' if own == 'Adani Green' else 'Others')
-    for n, v in (('Player', pl), ('Owner / group', own), ('Project / phase', prj), ('State', st), ('Type', ty), ('Model group', mg), ('Route', route), ('Award (master row #)', link), ('Confidence', conf), ('Source', src)):
+    for n, v in (('Player', pl), ('Owner / group', own), ('Project / phase', prj), ('State', st), ('Type', ty), ('Model group', mg), ('Route', route), ('Award (master row #)', link), ('Source', src + (' – implied, low confidence' if conf == 'Low' else ''))):
         put(wo, rr, OCc[n], v)
     # enter MWh and hours; MW = MWh / hours (hours from filed MW/MWh, rounded to 2 dp; blue where MW not disclosed; blank for energy-only add-ons)
     if mw: hval, hfont = round(mwh / mw, 2), F
@@ -95,18 +96,13 @@ for i, rw in enumerate(OPS):
     else: put(wo, rr, OCc['MW'], f'={m_}/{h_}', fmt=NUM)
     put(wo, rr, OCc['COD'], cod, fmt='dd-mmm-yy')
     put(wo, rr, OCc['COD FY'], f'=YEAR({L(OCc["COD"])}{rr})+IF(MONTH({L(OCc["COD"])}{rr})>3,1,0)', fmt='0')
-    put(wo, rr, OCc['Include (1/0)'], inc, FBLUE, '0')
 o1 = o0 + len(OPS) - 1
 tr = o1 + 1
-put(wo, tr, 2, 'Total (included rows)', FB)
+put(wo, tr, 2, 'Total', FB)
 for n in ('MW', 'MWh'):
-    c = L(OCc[n]); put(wo, tr, OCc[n], f'=SUMIFS({c}{o0}:{c}{o1},${L(OCc["Include (1/0)"])}${o0}:${L(OCc["Include (1/0)"])}${o1},1)', FB, NUM)
+    c = L(OCc[n]); put(wo, tr, OCc[n], f'=SUM({c}{o0}:{c}{o1})', FB, NUM)
 wo.freeze_panes = 'E5'; wo.auto_filter.ref = f'B4:{L(OCc["Source"])}{o1}'
 def OR(n): return f"Operational!${L(OCc[n])}${o0}:${L(OCc[n])}${o1}"
-def ops_sum(metric, extra='', upto=None):
-    s = f'SUMIFS({OR(metric)},{OR("Include (1/0)")},1{extra}'
-    if upto: s += f',{OR("COD")},"<="&DATE({upto[0]},{upto[1]},{upto[2]})'
-    return s + ')'
 
 # ---------------------------------------------------------------- project sheets: already built / still to build (needs Operational)
 for key in ('SB', 'RS'):
@@ -210,14 +206,14 @@ for key in ('capMW', 'capMWh', 'addMW', 'addMWh'):
                     if u == 'MWh': put(wm, rr, YC0 + j, ADANI_ADD[y], FBLUE, NUM)
                     else: put(wm, rr, YC0 + j, f'={c}{prow("addMWh", p)}/{ADANI_H}', fmt=NUM)
                     continue
-                ops_ = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},{c}$4,{OR("Include (1/0)")},1)'
+                ops_ = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},{c}$4)'
                 stb_ = S2all('Still to build MWh' if u == 'MWh' else 'Still to build MW', ('Developer', f'$B{rr}'), ('COD FY', f'{c}$4'))
                 # history: commissioned only; forecast years: commissioned + still to build (safe whatever the as-of date)
                 f_ = '=' + (ops_ if j < FUT0 else ops_ + '+' + stb_)
                 put(wm, rr, YC0 + j, f_, FB if p == 'Acme' else F, NUM)
             else:
                 add_ = f'{c}{prow("add" + u, p)}'
-                prev = f'SUMIFS({OR(u)},{OR("Include (1/0)")},1,{OR("Player")},$B{rr},{OR("COD FY")},"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
+                prev = f'SUMIFS({OR(u)},{OR("Player")},$B{rr},{OR("COD FY")},"<"&$D$4)' if j == 0 else f'{ycol(j-1)}{rr}'
                 put(wm, rr, YC0 + j, f'={prev}+{add_}', FB if p == 'Acme' else F, NUM)
     rt = R[key] + 2 + NP; put(wm, rt, 2, 'India', FB)
     for j in range(NY): c = ycol(j); put(wm, rt, YC0 + j, f'=SUM({c}{R[key]+2}:{c}{rt-1})', FB, NUM)
