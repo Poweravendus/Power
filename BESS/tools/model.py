@@ -163,7 +163,7 @@ for p in PLAYERS: put(wf_, r, 2, p, FB if p == 'Acme' else F); r += 1
 P1 = r - 1; R1['ptot'] = r; put(wf_, r, 2, 'Total', FB); r += 1
 assert P0 == FA_P0, (P0, FA_P0)
 R1['chk'] = r; put(wf_, r, 2, '  Check vs table 1 (should be 0)', FI); r += 2
-put(wf_, r, 2, 'Table 3 feeds the future-award rows at the bottom of the RE + Storage sheet, where COD is derived like any other project (award + signing lag + average build).', FI)
+put(wf_, r, 2, 'Table 3 feeds the 66 future-award rows at the bottom of UC - Hybrid Storage (MWh = GWh x 1,000; 4h; COD = EDATE(award month, 39)).', FI)
 for k, y in enumerate(FY_F):
     c = fcol(k)
     cell = put(wf_, R1['tot'], FC0 + k, AW_EST[y][0], FBLUEB, DEC1); cell.comment = Comment(AW_EST[y][1], 'Spark')
