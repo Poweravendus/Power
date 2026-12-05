@@ -1,0 +1,17 @@
+theme,phrase,companies_prev,pages_prev,companies_now,pages_now,pages_growth_raw_pct,pages_growth_adj_pct,top_movers
+Data centre,data centre,622,3762,1060,9066,141,84,STL 149->192; ESDS 188; Powerica 139; HFCL 44->131; Anant Raj 63->129
+Liquid cooling,liquid cooling,41,173,86,498,188,120,Aeroflex 26->143; Navin Fluorine 4->28; Netweb 27; KRN 12
+Battery storage,battery energy storage,197,1814,392,4310,138,82,Pace Digitek 32->174; ACME Solar 26->159; GPIL 45->109; KPI Green 41->85
+OSAT / semicon,OSAT,34,197,48,367,86,43,Kaynes 85->119; CG Power 31->62; Tube Investments 15->27
+Defence exports,defence exports,81,246,121,437,78,36,BEL 14->23; Astra Microwave 10->21; Apollo Micro 11->18; Solar Inds 17
+Nuclear (NPCIL),NPCIL,53,243,82,415,71,31,KSB 21->26; Kirloskar Oil 5->24; Powerica 17; MTAR 15->15; L&T 31->12
+HVDC / grid,HVDC,76,971,107,1662,71,31,Adani Energy 100->222; POWERGRID 37->130; KSH Intl 127; Hitachi 139->117
+Rare earth magnets,rare earth magnet,49,180,59,299,66,27,Midwest Energy 9->60; Sterling Tools 17->20; Permanent Magnets 9->15
+Pumped storage,pumped storage,109,742,150,1148,55,18,Tata Power 41->101; Torrent 44->79; JSW Energy 67->84
+Gas turbine,gas turbine,66,458,95,695,52,16,BHEL 40->85; Siemens Energy India 7->41; Bharat Forge new 21; GAIL 20; TD Power 49->51
+ECMS (noisy),ECMS,129,527,160,799,52,16,Dixon 20->88; Syrma 11->31; Amber 11->26; banks also use the term
+Rail wagons,wagon,225,2274,267,3208,41,8,Jupiter 525->776; Concor 176->365; Titagarh 259->117
+Thermal (supercritical),supercritical,55,375,70,509,36,4,Adani Power 109->132; Torrent 44; Thermax 7->36; KSB 13->20
+Small modular reactor,small modular reactor,44,134,54,137,2,-22,TARIL 25->3 or fewer; NTPC 10; Triveni Turbine 6->9
+Shipbuilding,shipbuilding,190,1939,201,2472,27,-2,GRSE 308->458; Mazagon 391->480; Cochin 151->140
+CONTROL,working capital,5470,174659,5869,228208,31,0,Base growth of the document set
