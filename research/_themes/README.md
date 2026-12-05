@@ -8,7 +8,8 @@
 - Crowding is read at the theme level only, as evidence for the stage.
 
 ## Files
-- `RADAR_v2_2026-12-05.md`: **start here.** Whole-market radar of 15 themes in plain words, with a glossary and the pilot re-pick.
+- `monthly/RADAR_2026-12.md`: **start here.** Monthly report for a CIO: current state, themes and stocks one by one, pecking order.
+- `RADAR_v2_2026-12-05.md`: Whole-market radar of 15 themes in plain words, with a glossary and the pilot re-pick.
 - `RADAR_v1_2026-12-05.md`: first radar (12 themes, power-heavy). Kept for reference.
 - `word_tracker_2026-12-05.md`: how often theme words appear in Indian filings, this year vs last year.
 - `data/`: raw tables (word tracker, price returns) behind the radar.
