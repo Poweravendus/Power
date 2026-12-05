@@ -81,3 +81,55 @@ TITAGARH,Titagarh Rail,rail,,-15.1,-6.1,-25.1,-60.2
 JWL,Jupiter Wagons,rail,,-16.4,-26.1,-40.2,-72.2
 TEXRAIL,Texmaco Rail,rail,,2.9,-4.0,-19.0,-58.5
 INDOMIM,Indo-MIM,gas,,43.0,,,-0.8
+DIVISLAB,Divi's Laboratories,CDMO/GLP-1,340888,41.1,98.5,238.1,0.0
+LAURUSLABS,Laurus Labs,CDMO,140049,40.9,155.7,583.5,0.0
+SAILIFE,Sai Life Sciences,CDMO,39642,17.7,115.0,,-3.3
+GLAND,Gland Pharma,CDMO,56739,17.3,98.2,,-2.0
+SYNGENE,Syngene,CDMO,,13.2,-30.3,-39.9,-52.8
+ONESOURCE,OneSource Specialty,CDMO/GLP-1,,-5.8,-13.2,,-34.1
+PPLPHARMA,Piramal Pharma,CDMO,,16.2,37.7,98.5,-15.2
+DRREDDY,Dr Reddy's,GLP-1,,20.2,8.3,20.2,-2.0
+SUNPHARMA,Sun Pharma,GLP-1,,-1.4,3.0,52.1,-6.4
+NATCOPHARM,Natco Pharma,GLP-1,,-2.2,-14.6,2.3,-49.1
+BIOCON,Biocon,GLP-1/biosimilar,,-5.1,-2.9,56.7,-14.5
+MARUTI,Maruti Suzuki,consumption,,6.5,-15.5,27.6,-21.8
+M&M,Mahindra & Mahindra,consumption,,6.8,-7.8,104.3,-11.0
+EICHERMOT,Eicher Motors,consumption,,6.2,14.1,93.8,-2.8
+TVSMOTOR,TVS Motor,consumption,,5.9,20.0,129.8,-5.2
+HEROMOTOCO,Hero MotoCorp,consumption,,2.1,-14.6,42.6,-14.8
+HINDUNILVR,Hindustan Unilever,consumption,,11.8,-10.4,-15.2,-27.1
+TITAN,Titan,consumption,,-8.9,20.4,31.1,-11.5
+VOLTAS,Voltas,consumption,,2.1,-10.1,42.6,-38.1
+ETERNAL,Eternal,quick commerce,358462,15.1,25.6,216.4,-2.7
+SWIGGY,Swiggy,quick commerce,,-35.8,-55.8,,-70.3
+MCX,MCX,capital markets,104860,25.6,103.2,565.4,0.0
+BSE,BSE,capital markets,,20.9,49.1,392.2,-6.4
+CDSL,CDSL,capital markets,29971,2.8,-6.7,48.8,-27.0
+ANGELONE,Angel One,capital markets,,29.9,48.4,31.0,-1.0
+NUVAMA,Nuvama Wealth,capital markets,33638,0.4,28.7,175.0,-8.0
+360ONE,360 ONE WAM,capital markets,,7.3,8.2,102.5,-5.9
+HDFCAMC,HDFC AMC,capital markets,112122,6.3,0.6,76.9,-11.3
+CREDITACC,CreditAccess Grameen,small-ticket credit,15077,-34.9,-30.3,-45.0,-46.8
+BANDHANBNK,Bandhan Bank,small-ticket credit,25319,-4.7,7.5,,
+LTF,L&T Finance,small-ticket credit,65999,-16.1,-12.4,,
+UJJIVANSFB,Ujjivan SFB,small-ticket credit,10611,-15.7,0.6,-4.7,-25.1
+EQUITASBNK,Equitas SFB,small-ticket credit,5718,-31.5,-19.8,,
+FUSION,Fusion Finance,small-ticket credit,2426,-26.2,-12.0,,
+MUTHOOTMF,Muthoot Microfin,small-ticket credit,,-26.1,-17.1,,
+SPANDANA,Spandana Sphoorty,small-ticket credit,,-29.2,-34.7,-83.1,-85.4
+SATIN,Satin Creditcare,small-ticket credit,,5.9,59.0,,
+FIVESTAR,Five-Star Business Finance,small-ticket credit,,-29.1,-37.1,-50.1,-58.8
+WELSPUNLIV,Welspun Living,textile exports,26822,36.2,107.6,81.7,-2.5
+ICIL,Indo Count,textile exports,13497,51.5,116.8,126.2,0.0
+PGIL,Pearl Global,textile exports,13964,32.5,84.4,330.0,-2.3
+GOKEX,Gokaldas Exports,textile exports,,-1.4,-10.2,-22.2,-37.8
+KPRMILL,KPR Mill,textile exports,,2.1,23.3,39.6,-7.3
+ARVIND,Arvind,textile exports,,-10.2,46.9,120.0,-15.5
+AEQUS,Aequs,aerospace,16250,0.0,,,-15.9
+DYNAMATECH,Dynamatic Technologies,aerospace,9988,26.2,71.1,233.5,-1.2
+SANSERA,Sansera Engineering,aerospace/auto,31849,34.8,199.5,469.9,0.0
+TCS,TCS,IT services,921165,10.5,-21.2,-27.5,-44.1
+INFY,Infosys,IT services,475381,3.7,-26.7,-20.0,-41.4
+HCLTECH,HCL Technologies,IT services,,11.2,-13.0,7.5,-27.9
+COFORGE,Coforge,IT services,,7.6,7.9,86.9,-0.9
+PERSISTENT,Persistent Systems,IT services,,9.2,-4.5,91.3,-7.7

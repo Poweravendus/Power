@@ -29,3 +29,27 @@
 - **Flat after adjustment (shipbuilding, thermal, SMR):** thermal is a mature story in filings even though orders are still flowing; SMR talk is not rising in filings, so the SMR hype is in media, not in company plans.
 - **Who starts talking matters more than totals.** Siemens Energy India (7 to 41 pages on gas turbines), Kirloskar Oil Engines (5 to 24 on NPCIL), Midwest Energy (9 to 60 on magnets) and Thermax (7 to 36 on supercritical) are the new voices.
 - **Who stops talking is a warning.** Titagarh's wagon mentions fell from 259 to 117 pages, in line with its flat revenue.
+
+## Added in radar v2 (whole market, same windows and control)
+
+| Theme | Phrase | Companies (last yr > this yr) | Pages (last yr > this yr) | Page growth raw | Page growth adjusted | Who is driving it |
+|---|---|---|---|---|---|---|
+| GST rate cuts (consumption) | "GST rationalisation" | 40 > 466 | 62 > 1,047 | +1589% | +1192% | Exide 19; Hero 18; M&M 10; one-off policy event |
+| India-EU FTA (exports) | "India-EU FTA" | 14 > 138 | 22 > 365 | +1559% | +1170% | Filatex 20; Himatsingka 12; Welspun Living 1->11; Raymond Lifestyle 10 |
+| Agentic AI (IT services) | "agentic AI" | 190 > 468 | 1,651 > 5,520 | +234% | +156% | Tech Mahindra 97->204; Infosys 93->198; Coforge 178; HCL 101->165 |
+| Premiumisation (consumption) | "premiumisation" | 301 > 673 | 1,605 > 4,659 | +190% | +122% | HUL 109; Crompton 53->104; Allied Blenders 83; Radico 45->68 |
+| Semaglutide / GLP-1 | "semaglutide" | 37 > 51 | 296 > 790 | +167% | +104% | Dr Reddy's 44->136; OneSource 101; Emcure 26->63; Torrent 43 |
+| Quick commerce | "quick commerce" | 304 > 475 | 2,252 > 3,774 | +68% | +28% | Eternal 108->196; Swiggy 179->176; Shadowfax 138; FMCG and snacks makers |
+| Collection efficiency (credit) | "collection efficiency" | 351 > 619 | 1,901 > 3,072 | +62% | +24% | Spandana 77->67; Ujjivan 57->69; Muthoot Microfin 66; Fusion 63 |
+| Aerospace | "aerospace" | 629 > 813 | 9,101 > 14,506 | +59% | +22% | Unimech 556->805; Aequs 637 (listed Dec-2025); Dynamatic 418->413 |
+| Wealth management (capital mkts) | "wealth management" | 677 > 837 | 6,195 > 8,675 | +40% | +7% | Nuvama 765->1007; Motilal 248->612; 360 ONE 533->277 |
+| Biosimilar | "biosimilar" | 177 > 182 | 1,930 > 2,676 | +39% | +6% | Biocon 632->817; Lupin 116->158; Zydus 129; Alkem 76->115 |
+| CDMO | "CDMO" | 136 > 163 | 3,818 > 5,160 | +35% | +3% | Cohance 261->241; OneSource 238; Gland 223; Jubilant Pharmova 235->238 |
+| BIOSECURE Act | "BIOSECURE" | 42 > 44 | 192 > 193 | +1% | -23% | Jubilant Pharmova 32->25; Syngene 11; talk flat |
+
+### How to read the v2 additions
+- **GST and EU FTA jumped from almost nothing:** policy events. They tell you who is exposed, not that a theme is early.
+- **Agentic AI talk tripled (+156% adjusted) while TCS fell 21% and Infosys 27% in a year.** Talk is not revenue; here talk is defensive.
+- **Semaglutide talk more than doubled (+104% adjusted):** the patent expired in India on 20-Mar-2026 and 50+ brands followed. A crowded launch.
+- **Collection efficiency (+24% adjusted):** lenders talk about collections when they are recovering from stress. Read with the falling PAR numbers in theme 17.
+- **CDMO talk +3%, BIOSECURE flat in raw pages:** the CDMO story is old news in filings; the price run (Laurus +156%, Divi's +98%) came anyway.
