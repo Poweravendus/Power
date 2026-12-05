@@ -1,0 +1,236 @@
+[
+ {
+  "id": "P1",
+  "theme": "Steady power",
+  "trigger": "BHEL and L&T coal unit orders",
+  "how": "Exchange filings, getNews BHEL/LT 'order'",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "P2",
+  "theme": "Steady power",
+  "trigger": "Mahi Banswara nuclear main contract award; reactor-parts tenders of 22-Oct-2026",
+  "how": "web search NPCIL tender award",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "P3",
+  "theme": "Steady power",
+  "trigger": "Supplier order wins: KSB, Thermax, Power Mech, Ratnamani, Kilburn, Anup",
+  "how": "getNews companies 'order'",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "P4",
+  "theme": "Steady power",
+  "trigger": "Metal prices: steel, copper, nickel (supplier margins)",
+  "how": "web search weekly",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "P5",
+  "theme": "Steady power",
+  "trigger": "US Section 301 tariff hearings from 25-Jan-2027",
+  "how": "web search USTR",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "P6",
+  "theme": "Steady power",
+  "trigger": "Coal stocks at plants and peak power demand",
+  "how": "web search CEA / Grid-India",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G1",
+  "theme": "GLP-1",
+  "trigger": "New semaglutide approvals for Indian makers (Brazil, Turkey, Middle East, US tentative)",
+  "how": "getNews DRREDDY SUNPHARMA ONESOURCE 'semaglutide'",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G2",
+  "theme": "GLP-1",
+  "trigger": "Dr Reddy's supply after 1-Dec-2026 restart; any quality issue",
+  "how": "getNews DRREDDY",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G3",
+  "theme": "GLP-1",
+  "trigger": "OneSource third cartridge line start (Jan-Mar 2027 target)",
+  "how": "getNews ONESOURCE, filings",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G4",
+  "theme": "GLP-1",
+  "trigger": "Shaily new pen line sales from Dec-2026",
+  "how": "getNews SHAILY",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G5",
+  "theme": "GLP-1",
+  "trigger": "Semaglutide export pricing in Canada and Brazil",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "G6",
+  "theme": "GLP-1",
+  "trigger": "Novo Nordisk / Eli Lilly price cuts in emerging markets",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L1",
+  "theme": "Small-loan lenders",
+  "trigger": "Dec and Jan collection rates, Maharashtra and Karnataka",
+  "how": "lender updates, MFIN, CRIF; web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L2",
+  "theme": "Small-loan lenders",
+  "trigger": "Maharashtra collection-halt order text; any other state following",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L3",
+  "theme": "Small-loan lenders",
+  "trigger": "RBI decision 3-5 Feb 2027; lender borrowing costs",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L4",
+  "theme": "Small-loan lenders",
+  "trigger": "Rabi sowing in drought states",
+  "how": "web search agriculture ministry",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L5",
+  "theme": "Small-loan lenders",
+  "trigger": "Capital raises: Ujjivan QIP up to Rs. 1,500 crore; Spandana",
+  "how": "getNews",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "L6",
+  "theme": "Small-loan lenders",
+  "trigger": "Ujjivan permanent CEO appointment",
+  "how": "getNews UJJIVANSFB",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "E1",
+  "theme": "Europe+1",
+  "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "E2",
+  "theme": "Europe+1",
+  "trigger": "Monthly exports to EU by category",
+  "how": "commerce ministry data, mid-month",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "E3",
+  "theme": "Europe+1",
+  "trigger": "European contract announcements by Indian engineering, castings, chemicals, auto parts firms",
+  "how": "searchDocuments 'European customer', getNews",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "E4",
+  "theme": "Europe+1",
+  "trigger": "EU CBAM changes affecting steel and aluminium exporters",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "S1",
+  "theme": "Spending",
+  "trigger": "Monthly vehicle sales (1st) and FADA retail (early month)",
+  "how": "web search, getNews MARUTI HEROMOTOCO",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "S2",
+  "theme": "Spending",
+  "trigger": "Brent crude above $100",
+  "how": "daily price",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "S3",
+  "theme": "Spending",
+  "trigger": "Car and two-wheeler price increases",
+  "how": "getNews",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ },
+ {
+  "id": "M1",
+  "theme": "Macro",
+  "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
+  "how": "web search",
+  "status": "not yet",
+  "last_change": null,
+  "note": ""
+ }
+]

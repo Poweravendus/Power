@@ -1,0 +1,373 @@
+{
+ "rule": "A call is checked at 3 and 6 months from its entry date. Act, Top buy, Next in line and Prepare calls 'worked' if the price return beat the benchmark (Nifty Smallcap 250 for mid and small caps, Nifty 50 for large caps); Wait and Avoid calls 'worked' if the stocks lagged it. Theme calls use the equal-weight average of the listed stocks. Prices are close prices from StockScans, before dividends.",
+ "calls": [
+  {
+   "id": "2026-12-T1",
+   "call": "Steady power supply chain",
+   "kind": "theme",
+   "theme": "Steady power",
+   "stance": "Act",
+   "tickers": [
+    "POWERMECH",
+    "THERMAX",
+    "KSB",
+    "RATNAMANI"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "POWERMECH": 2527.2,
+    "THERMAX": 2746.9,
+    "KSB": 650.95,
+    "RATNAMANI": 2246.7
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-T2",
+   "call": "GLP-1 exports and devices",
+   "kind": "theme",
+   "theme": "GLP-1",
+   "stance": "Act selectively",
+   "tickers": [
+    "ONESOURCE",
+    "SHAILY"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "ONESOURCE": 1447.9,
+    "SHAILY": 3442.3
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-T3",
+   "call": "Small-loan lenders recovering",
+   "kind": "theme",
+   "theme": "Small-loan lenders",
+   "stance": "Act on Dec-Jan data",
+   "tickers": [
+    "LTF",
+    "UJJIVANSFB",
+    "SATIN",
+    "CREDITACC"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "LTF": 263.3,
+    "UJJIVANSFB": 54.3,
+    "SATIN": 233.78,
+    "CREDITACC": 939.0
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-T4",
+   "call": "Europe+1",
+   "kind": "theme",
+   "theme": "Europe+1",
+   "stance": "Prepare",
+   "tickers": [
+    "NELCAST",
+    "MENONBE"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "NELCAST": 160.73,
+    "MENONBE": 338.4
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-T5",
+   "call": "Spending after tax cuts",
+   "kind": "theme",
+   "theme": "Spending",
+   "stance": "Wait",
+   "tickers": [
+    "HEROMOTOCO",
+    "MARUTI"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "HEROMOTOCO": 5413.0,
+    "MARUTI": 13521.0
+   },
+   "bench": "Nifty 50",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-T6",
+   "call": "AI hurting IT services",
+   "kind": "theme",
+   "theme": "AI and IT",
+   "stance": "Avoid",
+   "tickers": [
+    "Nifty IT"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "Nifty IT": 32923.9
+   },
+   "bench": "Nifty 50",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S1",
+   "call": "Power Mech Projects",
+   "kind": "stock",
+   "theme": "Steady power",
+   "stance": "Top buy",
+   "tickers": [
+    "POWERMECH"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "POWERMECH": 2527.2
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S2",
+   "call": "L&T Finance",
+   "kind": "stock",
+   "theme": "Small-loan lenders",
+   "stance": "Top buy",
+   "tickers": [
+    "LTF"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "LTF": 263.3
+   },
+   "bench": "Nifty 50",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S3",
+   "call": "Ujjivan Small Finance Bank",
+   "kind": "stock",
+   "theme": "Small-loan lenders",
+   "stance": "Top buy",
+   "tickers": [
+    "UJJIVANSFB"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "UJJIVANSFB": 54.3
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S4",
+   "call": "Thermax",
+   "kind": "stock",
+   "theme": "Steady power",
+   "stance": "Top buy",
+   "tickers": [
+    "THERMAX"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "THERMAX": 2746.9
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S5",
+   "call": "KSB",
+   "kind": "stock",
+   "theme": "Steady power",
+   "stance": "Top buy",
+   "tickers": [
+    "KSB"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "KSB": 650.95
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S6",
+   "call": "Ratnamani Metals",
+   "kind": "stock",
+   "theme": "Steady power",
+   "stance": "Next in line",
+   "tickers": [
+    "RATNAMANI"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "RATNAMANI": 2246.7
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S7",
+   "call": "Satin Creditcare",
+   "kind": "stock",
+   "theme": "Small-loan lenders",
+   "stance": "Next in line",
+   "tickers": [
+    "SATIN"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "SATIN": 233.78
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  },
+  {
+   "id": "2026-12-S8",
+   "call": "OneSource Specialty Pharma",
+   "kind": "stock",
+   "theme": "GLP-1",
+   "stance": "Next in line",
+   "tickers": [
+    "ONESOURCE"
+   ],
+   "entry_date": "2026-12-04",
+   "entry_prices": {
+    "ONESOURCE": 1447.9
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25698.9,
+   "entry_smallcap": 18005.75,
+   "source": "monthly-2026-12",
+   "due_3m": "2027-03-04",
+   "due_6m": "2027-06-04",
+   "latest": null,
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": ""
+  }
+ ]
+}
