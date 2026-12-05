@@ -8,6 +8,7 @@
 - Crowding is read at the theme level only, as evidence for the stage.
 
 ## Files
+- `PUBLISH_CHECKLIST.md`: steps every monthly edition must pass before it goes out (publish-day prices, 7-day news sweep, data-as-of date).
 - `monthly/RADAR_2026-12.md`: **start here.** Monthly report for a CIO: current state, themes and stocks one by one, pecking order.
 - `RADAR_v2_2026-12-05.md`: Whole-market radar of 15 themes in plain words, with a glossary and the pilot re-pick.
 - `RADAR_v1_2026-12-05.md`: first radar (12 themes, power-heavy). Kept for reference.

@@ -26,8 +26,8 @@ page=f'''<!DOCTYPE html>
 {css}
 <style>.lede p{{max-width:72ch}}.lede p:last-child{{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}}
 main h2{{margin-top:1.6em}}main h3{{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}}main h4{{font-size:17px;color:var(--slate)}}</style></head><body>
-<header class="band"><span class="tab">Monthly theme radar · December 2026</span>
-<h1>The cheapest themes all carry a visible problem. This month, the best of them is the small-loan lenders' recovery.</h1>
+<header class="band"><span class="tab">Monthly theme radar · December 2026 · data as of 5-Dec-2026</span>
+<h1>Rates went up 0.5% on 4 December. This month the best theme is the steady power supply chain; small-loan lenders wait for December's data.</h1>
 <div class="lede">{lede}</div></header>
 <nav class="links">{nav}</nav>
 <main class="band">{h}</main>
