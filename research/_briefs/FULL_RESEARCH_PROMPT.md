@@ -19,6 +19,8 @@ WORKING RULES
 - Make a folder research/<Company_Name>/ with notes/, scripts/, inputs/. Save every script in scripts/, never only
   in a scratch or temp folder (it gets wiped). Commit and push at the end of each major step.
 - Your built-in knowledge is out of date. Use live sources:
+  - If a StockScans connector is available, use it first: financial statements, segments, ratios, peers,
+    shareholding, concall summaries, documents and news. Cross-check key numbers against the filings.
   - Screener: https://www.screener.in/company/<SYMBOL>/ and /consolidated/ for 10-12 years of P&L, balance sheet,
     cash flow, quarters, shareholding and the documents list; price history from
     https://www.screener.in/api/company/<id>/chart/?q=Price-DMA50-DMA200-Volume&days=365
