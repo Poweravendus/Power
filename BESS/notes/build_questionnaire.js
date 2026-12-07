@@ -13,7 +13,7 @@ function runs(text, o = {}) {
 }
 const title = t => new Paragraph({ spacing: { before: 0, after: 60, ...LINE }, children: runs(t, { bold: true, size: 24 }) });
 const sec = t => new Paragraph({ keepNext: true, spacing: { before: 240, after: 80, ...LINE }, children: runs(t, { bold: true, size: 22, color: BLUE }) });
-const q = t => new Paragraph({ numbering: { reference: 'q', level: 0 }, alignment: AlignmentType.JUSTIFIED,
+const q = (t, o = {}) => new Paragraph({ numbering: { reference: 'q', level: 0 }, alignment: AlignmentType.JUSTIFIED, keepNext: !!o.keepNext, keepLines: true,
   spacing: { before: 0, after: 100, ...LINE }, children: runs(t) });
 const cap = t => new Paragraph({ keepNext: true, spacing: { before: 60, after: 40, ...LINE }, indent: { left: 360 }, children: runs(t, { bold: true, underline: true }) });
 const source = (t, o = {}) => new Paragraph({ spacing: { before: 20, after: 140, ...LINE }, indent: { left: o.indent ?? 360 }, children: runs(t, { italics: true, size: 16, color: GREY }) });
@@ -26,7 +26,7 @@ C.push(source('December 2026', { indent: 0 }));
 
 // ---- 1. Ecosystem and market
 C.push(sec('Battery Ecosystem and Market'));
-C.push(q('India has added ~13.5 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh as of Dec-26 (Exhibit 1). What is the realistic annual run-rate of additions over FY28-30E, and is the CEA requirement of ~208 GWh by FY30 achievable?'));
+C.push(q('India has added ~13.5 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh as of Dec-26 (Exhibit 1). What is the realistic annual run-rate of additions over FY28-30E, and is the CEA requirement of ~208 GWh by FY30 achievable?', { keepNext: true }));
 C.push(cap('Exhibit 1: India BESS installed capacity vs CEA requirement (GWh)'));
 C.push(image('chart_1_india_bess_installed.png', 567, 227));
 C.push(source('Source: India BESS database (commissioned projects to 2-Dec-26; awarded and expected tenders); CEA National Electricity Plan 2022-32 and Optimal Generation Mix 2029-30.'));
@@ -35,6 +35,21 @@ C.push(q('What is the expected demand mix over the next three to four years acro
 C.push(q('Are tenders likely to shift from 2-hour to 4-hour and longer durations? How would that change project returns and the choice of supplier?'));
 C.push(q('Across the value chain (cells, DC block assembly, integration/EPC and ownership), where are returns likely to settle in India over the next three years, and which layer is most exposed to margin pressure?'));
 C.push(q('What share of BESS installed in India so far came in as fully imported containers versus locally assembled units? How concentrated is the supplier base, and which Chinese and domestic suppliers are gaining share?'));
+
+// ---- 2. Prices and tenders
+C.push(sec('Prices and Tenders'));
+C.push(q('Lithium carbonate in China rose from a 2025 low of ~$8k/t (Jun-25) to ~$29k/t in May-26 and has since fallen back to ~$13k/t (Exhibit 2). How much did battery cell prices move with it, and where are they now compared with 2025?', { keepNext: true }));
+C.push(cap('Exhibit 2: China lithium carbonate price ($ thousand/tonne)'));
+C.push(image('chart_2_lithium_carbonate.png', 567, 212));
+C.push(source('Source: Bloomberg (China lithium carbonate 99.5%, delivered; daily, to 7-Dec-26).'));
+C.push(q('What does a 2-hour and a 4-hour BESS cost in India today on an all-in basis (Rs. crore/MWh)? How much of that is the battery container, and how much is EPC, land and grid connection?'));
+C.push(q('Two-hour standalone tariffs fell from ~Rs.4.5 lakh/MW/month in Mar-24 to ~Rs.1.6 lakh in Nov-25, and recent awards are back at ~Rs.2.3-2.4 lakh (Exhibit 3). What drove the rebound, and where do tariffs settle over the next 12 months?', { keepNext: true }));
+C.push(cap('Exhibit 3: India 2-hour standalone BESS tariffs by tender (Rs. lakh/MW/month)'));
+C.push(image('chart_3_india_2h_tariffs.png', 567, 212));
+C.push(source('Source: India BESS tender database. Capacity-weighted winning tariff per tender, by award month; 2-hour standalone BESS only.'));
+C.push(q('Were the lowest bids of late 2025 viable? Are any of those projects now at risk of delay or renegotiation?'));
+C.push(q('What volume of BESS tenders is expected over the next 12-18 months, and which states and agencies will lead?'));
+C.push(q('How dependent is the tender pipeline on VGF, and what happens to tariffs once it tapers off?'));
 
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
