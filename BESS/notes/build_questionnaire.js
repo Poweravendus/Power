@@ -25,7 +25,7 @@ const TB = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
 const TBORDERS = { top: TB, bottom: TB, left: TB, right: TB };
 function table(header, rows, widths, right = []) {
   const cell = (t, i, hdr) => new TableCell({
-    width: { size: widths[i], type: WidthType.DXA }, borders: TBORDERS,
+    width: { size: widths[i], type: WidthType.DXA }, borders: TBORDERS, margins: { left: 100, right: 100, top: 20, bottom: 20 },
     shading: hdr ? { type: ShadingType.CLEAR, fill: 'DDEBF7', color: 'auto' } : undefined,
     children: [new Paragraph({ spacing: { before: 0, after: 0, line: 240, lineRule: 'auto' },
       alignment: hdr ? AlignmentType.CENTER : (right.includes(i) ? AlignmentType.RIGHT : AlignmentType.LEFT),
@@ -42,37 +42,37 @@ C.push(source('December 2026', { indent: 0 }));
 
 // ---- 1. Ecosystem and market
 C.push(sec('Battery Ecosystem and Market'));
-C.push(q('India has added ~13.6 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh. Two developers, Adani Green and ACME Solar, account for ~78% of these additions, and about half is merchant capacity rather than tender-linked (Exhibit 1). Is this concentration likely to persist as VGF and FDRE awards get commissioned, and which developers are likely to scale up next?', { keepNext: true }));
-C.push(cap('Exhibit 1: India BESS commissioned in FY27 so far, by developer (MWh)'));
-C.push(table(['Developer', 'FY27 YTD', 'Share', 'Route', 'Installed base'], [
-  ['ACME Solar', '5,311', '39%', 'FDRE-linked, merchant', '6,635'],
-  ['Adani Green', '5,256', '39%', 'Merchant (co-located, Khavda)', '6,632'],
-  ['Pace Digitek', '955', '7%', 'Discom contract (MSEDCL)', '975'],
-  ['IndiGrid', '860', '6%', 'VGF / state tenders', '900'],
-  ['Juniper Green', '595', '4%', 'Merchant', '695'],
-  ['Others', '605', '4%', 'FDRE / RTC, discom, C&I', '1,098'],
-  ['**Total**', '**13,582**', '**100%**', '', '**16,935**'],
-], [2000, 1300, 900, 3000, 1500], [1, 2, 4]));
-C.push(source('Source: India BESS database (commissioned projects, 1-Apr-26 to 2-Dec-26; company filings and trade press). Installed base as of 2-Dec-26. Others include Serentica, ReNew and Tata Power.'));
-C.push(q('What are the major growth drivers for storage over the next three to four years: VGF tenders, FDRE/RTC and peak-power tenders, storage co-located with solar, merchant arbitrage, C&I and data centres, or the move to longer durations? Which could surprise on the upside?'));
-C.push(q('Close to 131 GWh of storage has been awarded since FY24 against ~17 GWh installed. What are the key challenges to execution and growth (PPA/PSA signing, transmission connectivity, financing, equipment supply), and which is the binding constraint?'));
-C.push(q('CEA estimates India needs ~208 GWh of BESS by FY30 and ~236 GWh by FY32. In your view, what is an achievable installed base five years from now, and what would need to go right to get there?'));
-C.push(q('From an investor’s point of view, in which part of the BESS value chain (cell manufacturing, container assembly, PCS and EMS, integration/EPC, or ownership and operation) can India become a major player, and where will most of the growth and value creation be over the next five years?'));
-C.push(q('Which players are best positioned across the value chain today, and which new entrants (power developers, conglomerates, EPC and electrical equipment companies) are looking at storage? How do you see competition and returns evolving as more of them come in?'));
-C.push(q('How far is India behind China on cost and scale in storage, and can the gap narrow meaningfully over the next three to five years, or does India remain largely an assembler of Chinese cells?'));
+C.push(q('India has ~17 GWh of BESS installed today (Exhibit 1). CEA’s plans need ~208 GWh by FY30 and ~236 GWh by FY32, which means adding ~60 GWh a year from here, about three times the current pace. Is that achievable, and what installed base do you see as realistic by FY30?', { keepNext: true }));
+C.push(cap('Exhibit 1: India BESS installed capacity by developer, as of 2-Dec-26 (MWh)'));
+C.push(table(['Developer', 'Installed (MWh)', 'Share'], [
+  ['ACME Solar', '6,635', '39%'],
+  ['Adani Green', '6,632', '39%'],
+  ['Pace Digitek', '975', '6%'],
+  ['IndiGrid', '900', '5%'],
+  ['Juniper Green', '695', '4%'],
+  ['Others', '1,098', '6%'],
+  ['**Total**', '**16,935**', '**100%**'],
+], [3200, 2000, 1400], [1, 2]));
+C.push(source('Source: India BESS database (commissioned projects as of 2-Dec-26; company filings and trade press). Others include BSPGCL, ReNew, Serentica, SECI and Tata Power.'));
+C.push(q('What will drive storage demand over the next five years: evening peak shortfalls as solar’s share of generation rises, curtailment of daytime solar, round-the-clock power needs of data centres and industry (which show up as RTC and FDRE tenders), or grid balancing? Which of these will be the largest?'));
+C.push(q('At recent tariffs, is solar-plus-storage now cheaper than new coal or gas for meeting evening peak demand? If so, do you see states planning storage in place of new thermal capacity?'));
+C.push(q('Close to 131 GWh of storage has been awarded since FY24, roughly eight times what is installed. How much of this do you expect to actually get built, and what is the main constraint: discoms signing PSAs, transmission connectivity or financing?'));
+C.push(q('About half of the capacity added in FY27 so far is merchant, mainly at Adani Green’s Khavda and ACME Solar’s projects, earning from the day-night price spread on power exchanges. Is this model sustainable as more storage comes on, or will the spreads narrow?'));
+C.push(q('From an investor’s point of view, where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS and EMS, integration and EPC, or owning and operating projects? Which types of players are best positioned?'));
+C.push(q('With large developers, conglomerates, and EPC and electrical equipment companies all entering storage, where do you see equity returns on BESS projects settling, and how do they compare with solar?'));
 
 // ---- 2. Prices and tenders
 C.push(sec('Prices and Tenders'));
-C.push(q('Lithium carbonate has roughly halved in the last three months, from ~$23k/t in Sep-26 to ~$13k/t, after rising from ~$13k/t a year ago to a peak of ~$29k/t in May-26 (Exhibit 2). With what lag do such moves feed into cell and BESS system prices, and how do you see costs shaping up over the next 6-12 months?', { keepNext: true }));
+C.push(q('Lithium carbonate has roughly halved in the last three months, from ~$23k/t in Sep-26 to ~$13k/t, after rising from ~$13k/t a year ago to a peak of ~$29k/t in May-26 (Exhibit 2). With what lag do such moves reach cell and system prices, and where do you see landed BESS costs in India over the next 6-12 months?', { keepNext: true }));
 C.push(cap('Exhibit 2: China lithium carbonate price ($ thousand/tonne)'));
 C.push(image('chart_2_lithium_carbonate.png', 567, 212));
 C.push(source('Source: Bloomberg (China lithium carbonate 99.5%, delivered; daily, to 7-Dec-26).'));
-C.push(q('Over the last 12 months, winning 2-hour tariffs have risen from ~Rs.1.6-1.9 lakh/MW/month (Nov-25) to ~Rs.2.3-2.4 lakh in recent awards (Exhibit 3), in step with the lithium spike and the cut in China’s export rebate. With lithium now falling back, do you expect tariffs to soften again in upcoming tenders, or has bidding become more disciplined?', { keepNext: true }));
+C.push(q('Over the last 12 months, winning 2-hour tariffs have risen from ~Rs.1.6-1.9 lakh/MW/month (Nov-25) to ~Rs.2.3-2.4 lakh in recent awards (Exhibit 3), coinciding with the lithium spike and the cut in China’s export rebate. With lithium now falling back, do you expect tariffs to soften again, or has bidding become more disciplined?', { keepNext: true }));
 C.push(cap('Exhibit 3: India 2-hour standalone BESS tariffs by tender, last 18 months (Rs. lakh/MW/month)'));
 C.push(image('chart_3_india_2h_tariffs.png', 567, 212));
 C.push(source('Source: India BESS tender database. Capacity-weighted winning tariff per tender, by award month; 2-hour standalone BESS only.'));
-C.push(q('Do you see a risk of project cancellations or renegotiation, either among late-2025 awards bid at ~Rs.1.6-1.9 lakh before costs rose, or among higher-tariff awards that discoms may hold back on as battery prices fall and newer tenders come in cheaper? How significant could this be?'));
-C.push(q('How do you see the tender pipeline over the next 12-18 months, and how dependent is it on VGF? Can standalone storage stand on its own once VGF tapers off?'));
+C.push(q('Do you see a risk of cancellations or renegotiation, either among late-2025 awards bid at ~Rs.1.6-1.9 lakh before costs rose, or among higher-tariff awards that discoms may hold back on as battery prices fall and newer tenders come in cheaper? How significant could this be?'));
+C.push(q('VGF supports ~43 GWh of standalone storage (13.2 GWh in the first tranche and 30 GWh in the second, at Rs.18 lakh/MWh). Once it is used up, can standalone storage compete without support, or will storage shift mainly into FDRE, RTC and solar-plus-storage bids?'));
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
@@ -82,22 +82,20 @@ C.push(q('If it is allowed uniformly, how much could it lower capex and tariffs,
 
 // ---- 4. China export-rebate phase-out
 C.push(sec('Chinese Export-Rebate Phase-Out'));
-C.push(q('China’s export VAT rebate on batteries, cut from 13% to 9% in Dec-24 and to 6% in Apr-26, goes to zero from 1-Jan-27. With significant spare capacity in China, how much of this do you expect Chinese suppliers to absorb, and how much will reach Indian buyers?'));
-C.push(q('What does this mean for BESS costs and tariffs in 2027? Is it already priced into recent bids at ~Rs.2.3-2.4 lakh, or should we expect a step-up?'));
-C.push(q('Do you expect a rush of shipments ahead of the Jan-27 change, followed by a slowdown in imports in the first half of 2027?'));
+C.push(q('China’s export VAT rebate on batteries, cut from 13% to 9% in Dec-24 and to 6% in Apr-26, goes to zero from 1-Jan-27. With significant spare capacity in China, how much of this will reach Indian buyers, and is it already priced into recent bids at ~Rs.2.3-2.4 lakh?'));
+C.push(q('Does the rebate removal change sourcing at all, towards Korean or other non-Chinese suppliers or towards domestic assembly, or does China’s cost lead remain intact?'));
 
 // ---- 5. Indigenous supply chain (power-sector view; company-level detail via auto team)
 C.push(sec('Indigenous BESS Supply Chain'));
-C.push(q('How ready is domestic supply to serve grid storage at scale over the next two to three years, or will local content remain limited to container assembly, PCS and EMS?'));
-C.push(q('Will Indian cell makers prioritise EV cells or storage cells, and when do you expect India-made cells to be used meaningfully in grid-scale projects?'));
+C.push(q('Local content in grid storage today is largely container assembly, PCS and EMS, with cells imported from China. When do you expect India-made cells to be used at scale in grid projects, and will Indian cell makers prioritise EV or storage?'));
 C.push(q('Domestic content is already required at 20% on VGF projects (Dec-25), a Nov-26 draft extends it to RE-plus-storage and BESS tenders, and an approved list of battery manufacturers (similar to ALMM for solar) is under discussion. Do you expect a battery ALMM, and by when? What would it mean for project costs and timelines?'));
-C.push(q('Taken together (removal of China’s export rebate, the outcome on MOOWR and tighter domestic-content rules), does domestic container and cell manufacturing become cost-competitive with imports, and by when?'));
+C.push(q('Taken together (removal of China’s export rebate, the outcome on MOOWR and tighter domestic-content rules), does domestic manufacturing become cost-competitive with imports, and by when, or does India remain largely an assembler of Chinese cells?'));
 
 // ---- 6. Chinese technology / machinery export restrictions
 C.push(sec('Chinese Technology and Machinery Export Restrictions'));
 C.push(q('China’s licensing requirement on LFP cathode and lithium-processing technology (Jul-25) remains in force, while broader curbs on battery materials, production equipment and know-how (Oct-25) are suspended only until 10-Jan-27. Do you expect the suspension to be extended again, or the curbs to take effect?'));
 C.push(q('If the curbs take effect, how much would they delay India’s cell and cathode plans, and are non-Chinese alternatives (Korean, Japanese or European equipment, or in-house development) workable at a reasonable cost?'));
-C.push(q('Does this push developers to rely even more on imported Chinese containers in the near term, and how does that sit with the push for domestic content?'));
+C.push(q('Overall, do these restrictions make India’s localisation goals for storage (domestic content, a possible battery ALMM) unrealistic in the near term?'));
 
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
