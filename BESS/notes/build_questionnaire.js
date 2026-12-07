@@ -76,8 +76,8 @@ C.push(q('How do you see the tender pipeline over the next 12-18 months, and how
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
-C.push(q('Customs offices have treated BESS inconsistently under MOOWR: some allow developers to defer customs duty and GST, while others have rejected or held up applications, leaving a tax burden of ~31% of import value. The Finance Ministry is now considering a uniform approach. What are your views on the policy, and how could it boost the industry in the near term?'));
-C.push(q('Do you expect the government to allow MOOWR uniformly for BESS, or restrict it, and by when?'));
+C.push(q('Customs offices have treated BESS inconsistently under MOOWR: some allow developers to defer customs duty and GST, while others have rejected or held up applications, leaving a tax burden of ~31% of import value. The Finance Ministry is now considering a uniform approach. What are your views on the policy, and how could it boost the industry in the near term?', { keepNext: true }));
+C.push(q('A CBIC clarification on whether BESS qualifies under MOOWR is expected. Do you expect it to allow BESS uniformly, or restrict it, and by when?', { keepNext: true }));
 C.push(q('If it is allowed uniformly, how much could it lower capex and tariffs, and would it bring more competition into bidding?'));
 
 // ---- 4. China export-rebate phase-out
