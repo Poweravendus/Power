@@ -54,14 +54,14 @@ C.push(table(['Developer', 'Installed (MWh)', 'Share'], [
   ['**Total**', '**16,935**', '**100%**'],
 ], [3200, 2000, 1400], [1, 2]));
 C.push(source('Note: MWh on discharge basis. Others include BSPGCL, ReNew, Serentica, SECI and Tata Power.'));
-C.push(q('What will drive storage demand over the next five years: evening peak shortfalls as solar’s share of generation rises, curtailment of daytime solar, round-the-clock power needs of data centres and industry (which show up as RTC and FDRE tenders), or grid balancing? Which of these is likely to be the largest?'));
+C.push(q('Over the next five years, where will most storage demand come from: discoms shifting daytime solar to meet the evening peak, commercial and industrial users such as data centres that need round-the-clock green power, or grid services such as frequency support and easing transmission congestion? Which is likely to grow fastest?'));
 C.push(q('Renewable peak power is now priced on par with new coal: SECI’s 4-hour peak-supply tender cleared at ~Rs.6.0/kWh in Aug-26, against Rs.5.4-6.3/kWh for new coal bids in 2025. Yet the government still plans ~97 GW of new coal and lignite capacity by FY35. Will states start choosing storage-backed renewables over new thermal to meet peak demand, or will coal remain the default for firm capacity?'));
 C.push(q('Close to 131 GWh of storage has been awarded since FY24, roughly eight times what is installed. How much of this is likely to get built, and what is the main constraint: discoms signing PSAs, transmission connectivity or financing?'));
 C.push(q('About half of the capacity added in FY27 so far is merchant, mainly at Adani Green’s Khavda and ACME Solar’s projects, earning from the gap between solar-hour and evening-peak prices on the exchange. That gap has widened, averaging ~Rs.6.7/kWh over Apr-Oct 2026 against ~Rs.5.4 a year earlier, with evening prices close to the Rs.10/kWh cap (Exhibit 2). Is this sustainable as more storage comes on, or will the spread narrow?', { keepNext: true }));
 C.push(cap('Exhibit 2: IEX day-ahead price, solar hours vs evening peak (Rs./kWh, monthly average)'));
 C.push(image('chart_4_iex_spread.png', 567, 212));
 C.push(source('Source: IEX (day-ahead market)'));
-C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS and EMS, integration and EPC, or owning and operating projects? Which types of players are best positioned?'));
+C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, power conversion systems (PCS) and energy management systems (EMS), integration and EPC, or owning and operating projects? Which types of players are best positioned?'));
 C.push(q('With large developers, conglomerates, and EPC and electrical equipment companies all entering storage, where are equity returns on BESS projects likely to settle, and how do they compare with solar?'));
 
 // ---- 2. Prices and tenders
