@@ -65,6 +65,13 @@ C.push(q('What does full removal mean for landed BESS costs and tariffs in India
 C.push(q('Did Indian developers bring forward orders and shipments ahead of the Jan-27 cut-off? Does that create a lull in imports in 1H27?'));
 C.push(q('Does the removal narrow the cost gap enough to make domestic cell and container manufacturing competitive, particularly if MOOWR is also restricted?'));
 
+// ---- 5. Indigenous supply chain (power-sector view; company-level detail via auto team)
+C.push(sec('Indigenous BESS Supply Chain'));
+C.push(q('How ready is domestic supply for grid storage? Can developers source India-made cells and containers at scale for projects commissioning in FY28, or is local content still limited to assembly, PCS and EMS?'));
+C.push(q('What is the cost premium of a domestic container over an imported one today, and how quickly does it close?'));
+C.push(q('Are Indian cell makers prioritising EV cells or storage cells? Which domestic suppliers do developers and lenders regard as bankable for grid storage?'));
+C.push(q('In practice, how are developers meeting the 20% domestic-content requirement on VGF projects?'));
+
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
   styles: { default: { document: { run: { font: F, size: 20 } } } },

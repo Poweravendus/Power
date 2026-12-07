@@ -43,3 +43,11 @@ Background only (not cited in the questionnaire, licensed for internal use): BNE
 | Background | Exporters testing pricing power; buyers accept increases when all suppliers move | [Jiemian](https://en.jiemian.com/article/14014040.html) | Secondary |
 | Background | Expected front-loading before cuts; no confirmed Nov-Dec-26 shipment data found | [Benchmark](https://source.benchmarkminerals.com/article/how-will-chinas-vat-rebate-changes-affect-the-battery-market); [MarketScreener](https://in.marketscreener.com/news/lithium-soars-as-china-to-revoke-battery-export-tax-rebates-ce7e58dadd8df024) | Secondary |
 | Background | Rationale: curb export price discounting, reduce trade-retaliation risk | [VATCalc](https://www.vatcalc.com/china/china-vat-credits-cut-to-prevent-battery-price-dumping-and-trade-retaliation/); [Caixin (Jul-26)](https://www.caixinglobal.com/2026-07-17/in-depth-china-rethinks-the-tax-rebates-that-drove-its-export-machine-102465308.html) | Secondary |
+
+## Topic 5: Indigenous BESS Supply Chain (Q21-Q24)
+
+Asked from the power-sector (buyer) side only. Company-level progress of cell makers (Exide, Amara Raja, Ola Electric, Reliance, Tata Agratas and others) is left to the auto team; to be flagged in the cover email.
+
+| Q | Figure / claim | Source | Status |
+|---|---|---|---|
+| Q24 | 20% domestic content (by project cost) required for VGF-supported BESS, including indigenous EMS; MoP directive ~Dec-25 | [Energy-Storage.news](https://www.energy-storage.news/india-introduces-20-domestic-content-rule-for-viability-gap-funding-of-battery-storage/); [Leolus Energy](https://leolusenergy.com/blog/bess-vgf-domestic-content-india) | Secondary |
