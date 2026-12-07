@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIO theme letters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research desk's library, calm and exact.
+   IDEA: the bound archive shelf plus the ledger of calls a CIO checks.
+   PICTURE: the open letter itself in the reader, and the ruled call ledger.
+   COLOUR and TYPE: stone ground, black ink, brick accent; Schibsted Grotesk.
+   LAYOUT: picker row, reader (list beside letter), then the ledger. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141414,#ece8e2);--mute:light-dark(#5d5a55,#a8a29a);--rule:light-dark(#cfcac2,#3a3530);--brick:#c8371e;--ok:light-dark(#1d6b3a,#6fcf97);--bad:light-dark(#b02a15,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0;max-width:75ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tabs button,select,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.reader{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;margin-top:18px}
+.list{display:flex;flex-direction:column;gap:8px;max-height:78vh;overflow:auto}
+.ed{background:var(--panel);border:1px solid var(--rule);border-left:4px solid transparent;border-radius:6px;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ed[aria-current=true]{border-left-color:var(--brick)}
+.ed b{display:block;font-size:15px}.ed span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.pane{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column;min-height:78vh}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.bar p{margin:0;font-weight:600}
+.bar a{color:var(--brick);font-weight:600;text-decoration:none;white-space:nowrap}
+iframe{flex:1;width:100%;border:0;min-height:72vh;background:#fff}
+.empty{padding:40px 20px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 16px}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-size:30px;line-height:1.1}.stat span{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--rule);white-space:nowrap}
+.worked{color:var(--ok);border-color:var(--ok)}.failed{color:var(--bad);border-color:var(--bad)}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:13px;max-width:90ch}
+[hidden]{display:none!important}
+@media(max-width:760px){.reader{grid-template-columns:1fr}.list{max-height:none;flex-direction:row;overflow-x:auto}.ed{min-width:220px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" id="top">
+<h1>Theme letters for the CIO</h1>
+<p class="sub">Every daily, weekly and monthly letter in one place, and a ledger of every call we made, checked at 3 and 6 months. Daily letters land on weekdays at 7 PM IST, the weekly on Saturday morning, the monthly on the first Sunday.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-letters" aria-selected="true">Letters</button>
+<button role="tab" id="t-calls" aria-selected="false">Call tracker</button>
+</div>
+</header>
+
+<section class="band" id="letters" style="padding-top:0">
+<div class="filters">
+<label for="kind">Show</label>
+<select id="kind"><option value="all">All letters</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+<span class="note" id="count"></span>
+</div>
+<div class="reader">
+<div class="list" id="list" aria-label="Letters"></div>
+<div class="pane"><div class="bar"><p id="cur">Loading letters</p><span><a id="pdf" href="#" target="_blank" rel="noopener" hidden>Open the PDF</a></span></div>
+<iframe id="frame" title="Selected letter"></iframe>
+<div class="empty" id="none" hidden>No letters of this kind yet. The first daily letter is due on Monday 7 December 2026 at 7 PM IST.</div></div>
+</div>
+</section>
+
+<section class="band" id="calls" hidden style="padding-top:0">
+<h2>Call tracker</h2>
+<p class="note" id="rule"></p>
+<div class="stats" id="stats"></div>
+<div class="filters" style="margin-bottom:10px"><label for="ckind">Show</label>
+<select id="ckind"><option value="all">All calls</option><option value="stock">Stock calls</option><option value="theme">Theme calls</option><option value="open">Still open</option></select></div>
+<div class="scroll"><table class="stack" id="ctab"><thead><tr><th>Call</th><th>Stance</th><th>Made</th><th>Entry</th><th>Latest</th><th>Return</th><th>Benchmark</th><th>vs benchmark</th><th>3 months</th><th>6 months</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="asof"></p>
+</section>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{if(!d)return '';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const pct=x=>x==null||isNaN(x)?'':(x>0?'+':'')+(x*100).toFixed(1)+'%';
+const cls=x=>x==null?'':x>=0?'pos':'neg';
+let eds=[],calls={calls:[]};
+const list=document.getElementById('list'),frame=document.getElementById('frame'),pdf=document.getElementById('pdf'),cur=document.getElementById('cur'),none=document.getElementById('none');
+function show(e){
+  for(const b of list.querySelectorAll('.ed'))b.setAttribute('aria-current',b.dataset.id===e.id);
+  frame.hidden=false;none.hidden=true;frame.src=e.html;
+  cur.textContent=e.title+' · '+fmtD(e.date);
+  if(e.pdf){pdf.href=e.pdf;pdf.hidden=false}else pdf.hidden=true;
+  try{localStorage.setItem('cio-ed',e.id)}catch(_){}
+}
+function renderList(){
+  const k=document.getElementById('kind').value;
+  const rows=eds.filter(e=>k==='all'||e.type===k).sort((a,b)=>b.date.localeCompare(a.date)||a.type.localeCompare(b.type));
+  document.getElementById('count').textContent=rows.length+(rows.length===1?' letter':' letters');
+  list.innerHTML=rows.map(e=>`<button class="ed" data-id="${esc(e.id)}"><b>${esc(e.type[0].toUpperCase()+e.type.slice(1))} · ${esc(fmtD(e.date))}</b><span>${esc(e.headline||e.title)}</span></button>`).join('');
+  for(const b of list.querySelectorAll('.ed'))b.addEventListener('click',()=>show(eds.find(e=>e.id===b.dataset.id)));
+  if(!rows.length){frame.hidden=true;none.hidden=false;pdf.hidden=true;cur.textContent='No letters yet';return}
+  let saved=null;try{saved=localStorage.getItem('cio-ed')}catch(_){}
+  show(rows.find(e=>e.id===saved)||rows[0]);
+}
+function retOf(c,p){const ks=Object.keys(c.entry_prices);const r=ks.map(k=>p&&p[k]!=null?p[k]/c.entry_prices[k]-1:null).filter(x=>x!=null);return r.length?r.reduce((a,b)=>a+b,0)/r.length:null}
+function chk(x){if(!x)return '';return `<span class="tag ${esc(x.verdict)}">${esc(x.verdict)}</span> ${pct(x.excess)}`}
+function renderCalls(){
+  document.getElementById('rule').textContent=calls.rule||'';
+  const k=document.getElementById('ckind').value;
+  const cs=calls.calls.filter(c=>k==='all'||(k==='open'?c.status==='open':c.kind===k));
+  const all=calls.calls,done=[];for(const c of all)for(const x of[c.check_3m,c.check_6m])if(x)done.push(x);
+  const w=done.filter(x=>x.verdict==='worked').length;
+  document.getElementById('stats').innerHTML=[[all.length,'calls logged'],[all.filter(c=>c.status==='open').length,'still open'],[done.length,'checks done'],[done.length?Math.round(100*w/done.length)+'%':'none yet','of checks worked']].map(([a,b])=>`<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  document.querySelector('#ctab tbody').innerHTML=cs.map(c=>{
+    const L=c.latest,r=L?retOf(c,L.prices):null,bk=c.bench==='Nifty 50'?'nifty':'smallcap';
+    const br=L&&L[bk]?L[bk]/(bk==='nifty'?c.entry_nifty:c.entry_smallcap)-1:null;const ex=r!=null&&br!=null?r-br:null;
+    const entry=Object.entries(c.entry_prices).map(([t,p])=>esc(t)+' '+Number(p).toLocaleString('en-IN')).join('<br>');
+    return `<tr><td><b>${esc(c.call)}</b><br><span class="note">${esc(c.kind==='theme'?'Theme':'Stock')} · ${esc(c.theme)}</span></td><td>${esc(c.stance)}</td><td class="n">${esc(fmtD(c.entry_date))}</td><td class="n">${entry}</td><td class="n">${L?esc(fmtD(L.date)):'not yet'}</td><td class="n ${cls(r)}">${pct(r)}</td><td>${esc(c.bench)} ${pct(br)}</td><td class="n ${cls(ex)}">${pct(ex)}</td><td>${c.check_3m?chk(c.check_3m):'due '+esc(fmtD(c.due_3m))}</td><td>${c.check_6m?chk(c.check_6m):'due '+esc(fmtD(c.due_6m))}</td></tr>`}).join('');
+  const lt=all.map(c=>c.latest&&c.latest.date).filter(Boolean).sort().pop();
+  document.getElementById('asof').textContent='Latest prices: '+(lt?fmtD(lt):'none yet; the first update comes with the daily letter of 7 Dec 2026')+'. Entry prices are closes on the day before the letter. Returns are price only.';
+}
+function tab(which){for(const [b,s] of[['t-letters','letters'],['t-calls','calls']]){document.getElementById(b).setAttribute('aria-selected',s===which);document.getElementById(s).hidden=s!==which}if(location.hash!=='#'+which)history.replaceState(null,'','#'+which)}
+document.getElementById('t-letters').addEventListener('click',()=>tab('letters'));
+document.getElementById('t-calls').addEventListener('click',()=>tab('calls'));
+document.getElementById('kind').addEventListener('change',renderList);
+document.getElementById('ckind').addEventListener('change',renderCalls);
+window.addEventListener('hashchange',()=>tab(location.hash==='#calls'?'calls':'letters'));
+Promise.all([fetch('manifest.json').then(r=>r.json()),fetch('calls.json').then(r=>r.json())]).then(([m,c])=>{eds=m;calls=c;renderList();renderCalls();tab(location.hash==='#calls'?'calls':'letters')}).catch(e=>{cur.textContent='Could not load the archive: '+e.message});
+}
+</script>
+</body></html>

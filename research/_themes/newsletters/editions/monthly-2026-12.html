@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme radar, December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Monthly theme radar · December 2026 · data as of 5-Dec-2026</span>
+<h1>Rates rose again on 4 December, so we lean on themes that do not run on cheap money: steady power first, GLP-1 exports second, lenders wait for December's data.</h1>
+<div class="lede"><p><strong>Monthly letter, edition 1. Data as of 5-Dec-2026.</strong> Share prices, market values and returns are at the close of 4-Dec-2026. News, policy and company updates were checked up to the evening of 5-Dec-2026, including the RBI decision of 4-Dec-2026. Facts carry their date in the text; where each one comes from is listed in the notes at the end. Management and broker views are opinion, and are labelled so. Valuations in this letter are rough: they are my own assumptions, shown as a bear, base and bull case, meant as a starting point for your own work.</p>
+<p><strong>This month in one line:</strong> rates went up again on 4-Dec-2026, so we lean on the themes that do not run on cheap money. The steady power supply chain ranks first, GLP-1 drug exports and devices second, and small-loan lenders third, where we wait for the December and January collection data. Europe+1 enters the radar as a new theme ahead of the India-EU trade deal signing, expected on 16-Dec-2026. The letter ends with five Top buys, each with a rough valuation and an expected return range.</p>
+<p><strong>How to read this letter.</strong> Part 1 is the state of the market. Part 2 goes theme by theme and, inside each theme, stock by stock. Part 3 ranks the themes, gives the Top buys and lists every call we will track. A glossary, the method and the notes are at the back.</p></div></header>
+<nav class="links"><a href="#part-1-the-current-state-of-the-market">The current state of the market</a><a href="#part-2-the-themes-one-by-one">The themes, one by one</a><a href="#part-3-the-pecking-order-and-top-buys">The pecking order and Top buys</a><a href="#appendix-a-words-used-in-this-letter">Appendix A</a><a href="#appendix-b-method">Appendix B</a><a href="#appendix-c-freshness-check-run-before-this-letter-went-out">Appendix C</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="part-1-the-current-state-of-the-market">Part 1. The current state of the market</h2>
+<h3 id="the-market-has-gone-nowhere-for-a-year-and-under-the-surface-it-is-narrow">The market has gone nowhere for a year, and under the surface it is narrow</h3>
+<ul>
+<li>The Nifty 50 closed at 25,699 on 4-Dec-2026. That is 1.3% lower than a year ago, but 7.5% higher than three months ago. The Nifty Smallcap 250 is up 8.6% in a year.</li>
+<li>Only 46% of the 1,625 listed companies worth over Rs. 1,000 crore trade above their 200-day average price. 177 are near their 52-week high and 141 near their 52-week low (4-Dec-2026). In plain words: about half the market is in a downtrend, while a few groups do very well.</li>
+<li>The strongest groups right now are private banks, pharma, capital markets (exchanges and brokers), healthcare and banks. IT is the weakest large group, and it got weaker in the last month (4-Dec-2026).</li>
+<li>Foreign investors came back in size: they put about Rs. 1.12 lakh crore into Indian shares in November 2026, a record (reported 23-Nov-2026). That money went mostly to large banks and large caps, which explains why the Nifty rose while half the market did not.</li>
+</ul>
+<h3 id="five-forces-are-setting-prices-right-now">Five forces are setting prices right now</h3>
+<ol>
+<li><strong>Interest rates are going up fast.</strong> On 4-Dec-2026 the RBI raised its policy rate (the repo rate) by 0.5% to 6%, after 0.25% on 7-Oct-2026. That is 0.75% in two months. All six members voted for it, and the stance stays "calibrated tightening", so more hikes are possible; the next meeting is 3-5 Feb 2027. The reason is inflation: retail prices rose 6.09% in October, above the RBI's 6% upper limit. Higher rates raise borrowing costs for lenders and make car, two-wheeler and home loans dearer.</li>
+<li><strong>Oil is high, and the Gulf is not calm.</strong> Brent crude was $92.10 a barrel on 4-Dec-2026, down from about $94.61 on 25-Nov-2026. On 5-Dec-2026 an Indian-flagged oil tanker was hit by a projectile near Fujairah in the UAE; all 33 crew are safe. Oil feeds the cost of plastics, packaging, paint and fuel, so it squeezes companies that sell to consumers.</li>
+<li><strong>The monsoon was weak.</strong> Rainfall from June to September 2026 was about 87% of normal. Maharashtra declared drought in 265 of its 358 talukas, and Karnataka in 226 (18-Nov-2026). That hurts rural incomes, and it is the main reason microfinance shares have fallen. On 5-Dec-2026 the Finance Minister also flagged El Nino as a risk for next year, while saying it is manageable.</li>
+<li><strong>Trade is moving in two directions at once.</strong> The US keeps raising walls: a 10% duty has applied to India since 24-Jul-2026, and on 27-Nov-2026 the US trade office proposed new duties on 14 economies, with hearings from 25-Jan-2027. Europe is opening a door: the India-EU free trade agreement, agreed on 27-Jan-2026, is expected to be signed in Brussels on 16-Dec-2026 and to come into force during 2027.</li>
+<li><strong>AI is eating into IT services.</strong> Clients use AI tools for work they used to pay Indian IT firms for, and IT growth is weak through FY27 (brokers' view after Jul-Sep 2026 results, opinion).</li>
+</ol>
+<h3 id="the-numbers-behind-this-checked-on-5-dec-2026">The numbers behind this, checked on 5-Dec-2026</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Latest</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RBI repo rate</td>
+<td>6.00% (+0.50%)</td>
+<td>4-Dec-2026</td>
+</tr>
+<tr>
+<td>Retail inflation (CPI)</td>
+<td>6.09%</td>
+<td>October 2026</td>
+</tr>
+<tr>
+<td>RBI inflation forecast, FY27</td>
+<td>5.3%; 6.3% in Oct-Dec</td>
+<td>4-Dec-2026</td>
+</tr>
+<tr>
+<td>GDP growth</td>
+<td>7.9% in Jul-Sep 2026; FY27 forecast raised to 7.5%</td>
+<td>end-Nov 2026; 4-Dec-2026</td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>about Rs. 92.8 per dollar</td>
+<td>4-Dec-2026</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>$92.10 a barrel</td>
+<td>4-Dec-2026</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>about $3,793 an ounce, recovering from a 15-month low</td>
+<td>4-Dec-2026</td>
+</tr>
+<tr>
+<td>Monsoon (Jun-Sep)</td>
+<td>about 87% of normal</td>
+<td>Oct-2026</td>
+</tr>
+<tr>
+<td>Foreign buying of Indian shares</td>
+<td>about Rs. 1.12 lakh crore in November, a record</td>
+<td>23-Nov-2026</td>
+</tr>
+<tr>
+<td>Nifty 50</td>
+<td>25,699</td>
+<td>close of 4-Dec-2026</td>
+</tr>
+<tr>
+<td>US Federal Reserve</td>
+<td>rate decision due next week</td>
+<td>5-Dec-2026</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What it means in plain words.</strong> The economy is growing fast (7.9%), but prices are rising too fast, so the RBI is pushing rates up even though growth is good. That is bad for anything that runs on borrowed money (lenders, car buyers, home buyers) and neutral to good for exporters, because a weak rupee makes their goods cheaper abroad. The themes we rank highest this month are the ones that do not depend on cheap loans: power plants that utilities must build, drug exports, and exports to Europe.</p>
+<h3 id="what-the-market-is-already-paying-for">What the market is already paying for</h3>
+<p>These stories are real, but the share prices already reflect most of them:</p>
+<ul>
+<li><strong>Contract drug making for global pharma (CDMO):</strong> Laurus +156%, Sai Life +115%, Divi's +98% in a year.</li>
+<li><strong>AI hardware and data-centre power:</strong> STL +536%, HFCL +150%, MTAR +179%.</li>
+<li><strong>Small defence electronics firms:</strong> Paras +118%, Astra Microwave +95%.</li>
+<li><strong>Aircraft parts:</strong> Sansera +200%, Unimech +92%.</li>
+<li><strong>Exchanges:</strong> MCX +103%.</li>
+<li><strong>Textile exporters, on trade-deal hopes:</strong> Indo Count +117% and Welspun Living +108%, most of it in the last three months.</li>
+</ul>
+<h3 id="where-the-gaps-are">Where the gaps are</h3>
+<p>The cheap themes all have a visible problem. Our job is to judge whether the problem is temporary.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>The business</th>
+<th>The shares</th>
+<th>The problem the market fears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady power supply chain</td>
+<td>Large coal and nuclear orders signed</td>
+<td>Flat to down 40-50% from highs below BHEL</td>
+<td>Margins squeezed by metal costs; orders slow to turn into revenue</td>
+</tr>
+<tr>
+<td>Weight-loss drug copies (GLP-1)</td>
+<td>Indian volumes up about 10 times; exports starting</td>
+<td>Makers flat; OneSource 34% below its high</td>
+<td>Price war; one big customer stopped and restarted</td>
+</tr>
+<tr>
+<td>Small-loan lenders</td>
+<td>Bad loans back to normal; record profits</td>
+<td>Down 12-37% in a year</td>
+<td>Drought brings bad loans back; rising rates</td>
+</tr>
+<tr>
+<td>Europe+1 (engineering exports)</td>
+<td>European buyers visiting; FTA signing 16-Dec</td>
+<td>Textiles have run; engineering mixed</td>
+<td>Deal benefits arrive only in 2027-28</td>
+</tr>
+<tr>
+<td>Spending after tax cuts</td>
+<td>Car and two-wheeler sales up</td>
+<td>Big names down 8-16% in a year</td>
+<td>Rate hikes and price increases eat the tax gain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-2-the-themes-one-by-one">Part 2. The themes, one by one</h2>
+<p>Depth follows the ranking. The five themes we could act on get full chapters. Themes to watch get a medium chapter. Crowded themes and themes to avoid get a short one, because you should still know why we are not there.</p>
+<p>How each full chapter works:</p>
+<ul>
+<li><strong>What is happening</strong> and <strong>why it matters</strong>, in plain words.</li>
+<li><strong>Stage:</strong> how far along the trend is, with the proof. Stages: 1 people start talking, 2 first orders, 3 profits show up, 4 crowded, 5 too much supply.</li>
+<li><strong>Has this happened before?</strong> The last time the same triggers showed up, and what the shares did.</li>
+<li><strong>Triggers we track:</strong> the events that move the theme. The daily and weekly letters report on every one of them.</li>
+<li><strong>Who moved, and who could be next:</strong> if one stock in the theme went up, why, and which peer has the same driver but has not moved.</li>
+<li><strong>The stocks, one by one:</strong> the business in plain words, its triggers, its outlook, which big funds own it, why the shares have not reacted, and the case for and against.</li>
+<li><strong>Small and SME names</strong> worth reading, with a liquidity and governance flag.</li>
+<li><strong>What would prove us wrong.</strong></li>
+</ul>
+
+<h3 id="theme-1-the-steady-power-supply-chain-coal-nuclear-and-gas-plants" class="brk">Theme 1. The steady power supply chain (coal, nuclear and gas plants)</h3>
+<p><strong>What is happening.</strong> Solar and wind cannot supply power at night or on still days. As demand grows, India is again building plants that run around the clock: 40.9 GW of coal and 6.6 GW of nuclear capacity was under construction in April 2026, and the plan is about 80 GW of new coal capacity by 2031-32. Private firms are being allowed into nuclear power. Abroad, a shortage of gas turbines means Siemens Energy and GE Vernova are buying more parts from India, and US gas plants are ordering Indian pumps and boilers.</p>
+<p><strong>Why it matters.</strong> The big orders go to BHEL and L&amp;T, and the market has already rewarded BHEL (+59% in a year). But every power plant also needs pumps, pipes, valves, heat exchangers, boilers and erection work, and the Indian firms that make these have not moved; most are down 15-50% from their highs. The same suppliers serve coal now, nuclear from about FY28, and gas exports today. One supplier base, three waves of demand.</p>
+<p><strong>Why the rate hike matters less here.</strong> The buyers are NTPC, NPCIL, Adani Power, JSW and state utilities, building plants they need for years. Higher rates raise their project cost but are unlikely to stop plants already ordered. The risk is slower private ordering if rates keep rising.</p>
+<p><strong>Stage: 3 at BHEL, 2 at the suppliers.</strong> That gap is the opportunity.</p>
+<ul>
+<li><strong>Orders:</strong> BHEL won four Adani Power orders worth Rs. 20,000-28,000 crore for 6,400 MW (4-Nov-2026), and NTPC Telangana 3x800 MW for Rs. 13,500 crore (31-Mar-2026). BHEL's order book is Rs. 2.58 lakh crore (Oct-2026).</li>
+<li><strong>Nuclear:</strong> the Mahi Banswara 4x700 MW plant, above Rs. 28,000 crore, is due for tender, and tenders for 8 units' worth of reactor parts and coolant pumps went out on 22-Oct-2026. KSB says each two-unit nuclear project means about Rs. 500-600 crore of pumps.</li>
+<li><strong>Gas exports:</strong> Siemens Energy has 104 GW of gas turbine commitments and GE Vernova a 122 GW backlog.</li>
+<li><strong>Filing talk:</strong> "NPCIL" (the state nuclear operator) is up 31% in company filings after adjusting for overall growth; "gas turbine" is up 16%. 108 companies mentioned "nuclear power" in filings between September and early December 2026.</li>
+<li><strong>What management says (interviews, opinion):</strong> Thermax's MD called India's power boom "bigger than 2008-12" (4-Sep-2026) and said his order pipeline is the biggest in his seven years, with the challenge being to turn orders into revenue (8-Oct-2026).</li>
+</ul>
+<p><strong>Has this happened before? Yes: 2007-2012, and it ended badly.</strong></p>
+<ul>
+<li><strong>Then:</strong> the 11th Plan (2007-12) aimed for 78 GW of new power plants and favoured large units. Industry talk was of 25 GW of orders a year for two decades. BHEL lifted capacity from 10 GW to 15 GW a year, and L&amp;T, JSW and Bharat Forge set up joint ventures with Japanese and European makers.</li>
+<li><strong>What went wrong:</strong> only 53 GW got built. By FY12, orders had collapsed to about 5 GW a year. Coal India could supply only about 30 GW of the 80 GW under construction, land and environment clearances stalled projects, state power distributors (discoms) could not pay, and Chinese makers took about 20% of new capacity at prices about 21% lower. The 12th Plan target was cut from 130 GW to 76 GW. Electrical equipment industry growth fell from 13.7% in FY11 to 6.6% in FY12. Supplier shares fell for years.</li>
+<li><strong>What is different now (my read):</strong> Chinese power equipment needs government permission since 2020, so the 2010 price war is unlikely to repeat; utilities are ordering for a real shortage of round-the-clock power, not on optimistic plans; and the nuclear and gas-export waves did not exist then.</li>
+<li><strong>What is the same:</strong> projects still need coal, land and paying buyers. <strong>The lesson:</strong> watch whether orders turn into site work and revenue, not just the size of order books. In 2010, order books looked best just before the cycle broke.</li>
+</ul>
+<p><strong>Triggers we track</strong> (the daily and weekly letters report on each):</p>
+<ol>
+<li>BHEL and L&amp;T order announcements for coal units (each 800 MW unit is roughly Rs. 4,500 crore for BHEL).</li>
+<li>Nuclear tenders: Mahi Banswara main contract; the reactor-parts tenders of 22-Oct-2026; any award to private builders under the new nuclear law.</li>
+<li>Supplier order wins (KSB, Thermax, Power Mech, Ratnamani, Kilburn): order filings on the exchanges.</li>
+<li>Metal prices (steel, copper, nickel), which squeezed every supplier's margin in Jul-Sep 2026.</li>
+<li>US tariff hearings from 25-Jan-2027, which matter for Thermax's and KSB's US sales.</li>
+<li>Coal stocks at power plants and peak power demand, the proof the shortage is real.</li>
+</ol>
+<p><strong>Who moved, and who could be next.</strong></p>
+<ul>
+<li><strong>Moved:</strong> BHEL (+59% in a year), MTAR (+179%), TD Power (+89%) and DEE (+149%) all rose because orders were visible and margins held. In the last month, Power Mech rose 12.5% after a 30% revenue jump, and on 3-Dec-2026 Thermax jumped 11% intraday and Triveni Turbine 7.5% after a broker turned bullish on margin recovery.</li>
+<li><strong>The driver:</strong> the market pays when orders show up in revenue at stable margins.</li>
+<li><strong>Could be next:</strong> suppliers whose orders and revenue are rising but whose margins dipped on metal costs: KSB (revenue +19%, margin down 2.5 points), Ratnamani (revenue +13%, margin down 3.7 points) and Thermax (margin recovering from 3% to 7%). If metal prices calm and price increases pass through, these are the next to re-rate. Among small names, Kilburn and Anup have the same driver.</li>
+</ul>
+<p><strong>The stocks, one by one.</strong></p>
+<h4>KSB (Rs. 11,329 crore; price Rs. 650.95; 1Y -14%; 3M -20%; 35% below its 3-year high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> the Indian arm of Germany's KSB group (promoters own 69.8%). It makes pumps and valves. Standard pumps sell through 800+ dealers into water, buildings, fire safety and farm solar pumps. Engineered pumps go into power plants, oil and gas, and nuclear: KSB is the only Indian company with a full range of nuclear pumps, including the primary coolant pump. Servicing and spare parts (SupremeServ) is its most profitable line, with margins two to three times new pumps.</li>
+<li><strong>Triggers:</strong></li>
+<li>Nuclear order book of Rs. 1,235 crore (Jun-2026), turning into revenue over 2026-28. Nuclear revenue is guided at Rs. 100-200 crore in 2026, against Rs. 30-50 crore in 2025 (management).</li>
+<li>Tenders for eight reactors, where KSB is the approved supplier.</li>
+<li>Coal: a Rs. 117 crore order for 15 boiler feed pumps for JSW's Salboni plant (25-Nov-2026), and its first order for a boiler circulation pump that India used to import.</li>
+<li>Exports up 33% to Rs. 467 crore last year, with US gas plant orders; target 20% of sales.</li>
+<li>Shirwal plant running at 90%, with 20% more capacity by 2027.</li>
+<li><strong>Outlook:</strong> order intake outside nuclear grew 5% to Rs. 2,410 crore in Jan-Sep 2026, and the order book was Rs. 2,860 crore (results, 3-Nov-2026). Management wants servicing to rise from about 15% to 25-30% of revenue.</li>
+<li><strong>Who owns it:</strong> foreign funds have cut their stake every quarter, to 3.69% (Sep-2026). 82 mutual funds hold it, 40 of them active, led by ICICI Pru Infrastructure, Nippon ELSS and Tata Small Cap.</li>
+<li><strong>Why the shares have not reacted:</strong> the orders are good, but the profits are not yet. In Jul-Sep 2026 revenue rose 19% while operating margin fell from 13.1% to 10.6%, and profit fell 10%. Metal prices rose and KSB passes them on with a 6-9 month lag. The first nuclear pump is also stuck in testing because of other vendors' parts. The market is waiting for margins, and foreign funds have been sellers.</li>
+<li><strong>For:</strong> the cleanest three-wave supplier (coal, nuclear, US gas); no debt (net cash Rs. 177 crore); trades at 47.5 times trailing profit against a 5-year median of 49 and a 3-year median of 59, so it is not expensive against its own past.</li>
+<li><strong>Against:</strong> margins depend on price pass-through; NPCIL is letting more pump makers in; the valves business is weak; cash flow was poor last year (operating cash only a third of profit).</li>
+<li><strong>Read:</strong> the best long-term supplier, at a fair price. Buy on proof that margins have turned (the Oct-Dec 2026 results, due around February 2027).</li>
+</ul>
+<h4>Thermax (Rs. 32,731 crore; price Rs. 2,746.90; 1Y -4%; 6M -44%; 52% below its 3-year high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> a Pune engineering company that makes boilers, heaters, chillers, water treatment plants and chemicals for industry and power. It has four parts: industrial products (heaters and absorption chillers, now selling to data centres in India and the US; its best margins); industrial infrastructure (boilers and plant projects, including a Rs. 1,600 crore boiler for an 800 MW coal unit); green solutions (it builds and runs steam and power plants for factories and charges them for the output, and owns a renewable power arm, First Energy); and chemicals (resins).</li>
+<li><strong>Triggers:</strong></li>
+<li>Its boiler unit (TBWES) is "practically sold out", with a Rs. 100 crore expansion underway.</li>
+<li>US data-centre chillers: order booking up 258% in FY26; the first US shipments slipped to Oct-Dec 2026, so revenue starts now.</li>
+<li>Sale of a stake in First Energy, which loses Rs. 60-80 crore a year and carries about Rs. 2,000 crore of debt; at least one binding offer expected before March 2027.</li>
+<li>Old low-margin government projects are down to about Rs. 300 crore.</li>
+<li>Bio-gas plant orders could restart in Jan-Mar 2027.</li>
+<li><strong>Outlook:</strong> order book about Rs. 14,000 crore (Sep-2026). Management expects order growth this year above last year's ~30% and a clear improvement in the second half (interviews and results call, Sep-Nov 2026, opinion).</li>
+<li><strong>Who owns it:</strong> promoters 62%. Nalanda Capital, a patient long-term investor, holds 5.13% and did not sell. 157 mutual funds hold it; Sundaram Flexi Cap is a new buyer. An index-based momentum fund has been selling for rule-based reasons, not views.</li>
+<li><strong>Why the shares have not reacted (until this week):</strong> operating margin collapsed to 3% in Apr-Jun 2026 and was only 7% in Jul-Sep, against about 9.5% in FY26. Metal and freight costs rose, and export shipments slipped. The shares fell 53% from their July 2024 peak to a low on 25-Nov-2026. On 2-Dec-2026 Jefferies kept a buy rating with a Rs. 4,020 target and a Rs. 5,000 bull case (opinion), and the shares jumped up to 11% on 3-Dec-2026. Of 21 analysts, 10 say buy, 9 hold and 2 sell (3-Dec-2026).</li>
+<li><strong>For:</strong> the theme could restart earnings growth from a low base; the stake sale would cut debt; trades at 52.6 times trailing profit against 64 over five years, on depressed earnings.</li>
+<li><strong>Against:</strong> Thermax has promised a second-half recovery before. If metal prices stay high, the margin story slips again. US tariffs could hit its US business.</li>
+<li><strong>Read:</strong> a de-rated mid-cap where the theme and a margin recovery could work together. The Oct-Dec results are the test.</li>
+</ul>
+<h4>Ratnamani Metals and Tubes (Rs. 15,748 crore; price Rs. 2,246.70; 1Y -6%; 3Y -41%; 42% below its high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> makes stainless steel and special-alloy tubes (for power plants, nuclear, aircraft, refineries, about 40% exported) and large carbon-steel pipes (for oil, gas and water pipelines). It owns 51% of a joint venture with Germany's Finow that makes nuclear and power plant pipe spools, and 75% of a forgings company (bearing rings).</li>
+<li><strong>Triggers:</strong></li>
+<li>The nuclear spool joint venture won export orders of about $286 million (about Rs. 2,700 crore) in August 2026, taking its order book above Rs. 3,000 crore for 2-3 years. Management sees Rs. 1,200-1,500 crore of revenue there at 25-30% margins.</li>
+<li>New carbon-steel pipe mill at Kutch started in Jul-Sep 2026; standalone order book above Rs. 2,600 crore, with a Rs. 5,000 crore bidding pipeline.</li>
+<li>Saudi stainless steel plant, trial production Apr-Jun 2027.</li>
+<li>Five-year supply agreement with Safran (aircraft) and first nuclear steam generator tube order.</li>
+<li><strong>Outlook:</strong> management sees Rs. 7,500 crore of group revenue possible at full use in two to three years, against Rs. 4,494 crore in FY26 (opinion).</li>
+<li><strong>Who owns it:</strong> promoters (Sanghvi family) 59.8%. Kotak Midcap 4.78%, ICICI Multi-asset 4.59%, Nalanda about 6.8% across two funds, SBI Small Cap 3.04%. Foreign funds added a little in Jul-Sep 2026.</li>
+<li><strong>Why the shares have not reacted:</strong> FY26 revenue fell 13% while the company moved its pipe plant, and margins are still falling: operating margin was 14.0% in Jul-Sep 2026 against 17.7% a year earlier, and profit fell 15%. The market has seen falling profit for six quarters.</li>
+<li><strong>For:</strong> the cleanest piping play; strong cash flow (free cash flow of Rs. 452 crore in FY26); low debt; the nuclear export orders are signed.</li>
+<li><strong>Against:</strong> large-pipe demand swings with oil and gas projects; 39.5 times trailing profit is above its 5-year median of 35, on falling profits.</li>
+<li><strong>Read:</strong> the orders say the profit fall is ending. Not cheap on today's profit. Watch the Oct-Dec margin.</li>
+</ul>
+<h4>Power Mech Projects (Rs. 7,990 crore; price Rs. 2,527.20; 1Y +12%; 3M +10%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> it erects power plants (it has installed 70,000 MW, including 23 large modern coal units) and then maintains them under five-year contracts; it holds about 20% of India's outsourced power plant maintenance. It also mines coal for Coal India and SAIL under 25-28 year contracts worth over Rs. 39,500 crore, and runs smaller rail, water and metro jobs.</li>
+<li><strong>Triggers:</strong></li>
+<li>Maintenance order book up 56% to Rs. 4,642 crore, including Vedanta and Adani units won in Apr-Sep 2026.</li>
+<li>Coal mining revenue guided to Rs. 500 crore in FY27 and Rs. 1,250 crore in FY28, at rising margins.</li>
+<li>Its biggest order yet, a Rs. 2,550 crore plant-wide package from BHEL for Singareni's 800 MW unit, billing since Feb-2026, with two or three more such packages (Rs. 7,500-10,000 crore) expected from BHEL.</li>
+<li>A $52 million turbine installation contract in Saudi Arabia, signed 7-Nov-2026.</li>
+<li><strong>Outlook:</strong> management sees about 28,000 MW of plants being tendered, a Rs. 25,000-30,000 crore opportunity, and construction growth of 20-22% (opinion).</li>
+<li><strong>Who owns it:</strong> promoters (Sajja family) 58.4%. HDFC Infrastructure Fund holds 8.19%; HSBC Value 3.05%; SBI Flexicap and Edelweiss Large and Midcap added in Jul-Sep 2026.</li>
+<li><strong>Why the shares have not reacted much:</strong> they have, a little: +12.5% in the last month after Jul-Sep revenue rose 30%. But earnings per share fell 16% while profit rose 12%, because the company issued more shares, and net debt rose. The market discounts contractors whose growth needs capital.</li>
+<li><strong>For:</strong> the cheapest name in the theme at 20 times trailing profit and 11.9 times operating profit; it is paid twice (to build, then to maintain); the mining contracts give 25 years of steady work.</li>
+<li><strong>Against:</strong> a contractor's margins are thin (11%); more share issues are possible; payment delays from state utilities.</li>
+<li><strong>Read:</strong> the best value in the theme, and our first Top buy (see Part 3).</li>
+</ul>
+<h4>Kirloskar Brothers (Rs. 12,557 crore; 1Y -3%; 39% below its high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> India's first and largest pump maker. More than half its sales are standard pumps sold through 16,200 dealers. It makes nuclear coolant and boiler feed pumps, owns SPP Pumps in the UK (the world leader in fire pump packages) and a US arm that supplies data centres.</li>
+<li><strong>Why the shares have not reacted:</strong> power is a slice of a broad pump business; the market treats it as a water and farm pump company.</li>
+<li><strong>Who owns it:</strong> promoters 65.95%; Nippon Small Cap 5.75%; Aditya Birla Small Cap new in Jul-Sep 2026.</li>
+<li><strong>Read:</strong> a second pump name, behind KSB.</li>
+</ul>
+<h4>Anup Engineering (Rs. 3,451 crore; 1Y -22%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> a Lalbhai group company that makes custom heat exchangers, pressure vessels and reactors, half for export. It won its first nuclear order and its first NTPC order in 2026, and has an order book of Rs. 769 crore with a Rs. 1,200 crore enquiry pipeline.</li>
+<li><strong>Who owns it:</strong> HDFC Mutual Fund 9.44%; only 9 mutual funds hold it.</li>
+<li><strong>Read:</strong> a small, under-owned play on the same driver. Read its next results.</li>
+</ul>
+<h4>BHEL, L&amp;T and the names that have run</h4>
+<ul>
+<li><strong>BHEL (Rs. 1,52,340 crore; 1Y +59%):</strong> the proof the theme is real; only 6% off its 3-year high. Orders fell to about Rs. 4,000 crore in Jul-Sep from Rs. 26,745 crore in Apr-Jun. Not the place to start.</li>
+<li><strong>L&amp;T:</strong> the biggest nuclear equipment maker, but power is a small part of a very large company.</li>
+<li><strong>Triveni Turbine (1Y -11%), ISGEC (1Y +21%), TARIL (1Y +22%):</strong> secondary names; each has some exposure, none is clean.</li>
+<li><strong>Watchlist (shares have run):</strong> MTAR (+179%; about 60% of revenue is fuel cells for data centres), TD Power (+89%), DEE Development (+149%).</li>
+</ul>
+<p><strong>Small and SME names worth reading</strong> (not calls; check liquidity before any position):</p>
+<ul>
+<li><strong>Kilburn Engineering</strong> (BSE; about Rs. 2,329 crore; Rs. 415.95; 1Y -28%): dryers and waste-heat boilers; one or two domestic nuclear orders near closure; over Rs. 200 crore of orders expected within 45-70 days of its November call; data-centre enclosures for Vertiv. Guides 20-25% yearly growth to FY28. Its own revenue fell 40% in Jul-Sep 2026 as customers delayed orders. Liquidity: moderate.</li>
+<li><strong>Tempsens Instruments</strong> (about Rs. 4,373 crore; listed 28-Aug-2026): temperature sensors, including for nuclear plants. Too new to judge.</li>
+<li><strong>Powerica</strong> (about Rs. 6,220 crore; listed 2-Apr-2026; 26% below its high): generator sets and wind power.</li>
+<li><strong>Anand Seamless</strong> (BSE; about Rs. 83 crore; listed 29-Sep-2026): seamless tubes, mentions nuclear in its filings. <strong>SME-size: very thin trading, no track record as a listed company; governance unknown. Reading only.</strong></li>
+</ul>
+<p><strong>What would prove us wrong.</strong></p>
+<ul>
+<li>BHEL orders stay low for another two quarters (a pause in coal ordering).</li>
+<li>The Mahi Banswara nuclear contract and the October reactor-parts tenders slip into FY28.</li>
+<li>Supplier margins fall again in Oct-Dec 2026 even as revenue grows.</li>
+<li>State utilities start delaying payments, the 2011 warning sign.</li>
+</ul>
+
+<h3 id="theme-2-weight-loss-and-diabetes-drug-copies-glp-1-exports-and-devices" class="brk">Theme 2. Weight-loss and diabetes drug copies (GLP-1): exports and devices</h3>
+<p><strong>What is happening.</strong></p>
+<ul>
+<li>GLP-1 drugs such as Ozempic and Wegovy treat diabetes and help weight loss. Their main ingredient is semaglutide. The patent ended in India on 20-Mar-2026, in Canada (first generic approved in April 2026) and in Brazil (first generic approved in August 2026).</li>
+<li>In India, more than 50 brands launched and prices fell up to 90% (March 2026). Sun sells its version at about Rs. 3,400 a month, against Rs. 8,800-10,000 for Novo Nordisk's brand.</li>
+<li>Volumes in India rose from 20,000-25,000 packs a month in February to over 2 lakh a month by September 2026. Canada's generic market reached about 1.6-1.7 crore units soon after generics arrived.</li>
+</ul>
+<p><strong>Why it matters.</strong> India is now a price war, so drug makers earn little there. The money is in two places:</p>
+<ol>
+<li><strong>Exports</strong> to Canada, Brazil, the Middle East, Turkey and other markets where patents have ended. The US and Europe stay patented for years.</li>
+<li><strong>The bottlenecks:</strong> the few firms that fill the drug into cartridges and the few that make the injector pens. Every brand needs a pen and a filled cartridge, whoever wins the price war, and the pen is named in the drug's approval file, so a drug maker cannot easily switch suppliers.</li>
+</ol>
+<p><strong>A tailwind from the rupee.</strong> At about Rs. 92.8 per dollar, exports earn more in rupees.</p>
+<p><strong>Stage: 3 in India (profits squeezed), 2 in exports.</strong></p>
+<ul>
+<li>Dr Reddy's has approval in 10 countries and plans a Brazil launch with Ache; Sun's partner launched in Brazil in Jul-Sep 2026; Biocon is working with Biomm on Brazil.</li>
+<li>Filing talk: "semaglutide" is up 104% after adjustment; 30 companies discussed it in filings between September and early December 2026.</li>
+<li>Crowding is split: the drug makers are flat (Dr Reddy's +8%, Sun +3%, Biocon -3%, Natco -15%), while Shaily, the pen maker, is at its 3-year high after rising almost ten times.</li>
+</ul>
+<p><strong>Has this happened before? Yes, with older diabetes drugs.</strong></p>
+<ul>
+<li><strong>Sitagliptin (2022):</strong> when its patent ended in India in 2022, close to 200 brands launched and prices were expected to fall 50-70%. <strong>Linagliptin (August 2023)</strong> drew about 63 brands. In both cases, cheaper prices brought in more patients, but the brands fought on price and no Indian maker built a large profit pool at home.</li>
+<li><strong>The lesson:</strong> the Indian price war is normal and was predictable. What is new this time is that the drug needs a device (a pen) and sterile cartridge filling, which few firms can do at scale, and that several large export markets opened in the same year. Past patent expiries gave money to whoever had capacity and export approvals, not to whoever launched the most brands.</li>
+</ul>
+<p><strong>Triggers we track:</strong></p>
+<ol>
+<li>New country approvals for Indian makers (Brazil, Turkey, Middle East, Africa) and the US tentative approvals.</li>
+<li>Dr Reddy's supply after its restart on 1-Dec-2026: any new quality issue would hit OneSource too.</li>
+<li>OneSource's third cartridge line (targeted Jan-Mar 2027, may slip to Apr-Jun 2027).</li>
+<li>Shaily's new pen line, selling from December 2026.</li>
+<li>Pricing in Canada and Brazil: if export prices fall like India's, the theme weakens.</li>
+<li>Novo Nordisk and Eli Lilly price cuts in emerging markets.</li>
+</ol>
+<p><strong>Who moved, and who could be next.</strong></p>
+<ul>
+<li><strong>Moved:</strong> Shaily (+33% in a year, +975% in three years, at its high), because it supplies the pens for close to 100% of generic semaglutide in Canada and its healthcare revenue rose 78% in Jul-Sep 2026.</li>
+<li><strong>The driver:</strong> being the bottleneck supplier with signed approvals.</li>
+<li><strong>Could be next:</strong> OneSource has the same driver from the filling side (all four Canadian generic approvals use it), but its shares are 34% below their high. Among small names, Remus Pharmaceuticals has semaglutide approvals in Latin America.</li>
+</ul>
+<p><strong>The stocks, one by one.</strong></p>
+<h4>OneSource Specialty Pharma (Rs. 16,604 crore; price Rs. 1,447.90; 1Y -13%; 6M -21%; 34% below its high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> a contract manufacturer, listed in January 2025 out of the Strides group. Its main business fills drugs into cartridges and pre-filled syringes and assembles them into pens, for other drug companies. It works under 10-year take-or-pay contracts with upfront reservation fees, so customers pay whether or not they use the capacity. It also makes soft gel capsules (240 crore a year) and sterile injectables, and is building a biologics business.</li>
+<li><strong>Triggers:</strong></li>
+<li>It is the manufacturer behind the world's first three generic semaglutide approvals in Canada and the US, and all four Canadian approvals.</li>
+<li>Second cartridge line running since September 2026, doubling sterile production; third line at site, aimed at Jan-Mar 2027 (may slip to Apr-Jun 2027). Cartridge capacity goes from 4 crore to about 22 crore units by FY28.</li>
+<li>Brazil and Turkey approvals expected within two quarters.</li>
+<li>Customers have paid about Rs. 250 crore in advances to reserve capacity.</li>
+<li>Its injectables plant is shut for upgrades until January 2027.</li>
+<li><strong>Outlook:</strong> management targets $400 million of revenue and $160 million of operating profit by FY28 (opinion). Jul-Sep 2026 revenue was Rs. 516 crore, up 37%, with a 31.6% operating margin. In an interview on 29-Oct-2026 management said demand had exceeded capacity until the new line started.</li>
+<li><strong>Who owns it:</strong> promoters 30.5%. <strong>Flag: promoters have pledged 38.8% of their shares, up from 26% a year ago.</strong> Motilal Oswal Mutual Fund 7.02%, Authum 4.95%, SBI Life added; 360 ONE Mutual Fund new.</li>
+<li><strong>Why the shares have not reacted:</strong> three reasons. Dr Reddy's, a key customer, stopped semaglutide supply for about five months from July 2026 after an impurity in its drug ingredient, and only restarted on 1-Dec-2026. The injectables plant shutdown cuts revenue this quarter. And the stock is valued at 46.6 times operating profit, so the market already pays for much of the plan.</li>
+<li><strong>For:</strong> the cleanest bottleneck the market has not chased; contracts are take-or-pay; profit is turning (Rs. 57 crore in Jul-Sep against Rs. 10 crore a year earlier).</li>
+<li><strong>Against:</strong> the promoter pledge; a few large customers; the valuation needs the FY28 target to be met on time; the third line may slip.</li>
+<li><strong>Read:</strong> the best business in the theme, but at today's price the base case return is modest (see Part 3). A buy on a pullback or on proof that line three is running.</li>
+</ul>
+<h4>Shaily Engineering Plastics (Rs. 15,833 crore; price Rs. 3,442.30; 1Y +33%; 3Y +975%; at its high)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> a Vadodara plastics maker. Its healthcare arm designs and makes injector pens on seven of its own pen designs; its consumer arm makes products for IKEA, Gillette, Unilever and P&amp;G.</li>
+<li><strong>Triggers:</strong> over 3.6 crore pens in FY27, about 70% for GLP-1 drugs; a new line of 2.5 crore pens selling from December 2026; Brazil approval; one customer has a tentative US approval for a generic semaglutide pen.</li>
+<li><strong>Outlook:</strong> healthcare is now 55% of revenue, against 38% a year ago.</li>
+<li><strong>Who owns it:</strong> Capital Group's Smallcap World Fund 7.80%; Ashish Kacholia 3.22%; Franklin Small Cap and Aditya Birla Small Cap new; foreign and domestic funds both added in Jul-Sep 2026.</li>
+<li><strong>Why it is up:</strong> the market has priced it as the bottleneck.</li>
+<li><strong>Against:</strong> after a ten-fold rise, any delay hurts; its consumer business shrank 19%; plastic pens can attract competitors over time.</li>
+<li><strong>Read:</strong> the cleanest pick-and-shovel name, but priced. Watchlist in spirit even though its 1-year rise is below our 80% tag.</li>
+</ul>
+<h4>Dr Reddy's (large cap; 1Y +8%)</h4>
+<ul>
+<li><strong>Read:</strong> the biggest exporter of semaglutide (approved in 10 countries), but it is a small part of a large company, and it carries a quality scar: an impurity stopped supply for about five months and led to a Canada recall in August 2026. Supply restarted on 1-Dec-2026.</li>
+</ul>
+<h4>Sun Pharma (1Y +3%), Zydus (1Y +27%), Mankind (1Y +25%), Biocon (1Y -3%), Natco (1Y -15%), Eris, Emcure</h4>
+<ul>
+<li><strong>Read:</strong> all have GLP-1 products, but each is a small part of a large business. Not theme plays.</li>
+</ul>
+<h4>Divi's (Rs. 3,40,888 crore; +98%, WATCHLIST)</h4>
+<ul>
+<li>Makes building blocks for peptide drugs like semaglutide. Part of its contract-drug-making story, and the shares have run.</li>
+</ul>
+<p><strong>Small and SME names worth reading:</strong></p>
+<ul>
+<li><strong>Remus Pharmaceuticals</strong> (about Rs. 913 crore; Rs. 775; 43% below its high; moving from the SME board to the main board): a small company that registers and sells generic drugs in Latin America (2,443 product registrations and applications). It got semaglutide tablet and injection approvals in Apr-Sep 2026 and plans to sell them in Oct 2026-Mar 2027 where patents have ended. Its core business grew profit 57%, but a low-margin distribution arm makes the group look worse. <strong>SME flags: thin trading; margins depend on a distribution subsidiary; check the main board move and related-party dealings before any position.</strong></li>
+<li><strong>Shilpa Medicare</strong> (about Rs. 17,865 crore): drug ingredients and biologics, with semaglutide mentions in its filings. Read only.</li>
+</ul>
+<p><strong>What would prove us wrong.</strong></p>
+<ul>
+<li>Export prices collapse the way Indian prices did.</li>
+<li>Novo Nordisk and Eli Lilly cut their own prices sharply in emerging markets.</li>
+<li>Another quality failure at an Indian supplier.</li>
+<li>Pen or cartridge supply gets new competitors faster than expected.</li>
+</ul>
+
+<h3 id="theme-3-small-loan-lenders-recovering-microfinance-and-small-finance-banks" class="brk">Theme 3. Small-loan lenders recovering (microfinance and small finance banks)</h3>
+<p><strong>What is happening.</strong> Microfinance lenders give small loans, often Rs. 30,000 to 50,000, to low-income women in villages and small towns, usually in groups. In 2024 and 2025 too many lenders lent to the same borrowers, and many stopped paying. Lenders cut back hard, the industry tightened its rules (no more than three lenders per borrower), and bad loans are back to normal. Profits are at or near records. Yet the shares have fallen, because a weak monsoon has caused drought in parts of Maharashtra and Karnataka, and the market fears borrowers there will stop paying again.</p>
+<p><strong>Why it matters.</strong> Lenders' profits swing sharply with bad loans. The recovery is already in the profit numbers; the share prices still reflect the fear. If the drought damage stays small, the gap closes. If not, profits fall again. This is a two-to-three-year cycle, not a ten-year trend.</p>
+<p><strong>Stage: 2, the recovery has just started.</strong></p>
+<ul>
+<li>Loans one to six months late fell to 1.6% in Sep-2026, from 4.6% a year earlier and 6.4% in Dec-2024.</li>
+<li>The industry is still shrinking: Rs. 3.28 lakh crore of loans, down 5% in a year, against a peak of Rs. 4.43 lakh crore in Mar-2024.</li>
+<li>"Collection efficiency" (how much of what is due gets paid) appears in 619 companies' filings this year against 351 last year: 24% more talk after adjustment.</li>
+<li>Crowding: none. Most names are down 12-37% in a year. Satin (+59%) is the exception.</li>
+</ul>
+<p><strong>New in the last three weeks: three things that raise the risk.</strong></p>
+<ol>
+<li><strong>Rates went up 0.5% on 4-Dec-2026.</strong> Lenders that are not banks borrow from banks and the bond market, so their costs rise. In October, Fusion and Muthoot Microfin said a moderate rise would have a muted effect, and Satin said it would pass costs on. None planned for 0.75% in two months. On 3-Dec-2026, smaller bank shares (including Ujjivan, -4%) fell ahead of the decision.</li>
+<li><strong>Maharashtra told microfinance firms to stop collecting from drought-hit farmers for eight months</strong> (announced about 23-Nov-2026). The order itself and lender statements were not yet available on 5-Dec-2026, so treat the details as reported, not confirmed.</li>
+<li><strong>HSBC flagged severe rural stress</strong> in Maharashtra, Andhra Pradesh, Karnataka and Telangana (23-Nov-2026, opinion). It estimated that drought areas touch 45.9% of the microfinance book in those states, and named CreditAccess, L&amp;T Finance, Mahindra Finance and IIFL among exposed lenders.</li>
+</ol>
+<p><strong>Has this happened before? Three times. And one of them is a warning.</strong></p>
+<ul>
+<li><strong>2010, Andhra Pradesh:</strong> after reports of over-lending and borrower suicides, the state passed an ordinance in October 2010 that effectively stopped microfinance collections. SKS Microfinance, listed in August 2010 at Rs. 985 a share, fell below its issue price within weeks and kept falling: in August 2011 it hit new lows after dropping 57% in a month. Andhra Pradesh lending never fully came back. <strong>The lesson: a state government telling borrowers not to pay is the most dangerous trigger in this sector.</strong></li>
+<li><strong>2016-17, demonetisation:</strong> cash vanished overnight. Loans 30 days late reached 7.6% in June 2017, then improved to 5.6% by December 2017; in Uttar Pradesh they went from 23% to 14%. New loans given after April 2017 were repaid at over 99%. Ultimate credit losses were 5-7%, and lenders raised about Rs. 4,000 crore of new equity. <strong>The lesson: a one-off shock heals in about a year if collections on new loans hold.</strong></li>
+<li><strong>2024-25, over-lending:</strong> late loans peaked around December 2024. Microfinance shares bottomed in early 2025, before reported bad loans had fallen, and rallied in April 2025. <strong>The lesson: the shares turn when new late loans stop rising, about two quarters before the reported bad loans fall.</strong></li>
+<li><strong>How today compares:</strong> the Maharashtra order looks like 2010 in kind but is far smaller in scale: one state's drought-hit farmers, for a set period, and most lenders have 1-4% of loans in drought areas. That is why we wait two months rather than exit.</li>
+</ul>
+<p><strong>Triggers we track:</strong></p>
+<ol>
+<li>December and January collection rates in Maharashtra and Karnataka (lender updates; the industry body MFIN; credit bureau CRIF).</li>
+<li>The text of the Maharashtra order and any similar move by Karnataka or Andhra Pradesh.</li>
+<li>RBI decision on 3-5 Feb 2027, and lenders' borrowing costs.</li>
+<li>Rabi (winter) crop sowing in the drought states.</li>
+<li>Capital raises (Ujjivan's up to Rs. 1,500 crore, Spandana mid-2027).</li>
+<li>Ujjivan's permanent CEO appointment.</li>
+</ol>
+<p><strong>Who moved, and who could be next.</strong></p>
+<ul>
+<li><strong>Moved:</strong> Satin, +59% in a year, because its loans sit mostly in north and east India, away from the drought, and its profit tripled.</li>
+<li><strong>The driver:</strong> recovery plus low exposure to drought states.</li>
+<li><strong>Could be next:</strong> Ujjivan (half secured lending, tiny drought exposure, institutions buying) and Muthoot Microfin (3.6% in drought districts, 81% insured), if December data are clean.</li>
+</ul>
+<p><strong>The drought test, in numbers.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Lender</th>
+<th>Share of loans in drought areas</th>
+<th>What management said (Oct-Nov 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L&amp;T Finance</td>
+<td>3.3% of its rural group book (Rs. 1,033 crore)</td>
+<td>Expects no rise in risk</td>
+</tr>
+<tr>
+<td>Muthoot Microfin</td>
+<td>3.6% (about Rs. 550 crore), 81% insured</td>
+<td>Some borrowers told by local leaders not to pay</td>
+</tr>
+<tr>
+<td>Satin</td>
+<td>About 1% each in Karnataka and Maharashtra</td>
+<td>No stress seen</td>
+</tr>
+<tr>
+<td>Bandhan</td>
+<td>Maharashtra is 2.6% of its microfinance book</td>
+<td>Only part of that is affected</td>
+</tr>
+<tr>
+<td>Ujjivan</td>
+<td>Only Rs. 33 crore eligible for drought relief</td>
+<td>Most borrowers decline relief because they can pay</td>
+</tr>
+<tr>
+<td>Fusion</td>
+<td>Maharashtra collection rate fell to 98.8% in October</td>
+<td>Fear, not lost income; stopped new loans there</td>
+</tr>
+<tr>
+<td>Spandana</td>
+<td>Karnataka and Maharashtra about Rs. 600 crore (11%)</td>
+<td>18 of 127 Maharashtra branches "critical"</td>
+</tr>
+<tr>
+<td>CreditAccess</td>
+<td>Could not say</td>
+<td>Stopped new loans in six Maharashtra districts; credit costs may reach 5% in the second half</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The stocks, one by one.</strong></p>
+<h4>L&amp;T Finance (Rs. 66,000 crore; price Rs. 263.30; 1Y -12%; 3M -16%; 3Y +71%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> the lending arm of L&amp;T, which owns 66% and gives it a top credit rating. About 23% of its Rs. 1.37 lakh crore book is rural group and business loans; the rest is two-wheeler loans, farm equipment, home loans, personal loans through apps like CRED, PhonePe and Google Pay, gold loans and small business loans. Its rural lending has hard rules: no borrower with more than two other lenders, and a Rs. 2 lakh cap. 96.4% of its book was fully current in FY26, against 75.5% for the industry.</li>
+<li><strong>Triggers:</strong></li>
+<li>Its AI underwriting system (Cyclops) cut two-wheeler first-instalment misses from 13% to 8.5%; it now goes into rural and home loans.</li>
+<li>Borrowing cost fell below 7% (6.95%) in Jul-Sep 2026.</li>
+<li>Credit cost 2.46%, guided to 2-2.2% by Jan-Mar 2027.</li>
+<li>Gold loans growing fast (+242%); management targets 50-60% growth a year to March 2031 with 500 branches (interview, 8-Sep-2026).</li>
+<li><strong>Outlook:</strong> profit of Rs. 973 crore in Jul-Sep 2026, up 32%. Management expected two or three more rate hikes, so this one was in its plan.</li>
+<li><strong>Who owns it:</strong> Kotak Contra newly bought 2.93%; Invesco Flexi Cap and Mirae Midcap added; Kotak Midcap and Motilal Midcap sold out. Domestic funds net buyers.</li>
+<li><strong>Why the shares have not reacted:</strong> it fell 16% in three months as rate-hike fears hit all lenders, and HSBC named it among lenders exposed to the drought states. Its record profits were already expected.</li>
+<li><strong>For:</strong> large, liquid, diversified, conservative; 19.3 times trailing profit and 2.3 times book value, near its own averages.</li>
+<li><strong>Against:</strong> a diluted play on microfinance; rising borrowing costs; personal loans through apps are a newer risk.</li>
+<li><strong>Read:</strong> the safest large-fund way into the theme. A Top buy.</li>
+</ul>
+<h4>Ujjivan Small Finance Bank (Rs. 10,611 crore; price Rs. 54.30; 1Y +1%; 3M -16%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> a small finance bank with no promoter (institutions own most of it). About 48% of its book is microfinance; the rest is home loans, small business, gold, vehicle and farm loans. Secured loans are 52.1% of the book, aimed at 56% by March 2027 and 65-70% by 2030. Deposits crossed Rs. 50,000 crore, up 29%.</li>
+<li><strong>Triggers:</strong></li>
+<li>New microfinance customers rose for the second quarter running after seven quarters of decline.</li>
+<li>Gold loans tripled to Rs. 1,275 crore; housing crossed Rs. 12,000 crore (23-Nov-2026).</li>
+<li>A Rs. 249 crore share issue to IFC at Rs. 64.73 and up to Rs. 1,500 crore more through a share sale.</li>
+<li>Appointment of a permanent CEO.</li>
+<li><strong>Outlook:</strong> record profit of Rs. 365 crore in Jul-Sep 2026, return on equity 19.7%, bad loans 2.1% (net 0.31%); microfinance growth guided at 12-14% for FY27.</li>
+<li><strong>Who owns it:</strong> domestic institutions added 2.56 points and foreign funds 1.22 points in Jul-Sep 2026; Axis, Sundaram Small Cap and Aditya Birla (new) are large holders; IFC 3.18%. Investec named it a top mid-sized bank pick (12-Nov-2026, opinion).</li>
+<li><strong>Why the shares have not reacted:</strong> three overhangs. No permanent CEO: the RBI extended the interim CEO's term by three months on 27-Nov-2026. A coming share sale of up to Rs. 1,500 crore will add about 15% more shares. And all lenders sold off before the rate decision.</li>
+<li><strong>For:</strong> 9.2 times trailing profit and 1.4 times book; IFC is buying at Rs. 64.73, 19% above today's price; a bank's deposits cushion rate rises better than a non-bank's borrowing.</li>
+<li><strong>Against:</strong> leadership gap; dilution; its interest margin is guided down slightly as rates rise.</li>
+<li><strong>Read:</strong> the best mix of microfinance upside and bank stability. A Top buy.</li>
+</ul>
+<h4>Satin Creditcare (Rs. 2,583 crore; price Rs. 233.78; 1Y +59%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> about 80% microfinance, mostly in Uttar Pradesh, Bihar and Assam, away from the drought states. Subsidiaries lend to small businesses and for rural housing.</li>
+<li><strong>Triggers:</strong> consolidated loans guided to grow 20-25% in FY27; profit for Apr-Sep 2026 of Rs. 292 crore, almost all of FY26's Rs. 302 crore; promoters subscribing to Rs. 100 crore of warrants at Rs. 260, 11% above today's price.</li>
+<li><strong>Who owns it:</strong> promoters 36.2%; Florintree 11.14%; only one mutual fund holds it. Low institutional ownership is both a risk and an opportunity.</li>
+<li><strong>Why it moved:</strong> it already did (+59%), as profit tripled.</li>
+<li><strong>For:</strong> 4.8 times trailing profit and 0.8 times book; the geographic hedge.</li>
+<li><strong>Against:</strong> small and thinly owned; a non-bank, so rising rates hurt more; already re-rated in part.</li>
+<li><strong>Read:</strong> cheap, but for a small position only.</li>
+</ul>
+<h4>CreditAccess Grameen (Rs. 15,077 crore; 1Y -30%; 3M -35%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> India's largest microfinance lender, with 44 lakh borrowers. It lends at 20-21%, against 25-26% at rivals, which keeps about 85% of borrowers coming back.</li>
+<li><strong>Why it fell:</strong> it stopped new lending in about six Maharashtra districts, could not say how much of its book sits there, and warned credit costs could reach 5% in the second half. HSBC named it among the most exposed. Its promoter sold 2.38 points of stake in Jul-Sep 2026, while foreign and domestic funds bought.</li>
+<li><strong>Read:</strong> the highest reward and the highest risk. Wait for its December collections.</li>
+</ul>
+<h4>Bandhan Bank (1Y +8%), Muthoot Microfin (1Y -17%), Fusion (1Y -12%), Spandana (1Y -35%), AU SFB (1Y +2%), Equitas (1Y -20%)</h4>
+<ul>
+<li><strong>Bandhan:</strong> a turnaround bank with microfinance inside (33% of loans); return on assets only 1.2%.</li>
+<li><strong>Muthoot Microfin:</strong> small, all microfinance, 81% of drought exposure insured; full-year profit guided at Rs. 425-450 crore. The best small name if December is clean.</li>
+<li><strong>Fusion and Spandana:</strong> turnaround bets; leave until the drought picture is clear.</li>
+<li><strong>AU:</strong> a quality bank, but microfinance is small. Not a theme play.</li>
+<li><strong>Equitas:</strong> founder CEO resigned on 29-Oct-2026, and its branch banking head on 2-Dec-2026. Governance first.</li>
+</ul>
+<p><strong>What would prove us wrong.</strong></p>
+<ul>
+<li>Loans one to six months late rise back above 3%.</li>
+<li>Maharashtra collections keep falling through December and January, or another state follows Maharashtra.</li>
+<li>A second weak monsoon in 2027.</li>
+<li>Another RBI hike in February 2027 squeezes lender margins.</li>
+</ul>
+
+<h3 id="theme-4-new-europe-1-european-buyers-adding-india-as-a-supplier" class="brk">Theme 4 (new). Europe+1: European buyers adding India as a supplier</h3>
+<p><strong>What is happening.</strong> "Europe+1" is the European version of "China+1". European manufacturers face high energy costs, and their buyers want a second source outside China. India is the obvious candidate, and two things now push the same way:</p>
+<ol>
+<li><strong>The India-EU free trade agreement.</strong> Agreed on 27-Jan-2026, it is expected to be signed in Brussels on 16-Dec-2026 and to come into force in 2027 (mid-2027 by the EU ambassador's estimate). Once in force, duties go to zero at once on about 90% of India's exports to the EU by value, rising to 93% over seven years. Today Europe charges about 11-12% on Indian clothing and textiles, about 17% on footwear and leather, up to 26% on seafood, about 12.8% on chemicals and 10% on base metals.</li>
+<li><strong>Companies are already seeing visits.</strong> On 3-Nov-2026 Menon Bearings said European companies are "exploring India as a preferred and quality supplier for the next 4 to 10 years". Nelcast, a castings maker, said the same trend is "beginning in Europe" after the US.</li>
+</ol>
+<p><strong>Why it matters.</strong> The EU bought about $75.8 billion of Indian goods in FY25. A 10-17% duty cut is a large price advantage for labour-heavy goods, where margins are thin. For engineering goods, the bigger driver is European factories' costs, not the duty.</p>
+<p><strong>Stage: 1 for engineering, 3-4 for textiles.</strong></p>
+<ul>
+<li>193 companies mentioned the "EU FTA" in filings in the last 12 months; textile makers lead (Filatex, Raymond Lifestyle, Himatsingka, Welspun Living, Arvind, Gokaldas, Pearl Global, Indo Count, Nitin Spinners), followed by Aarti Industries and Biocon.</li>
+<li>Only four companies used the phrase "Europe plus one" (Menon Bearings, Nelcast, Aether, Orient Cables). Talk is early.</li>
+<li>Real orders are thin: Menon's Europe business has not started (a Rs. 35 crore pipeline for FY28-29), and 80% of its exports still go to the US.</li>
+<li>Textile shares have already run (Indo Count +117%, Welspun Living +108%, Pearl Global +84%, mostly in the last three months).</li>
+</ul>
+<p><strong>Has this happened before? Yes: China+1, 2018-2023.</strong></p>
+<ul>
+<li><strong>Then:</strong> after the US-China trade war began in 2018 and China's Covid shutdowns in 2020, global buyers looked for second suppliers. Indian specialty chemical and electronics makers were re-rated hard in 2020-21 on that story.</li>
+<li><strong>What happened next (my read; to verify against index data):</strong> many of those shares fell sharply in 2022-23 as Chinese prices dropped and orders arrived more slowly than the shares had assumed. The companies that kept winning were those with signed long-term contracts, not those with "enquiries".</li>
+<li><strong>The lesson:</strong> shares run two to three years ahead of real orders. Buy the companies whose European revenue shows up in results, and be wary of names that rally on the signing itself.</li>
+</ul>
+<p><strong>Triggers we track:</strong></p>
+<ol>
+<li>Signing on 16-Dec-2026, then the European Parliament vote and India's ratification; the date it comes into force.</li>
+<li>Exports to the EU by category in the monthly trade data (mid-month).</li>
+<li>Company announcements of European contracts (engineering, castings, bearings, chemicals, auto parts).</li>
+<li>The EU's carbon border tax (CBAM), which charges importers of steel and aluminium for carbon; a risk for metal exporters.</li>
+<li>US tariff hearings from 25-Jan-2027: if the US closes, Europe matters more.</li>
+</ol>
+<p><strong>Who moved, and who could be next.</strong></p>
+<ul>
+<li><strong>Moved:</strong> home textile makers Welspun Living and Indo Count doubled on the deal; Menon Bearings rose 217% in a year on US and domestic growth.</li>
+<li><strong>The driver:</strong> the market buys the trade deal headline first.</li>
+<li><strong>Could be next:</strong> companies with European orders already in the pipeline but not in the price: Nelcast (castings exports +78% in Jul-Sep 2026; +37% in three months, so it has started), auto parts and engineering exporters with German and French customers. This needs a proper screen of companies' EU revenue share; I have not done it yet (proposed for January).</li>
+</ul>
+<p><strong>The stocks, one by one.</strong></p>
+<h4>Nelcast (Rs. 1,398 crore; price Rs. 160.73; 3M +37%; 1Y +46%; 3Y -7%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> makes iron castings for tractors, trucks and buses in India and North America.</li>
+<li><strong>Triggers and outlook:</strong> Jul-Sep 2026 was a record: revenue Rs. 410 crore (+35%), exports Rs. 141 crore (+78%). Management expects exports to grow at least 50% in two to three years from about Rs. 500 crore, as US foundries close and buyers diversify, with Europe starting. It is investing Rs. 75 crore in machining.</li>
+<li><strong>Why the shares only moved recently:</strong> three bad years after a 55% fall from December 2023; the export jump showed only in this quarter.</li>
+<li><strong>Against:</strong> today's growth is mostly the US, where tariffs are moving; tractor demand will slow in the drought.</li>
+<li><strong>Read:</strong> an early Europe+1 name with US momentum. Small; read the next two quarters.</li>
+</ul>
+<h4>Menon Bearings (Rs. 1,896 crore; price Rs. 338.40; 1Y +217%)</h4>
+<ul>
+<li><strong>The business in plain words:</strong> engine bearings, bushes and brake parts for trucks, tractors and industry.</li>
+<li><strong>Triggers and outlook:</strong> Jul-Sep 2026 income +59%, profit +117%; management guides over 30% growth in FY27 and FY28 and 20-22% operating margins; a Rs. 35 crore European pipeline for FY28-29.</li>
+<li><strong>Against:</strong> the shares have tripled; Europe has not started yet. WATCHLIST.</li>
+</ul>
+<h4>Welspun Living (+108%), Indo Count (+117%), Pearl Global (+84%), Gokaldas Exports, Arvind</h4>
+<ul>
+<li><strong>Read:</strong> the clearest duty winners, but priced. WATCHLIST.</li>
+</ul>
+<h4>Chemicals: Aarti Industries, Aether</h4>
+<ul>
+<li><strong>Read:</strong> both talk of European customers diversifying; neither is yet a clean Europe+1 play. A reading item.</li>
+</ul>
+<p><strong>What would prove us wrong.</strong></p>
+<ul>
+<li>The signing slips beyond early 2027, or ratification drags into 2028.</li>
+<li>CBAM and EU green rules eat the duty gain for metal and engineering exporters.</li>
+<li>European demand weakens in a recession.</li>
+</ul>
+
+<h3 id="theme-5-spending-after-the-tax-cuts" class="brk">Theme 5. Spending after the tax cuts</h3>
+<p><strong>What is happening.</strong> The government cut income tax and GST (the sales tax on goods). People have more money in hand, and sales are up: car retail sales rose 10.5% in November 2026; Maruti's domestic car sales grew 11%; Hero MotoCorp says two-wheeler retail grew over 20% in Apr-Sep 2026, with rural as good as urban; HUL sees rural demand rising.</p>
+<p><strong>Why it matters.</strong> Volumes are up, but share prices are down: Maruti -16%, Hero -15%, HUL -10%, M&amp;M -8% in a year. Input costs and rising loan rates eat the gain. Carmakers are raising prices: M&amp;M by up to 3.5% from 1-Jan-2027, Tata Motors and Hyundai from 1-Dec-2026, and Maruti four times this year.</p>
+<p><strong>Stage: 3, de-rated.</strong> Sales show in results; shares have not followed. Maruti and HUL bounced 12-13% in the last month.</p>
+<p><strong>Has this happened before? Yes: 2022, when rates rose 2.5% and car shares still did well.</strong></p>
+<ul>
+<li><strong>Then:</strong> the RBI raised rates from May 2022 to February 2023 by a total of 2.5%. Even so, autos were among the best-performing sectors of 2022: the BSE Auto index rose 39% from its March 2022 low by mid-August 2022. Demand was recovering from the chip shortage, and margins improved as metal prices eased in the second half (my read of why).</li>
+<li><strong>The lesson:</strong> rate hikes alone did not kill car demand; margins mattered more. Today the problem is the reverse: demand is fine but margins are squeezed by metals and oil. <strong>What to watch is input costs, not just rates.</strong></li>
+</ul>
+<p><strong>Triggers we track:</strong> monthly vehicle sales (1st of each month) and retail data (FADA, early month); crude oil above $100; price increases; the February RBI decision; rural wages.</p>
+<p><strong>Who moved, and who could be next.</strong> TVS (+20%), Eicher (+14%) and Titan (+20%) already moved on premium demand. Hero and Maruti could be next if metal prices fall and rates peak in February.</p>
+<p><strong>The stocks, one by one.</strong></p>
+<ul>
+<li><strong>Hero MotoCorp (1Y -15%):</strong> almost all two-wheelers, rural-heavy; retail up over 20% in Apr-Sep 2026; it passed on only half of a 5.5% rise in input costs. The most direct rural play, and the drought is its risk.</li>
+<li><strong>Maruti Suzuki (1Y -16%):</strong> demand strong after the GST cut; growth guided at 7-10% because exports are flat; margins are the question.</li>
+<li><strong>HUL (1Y -10%):</strong> rural and urban both growing; gross margins under pressure. Defensive, low upside.</li>
+<li><strong>M&amp;M (1Y -8%):</strong> SUVs plus tractors; tractors follow the monsoon.</li>
+</ul>
+<p><strong>What would prove us wrong:</strong> crude above $100 for a quarter; vehicle retail turning negative; more rate hikes than expected.</p>
+<p><strong>Read: wait.</strong> Revisit after the February RBI decision and Oct-Dec margins.</p>
+
+<h3 id="themes-to-watch" class="brk">Themes to watch</h3>
+<h4>Theme 6. Chips (semiconductor packaging and testing)</h4>
+<ul>
+<li>India approved its second chip programme (Rs. 1.27 lakh crore) on 15-Jul-2026; Micron, Kaynes and CG Semi have started packaging and testing plants. Most of the value is in unlisted companies. Stage 1 moving to 2. CG Power (+23%) has a small chip arm; Kaynes (-45%, 64% off its high) has lost the market's patience. <strong>Read:</strong> no clean listed play yet.</li>
+</ul>
+<h4>Theme 7. Electronic parts made in India (ECMS)</h4>
+<ul>
+<li>118 projects approved, worth Rs. 77,051 crore of investment (11-Nov-2026), mostly to private or foreign firms. Listed assemblers have run (Syrma +105%, Avalon +121%, Cyient DLM +94%, Centum +85%; WATCHLIST); Dixon (-7%) and Amber (0%) have not. <strong>Read:</strong> watch for component-maker listings.</li>
+</ul>
+<h4>Theme 8. Aircraft parts</h4>
+<ul>
+<li>Airbus and Boeing have about 15,000 planes on order; Airbus buys over $1.4 billion a year of parts from India. Stage 3 moving to 4. Sansera (+200%), Unimech (+92%) are WATCHLIST; Azad (+59%), Dynamatic (+71%), Aequs. <strong>Read:</strong> long runway, priced; wait for a pullback.</li>
+</ul>
+<h4>Theme 9. Households moving savings into shares (capital markets)</h4>
+<ul>
+<li>Monthly SIP flows Rs. 32,160 crore in Oct-2026 (+9%); equity fund inflows fell 14% from September. MCX (+103%) is WATCHLIST; HDFC AMC (+1%), CDSL (-7%) flat. <strong>Read:</strong> a real shift; flows have stopped growing.</li>
+</ul>
+<h4>Theme 10. Rare-earth magnets</h4>
+<ul>
+<li>Four firms picked to build 6,000 tonnes a year of magnet capacity (20-Nov-2026). Stage 1; investable exposure tiny. <strong>Read only.</strong></li>
+</ul>
+<h3 id="crowded-themes-real-but-the-shares-have-moved">Crowded themes: real, but the shares have moved</h3>
+<ul>
+<li><strong>Theme 11. Contract drug making (CDMO):</strong> Divi's, Laurus, Gland, Sai Life all WATCHLIST; Syngene (-30%) has not followed, worth reading.</li>
+<li><strong>Theme 12. Defence:</strong> small electronics firms have run (Paras, Astra, Sigma Advanced); large firms flat or down; fallen shipyards are a separate value question.</li>
+<li><strong>Theme 13. Grid and data-centre power:</strong> Hitachi Energy +61%, Quality Power +136%, STL +536%; 2.1 lakh MVA of new transformer capacity planned by FY31. Watchlist only.</li>
+<li><strong>Theme 14. Clothing and home textile exports:</strong> now covered inside Europe+1; priced.</li>
+<li><strong>Theme 15. 10-minute delivery (quick commerce):</strong> Eternal (+26%) is winning, Swiggy (-56%) is not. Not early.</li>
+</ul>
+<h3 id="themes-to-avoid">Themes to avoid</h3>
+<ul>
+<li><strong>Theme 16. AI hurting IT services:</strong> TCS -21%, Infosys -27%; brokers see IT earnings growth slowing to 2-3% (opinion). Track it because fewer IT jobs hurt city spending.</li>
+<li><strong>Also avoid:</strong> solar panel making (too much supply; Waaree -22%), railway wagons (orders stalled; Jupiter -26%).</li>
+</ul>
+<h2 id="part-3-the-pecking-order-and-top-buys">Part 3. The pecking order and Top buys</h2>
+<h3 id="themes-ranked">Themes, ranked</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Theme</th>
+<th>Call</th>
+<th>Why it ranks here</th>
+<th>What changed this month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Steady power supply chain</td>
+<td><strong>Act</strong></td>
+<td>Signed orders and a 5-10 year runway; suppliers not priced; least exposed to rates</td>
+<td>Up from 2: rate hike hurts others more</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GLP-1 exports and devices</td>
+<td><strong>Act selectively</strong></td>
+<td>Exports opening in several countries; only the bottlenecks make money; weak rupee helps</td>
+<td>Dr Reddy's restarted supply 1-Dec</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Small-loan lenders</td>
+<td><strong>Act on Dec-Jan data</strong></td>
+<td>Widest gap between business and shares; drought and rates are the risk</td>
+<td>Down from 1: 4-Dec hike, Maharashtra order, HSBC note</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Europe+1 (new)</td>
+<td><strong>Prepare</strong></td>
+<td>Trade deal signing 16-Dec; engineering is early, textiles priced</td>
+<td>New this month</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Spending after tax cuts</td>
+<td><strong>Wait</strong></td>
+<td>Rate hikes and price increases taking back the tax gain</td>
+<td>Down from tactical</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Chips</td>
+<td>Watch</td>
+<td>Early; no clean listed stock</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Electronic parts (ECMS)</td>
+<td>Watch</td>
+<td>Real money, mostly unlisted</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Aircraft parts</td>
+<td>Watch for a pullback</td>
+<td>Long runway, shares moved</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Capital markets</td>
+<td>Watch</td>
+<td>Flows have stopped growing</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Rare-earth magnets</td>
+<td>Read</td>
+<td>Too small to invest in</td>
+<td></td>
+</tr>
+<tr>
+<td>11-15</td>
+<td>CDMO, defence, grid, textiles, quick commerce</td>
+<td>Crowded</td>
+<td>Real, priced</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>AI and IT services</td>
+<td>Avoid</td>
+<td>Negative trend</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A note on balance.</strong> Three of the five Top buys below are power suppliers, which is your own coverage. That is where the evidence points this month, not a bias I set out with: it is the theme least exposed to rates and drought. Your own sector judgement should override mine there, and the other themes give you names outside it.</p>
+<h3 id="top-buys" class="brk">Top buys</h3>
+<p><strong>How to read the numbers.</strong> For each stock I set out a rough three-year view (to about December 2029): a bear, base and bull case for revenue or profit, a multiple, and the implied yearly return from the 4-Dec-2026 price. These are my own assumptions, not forecasts and not broker targets. They are there to show what you have to believe for the stock to work. The base case is what I think is most likely; the range shows the risk. Returns are price only, before dividends.</p>
+<p><strong>The honest headline:</strong> none of these is a screaming bargain. Base cases come out at 12-17% a year, roughly what a good mid-cap fund aims for. The reason to own them is that the bull cases are tied to triggers we can see coming, and the bear cases mostly need the theme itself to break.</p>
+<h4>Top buy 1. Power Mech Projects (steady power), price Rs. 2,527.20</h4>
+<ul>
+<li><strong>Thesis:</strong> paid to build power plants and then to maintain them for years, plus 25 years of coal mining contracts. The cheapest company in the theme.</li>
+<li><strong>Outlook:</strong> maintenance book up 56%; mining revenue guided to rise from Rs. 500 crore (FY27) to Rs. 1,250 crore (FY28); two or three more large BHEL packages expected; a 28,000 MW tender pipeline (management, opinion).</li>
+<li><strong>Rough valuation (my assumptions):</strong></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Revenue growth a year</th>
+<th>Net margin</th>
+<th>Year-3 profit</th>
+<th>P/E</th>
+<th>Implied price</th>
+<th>Return a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>10%</td>
+<td>5.5%</td>
+<td>Rs. 444 crore</td>
+<td>15x</td>
+<td>Rs. 2,105</td>
+<td>-6%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>18%</td>
+<td>6.5%</td>
+<td>Rs. 647 crore</td>
+<td>20x</td>
+<td>Rs. 4,095</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>24%</td>
+<td>7.0%</td>
+<td>Rs. 809 crore</td>
+<td>24x</td>
+<td>Rs. 6,142</td>
+<td>34%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Expected return range: about 17% a year in the base case; -6% to 34% across cases.</strong></li>
+<li><strong>What would make it work:</strong> mining ramp-up on time, BHEL packages awarded. <strong>What would break it:</strong> another share issue, or state utilities delaying payments.</li>
+</ul>
+<h4>Top buy 2. L&amp;T Finance (small-loan lenders), price Rs. 263.30</h4>
+<ul>
+<li><strong>Thesis:</strong> the safest way into the lending recovery: L&amp;T's backing, conservative rules, AI underwriting that has measurably cut defaults, falling borrowing costs, and only 3.3% of its rural book in drought areas.</li>
+<li><strong>Outlook:</strong> profit up 32% in Jul-Sep 2026; credit cost guided down to 2-2.2%; gold loans scaling (management, opinion).</li>
+<li><strong>Rough valuation:</strong> trailing profit about Rs. 3,420 crore.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Profit growth a year</th>
+<th>Year-3 profit</th>
+<th>P/E</th>
+<th>Implied price</th>
+<th>Return a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>12%</td>
+<td>Rs. 4,805 crore</td>
+<td>12x</td>
+<td>Rs. 230</td>
+<td>-4%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>20%</td>
+<td>Rs. 5,910 crore</td>
+<td>16x</td>
+<td>Rs. 377</td>
+<td>13%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>25%</td>
+<td>Rs. 6,680 crore</td>
+<td>19x</td>
+<td>Rs. 506</td>
+<td>24%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Expected return range: about 13% a year base; -4% to 24%.</strong> The smallest downside of the five.</li>
+<li><strong>What would break it:</strong> a broad rural credit cycle, or personal loans through apps going bad.</li>
+</ul>
+<h4>Top buy 3. Ujjivan Small Finance Bank (small-loan lenders), price Rs. 54.30</h4>
+<ul>
+<li><strong>Thesis:</strong> half microfinance, half secured lending, with deposits that cushion rate rises. Institutions are buying, and IFC is paying Rs. 64.73 a share.</li>
+<li><strong>Outlook:</strong> return on equity 19.7%; secured share rising to 56% by March 2027; new microfinance customers growing again.</li>
+<li><strong>Rough valuation:</strong> assumes the full Rs. 1,750 crore of new shares (IFC plus the share sale) at about Rs. 60, taking the share count from 195 crore to about 224 crore.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Year-3 profit</th>
+<th>P/E</th>
+<th>Implied price</th>
+<th>Return a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>Rs. 1,300 crore</td>
+<td>7x</td>
+<td>Rs. 40.6</td>
+<td>-9%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Rs. 2,000 crore</td>
+<td>9x</td>
+<td>Rs. 80.2</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>Rs. 2,400 crore</td>
+<td>11x</td>
+<td>Rs. 117.6</td>
+<td>29%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Expected return range: about 14% a year base; -9% to 29%.</strong></li>
+<li><strong>What would make it work:</strong> a strong permanent CEO and clean December collections. <strong>What would break it:</strong> drought spreading to its states, or a weak leadership choice.</li>
+</ul>
+<h4>Top buy 4. Thermax (steady power), price Rs. 2,746.90</h4>
+<ul>
+<li><strong>Thesis:</strong> a quality engineering company at half its peak, where the power theme, US data-centre chillers and a margin recovery could work together; the renewable stake sale would cut debt.</li>
+<li><strong>Outlook:</strong> order book about Rs. 14,000 crore; boiler unit sold out; management expects a clear second-half improvement (opinion).</li>
+<li><strong>Rough valuation:</strong> FY26 revenue Rs. 10,774 crore.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Revenue growth a year</th>
+<th>Net margin</th>
+<th>Year-3 profit</th>
+<th>P/E</th>
+<th>Implied price</th>
+<th>Return a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>8%</td>
+<td>5.5%</td>
+<td>Rs. 746 crore</td>
+<td>35x</td>
+<td>Rs. 2,193</td>
+<td>-7%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>13%</td>
+<td>7.5%</td>
+<td>Rs. 1,166 crore</td>
+<td>40x</td>
+<td>Rs. 3,914</td>
+<td>13%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>17%</td>
+<td>8.5%</td>
+<td>Rs. 1,467 crore</td>
+<td>48x</td>
+<td>Rs. 5,909</td>
+<td>29%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Expected return range: about 13% a year base; -7% to 29%.</strong> For reference, Jefferies' bull case is Rs. 5,000 (opinion).</li>
+<li><strong>What would break it:</strong> margins failing to recover in Oct-Dec 2026 and Jan-Mar 2027, as they did in past promises.</li>
+</ul>
+<h4>Top buy 5. KSB (steady power), price Rs. 650.95</h4>
+<ul>
+<li><strong>Thesis:</strong> the only Indian maker of the full nuclear pump range, with coal and US gas orders, no debt, and a growing high-margin service business.</li>
+<li><strong>Outlook:</strong> nuclear revenue rising from Rs. 30-50 crore to Rs. 100-200 crore; eight reactor tenders; exports targeted at 20% of sales (management, opinion).</li>
+<li><strong>Rough valuation:</strong> FY26 revenue Rs. 2,696 crore.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Revenue growth a year</th>
+<th>Net margin</th>
+<th>Year-3 profit</th>
+<th>P/E</th>
+<th>Implied price</th>
+<th>Return a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>8%</td>
+<td>7.5%</td>
+<td>Rs. 255 crore</td>
+<td>35x</td>
+<td>Rs. 512</td>
+<td>-8%</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>14%</td>
+<td>9.5%</td>
+<td>Rs. 379 crore</td>
+<td>42x</td>
+<td>Rs. 916</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>18%</td>
+<td>11.0%</td>
+<td>Rs. 487 crore</td>
+<td>50x</td>
+<td>Rs. 1,400</td>
+<td>29%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Expected return range: about 12% a year base; -8% to 29%.</strong></li>
+<li><strong>What would break it:</strong> nuclear testing delays dragging into 2027, and margins staying near 10%.</li>
+</ul>
+<h4>Next in line (not Top buys this month, and why)</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Base return a year</th>
+<th>Range</th>
+<th>Why not a Top buy yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ratnamani (Rs. 2,246.70)</td>
+<td>12%</td>
+<td>-6% to 29%</td>
+<td>Profit still falling; trades above its own average multiple</td>
+</tr>
+<tr>
+<td>Satin (Rs. 233.78)</td>
+<td>17%</td>
+<td>-18% to 37%</td>
+<td>The bear case is too deep for a large position; small and thinly owned</td>
+</tr>
+<tr>
+<td>OneSource (Rs. 1,447.90)</td>
+<td>7%</td>
+<td>-21% to 31%</td>
+<td>Best business in GLP-1, but the price already pays for much of the plan; promoter pledge 38.8%. Better entry or proof of line three needed</td>
+</tr>
+</tbody>
+</table></div>
+<p>My assumptions for these: Ratnamani year-3 revenue Rs. 5,200 / 6,500 / 7,800 crore at 9% / 10.5% / 12% net margin and 28x / 32x / 36x; Satin year-3 profit Rs. 350 / 750 / 950 crore at 4x / 5.5x / 7x; OneSource year-3 operating profit Rs. 650 / 1,100 / 1,600 crore at 15x / 20x / 24x, less net debt.</p>
+<h3 id="calls-logged-this-month-the-call-tracker" class="brk">Calls logged this month (the call tracker)</h3>
+<p>Every call below goes into the dashboard's call tracker with today's price. The tracker checks each one at 3 months (early March 2027) and 6 months (early June 2027) against the Nifty 50 (25,699) and the Nifty Smallcap 250 (18,006) and marks it worked, failed or open.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Call</th>
+<th>Type</th>
+<th>Price on 4-Dec-2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Steady power supply chain: Act</td>
+<td>Theme</td>
+<td>basket of the stocks below</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GLP-1 exports and devices: Act selectively</td>
+<td>Theme</td>
+<td>OneSource, Shaily</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Small-loan lenders: Act on Dec-Jan data</td>
+<td>Theme</td>
+<td>L&amp;T Finance, Ujjivan, Satin, CreditAccess</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Europe+1: Prepare</td>
+<td>Theme</td>
+<td>Nelcast, Menon Bearings</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Spending after tax cuts: Wait</td>
+<td>Theme</td>
+<td>Hero, Maruti</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Power Mech: Top buy</td>
+<td>Stock</td>
+<td>Rs. 2,527.20</td>
+</tr>
+<tr>
+<td>7</td>
+<td>L&amp;T Finance: Top buy</td>
+<td>Stock</td>
+<td>Rs. 263.30</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ujjivan SFB: Top buy</td>
+<td>Stock</td>
+<td>Rs. 54.30</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Thermax: Top buy</td>
+<td>Stock</td>
+<td>Rs. 2,746.90</td>
+</tr>
+<tr>
+<td>10</td>
+<td>KSB: Top buy</td>
+<td>Stock</td>
+<td>Rs. 650.95</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Ratnamani: Next in line</td>
+<td>Stock</td>
+<td>Rs. 2,246.70</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Satin: Next in line</td>
+<td>Stock</td>
+<td>Rs. 233.78</td>
+</tr>
+<tr>
+<td>13</td>
+<td>OneSource: Next in line</td>
+<td>Stock</td>
+<td>Rs. 1,447.90</td>
+</tr>
+<tr>
+<td>14</td>
+<td>AI and IT services: Avoid</td>
+<td>Theme</td>
+<td>Nifty IT</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="due-before-the-next-edition-check-these-first-in-january">Due before the next edition (check these first in January)</h3>
+<ul>
+<li>US Federal Reserve decision: week of 7-Dec-2026.</li>
+<li>India-EU trade deal signing: expected 16-Dec-2026, Brussels.</li>
+<li>November retail inflation: about 12-Dec-2026.</li>
+<li>November mutual fund flows (AMFI): around 10-Dec-2026.</li>
+<li>December vehicle sales: 1-Jan-2027.</li>
+<li>December microfinance collection rates in Maharashtra and Karnataka: lender updates and MFIN data in January.</li>
+<li>US tariff hearings: from 25-Jan-2027.</li>
+<li>Oct-Dec 2026 company results: mid-January to mid-February 2027.</li>
+<li>Next RBI decision: 3-5 Feb 2027.</li>
+</ul>
+<h3 id="what-i-would-like-from-you">What I would like from you</h3>
+<ul>
+<li><strong>Sector databases (your offer):</strong> the most useful would be a monthly microfinance collection and state-wise loan file, and a power equipment order tracker. Either would make the daily and weekly letters sharper.</li>
+<li><strong>Deep dives:</strong> pick any of the five Top buys; I will build the full model from the filings.</li>
+</ul>
+
+<h2 id="appendix-a-words-used-in-this-letter">Appendix A. Words used in this letter</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microfinance</td>
+<td>Small loans (often Rs. 30,000 to 50,000) to low-income, mostly rural women, usually in groups</td>
+</tr>
+<tr>
+<td>SFB</td>
+<td>Small finance bank: a bank licensed to focus on small borrowers</td>
+</tr>
+<tr>
+<td>Collection rate</td>
+<td>Share of what is due that borrowers actually pay</td>
+</tr>
+<tr>
+<td>Late loans (PAR 31-180)</td>
+<td>Share of loans where the borrower is 1 to 6 months behind</td>
+</tr>
+<tr>
+<td>Bad loans (GNPA)</td>
+<td>Loans more than 3 months unpaid, as a share of all loans</td>
+</tr>
+<tr>
+<td>Credit cost</td>
+<td>Money set aside for bad loans, as a share of loans</td>
+</tr>
+<tr>
+<td>Return on assets / equity</td>
+<td>Profit as a share of loans / of shareholders' money</td>
+</tr>
+<tr>
+<td>Repo rate</td>
+<td>The RBI's main policy interest rate</td>
+</tr>
+<tr>
+<td>P/E</td>
+<td>Share price divided by profit per share: how many years of today's profit the price pays for</td>
+</tr>
+<tr>
+<td>EV/EBITDA</td>
+<td>Company value including debt, divided by operating profit; used where profit is distorted</td>
+</tr>
+<tr>
+<td>P/B</td>
+<td>Share price divided by book value per share; used for lenders</td>
+</tr>
+<tr>
+<td>Take-or-pay</td>
+<td>A contract where the customer pays for reserved capacity whether or not it uses it</td>
+</tr>
+<tr>
+<td>Promoter pledge</td>
+<td>Promoter shares given as security for a loan; a forced sale risk if the price falls</td>
+</tr>
+<tr>
+<td>CDMO</td>
+<td>Contract drug maker for global pharma companies</td>
+</tr>
+<tr>
+<td>GLP-1, semaglutide</td>
+<td>New diabetes and weight-loss drugs; semaglutide is the main ingredient</td>
+</tr>
+<tr>
+<td>Generic</td>
+<td>A cheaper copy of a drug, sold once the patent ends</td>
+</tr>
+<tr>
+<td>NPCIL</td>
+<td>Nuclear Power Corporation of India, the state nuclear operator</td>
+</tr>
+<tr>
+<td>Supercritical</td>
+<td>A large, modern, more efficient type of coal power plant</td>
+</tr>
+<tr>
+<td>Boiler feed pump</td>
+<td>The pump that pushes water into a power plant's boiler; a critical, high-value part</td>
+</tr>
+<tr>
+<td>Balance of plant (BOP)</td>
+<td>Everything in a power plant other than the boiler and turbine</td>
+</tr>
+<tr>
+<td>O&amp;M</td>
+<td>Operation and maintenance</td>
+</tr>
+<tr>
+<td>MDO</td>
+<td>Mine developer and operator: a contractor that runs a mine for its owner</td>
+</tr>
+<tr>
+<td>FTA</td>
+<td>Free trade agreement</td>
+</tr>
+<tr>
+<td>CBAM</td>
+<td>The EU's carbon border tax on imports such as steel and aluminium</td>
+</tr>
+<tr>
+<td>Europe+1</td>
+<td>European firms adding a non-European, non-Chinese supplier</td>
+</tr>
+<tr>
+<td>SME board</td>
+<td>Exchange segment for small companies, with lighter rules and thinner trading</td>
+</tr>
+<tr>
+<td>Results call (concall)</td>
+<td>The quarterly call where management takes analysts' questions</td>
+</tr>
+<tr>
+<td>Jul-Sep 2026</td>
+<td>Q2 FY27</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="appendix-b-method">Appendix B. Method</h2>
+<ul>
+<li><strong>Stage</strong> is my judgement from four kinds of evidence: policy, orders, results and share prices.</li>
+<li><strong>Filing talk</strong> counts pages of company filings and results calls that mention a phrase in Dec-2025 to Dec-2026 against Dec-2024 to Nov-2025, after taking out the 31% overall growth in filings.</li>
+<li><strong>Crowding</strong> is how far the theme's shares have already risen. Shares up more than 80% in a year are tagged WATCHLIST.</li>
+<li><strong>Rough valuation:</strong> three-year bear, base and bull cases from my own assumptions on growth, margin and multiple, using the 4-Dec-2026 price and the latest reported numbers. Not a forecast, not a target.</li>
+<li><strong>Fund holdings</strong> are from the September 2026 shareholding filings and the latest monthly mutual fund disclosures.</li>
+<li><strong>SME and small names</strong> are reading items, not calls. Each carries a liquidity and governance flag.</li>
+</ul>
+<h2 id="appendix-c-freshness-check-run-before-this-letter-went-out">Appendix C. Freshness check (run before this letter went out)</h2>
+<ol>
+<li>Publish-day prices: close of 4-Dec-2026 for every stock and index named.</li>
+<li>Macro sweep, last 7 days: RBI, inflation, GDP, rupee, oil, gold, monsoon, US tariffs, Fed, EU deal: done 5-Dec-2026.</li>
+<li>Theme and stock sweep, last 45 days of company news for every Top buy and next-in-line stock, last 7 days for all themes: done 5-Dec-2026.</li>
+<li>Calendar check: Fed next week and EU signing on 16-Dec noted as pending.</li>
+<li>Past calls re-tested: not applicable for edition 1; from January the tracker reports here.</li>
+</ol>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<p>Grouped by section. StockScans is the source for prices, returns, market values, valuation multiples, financials, shareholding, mutual fund holdings, results, results-call summaries and growth catalysts (all as of 4-5 Dec 2026) unless stated otherwise.</p>
+<p><strong>Part 1, market and macro</strong></p>
+<ul>
+<li>RBI decision, 4-Dec-2026: <a target="_blank" rel="noopener" href="https://www.business-standard.com/finance/news/rbi-mpc-december-2026-repo-rate-hike-inflation-growth-gdp-sanjay-malhotra-126120400168_1.html">Business Standard</a>; <a target="_blank" rel="noopener" href="https://www.angelone.in/news/research/rbi-monetary-policy-review-report-december-2026-repo-rate-hiked-by-50-bps-to-6-growth-and-inflation-projections">Angel One</a>.</li>
+<li>GDP: <a target="_blank" rel="noopener" href="https://www.outlookbusiness.com/economy-and-policy/indias-q2-gdp-growth-beats-forecasts-at-79-on-manufacturing-and-services-momentum">Outlook Business</a>.</li>
+<li>Brent: <a target="_blank" rel="noopener" href="https://en.lb.ua/news/2026/12/04/52758_reuters_oil_prices_extend_losses.html">Reuters via LB.ua, 4-Dec-2026</a>.</li>
+<li>Tanker attack near Fujairah, 5-Dec-2026: <a target="_blank" rel="noopener" href="https://www.thehindubusinessline.com/news/indian-flagged-oil-tanker-targeted-in-projectile-attack-near-uaes-fujairah-sonowal/article71781140.ece">BusinessLine</a>.</li>
+<li>Finance Minister on fiscal targets and El Nino, 5-Dec-2026: <a target="_blank" rel="noopener" href="https://www.cnbctv18.com/economy/fm-says-fiscal-targets-on-track-flags-global-uncertainty-and-el-nino-risks-20048946.htm">CNBC-TV18</a>.</li>
+<li>Gold and the Fed, 5-Dec-2026: <a target="_blank" rel="noopener" href="https://www.livemint.com/market/commodities/gold-silver-extend-recovery-from-15-month-lows-why-the-fed-s-next-rate-decision-is-crucial-11796477488744.html">Mint</a>.</li>
+<li>Record foreign inflows in November: <a target="_blank" rel="noopener" href="https://www.businesstoday.in/markets/stocks/story/shriram-finance-shares-climb-4-heres-whats-driving-the-recent-upmove-569006-2026-11-23">Business Today, 23-Nov-2026</a>.</li>
+<li>US Section 301 proposal and hearings: <a target="_blank" rel="noopener" href="https://www.business-standard.com/markets/news/srf-cipla-thermax-who-s-impacted-by-us-tariffs-and-who-s-not-jefferies-answers-126112600149_1.html">Business Standard, 26-Nov-2026</a>.</li>
+<li>Monsoon and drought talukas: <a target="_blank" rel="noopener" href="https://www.businesstoday.in/latest/economy/story/bt-big-story-microfinances-long-road-to-recovery-faces-a-monsoon-test-568006-2026-11-18">Business Today, 18-Nov-2026</a>.</li>
+</ul>
+<p><strong>Theme 1, steady power</strong></p>
+<ul>
+<li>2007-12 power cycle: <a target="_blank" rel="noopener" href="https://www.outlookbusiness.com/feature/power-struggles-2206">Outlook Business, "Power struggles", 9-Jun-2012</a>.</li>
+<li>Thermax: Jefferies note and share move, <a target="_blank" rel="noopener" href="https://www.business-standard.com/markets/news/thermax-soars-11-in-subdued-market-what-s-driving-stock-price-126120300344_1.html">Business Standard, 3-Dec-2026</a>; <a target="_blank" rel="noopener" href="https://www.cnbctv18.com/market/thermax-share-price-underperforming-capital-goods-stock-jefferies-bull-case-84-percent-upside-20047109.htm">CNBC-TV18, 3-Dec-2026</a>; <a target="_blank" rel="noopener" href="https://www.thehindubusinessline.com/markets/brokers-call-thermax-buy/article71768623.ece">BusinessLine broker note, 2-Dec-2026</a>; <a target="_blank" rel="noopener" href="https://www.livemint.com/market/mark-to-market/thermax-share-price-q2-results-earnings-order-inflows-margin-outlook-11794462519900.html">Mint, 12-Nov-2026</a>. Interviews with the MD: NDTV Profit (4-Sep-2026), ET Now (Sep and 6-Nov-2026), CNBC Awaaz (8-Oct-2026), via StockScans.</li>
+<li>KSB: <a target="_blank" rel="noopener" href="https://www.cnbctv18.com/business/companies/ksb-bags-rs-117-crore-order-from-triveni-turbines-for-jsw-energy-project-15-pump-sets-to-be-supplied-20041415.htm">JSW Salboni order, CNBC-TV18, 25-Nov-2026</a>; <a target="_blank" rel="noopener" href="https://www.thehindubusinessline.com/markets/brokers-call-ksb-add/article71719771.ece">BusinessLine broker note, 19-Nov-2026</a>.</li>
+<li>Power Mech results: <a target="_blank" rel="noopener" href="https://www.cnbctv18.com/market/power-mech-projects-q2-results-revenue-ebitda-growth-margin-under-pressure-order-book-share-price-reaction-20031542.htm">CNBC-TV18, 11-Nov-2026</a>.</li>
+<li>BHEL orders, nuclear tenders, CEA capacity: see <code>themes/PILOT_firm_power_supply_chain/reading_pack.md</code>.</li>
+<li>Small names: Kilburn Engineering results call, Q2 FY27 (StockScans).</li>
+</ul>
+<p><strong>Theme 2, GLP-1</strong></p>
+<ul>
+<li>Semaglutide brands and prices: <a target="_blank" rel="noopener" href="https://www.outlookbusiness.com/corporate/one-goal-50-brands-inside-the-scramble-for-indias-post-patent-semaglutide-market">Outlook Business, 9-Apr-2026</a>; <a target="_blank" rel="noopener" href="https://www.businesstoday.in/industry/pharma/story/generic-semaglutide-hits-india-prices-fall-90-as-companies-compete-for-diabetic-patients-521707-2026-03-21">Business Today, 21-Mar-2026</a>.</li>
+<li>Dr Reddy's restart: <a target="_blank" rel="noopener" href="https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/dr-reddys-resumes-semaglutide-supplies-after-5-month-hiatus-aiming-for-growth-in-generic-market/articleshow/136312083.cms">Economic Times, 1-Dec-2026</a>.</li>
+<li>Past patent expiries: <a target="_blank" rel="noopener" href="https://www.business-standard.com/amp/companies/news/linagliptin-s-patent-expiry-sees-fewer-generic-brand-entries-shows-data-123101900640_1.html">Business Standard on linagliptin and sitagliptin brands, Oct-2023</a>; <a target="_blank" rel="noopener" href="https://www.business-standard.com/amp/article/companies/going-off-patent-key-diabetes-drug-likely-to-get-50-70-cheaper-122070701122_1.html">Business Standard on sitagliptin prices, Jul-2022</a>.</li>
+<li>OneSource interview: CNBC-TV18, 29-Oct-2026 (via StockScans). Shaily, OneSource, Remus results calls, Q2 FY27 (StockScans).</li>
+</ul>
+<p><strong>Theme 3, small-loan lenders</strong></p>
+<ul>
+<li>Maharashtra collection halt: <a target="_blank" rel="noopener" href="https://www.newsminimalist.com/articles/maharashtra-halts-microfinance-loan-recovery-from-drought-hit-farmers-for-8-months-a220dc32">News Minimalist (Times of India), 24-Nov-2026</a>.</li>
+<li>HSBC rural stress: <a target="_blank" rel="noopener" href="https://businessupturn.com/finance/stock-market/brokerages/hsbc-flags-severe-rural-stress-in-four-states-and-names-the-lenders-most-exposed/">Business Upturn, 23-Nov-2026</a>; Financial Express, 27-Nov-2026.</li>
+<li>Ujjivan interim CEO: <a target="_blank" rel="noopener" href="https://www.cnbctv18.com/market/stocks/ujjivan-small-finance-bank-share-price-gets-rbi-nod-for-3-month-extension-of-carol-furtado-as-interim-ceo-20043387.htm">CNBC-TV18, 27-Nov-2026</a>. Bank shares before the RBI: <a target="_blank" rel="noopener" href="https://www.businesstoday.in/markets/stocks/story/dcb-south-indian-kvb-cub-pnb-central-bank-shares-tumble-ahead-of-rbi-policy-571008-2026-12-03">Business Today, 3-Dec-2026</a>.</li>
+<li>L&amp;T Finance AI underwriting: <a target="_blank" rel="noopener" href="https://economictimes.indiatimes.com/industry/banking/finance/banking/nbfcs-tap-ai-to-spot-defaults-early-lower-credit-costs/articleshow/136141264.cms">Economic Times, 25-Nov-2026</a>; gold loan interview, Business Today, 8-Sep-2026 (via StockScans).</li>
+<li>History: <a target="_blank" rel="noopener" href="https://www.crisil.com/en/home/newsroom/press-releases/2018/02/asset-quality-improves-in-microfinance-demo-blues-fade.html">CRISIL on demonetisation recovery, 22-Feb-2018</a>; <a target="_blank" rel="noopener" href="https://www.business-standard.com/article/markets/sks-shares-slip-below-issue-price-110102600095_1.html">Business Standard, SKS below issue price, Oct-2010</a>; <a target="_blank" rel="noopener" href="https://www.business-standard.com/article/markets/sks-microfinance-at-new-low-down-57-in-a-month-111082500146_1.html">Business Standard, SKS at new low, Aug-2011</a>; <a target="_blank" rel="noopener" href="https://www.business-standard.com/amp/markets/news/a-phoenix-moment-for-mfi-stocks-as-they-rise-from-the-ashes-of-doubt-125042700425_1.html">Business Standard, MFI stocks rebound, Apr-2025</a>.</li>
+<li>Equitas resignation: <a target="_blank" rel="noopener" href="https://www.thehindubusinessline.com/money-and-banking/equitas-small-finance-banks-branch-banking-head-murali-vaidyanathan-resigns/article71768565.ece">BusinessLine, 2-Dec-2026</a>.</li>
+</ul>
+<p><strong>Theme 4, Europe+1</strong></p>
+<ul>
+<li>Signing date: <a target="_blank" rel="noopener" href="https://www.outlookindia.com/business/india-eu-trade-pact-likely-to-be-signed-on-december-16">Outlook India, 22-Nov-2026</a>; in force mid-2027: ANI, 24-Nov-2026.</li>
+<li>Duty levels and phase-in: <a target="_blank" rel="noopener" href="https://www.businesstoday.in/amp/latest/economy/story/india-eu-fta-textiles-leather-labour-intensive-exports-boost-for-india-machinery-autos-win-for-eu-513100-2026-01-27">Business Today, 27-Jan-2026</a>; trade size: <a target="_blank" rel="noopener" href="https://www.india-briefing.com/news/india-eu-fta-details-tariffs-business-impact-42103.html/">India Briefing</a>.</li>
+<li>Menon Bearings and Nelcast results calls, 3-Nov-2026 (StockScans); "EU FTA" and "Europe plus one" filing search (StockScans).</li>
+</ul>
+<p><strong>Theme 5, spending</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.autocarpro.in/news/indias-pv-retail-sales-rise-105-percent-in-november-despite-gst-20-led-high-base-136264">Autocar Pro, November retail, 1-Dec-2026</a>; <a target="_blank" rel="noopener" href="https://www.businesstoday.in/personal-finance/story/double-whammy-for-car-buyers-rbi-rate-hike-rising-vehicle-prices-could-make-your-next-car-costlier-571293-2026-12-04">Business Today, car price increases, 4-Dec-2026</a>; <a target="_blank" rel="noopener" href="https://economictimes.indiatimes.com/industry/auto/cars-uvs/maruti-overtakes-mahindra-in-november-suv-sales-but-the-race-is-far-from-over/articleshow/136370117.cms">Economic Times, Maruti November, 2-Dec-2026</a>.</li>
+<li>2022 history: <a target="_blank" rel="noopener" href="https://www.business-standard.com/amp/article/markets/bse-auto-index-surges-39-from-march-low-on-robust-growth-momentum-122081600586_1.html">Business Standard, BSE Auto up 39% from March low, Aug-2022</a>; <a target="_blank" rel="noopener" href="https://zeebiz.com/market-news/news-auto-sector-from-beaten-down-to-top-performer-of-2022-how-this-sector-turned-the-tables-what-lies-ahead-sunil-damania-of-marketsmojo-decodes-193126">Zee Business, auto top performer of 2022</a>.</li>
+</ul>
+<p><strong>Themes 6-16</strong>: same sources as the 5-Dec-2026 radar v2: ECMS (Onmanorama, 11-Nov-2026), rare earths (Business Today, 20-Nov-2026), chips (Business Standard, 22-Jul-2026), aircraft (Upstox, 6-Oct-2025; Aviation A2Z, 8-Sep-2026), mutual funds (Kotak Neo, 11-Nov-2026), BIOSECURE (Yahoo News, 18-Dec-2025), Hitachi Energy (company release, 12-Nov-2026), IT outlook (YourStory; Outlook Business, 12-Nov-2026).</p></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>

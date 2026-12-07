@@ -1,0 +1,135 @@
+ticker,name,theme,mcap_rs_cr,ret_3m_pct,ret_1y_pct,ret_3y_pct,from_3y_high_pct
+POWERINDIA,Hitachi Energy India,grid,143790,1.9,60.6,570.5,-16.1
+GVT&D,GE Vernova T&D India,grid,109281,-0.9,52.2,916.8,-22.9
+ENRIN,Siemens Energy India,grid/gas,119649,7.8,8.4,,-13.2
+CGPOWER,CG Power,grid/semicon,128531,-8.4,23.2,73.6,-16.5
+TARIL,Transformers & Rectifiers,grid/nuclear,8972,-0.7,22.3,215.9,-51.8
+QPOWER,Quality Power,grid,14105,14.5,135.8,,-1.7
+KEC,KEC International,grid,,-30.5,-60.2,-53.6,-77.1
+SKIPPER,Skipper,grid,6376,-11.7,14.7,107.6,-18.2
+APARINDS,Apar Industries,grid,65187,-10.6,75.9,181.1,-17.8
+KEI,KEI Industries,grid,35245,-24.0,-11.9,28.3,-37.3
+BHEL,BHEL,thermal/nuclear/gas,152340,1.5,58.7,151.4,-5.7
+TDPOWERSYS,TD Power Systems,gas,21994,-7.6,88.6,392.9,-17.1
+AZAD,Azad Engineering,gas,16807,-6.3,59.2,,-15.0
+PTCIL,PTC Industries,gas,,15.9,51.3,392.2,0.0
+BHARATFORG,Bharat Forge,gas,,-7.8,29.4,55.9,-20.4
+UNIMECH,Unimech Aerospace,gas/nuclear,9685,26.6,91.8,,-3.9
+TRITURBINE,Triveni Turbine,gas/thermal,15247,-16.9,-10.9,10.9,-42.6
+KIRLOSENG,Kirloskar Oil Engines,gas/DC,,-19.2,52.8,199.7,-30.6
+MTARTECH,MTAR Technologies,nuclear/DC,21590,-2.0,178.7,209.9,-16.2
+WALCHANNAG,Walchandnagar,nuclear,1224,-13.7,9.5,-1.3,-57.0
+LT,Larsen & Toubro,nuclear/thermal,565598,3.7,3.2,24.1,-7.0
+KSB,KSB,nuclear/thermal,11329,-20.0,-13.9,-6.0,-35.4
+ANUP,Anup Engineering,nuclear/thermal,3451,-3.5,-22.1,31.3,-54.0
+DEEDEV,DEE Development,thermal/gas/nuclear,3782,-23.8,148.6,,-32.1
+GOODLUCK,Goodluck India,nuclear/defence,5010,6.2,33.8,71.4,-15.8
+ADOR,Ador Welding,thermal/nuclear,2537,-12.9,36.0,-5.0,-15.7
+KIRLOSBROS,Kirloskar Brothers,nuclear/thermal,12557,-15.1,-3.2,55.1,-39.3
+MIDHANI,Mishra Dhatu Nigam,defence/nuclear,7303,-6.9,23.0,2.5,-26.6
+POWERMECH,Power Mech Projects,thermal/nuclear,7990,9.6,12.1,15.5,-27.9
+THERMAX,Thermax,thermal,32731,-24.5,-4.3,1.6,-51.5
+ISGEC,ISGEC Heavy Engineering,thermal,7133,23.2,21.4,1.1,-39.8
+RATNAMANI,Ratnamani Metals,thermal/nuclear,15748,-17.6,-5.7,-40.9,-41.8
+HCC,Hindustan Construction,nuclear,4123,-31.5,-27.9,-34.4,-66.5
+WELSPLSOL,Welspun Specialty,nuclear,2825,-28.4,18.5,11.2,-29.4
+NTPC,NTPC,thermal/nuclear,,-3.2,-0.3,17.2,-27.3
+ADANIPOWER,Adani Power,thermal,,-4.9,38.0,112.0,-20.9
+TATAPOWER,Tata Power,nuclear/storage,,-12.2,-16.0,14.7,-33.5
+EXIDEIND,Exide Industries,BESS,31926,-11.5,-1.2,27.8,-35.2
+ARE&M,Amara Raja,BESS,13144,-16.9,-23.6,-6.5,-58.1
+PACEDIGITK,Pace Digitek,BESS,,-2.0,-22.4,,-27.9
+ACMESOLAR,ACME Solar,BESS,28586,-3.3,84.5,,-11.8
+PROSTARM,Prostarm Info Systems,BESS,,4.6,-22.1,,-41.2
+WAAREEENER,Waaree Energies,solar,,-11.7,-22.1,,-37.8
+PREMIERENE,Premier Energies,solar,,-18.7,-13.5,,-40.7
+NETWEB,Netweb Technologies,DC,26184,-15.2,37.7,390.8,-21.4
+STLTECH,Sterlite Technologies,DC,32717,-15.1,536.1,507.4,-37.4
+HFCL,HFCL,DC,26960,-23.9,150.0,160.2,-35.2
+AEROFLEX,Aeroflex Industries,DC,6689,-5.9,183.5,219.8,-11.9
+BLUESTARCO,Blue Star,DC,,18.8,0.6,77.7,-24.6
+E2E,E2E Networks,DC,10442,,130.4,,
+BEL,Bharat Electronics,defence,307413,3.7,3.3,173.9,-10.2
+HAL,Hindustan Aeronautics,defence,364616,,21.2,,
+BDL,Bharat Dynamics,defence,41447,,-26.0,,
+SOLARINDS,Solar Industries,defence,,-6.6,54.9,232.2,-10.8
+ASTRAMICRO,Astra Microwave,defence,16402,-0.1,95.0,182.6,-7.2
+APOLLO,Apollo Micro Systems,defence,16631,15.1,68.3,261.5,-5.9
+DATAPATTNS,Data Patterns,defence,24688,-3.8,52.2,111.2,-10.6
+PARAS,Paras Defence,defence/semicon,12358,,117.9,,
+BEML,BEML,defence/rail,19620,14.5,33.4,90.9,-9.4
+MAZDOCK,Mazagon Dock,defence/ship,78054,-21.8,-26.7,91.6,-48.4
+GRSE,Garden Reach,defence/ship,25479,-12.2,-12.8,164.3,-36.3
+COCHINSHIP,Cochin Shipyard,ship,29781,-24.5,-31.0,90.5,-60.5
+SWANDEF,Swan Defence,ship,14324,7.9,138.0,,-8.4
+MARINE,Marine Electricals,ship,6179,2.2,108.8,393.0,-7.8
+KMEW,Knowledge Marine,ship,9198,,157.5,,
+DIXON,Dixon Technologies,electronics,78255,-10.2,-6.7,113.0,-32.5
+KAYNES,Kaynes Technology,electronics/semicon,18466,-23.7,-44.8,10.8,-63.8
+SYRMA,Syrma SGS,electronics,31013,10.4,104.6,180.1,-9.8
+AMBER,Amber Enterprises,electronics,23825,-9.7,0.0,116.9,-23.7
+AVALON,Avalon Technologies,electronics,13211,-10.1,120.5,288.1,-22.2
+CENTUM,Centum Electronics,electronics,6178,11.1,84.6,191.9,-15.0
+CYIENTDLM,Cyient DLM,electronics,6625,,94.1,,
+TIINDIA,Tube Investments,semicon,,-16.5,-16.7,-32.7,-52.2
+SHAILY,Shaily Engineering,electronics,,5.0,32.5,975.2,-0.5
+SONACOMS,Sona BLW,rare earth,59989,21.5,91.8,70.4,-1.1
+STERTOOLS,Sterling Tools,rare earth,,-5.7,-26.2,-39.2,-71.7
+MIDWESTLTD,Midwest,rare earth,,-3.8,-31.6,,-43.4
+GMDCLTD,GMDC,rare earth,,-19.6,-14.5,5.4,-39.4
+TITAGARH,Titagarh Rail,rail,,-15.1,-6.1,-25.1,-60.2
+JWL,Jupiter Wagons,rail,,-16.4,-26.1,-40.2,-72.2
+TEXRAIL,Texmaco Rail,rail,,2.9,-4.0,-19.0,-58.5
+INDOMIM,Indo-MIM,gas,,43.0,,,-0.8
+DIVISLAB,Divi's Laboratories,CDMO/GLP-1,340888,41.1,98.5,238.1,0.0
+LAURUSLABS,Laurus Labs,CDMO,140049,40.9,155.7,583.5,0.0
+SAILIFE,Sai Life Sciences,CDMO,39642,17.7,115.0,,-3.3
+GLAND,Gland Pharma,CDMO,56739,17.3,98.2,,-2.0
+SYNGENE,Syngene,CDMO,,13.2,-30.3,-39.9,-52.8
+ONESOURCE,OneSource Specialty,CDMO/GLP-1,,-5.8,-13.2,,-34.1
+PPLPHARMA,Piramal Pharma,CDMO,,16.2,37.7,98.5,-15.2
+DRREDDY,Dr Reddy's,GLP-1,,20.2,8.3,20.2,-2.0
+SUNPHARMA,Sun Pharma,GLP-1,,-1.4,3.0,52.1,-6.4
+NATCOPHARM,Natco Pharma,GLP-1,,-2.2,-14.6,2.3,-49.1
+BIOCON,Biocon,GLP-1/biosimilar,,-5.1,-2.9,56.7,-14.5
+MARUTI,Maruti Suzuki,consumption,,6.5,-15.5,27.6,-21.8
+M&M,Mahindra & Mahindra,consumption,,6.8,-7.8,104.3,-11.0
+EICHERMOT,Eicher Motors,consumption,,6.2,14.1,93.8,-2.8
+TVSMOTOR,TVS Motor,consumption,,5.9,20.0,129.8,-5.2
+HEROMOTOCO,Hero MotoCorp,consumption,,2.1,-14.6,42.6,-14.8
+HINDUNILVR,Hindustan Unilever,consumption,,11.8,-10.4,-15.2,-27.1
+TITAN,Titan,consumption,,-8.9,20.4,31.1,-11.5
+VOLTAS,Voltas,consumption,,2.1,-10.1,42.6,-38.1
+ETERNAL,Eternal,quick commerce,358462,15.1,25.6,216.4,-2.7
+SWIGGY,Swiggy,quick commerce,,-35.8,-55.8,,-70.3
+MCX,MCX,capital markets,104860,25.6,103.2,565.4,0.0
+BSE,BSE,capital markets,,20.9,49.1,392.2,-6.4
+CDSL,CDSL,capital markets,29971,2.8,-6.7,48.8,-27.0
+ANGELONE,Angel One,capital markets,,29.9,48.4,31.0,-1.0
+NUVAMA,Nuvama Wealth,capital markets,33638,0.4,28.7,175.0,-8.0
+360ONE,360 ONE WAM,capital markets,,7.3,8.2,102.5,-5.9
+HDFCAMC,HDFC AMC,capital markets,112122,6.3,0.6,76.9,-11.3
+CREDITACC,CreditAccess Grameen,small-ticket credit,15077,-34.9,-30.3,-45.0,-46.8
+BANDHANBNK,Bandhan Bank,small-ticket credit,25319,-4.7,7.5,,
+LTF,L&T Finance,small-ticket credit,65999,-16.1,-12.4,,
+UJJIVANSFB,Ujjivan SFB,small-ticket credit,10611,-15.7,0.6,-4.7,-25.1
+EQUITASBNK,Equitas SFB,small-ticket credit,5718,-31.5,-19.8,,
+FUSION,Fusion Finance,small-ticket credit,2426,-26.2,-12.0,,
+MUTHOOTMF,Muthoot Microfin,small-ticket credit,,-26.1,-17.1,,
+SPANDANA,Spandana Sphoorty,small-ticket credit,,-29.2,-34.7,-83.1,-85.4
+SATIN,Satin Creditcare,small-ticket credit,,5.9,59.0,,
+FIVESTAR,Five-Star Business Finance,small-ticket credit,,-29.1,-37.1,-50.1,-58.8
+WELSPUNLIV,Welspun Living,textile exports,26822,36.2,107.6,81.7,-2.5
+ICIL,Indo Count,textile exports,13497,51.5,116.8,126.2,0.0
+PGIL,Pearl Global,textile exports,13964,32.5,84.4,330.0,-2.3
+GOKEX,Gokaldas Exports,textile exports,,-1.4,-10.2,-22.2,-37.8
+KPRMILL,KPR Mill,textile exports,,2.1,23.3,39.6,-7.3
+ARVIND,Arvind,textile exports,,-10.2,46.9,120.0,-15.5
+AEQUS,Aequs,aerospace,16250,0.0,,,-15.9
+DYNAMATECH,Dynamatic Technologies,aerospace,9988,26.2,71.1,233.5,-1.2
+SANSERA,Sansera Engineering,aerospace/auto,31849,34.8,199.5,469.9,0.0
+TCS,TCS,IT services,921165,10.5,-21.2,-27.5,-44.1
+INFY,Infosys,IT services,475381,3.7,-26.7,-20.0,-41.4
+HCLTECH,HCL Technologies,IT services,,11.2,-13.0,7.5,-27.9
+COFORGE,Coforge,IT services,,7.6,7.9,86.9,-0.9
+PERSISTENT,Persistent Systems,IT services,,9.2,-4.5,91.3,-7.7
