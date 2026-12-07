@@ -76,9 +76,9 @@ C.push(q('How do you see the tender pipeline over the next 12-18 months, and how
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
-C.push(q('Developers have been importing BESS under MOOWR, which defers customs duty and IGST for the life of the project. What are your views on the scheme, and how much has it helped the industry through lower capex, lower tariffs and more competition in bidding?'));
-C.push(q('MOOWR for BESS is under review by the Finance Ministry. Do you expect the government to continue it for storage, or withdraw or restrict it, and by when?'));
-C.push(q('If it is withdrawn, how much would it add to capex and tariffs, and what happens to projects already bid on the assumption of MOOWR?'));
+C.push(q('Customs offices have treated BESS inconsistently under MOOWR: some allow developers to defer customs duty and GST, while others have rejected or held up applications, leaving a tax burden of ~31% of import value. The Finance Ministry is now considering a uniform approach. What are your views on the policy, and how could it boost the industry in the near term?'));
+C.push(q('Do you expect the government to allow MOOWR uniformly for BESS, or restrict it, and by when?'));
+C.push(q('If it is allowed uniformly, how much could it lower capex and tariffs, and would it bring more competition into bidding?'));
 
 // ---- 4. China export-rebate phase-out
 C.push(sec('Chinese Export-Rebate Phase-Out'));
@@ -91,7 +91,7 @@ C.push(sec('Indigenous BESS Supply Chain'));
 C.push(q('How ready is domestic supply to serve grid storage at scale over the next two to three years, or will local content remain limited to container assembly, PCS and EMS?'));
 C.push(q('Will Indian cell makers prioritise EV cells or storage cells, and when do you expect India-made cells to be used meaningfully in grid-scale projects?'));
 C.push(q('Domestic content is already required at 20% on VGF projects (Dec-25), a Nov-26 draft extends it to RE-plus-storage and BESS tenders, and an approved list of battery manufacturers (similar to ALMM for solar) is under discussion. Do you expect a battery ALMM, and by when? What would it mean for project costs and timelines?'));
-C.push(q('Taken together (removal of China’s export rebate, a possible end to MOOWR and tighter domestic-content rules), does domestic container and cell manufacturing become cost-competitive with imports, and by when?'));
+C.push(q('Taken together (removal of China’s export rebate, the outcome on MOOWR and tighter domestic-content rules), does domestic container and cell manufacturing become cost-competitive with imports, and by when?'));
 
 // ---- 6. Chinese technology / machinery export restrictions
 C.push(sec('Chinese Technology and Machinery Export Restrictions'));
