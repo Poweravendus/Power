@@ -8,7 +8,7 @@ const F = 'Calibri', BLUE = '0F4761', GREY = '595959';
 const LINE = { line: 259, lineRule: 'auto' };
 function runs(text, o = {}) {
   return String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s => new TextRun({
-    text: s.replace(/\*\*/g, ''), font: F, size: o.size || 20, bold: s.startsWith('**') || !!o.bold,
+    text: s.replace(/\*\*/g, '').replace(/\b([A-Z][a-z]{2})-(\d{2})\b/g, '$1\u2011$2'), font: F, size: o.size || 20, bold: s.startsWith('**') || !!o.bold,
     italics: !!o.italics, color: o.color, underline: o.underline ? {} : undefined }));
 }
 const title = t => new Paragraph({ spacing: { before: 0, after: 60, ...LINE }, children: runs(t, { bold: true, size: 24 }) });
@@ -53,7 +53,7 @@ C.push(q('How dependent is the tender pipeline on VGF, and what happens to tarif
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
-C.push(q('MOOWR for BESS is under review following the Ministry of Power\u2019s meeting with industry in Apr-26. Do you expect the government to withdraw or restrict it, as it did for solar generation in Dec-24, and over what timeframe?'));
+C.push(q('MOOWR for BESS is under review by the Finance Ministry following the Ministry of Power\u2019s meeting with industry in Apr-26. Do you expect the government to withdraw or restrict it, as it did for solar generation in Dec-24, and over what timeframe?'));
 C.push(q('If it is withdrawn, what is the impact on project costs and tariffs? Basic customs duty on grid-scale BESS is 10% plus surcharge, with 18% IGST on top.'));
 C.push(q('What happens to projects already bid or under construction on the assumption of MOOWR? Would they be grandfathered or protected under change-in-law?'));
 C.push(q('Would withdrawal meaningfully help domestic cell and battery manufacturers, or mainly raise the cost of storage?'));
