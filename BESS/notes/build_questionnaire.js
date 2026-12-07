@@ -60,7 +60,7 @@ C.push(q('Would withdrawal meaningfully help domestic cell and battery manufactu
 
 // ---- 4. China export-rebate phase-out
 C.push(sec('Chinese Export-Rebate Phase-Out'));
-C.push(q('China’s export VAT rebate on batteries was cut from 13% to 9% in Dec-24 and to 6% in Apr-26, and is abolished from 1-Jan-27. With Chinese makers sitting on significant spare capacity, how much of this will they pass on to Indian buyers, and how much will they absorb in margins?'));
+C.push(q('China’s export VAT rebate on batteries was cut from 13% to 9% in Dec-24 and to 6% in Apr-26, and is abolished from 1\u2011Jan\u201127. With Chinese makers sitting on significant spare capacity, how much of this will they pass on to Indian buyers, and how much will they absorb in margins?'));
 C.push(q('What does full removal mean for landed BESS costs and tariffs in India in 2027? Is it already priced into the recent bids at ~Rs.2.3-2.4 lakh/MW/month?'));
 C.push(q('Did Indian developers bring forward orders and shipments ahead of the Jan-27 cut-off? Does that create a lull in imports in 1H27?'));
 C.push(q('Does the removal narrow the cost gap enough to make domestic cell and container manufacturing competitive, particularly if MOOWR is also restricted?'));
@@ -71,6 +71,13 @@ C.push(q('How ready is domestic supply for grid storage? Can developers source I
 C.push(q('What is the cost premium of a domestic container over an imported one today, and how quickly does it close?'));
 C.push(q('Are Indian cell makers prioritising EV cells or storage cells? Which domestic suppliers do developers and lenders regard as bankable for grid storage?'));
 C.push(q('In practice, how are developers meeting the 20% domestic-content requirement on VGF projects?'));
+
+// ---- 6. Chinese technology / machinery export restrictions
+C.push(sec('Chinese Technology and Machinery Export Restrictions'));
+C.push(q('China’s licensing requirement on LFP cathode and lithium-processing technology (Jul-25) remains in force, while broader curbs on battery materials, production equipment and know-how (Oct-25) are suspended only until 10\u2011Jan\u201127. Do you expect the suspension to be extended again, or the curbs to take effect?'));
+C.push(q('If the curbs take effect, what is the impact on India’s cell and cathode projects? How dependent are they on Chinese equipment, process know-how and technicians?'));
+C.push(q('Are there workable alternatives (Korean, Japanese or European equipment and technology, or in-house development), and at what cost and delay?'));
+C.push(q('Does this push developers to rely even more on imported Chinese containers in the near term, and how does that sit with domestic-content requirements?'));
 
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
