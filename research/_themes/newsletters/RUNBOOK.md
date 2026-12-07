@@ -21,7 +21,7 @@ Scheduled sessions follow this file. Repo: Poweravendus/Power, branch `claude/pe
    `google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=OUT.pdf file:///tmp/out/NAME_print.html`.
    Check page count with pdfinfo (daily should be about 2-3 pages).
 8. Copy the page to `editions/<type>-<date>.html` and the PDF to `pdf/`; add an entry at the top of `manifest.json` {type, date, id, title, headline, html, pdf, md}.
-9. Run `./build_dashboard.sh /tmp/dash_out`, then publish to the dashboard artifact (slug `5823c9a5-7df9-41dc-a050-14bb7085305c`) with publish_files in patch mode: index.html, manifest.json, calls.json, the new edition HTML and PDF. Get the live version first with get_artifact.
+9. Run `./build_dashboard.sh /home/claude/dash_out (files under /tmp cannot be published)`, then publish to the dashboard artifact (slug `5823c9a5-7df9-41dc-a050-14bb7085305c`) with publish_files in patch mode: index.html, manifest.json, calls.json, the new edition HTML and PDF. Get the live version first with get_artifact.
 10. Copy the PDF to `/mnt/project-files/theme-engine/newsletters/<type>/`.
 11. Commit (`git -c user.name="Claude" -c user.email="noreply@anthropic.com"`) and push to the branch.
 12. Post in the project: one line with the headline, the PDF attached, and the dashboard link. Lead with anything urgent (a trigger hit, a call changed).
