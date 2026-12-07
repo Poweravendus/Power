@@ -1,0 +1,53 @@
+// Builds India_BESS_Expert_Call_Questionnaire.docx in the house note style.
+// Questions only; exhibits (chart or table) placed under the question they support.
+const fs = require('fs');
+const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType,
+        ImageRun, LevelFormat, BorderStyle, Footer, PageNumber, PageBorderOffsetFrom, PageBorderDisplay } = require('docx');
+
+const F = 'Calibri', BLUE = '0F4761', GREY = '595959';
+const LINE = { line: 259, lineRule: 'auto' };
+function runs(text, o = {}) {
+  return String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s => new TextRun({
+    text: s.replace(/\*\*/g, ''), font: F, size: o.size || 20, bold: s.startsWith('**') || !!o.bold,
+    italics: !!o.italics, color: o.color, underline: o.underline ? {} : undefined }));
+}
+const title = t => new Paragraph({ spacing: { before: 0, after: 60, ...LINE }, children: runs(t, { bold: true, size: 24 }) });
+const sec = t => new Paragraph({ keepNext: true, spacing: { before: 240, after: 80, ...LINE }, children: runs(t, { bold: true, size: 22, color: BLUE }) });
+const q = t => new Paragraph({ numbering: { reference: 'q', level: 0 }, alignment: AlignmentType.JUSTIFIED,
+  spacing: { before: 0, after: 100, ...LINE }, children: runs(t) });
+const cap = t => new Paragraph({ keepNext: true, spacing: { before: 60, after: 40, ...LINE }, indent: { left: 360 }, children: runs(t, { bold: true, underline: true }) });
+const source = (t, o = {}) => new Paragraph({ spacing: { before: 20, after: 140, ...LINE }, indent: { left: o.indent ?? 360 }, children: runs(t, { italics: true, size: 16, color: GREY }) });
+const image = (file, w, h) => new Paragraph({ keepNext: true, alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 },
+  children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: w, height: h } })] });
+
+const C = [];
+C.push(title('India Battery Storage: Questions for Industry Expert Call'));
+C.push(source('December 2026', { indent: 0 }));
+
+// ---- 1. Ecosystem and market
+C.push(sec('Battery Ecosystem and Market'));
+C.push(q('India has added ~13.5 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh as of Dec-26 (Exhibit 1). What is the realistic annual run-rate of additions over FY28-30E, and is the CEA requirement of ~208 GWh by FY30 achievable?'));
+C.push(cap('Exhibit 1: India BESS installed capacity vs CEA requirement (GWh)'));
+C.push(image('chart_1_india_bess_installed.png', 567, 227));
+C.push(source('Source: India BESS database (commissioned projects to 2-Dec-26; awarded and expected tenders); CEA National Electricity Plan 2022-32 and Optimal Generation Mix 2029-30.'));
+C.push(q('Close to 131 GWh of storage has been awarded since FY24. What share is likely to be commissioned on schedule, and where are the bottlenecks: PPA/PSA signing, transmission connectivity, land or equipment supply?'));
+C.push(q('What is the expected demand mix over the next three to four years across standalone VGF tenders, FDRE/RTC/peak-power tenders, C&I and data centres? Which segment could surprise on the upside?'));
+C.push(q('Are tenders likely to shift from 2-hour to 4-hour and longer durations? How would that change project returns and the choice of supplier?'));
+C.push(q('Across the value chain (cells, DC block assembly, integration/EPC and ownership), where are returns likely to settle in India over the next three years, and which layer is most exposed to margin pressure?'));
+C.push(q('What share of BESS installed in India so far came in as fully imported containers versus locally assembled units? How concentrated is the supplier base, and which Chinese and domestic suppliers are gaining share?'));
+
+const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
+const doc = new Document({
+  styles: { default: { document: { run: { font: F, size: 20 } } } },
+  numbering: { config: [{ reference: 'q', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT,
+    style: { paragraph: { indent: { left: 360, hanging: 360 } } } }] }] },
+  sections: [{
+    properties: { page: { size: { width: 11906, height: 16838 },
+      margin: { top: 1440, right: 1440, bottom: 1440, left: 1134, header: 708, footer: 708 },
+      borders: { pageBorders: { display: PageBorderDisplay.ALL_PAGES, offsetFrom: PageBorderOffsetFrom.PAGE },
+        pageBorderTop: PB, pageBorderBottom: PB, pageBorderLeft: PB, pageBorderRight: PB } } },
+    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT,
+      children: [new TextRun({ children: [PageNumber.CURRENT], font: F, size: 28, bold: true, color: '074F6A' })] })] }) },
+    children: C }]
+});
+Packer.toBuffer(doc).then(b => { fs.writeFileSync('India_BESS_Expert_Call_Questionnaire.docx', b); console.log('saved'); });
