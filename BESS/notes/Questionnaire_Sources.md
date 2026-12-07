@@ -82,3 +82,4 @@ Asked from the power-sector (buyer) side only. Company-level progress of cell ma
 - Q3 '~97 GW new coal and lignite by FY35': PIB PRID 2225430, 'additional minimum 97,000 MW coal and lignite based thermal capacity' by 2034-35 (text checked).
 - All questions worded neutrally, with no 'you' or 'your', so they work for one expert or a panel.
 - To recheck on the call day: Q13 (any CBIC ruling on MOOWR for BESS), Q20 (whether China extended the 10-Jan-27 suspension), Q8 (latest lithium price).
+- Final version has 20 questions: old Q16 merged into Q15, old Q22 merged into old Q21. Old Q17-Q21 are now Q16-Q20. Exhibit source lines in the document cut to 'IEX' and 'Bloomberg' (price data only); this file keeps the full sourcing.
