@@ -53,7 +53,7 @@ C.push(table(['Developer', 'Installed (MWh)', 'Share'], [
   ['Others', '1,098', '6%'],
   ['**Total**', '**16,935**', '**100%**'],
 ], [3200, 2000, 1400], [1, 2]));
-C.push(source('Source: India BESS database (commissioned projects as of 2-Dec-26; company filings and trade press). Others include BSPGCL, ReNew, Serentica, SECI and Tata Power.'));
+C.push(source('Source: India BESS database (commissioned projects as of 2-Dec-26, MWh on discharge basis; company filings and trade press). Others include BSPGCL, ReNew, Serentica, SECI and Tata Power.'));
 C.push(q('What will drive storage demand over the next five years: evening peak shortfalls as solar’s share of generation rises, curtailment of daytime solar, round-the-clock power needs of data centres and industry (which show up as RTC and FDRE tenders), or grid balancing? Which of these will be the largest?'));
 C.push(q('Renewable peak power is now priced on par with new coal: SECI’s 4-hour peak-supply tender cleared at ~Rs.6.0/kWh in Aug-26, against Rs.5.4-6.3/kWh for new coal bids in 2025. Yet the government still plans ~97 GW of new coal and lignite capacity by FY35. Will states start choosing storage-backed renewables over new thermal to meet peak demand, or will coal remain the default for firm capacity?'));
 C.push(q('Close to 131 GWh of storage has been awarded since FY24, roughly eight times what is installed. How much of this do you expect to actually get built, and what is the main constraint: discoms signing PSAs, transmission connectivity or financing?'));
@@ -61,7 +61,7 @@ C.push(q('About half of the capacity added in FY27 so far is merchant, mainly at
 C.push(cap('Exhibit 2: IEX day-ahead price, solar hours vs evening peak (Rs./kWh, monthly average)'));
 C.push(image('chart_4_iex_spread.png', 567, 212));
 C.push(source('Source: IEX day-ahead market, hourly clearing prices to Oct-26; simple monthly average of 9 am-4 pm and 6-10 pm blocks.'));
-C.push(q('From an investor’s point of view, where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS and EMS, integration and EPC, or owning and operating projects? Which types of players are best positioned?'));
+C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS and EMS, integration and EPC, or owning and operating projects? Which types of players are best positioned?'));
 C.push(q('With large developers, conglomerates, and EPC and electrical equipment companies all entering storage, where do you see equity returns on BESS projects settling, and how do they compare with solar?'));
 
 // ---- 2. Prices and tenders
