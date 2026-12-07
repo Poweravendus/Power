@@ -51,6 +51,15 @@ C.push(q('Were the lowest bids of late 2025 viable? Are any of those projects no
 C.push(q('What volume of BESS tenders is expected over the next 12-18 months, and which states and agencies will lead?'));
 C.push(q('How dependent is the tender pipeline on VGF, and what happens to tariffs once it tapers off?'));
 
+// ---- 3. MOOWR
+C.push(sec('Imports under MOOWR'));
+C.push(q('Is MOOWR now a structural part of BESS economics in India, or a gap the government is likely to close, as it did for solar generation in Dec-24? What timing and scope would you expect from the current CBIC review, and would existing licences be grandfathered?'));
+C.push(q('Basic customs duty on grid-scale BESS is 10% (plus surcharge), with 18% IGST on top. If MOOWR were withdrawn, how much would tariffs need to rise to restore returns, and would that slow the pace of tendering?'));
+C.push(q('Who carries the risk if the benefit goes: developers that bid on the assumption of duty deferral for the full project life, their lenders, or discoms through change-in-law claims?'));
+C.push(q('Does MOOWR undercut domestic cell and pack manufacturing? How is the tension between low storage tariffs and the localisation push likely to be resolved?'));
+C.push(q('With domestic-content requirements on VGF projects (20% today, potentially higher under newer schemes), does MOOWR lose relevance over time? Does the duty structure favour importing complete containers, or importing cells and assembling locally?'));
+C.push(q('How do lenders view the contingent duty liability, including duty on degraded cells removed during augmentation? Is it becoming a bankability issue?'));
+
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
   styles: { default: { document: { run: { font: F, size: 20 } } } },
