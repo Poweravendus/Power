@@ -53,12 +53,10 @@ C.push(q('How dependent is the tender pipeline on VGF, and what happens to tarif
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
-C.push(q('Is MOOWR now a structural part of BESS economics in India, or a gap the government is likely to close, as it did for solar generation in Dec-24? What timing and scope would you expect from the current CBIC review, and would existing licences be grandfathered?'));
-C.push(q('Basic customs duty on grid-scale BESS is 10% (plus surcharge), with 18% IGST on top. If MOOWR were withdrawn, how much would tariffs need to rise to restore returns, and would that slow the pace of tendering?'));
-C.push(q('Who carries the risk if the benefit goes: developers that bid on the assumption of duty deferral for the full project life, their lenders, or discoms through change-in-law claims?'));
-C.push(q('Does MOOWR undercut domestic cell and pack manufacturing? How is the tension between low storage tariffs and the localisation push likely to be resolved?'));
-C.push(q('With domestic-content requirements on VGF projects (20% today, potentially higher under newer schemes), does MOOWR lose relevance over time? Does the duty structure favour importing complete containers, or importing cells and assembling locally?'));
-C.push(q('How do lenders view the contingent duty liability, including duty on degraded cells removed during augmentation? Is it becoming a bankability issue?'));
+C.push(q('MOOWR for BESS is under review following the Ministry of Power\u2019s meeting with industry in Apr-26. Do you expect the government to withdraw or restrict it, as it did for solar generation in Dec-24, and over what timeframe?'));
+C.push(q('If it is withdrawn, what is the impact on project costs and tariffs? Basic customs duty on grid-scale BESS is 10% plus surcharge, with 18% IGST on top.'));
+C.push(q('What happens to projects already bid or under construction on the assumption of MOOWR? Would they be grandfathered or protected under change-in-law?'));
+C.push(q('Would withdrawal meaningfully help domestic cell and battery manufacturers, or mainly raise the cost of storage?'));
 
 const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
