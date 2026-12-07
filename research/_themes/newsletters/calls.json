@@ -26,7 +26,17 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "POWERMECH": 2459.0,
+     "THERMAX": 2745.7,
+     "KSB": 643.35,
+     "RATNAMANI": 2254.3
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -53,7 +63,15 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "ONESOURCE": 1436.7,
+     "SHAILY": 3420.1
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -84,7 +102,17 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "LTF": 262.85,
+     "UJJIVANSFB": 54.28,
+     "SATIN": 231.25,
+     "CREDITACC": 930.4
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -111,7 +139,15 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "NELCAST": 166.38,
+     "MENONBE": 344.25
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -138,7 +174,15 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "HEROMOTOCO": 5415.0,
+     "MARUTI": 13591.0
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -163,7 +207,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "Nifty IT": 34444.0
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -188,7 +239,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "POWERMECH": 2459.0
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -213,7 +271,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "LTF": 262.85
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -238,7 +303,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "UJJIVANSFB": 54.28
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -263,7 +335,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "THERMAX": 2745.7
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -288,7 +367,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "KSB": 643.35
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -313,7 +399,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "RATNAMANI": 2254.3
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -338,7 +431,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "SATIN": 231.25
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",
@@ -363,7 +463,14 @@
    "source": "monthly-2026-12",
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
-   "latest": null,
+   "latest": {
+    "date": "2026-12-07",
+    "prices": {
+     "ONESOURCE": 1436.7
+    },
+    "nifty": 25921.2,
+    "smallcap": 18134.5
+   },
    "check_3m": null,
    "check_6m": null,
    "status": "open",

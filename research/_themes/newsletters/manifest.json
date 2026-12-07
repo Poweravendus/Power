@@ -1,3 +1,22 @@
 [
- {"type":"monthly","date":"2026-12-05","id":"monthly-2026-12","title":"Theme radar, December 2026","headline":"Rates rose again on 4 December, so we lean on themes that do not run on cheap money: steady power first, GLP-1 exports second, lenders wait for December's data.","html":"editions/monthly-2026-12.html","pdf":"pdf/Theme_Radar_2026-12_monthly.pdf","md":"research/_themes/monthly/RADAR_2026-12.md"}
+ {
+  "type": "daily",
+  "date": "2026-12-07",
+  "id": "daily-2026-12-07",
+  "title": "Daily theme letter, Monday 7 December 2026",
+  "headline": "IT jumped 4.6% on a rotation out of Asian AI shares; our names lagged on day one, and none of our triggers moved.",
+  "html": "editions/daily-2026-12-07.html",
+  "pdf": "pdf/Daily_2026-12-07.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-07.md"
+ },
+ {
+  "type": "monthly",
+  "date": "2026-12-05",
+  "id": "monthly-2026-12",
+  "title": "Theme radar, December 2026",
+  "headline": "Rates rose again on 4 December, so we lean on themes that do not run on cheap money: steady power first, GLP-1 exports second, lenders wait for December's data.",
+  "html": "editions/monthly-2026-12.html",
+  "pdf": "pdf/Theme_Radar_2026-12_monthly.pdf",
+  "md": "research/_themes/monthly/RADAR_2026-12.md"
+ }
 ]

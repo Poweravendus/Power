@@ -59,8 +59,8 @@
   "trigger": "New semaglutide approvals for Indian makers (Brazil, Turkey, Middle East, US tentative)",
   "how": "getNews DRREDDY SUNPHARMA ONESOURCE 'semaglutide'",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-07",
+  "note": "No new semaglutide approval; Dr Reddy's got US approval for two denosumab biosimilars (5-Dec), not GLP-1."
  },
  {
   "id": "G2",
@@ -166,9 +166,9 @@
   "theme": "Europe+1",
   "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
   "how": "web search",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-07",
+  "note": "Signing still expected 16-Dec-2026 in Brussels; no change."
  },
  {
   "id": "E2",
@@ -229,8 +229,8 @@
   "theme": "Macro",
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-07",
+  "note": "US Fed widely expected to raise rates 0.25% on 9-Dec-2026 (to 4.00-4.25%)."
  }
 ]

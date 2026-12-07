@@ -46,7 +46,7 @@ main h3{font-size:14pt;border-top:0;padding-top:0}main h3.brk{break-before:page}
 table{font-size:8.6pt}th,td{padding:4px 6px}tr,li{break-inside:avoid}h2,h3,h4{break-after:avoid}
 a{color:#2e6f8e;text-decoration:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 main h3#themes-to-watch~h4,main h4{break-after:avoid}</style>'''
-if not SPLIT.startswith('## Part'): pr=pr.replace('main h2{font-size:19pt;break-before:page;','main h2{font-size:16pt;break-before:auto;margin-top:1em;')
+if not SPLIT.startswith('## Part'): pr=pr.replace('main h2{font-size:19pt;break-before:page;','main h2{font-size:16pt;break-before:auto;margin-top:1em;').replace('</style>','footer{display:none}</style>',1)
 k=page.index("</head>")
 open(out+"_print.html","w").write(page[:k]+pr+page[k:])
 print(len(page))
