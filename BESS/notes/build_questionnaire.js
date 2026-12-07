@@ -97,7 +97,7 @@ C.push(q('China’s licensing requirement on LFP cathode and lithium-processing 
 C.push(q('If the curbs take effect, how much would they delay India’s cell and cathode plans, and are non-Chinese alternatives (Korean, Japanese or European equipment, or in-house development) workable at a reasonable cost?'));
 C.push(q('Overall, do these restrictions make India’s localisation goals for storage (domestic content, a possible battery ALMM) unrealistic in the near term?'));
 
-const PB = { style: BorderStyle.DOUBLE, size: 12, space: 24, color: 'auto' };
+const PB = { style: BorderStyle.SINGLE, size: 12, space: 24, color: 'auto' };
 const doc = new Document({
   styles: { default: { document: { run: { font: F, size: 20 } } } },
   numbering: { config: [{ reference: 'q', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT,
