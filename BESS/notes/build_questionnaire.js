@@ -8,7 +8,7 @@ const F = 'Calibri', BLUE = '0F4761', GREY = '595959';
 const LINE = { line: 259, lineRule: 'auto' };
 function runs(text, o = {}) {
   return String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s => new TextRun({
-    text: s.replace(/\*\*/g, '').replace(/\b([A-Z][a-z]{2})-(\d{2})\b/g, '$1\u2011$2'), font: F, size: o.size || 20, bold: s.startsWith('**') || !!o.bold,
+    text: s.replace(/\*\*/g, '').replace(/\b([A-Z][a-z]{2})-(\d{2})\b/g, '$1\u2011$2').replace(/\b(\d{1,2})-([A-Z][a-z]{2})\b/g, '$1\u2011$2'), font: F, size: o.size || 20, bold: s.startsWith('**') || !!o.bold,
     italics: !!o.italics, color: o.color, underline: o.underline ? {} : undefined }));
 }
 const title = t => new Paragraph({ spacing: { before: 0, after: 60, ...LINE }, children: runs(t, { bold: true, size: 24 }) });
@@ -20,21 +20,47 @@ const source = (t, o = {}) => new Paragraph({ spacing: { before: 20, after: 140,
 const image = (file, w, h) => new Paragraph({ keepNext: true, alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 },
   children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: w, height: h } })] });
 
+// Plain grid table (house style): blue-grey header, 9pt, optional right-aligned columns
+const TB = { style: BorderStyle.SINGLE, size: 4, color: '000000' };
+const TBORDERS = { top: TB, bottom: TB, left: TB, right: TB };
+function table(header, rows, widths, right = []) {
+  const cell = (t, i, hdr) => new TableCell({
+    width: { size: widths[i], type: WidthType.DXA }, borders: TBORDERS,
+    shading: hdr ? { type: ShadingType.CLEAR, fill: 'DDEBF7', color: 'auto' } : undefined,
+    children: [new Paragraph({ spacing: { before: 0, after: 0, line: 240, lineRule: 'auto' },
+      alignment: hdr ? AlignmentType.CENTER : (right.includes(i) ? AlignmentType.RIGHT : AlignmentType.LEFT),
+      children: runs(t, { size: 18, bold: hdr }) })] });
+  return new Table({ alignment: AlignmentType.CENTER, width: { size: widths.reduce((a, b) => a + b, 0), type: WidthType.DXA },
+    columnWidths: widths, layout: 'fixed',
+    rows: [new TableRow({ tableHeader: true, cantSplit: true, children: header.map((t, i) => cell(t, i, true)) }),
+           ...rows.map(r => new TableRow({ cantSplit: true, children: r.map((t, i) => cell(t, i, false)) }))] });
+}
+
 const C = [];
 C.push(title('India Battery Storage: Questions for Industry Expert Call'));
 C.push(source('December 2026', { indent: 0 }));
 
 // ---- 1. Ecosystem and market
 C.push(sec('Battery Ecosystem and Market'));
-C.push(q('India has added ~13.5 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh as of Dec-26 (Exhibit 1). What is the realistic annual run-rate of additions over FY28-30E, and is the CEA requirement of ~208 GWh by FY30 achievable?', { keepNext: true }));
-C.push(cap('Exhibit 1: India BESS installed capacity vs CEA requirement (GWh)'));
-C.push(image('chart_1_india_bess_installed.png', 567, 227));
-C.push(source('Source: India BESS database (commissioned projects to 2-Dec-26; awarded and expected tenders); CEA National Electricity Plan 2022-32 and Optimal Generation Mix 2029-30.'));
-C.push(q('Close to 131 GWh of storage has been awarded since FY24. What share is likely to be commissioned on schedule, and where are the bottlenecks: PPA/PSA signing, transmission connectivity, land or equipment supply?'));
-C.push(q('What is the expected demand mix over the next three to four years across standalone VGF tenders, FDRE/RTC/peak-power tenders, C&I and data centres? Which segment could surprise on the upside?'));
-C.push(q('Are tenders likely to shift from 2-hour to 4-hour and longer durations? How would that change project returns and the choice of supplier?'));
-C.push(q('Across the value chain (cells, DC block assembly, integration/EPC and ownership), where are returns likely to settle in India over the next three years, and which layer is most exposed to margin pressure?'));
-C.push(q('What share of BESS installed in India so far came in as fully imported containers versus locally assembled units? How concentrated is the supplier base, and which Chinese and domestic suppliers are gaining share?'));
+C.push(q('India has added ~13.6 GWh of BESS so far in FY27, taking installed capacity to ~16.9 GWh. Two developers, Adani Green and ACME Solar, account for ~78% of these additions, and about half is merchant capacity rather than tender-linked (Exhibit 1). Is this concentration likely to persist as VGF and FDRE awards get commissioned, and which developers are likely to scale up next?', { keepNext: true }));
+C.push(cap('Exhibit 1: India BESS commissioned in FY27 so far, by developer (MWh)'));
+C.push(table(['Developer', 'FY27 YTD', 'Share', 'Route', 'Installed base'], [
+  ['ACME Solar', '5,311', '39%', 'FDRE-linked, merchant', '6,635'],
+  ['Adani Green', '5,256', '39%', 'Merchant (co-located, Khavda)', '6,632'],
+  ['Pace Digitek', '955', '7%', 'Discom contract (MSEDCL)', '975'],
+  ['IndiGrid', '860', '6%', 'VGF / state tenders', '900'],
+  ['Juniper Green', '595', '4%', 'Merchant', '695'],
+  ['Others', '605', '4%', 'FDRE / RTC, discom, C&I', '1,098'],
+  ['**Total**', '**13,582**', '**100%**', '', '**16,935**'],
+], [2000, 1300, 900, 3000, 1500], [1, 2, 4]));
+C.push(source('Source: India BESS database (commissioned projects, 1-Apr-26 to 2-Dec-26; company filings and trade press). Installed base as of 2-Dec-26. Others include Serentica, ReNew and Tata Power.'));
+C.push(q('What are the major growth drivers for storage over the next three to four years: VGF tenders, FDRE/RTC and peak-power tenders, storage co-located with solar, merchant arbitrage, C&I and data centres, or the move to longer durations? Which could surprise on the upside?'));
+C.push(q('Close to 131 GWh of storage has been awarded since FY24 against ~17 GWh installed. What are the key challenges to execution and growth: PPA/PSA signing, transmission connectivity, financing, equipment supply or safety and standards? Which is the binding constraint?'));
+C.push(q('CEA estimates India needs ~208 GWh of BESS by FY30 and ~236 GWh by FY32. In your view, what is an achievable installed base five years from now, and what would need to go right to get there?'));
+C.push(q('From an investor\u2019s point of view, in which part of the BESS value chain (cell manufacturing, container/DC block assembly, PCS and EMS, integration/EPC, or ownership and operation) can India become a major player, and where will most of the growth and value creation be over the next five years?'));
+C.push(q('Which players are doing well across the value chain today, and which new entrants (power developers, conglomerates, EPC and electrical equipment companies) are exploring opportunities in storage?'));
+C.push(q('How do Indian metrics compare with China\u2019s: installed system cost per MWh, cell and container manufacturing cost, capex per GWh of manufacturing capacity, plant utilisation and project returns? How large is the gap, and how quickly can it narrow?'));
+C.push(q('An approved list of battery manufacturers (similar to ALMM for solar) has been under discussion, alongside the 20% domestic-content requirement on VGF projects and the Nov-26 draft extending domestic-content rules to RE-plus-storage and BESS tenders. Do you expect an ALMM for batteries, and when? With domestic cell capacity still small, what would it mean for project costs, timelines and supplier choice?'));
 
 // ---- 2. Prices and tenders
 C.push(sec('Prices and Tenders'));
