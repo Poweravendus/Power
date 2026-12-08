@@ -33,9 +33,7 @@ const ROWS = [
   },
   {
     title: 'Row 44 – Acme Venus Urja (400 MW FDRE, NHPC, Rs 4.64)',
-    assumed: [
-      'COD Mar-28 (col Q) comes from a general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Debt vs capex do not fit: SBI loan Rs 38,920 mn (press release 11-Sep-25) = 9.7 Cr/MW, while model capex is 10.25 Cr/MW. At 75% debt, the loan implies capex of ~13 Cr/MW.',
     ],
@@ -44,7 +42,6 @@ const ROWS = [
     title: 'Row 45 – Acme Hybrid Urja (280 MW FDRE, NHPC, Rs 4.64)',
     assumed: [
       'Debt tied up Rs 31,080 mn (col W) is derived: Rs 7,000 Cr for 680 MW (Q2 FY26 call) less Venus Rs 3,892 Cr. ACME does not give the split.',
-      'COD Mar-28 from the same general call remark as Venus.',
     ],
     wrong: [
       'Debt Rs 31,080 mn is higher than model capex Rs 28,700 mn (11.1 vs 10.25 Cr/MW).',
@@ -65,15 +62,12 @@ const ROWS = [
     title: 'Row 48 – Acme Urja One (380 MW FDRE/Hybrid with peak, SECI, Rs 4.73)',
     assumed: ['None.'],
     wrong: [
-      'No commissioning has been filed for the first 190 MW as of 8-Dec-26, so Sep-26 is already missed.',
       'Tariff: second 190 MW PPA is Rs 4.72 (Reg-30, 19-Feb-26) vs Rs 4.73 used for all 380 MW. Small.',
     ],
   },
   {
     title: 'Row 49 – Acme Urja One (250 MW FDRE, NHPC, Rs 4.33)',
-    assumed: [
-      'COD Mar-28 (col Q) comes from the general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Capex: ACME press release (30-Jan-26) says ~Rs 3,700 Cr (14.8 Cr/MW); Project Data gives 13.5–14 Cr/MW (col AI Rs 34,375 mn).',
       'Debt vs capex: PFC loan Rs 34,046 mn (press release 29-Jul-26) is 99% of col AI capex.',
@@ -89,9 +83,7 @@ const ROWS = [
   },
   {
     title: 'Row 51 – ACME Renewtech Sixth (300 MW assured peak, SECI, Rs 6.28)',
-    assumed: [
-      'COD Mar-28 (col Q) comes from the general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Debt tied up (col W) shows n.d.; ACME disclosed IIFCL Rs 1,571 Cr = Rs 15,710 mn (press release 27-Aug-26), 84% of col AI capex.',
     ],
@@ -101,15 +93,12 @@ const ROWS = [
     assumed: [
       'Solar/wind split, capex and CUF are scaled from Project Data row 17 "Renewtech Second" – the name differs, so the match to Renewtech Fifth is our assumption.',
     ],
-    wrong: [
-      'COD Mar-28 (col Q) is a general assumption; ACME discloses the scheduled supply date: 30-Jun-28 (Reg-30, 21-Jul-26).',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 53 – ACME Marigold Urja (130 MW RTC/FDRE, NF Railway via REMCL, Rs 4.35)',
     assumed: ['None.'],
     wrong: [
-      'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 25-Feb-29 (Reg-30, 26-Aug-26).',
       'Note AN53 says PPA signed Oct-26; it was signed with Northeast Frontier Railway on 26-Aug-26 (Reg-30).',
     ],
   },
@@ -117,15 +106,12 @@ const ROWS = [
     title: 'Row 54 – ACME Greentech Twenty (300 MW assured peak, SECI, Rs 6.00)',
     assumed: ['None.'],
     wrong: [
-      'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 6-Apr-28 (Reg-30, 16-Oct-26).',
       'BESS: model 1,333 MWh (scaled from Greentech Seventh); ACME reports 300 MW / 1,200 MWh (press release 19-Oct-26).',
     ],
   },
   {
     title: 'Pipeline – general',
-    assumed: [
-      'All four pipeline rows use COD Mar-29 as a placeholder (col Q).',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Three of the four have since signed PPAs (Alpha, Marigold NTPC, Greentech Sixteen), so only Omega Urja is still LoA-only. ACME: PPA-signed 5,080 MW of 5,380 MW under construction (1-Dec-26 update).',
     ],
@@ -135,13 +121,12 @@ const ROWS = [
     assumed: ['None.'],
     wrong: [
       'Tariff: model Rs 3.32 (Q2 FY27 deck, LoA); signed PPA is Rs 3.21 (Reg-30, 18-Nov-26).',
-      'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
     ],
   },
   {
     title: 'Row 59 – Acme Omega Urja (300 MW Solar, SJVN, Rs 2.52)',
     assumed: [
-      'PPA not signed yet; COD Mar-29 is a placeholder. CUF is not given in Project Data (n.a.).',
+      'PPA not signed yet; CUF is not given in Project Data (n.a.).',
     ],
     wrong: ['None.'],
   },
@@ -150,7 +135,6 @@ const ROWS = [
     assumed: ['None.'],
     wrong: [
       'Tariff: model Rs 4.70 (Q2 FY27 deck, LoA); signed PPA is Rs 4.37 (Reg-30, 28-Oct-26) – 7% lower.',
-      'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
     ],
   },
   {
@@ -159,7 +143,6 @@ const ROWS = [
       'Configuration, capex and CUF are taken from Project Data row 33 "Renewtech Fourth" (220 MW) – the name differs, so the match is our assumption.',
     ],
     wrong: [
-      'COD Mar-29 placeholder; ACME discloses SCOD 31-Dec-27 (Reg-30, 16-Nov-26).',
       'PPA term runs 25 years from PPA signing (16-Nov-26), not from COD (same filing).',
     ],
   },
@@ -230,9 +213,7 @@ const ROWS = [
   {
     title: 'Row 81 – Greentech Twenty BESS',
     assumed: ['None.'],
-    wrong: [
-      'BESS timing Mar-27 conflicts with the generation row (Sep-28) and the disclosed scheduled supply date 6-Apr-28.',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 84 – Hybrid Urja BESS',
@@ -254,7 +235,6 @@ const ROWS = [
     wrong: [
       'Both sit under "LoA awarded, PPA not signed", but both PPAs are signed (Marigold NTPC 28-Oct-26, Greentech Sixteen 16-Nov-26).',
       'Marigold NTPC tariff 4.70 – the signed PPA is 4.37 (the row’s own remark says so).',
-      'Timing Mar-29 placeholder vs disclosed 30-Jun-28 (Marigold NTPC) and SCOD 31-Dec-27 (Greentech Sixteen).',
     ],
   },
   {
@@ -279,7 +259,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes (final, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Commissioning already done on UC projects (Renewtech, Sigma, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya, Sun) is question Q3, so it is not repeated here. The phased COD on Urja One SECI is question Q4. Projects with nothing else open are not listed.',
+  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Commissioning already done on UC projects (Renewtech, Sigma, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya, Sun) is question Q3, so it is not repeated here. The phased COD on Urja One SECI is question Q4. Placeholder CODs later than the signed-PPA dates (Greentech Twenty, Alpha, Marigold NTPC, Greentech Sixteen) are question Q5; CODs within our 6-month delay of the company’s date are treated as fine. Projects with nothing else open are not listed.',
     { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
   p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),

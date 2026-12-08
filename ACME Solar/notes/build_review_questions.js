@@ -28,6 +28,13 @@ const QS = [
       { t: 'Urja One SECI: first 190 MW Sep-26 onwards – Q1 FY27 deck, slide 18', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q1_FY_27_Investor_Presentation.pdf' },
       { t: 'Urja One SECI: second 190 MW PPA, SCOD 27-Feb-28, tariff Rs 4.72 – Reg-30, 19-Feb-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.02.2026_ACME_Urja_One_Private_Limited_has_executed_a_PPA_with_SECI_Limited_to_set_up_a_190_MW_Hybrid_Power_Project.pdf' },
     ] },
+  { q: 'Placeholder CODs: on Greentech Twenty, Alpha, Marigold NTPC and Greentech Sixteen the Key Sheet uses placeholder CODs (Sep-28 / Mar-29, i.e. Mar-29 / Sep-29 after our 6-month delay) set before the PPAs were signed. The signed PPAs give dates 11–21 months earlier. Should we use the PPA dates (plus our 6-month delay)?',
+    sources: [
+      { t: 'Greentech Twenty (row 54): SCSD 6-Apr-28 – PPA filing, 16-Oct-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/16.10.2026_Execution_of_Power_Purchase_Agreement.pdf' },
+      { t: 'Marigold NTPC (row 60): SCSD 30-Jun-28 – PPA filing, 28-Oct-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/28.10.2026_Regulation_30_Execution_of_Power_Purchase_Agreement.pdf' },
+      { t: 'Greentech Sixteen (row 61): SCOD 31-Dec-27 – PPA filing, 16-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/16.11.2026_Execution_of_Power_Purchase_Agreement.pdf' },
+      { t: 'Alpha (row 58): SCSD 30-Jun-28 – PPA filing, 18-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/18.11.2026_Execution_of_Power_Purchase_Agreement.pdf' },
+    ] },
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });
