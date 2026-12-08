@@ -36,7 +36,7 @@ const QS = [
       { t: 'Alpha (row 58): SCSD 30-Jun-28 – PPA filing, 18-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/18.11.2026_Execution_of_Power_Purchase_Agreement.pdf' },
     ] },
   { q: 'Disclosed debt vs capex: where ACME has disclosed the project loan, it is 84–108% of our capex (Venus 95%, Hybrid Urja 108%, Urja One NHPC 99%, Greentech Seventh 94%, Renewtech Sixth 84%) – do we use the disclosed loan instead of 75%, and does this mean the Project Data capex is too low?',
-    note: 'Suggestion: use the disclosed loan in col W (Renewtech Sixth is blank – fill Rs 15,710 mn) and check capex as loan ÷ 75%; ACME itself puts Urja One NHPC at ~Rs 3,700 Cr (14.8 Cr/MW) vs 13.5–14 in Project Data. Hybrid Urja’s Rs 31,080 mn is our own split of a combined Rs 7,000 Cr (with Venus).',
+    note: 'ACME itself puts Urja One NHPC at ~Rs 3,700 Cr (14.8 Cr/MW) vs 13.5–14 in Project Data. Hybrid Urja’s Rs 31,080 mn is our own split of a combined Rs 7,000 Cr (with Venus).',
     sources: [
       { t: 'Venus (row 44): SBI Rs 3,892 Cr – press release, 11-Sep-25', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/11-09-2025_Reg-30-Intimation-Press-Release-Project-funding-400-MW-FDRE-project.pdf' },
       { t: 'Urja One NHPC (row 49): capex ~Rs 3,700 Cr – press release, 30-Jan-26', u: 'https://www.acmesolar.in/assets/pdf/press-release/30.01.2026_ACME_Solar_signs_PPA_for_NHPC_Ltds_250_MW_ISTS_Connected_FDRE_Tranche_VI_project.pdf' },
@@ -57,11 +57,9 @@ const QS = [
       { t: 'Greentech Seventh (row 50): 450 MW / 1,800 MWh in two PPAs (Kelan 1,200 + Sanawara 600) – press release, 12-Mar-26', u: 'https://www.acmesolar.in/assets/pdf/press-release/12.03.2026_Reg30_ACME_PPA_450MW_1800MWh.pdf' },
       { t: 'Greentech Twenty (row 54): 300 MW / 1,200 MWh – press release, 19-Oct-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.10.2026_Press_Release_ACME_Solar_signs_PPA_for_300_MW_1200_MWh_assured_peak_supply_SECI_FDRE_Project_at_INR_6_per_unit.pdf' },
     ] },
-  { q: 'BESS section (rows 66–97): no formula reads it and it disagrees with col AD (9 projects “n.d.” though Project Data has the MWh, Sanawara 600 MWh missing, Sun 1,409 vs filed 1,404, Alpha shown with no BESS, signed PPAs still under “LoA”) – do we link it to col AD or delete it?',
-    note: 'Suggestion: keep one BESS number per project (col AD) and have the BESS section read from it.' },
+  { q: 'BESS section (rows 66–97): no formula reads it and it disagrees with col AD (9 projects “n.d.” though Project Data has the MWh, Sanawara 600 MWh missing, Sun 1,409 vs filed 1,404, Alpha shown with no BESS, signed PPAs still under “LoA”) – do we link it to col AD or delete it?' },
   { q: 'Standalone BESS – Greentech Ninth and Tenth (rows 79–80, 450 + 100 MWh): they exist only in the BESS section, with our own MW (2-hour), capex (Rs 9.3 mn/MWh = Rs 5,115 mn) and COD (Mar-27) – does the model pick them up anywhere, and are those assumptions OK?' },
   { q: 'Summary tables: “Total” leaves out the pipeline (7,300 vs 8,370 MW), the UC/pipeline split is from the Q2 deck (now UC 5,380 MW, 5,080 PPA-signed; only Omega is LoA), there are four different BESS totals, the check cells are text only, and the waterfall UC bar is a plug (3,760 MW still to build, not 3,460) – should we rebuild the summary from the project rows?',
-    note: 'Suggestion: Total = Operational + UC + pipeline; move Alpha, Marigold NTPC and Greentech Sixteen to UC; one BESS total from col AD; real check formulas (sum of rows − subtotal = 0).',
     sources: [
       { t: 'PPA-signed 5,080 MW of 5,380 MW under construction – ACME Key Business Update, 1-Dec-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/01.12.2026_Press_Release_ACME_Solar_Key_Business_Update.pdf' },
     ] },
