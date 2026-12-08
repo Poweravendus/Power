@@ -78,6 +78,31 @@ const ROWS = [
       'Capex: two figures – col T Rs 30,800 mn vs col AI Rs 28,700 mn. Not changed.',
     ],
   },
+  {
+    title: 'Row 46 – ACME Sigma Urja (250 MW FDRE, NHPC, Rs 4.56)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Mgmt COD Aug-26 (col Q) is out of date. BESS phases began 2-Oct-26; first 57.69 MW of FDRE contracted capacity has COD 21-Nov-26 (Reg-30, 19-Nov-26); ACME expects the full solar component within six months of 1-Dec-26 (~May-27).',
+      'State (G46) says Madhya Pradesh (Neemuch). The plant is at Kharnai/Neemri, Rawatbhata, Chittorgarh, Rajasthan, connected to the Neemuch pooling station (Reg-30 filings).',
+      'Note AN46 says 664 MWh BESS live; it is now 882.6 MWh of 1,069 MWh discharge (Reg-30, 30-Nov-26).',
+      'Config (ACME Projects C46) says solar+wind+BESS; wind is not disclosed. ACME reports 100 MW solar + 265 MWh BESS for the first 57.69 MW.',
+      'Capex: two figures – col T Rs 27,500 mn vs col AI Rs 25,625 mn. Not changed.',
+    ],
+  },
+  {
+    title: 'Row 47 – ACME Sigma Urja (50 MW FDRE, Tata Power-D, Rs 4.43)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Mgmt COD Aug-26 (col Q) is out of date. BESS 50 MW / 209 MWh fully commissioned in two phases, CODs 22-Nov-26 and 26-Nov-26 (Reg-30, 20-Nov and 25-Nov-26); solar timing not disclosed.',
+      'State (G47): Rajasthan (Chittorgarh), not Madhya Pradesh – same site as row 46.',
+      'Config (ACME Projects C47) says solar+wind+BESS; wind is not disclosed.',
+      'Capex: two figures – col T Rs 5,500 mn vs col AI Rs 5,125 mn. Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
