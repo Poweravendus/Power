@@ -23,58 +23,26 @@ const ROWS = [
     ],
   },
   {
-    title: 'Row 40 – Acme Surya Power (250 MW FDRE, SJVN, Rs 4.38)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type "Fixed (e-RA)" – ACME does not state either.',
-      'Debt is 75% of capex; ACME shows debt as tied up but gives no amount.',
-    ],
-    wrong: [
-      'Config (ACME Projects C40) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 250 MW / 1,103 MWh at Jaimalsar, Bikaner (Bikaner-II) and is live (Reg-30 filings from 23-Mar-26; Q1 FY27 deck shows 1,103 MWh commissioned).',
-      'State (G40) gives only Fatehgarh-II, where the solar is; the BESS is at Bikaner.',
-      'Capex: two figures per project – col T (11 Cr/MW, type rate) and col AI (10.25 Cr/MW, Project Data). Not changed.',
-    ],
-  },
-  {
-    title: 'Row 41 – Acme Sun Power (320 MW FDRE, SJVN, Rs 4.38)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
-    wrong: [
-      'Config (ACME Projects C41) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 300 MW / 1,404 MWh at Bhadla (Bhadla-II) and is fully commissioned (Reg-30, Jun-26).',
-      'Capex: two figures (col T vs col AI), as in row 40. Not changed.',
-    ],
-  },
-  {
     title: 'Row 42 – Acme Renewtech (300 MW Hybrid, NTPC, Rs 3.36)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
-      'Config (ACME Projects C42) says "BESS n.d."; the project has no BESS (Q2 FY27 deck, slide 21: BESS "NA").',
       'Remarks / note AN42 say 133 MW solar commissioned; it is now 250 MW (Reg-30, 26-Nov-26), with 50 MW left.',
-      'Capex: two figures – col T Rs 24,000 mn (8 Cr/MW) vs col AI Rs 20,250 mn (6.75 Cr/MW). Not changed.',
     ],
   },
   {
     title: 'Row 43 – Acme Platinum Urja (350 MW FDRE Solar+ESS, SECI, Rs 3.42)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'COD Feb-27 (col Q) is applied to all 350 MW; ACME gives Feb-27 only for 150 MW (Q1 FY27 deck, slide 18). The other 200 MW is FY28 (Q4 FY26 call).',
-      'Capex: two figures – col T Rs 35,000 mn (10 Cr/MW) vs col AI Rs 21,875 mn (6.25 Cr/MW), a gap of Rs 13 bn. Not changed.',
     ],
   },
   {
     title: 'Row 44 – Acme Venus Urja (400 MW FDRE, NHPC, Rs 4.64)',
     assumed: [
       'COD Mar-28 (col Q) comes from a general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'Debt vs capex do not fit: SBI loan Rs 38,920 mn (press release 11-Sep-25) = 9.7 Cr/MW, while model capex is 10.25 Cr/MW. At 75% debt, the loan implies capex of ~13 Cr/MW.',
-      'Config (ACME Projects C44) says solar+wind+BESS; wind is not disclosed anywhere.',
-      'Capex: two figures – col T Rs 44,000 mn vs col AI Rs 41,000 mn. Not changed.',
     ],
   },
   {
@@ -82,125 +50,88 @@ const ROWS = [
     assumed: [
       'Debt tied up Rs 31,080 mn (col W) is derived: Rs 7,000 Cr for 680 MW (Q2 FY26 call) less Venus Rs 3,892 Cr. ACME does not give the split.',
       'COD Mar-28 from the same general call remark as Venus.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'Debt Rs 31,080 mn is higher than model capex Rs 28,700 mn (11.1 vs 10.25 Cr/MW).',
       'BESS: model 1,232 MWh (scaled from Surya); ACME discloses 280 MW / 1,120 MWh contracted (1,316 MWh installed) (Reg-30, 26-Nov-26).',
       'BESS 63.78 MW / 255 MWh already commissioned, COD 27-Nov-26, but ACME Projects col H still says "N" (should be "Partial", as for Sigma).',
-      'State (G45) n.d.; ACME gives Mehar Nagar, Pokaran, Jaisalmer, Rajasthan (Reg-30, 26-Nov-26).',
-      'Stake entity says ASHL direct; the shares are held through ACME Sun Power since 4-Jan-25 (FY26 Annual Report). Still 100% owned.',
-      'Config (ACME Projects C45) says solar+wind+BESS; wind is not disclosed.',
-      'Capex: two figures – col T Rs 30,800 mn vs col AI Rs 28,700 mn. Not changed.',
     ],
   },
   {
     title: 'Row 46 – ACME Sigma Urja (250 MW FDRE, NHPC, Rs 4.56)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Mgmt COD Aug-26 (col Q) is out of date. BESS phases began 2-Oct-26; first 57.69 MW of FDRE contracted capacity has COD 21-Nov-26 (Reg-30, 19-Nov-26); ACME expects the full solar component within six months of 1-Dec-26 (~May-27).',
-      'State (G46) says Madhya Pradesh (Neemuch). The plant is at Kharnai/Neemri, Rawatbhata, Chittorgarh, Rajasthan, connected to the Neemuch pooling station (Reg-30 filings).',
       'Note AN46 says 664 MWh BESS live; it is now 882.6 MWh of 1,069 MWh discharge (Reg-30, 30-Nov-26).',
-      'Config (ACME Projects C46) says solar+wind+BESS; wind is not disclosed. ACME reports 100 MW solar + 265 MWh BESS for the first 57.69 MW.',
-      'Capex: two figures – col T Rs 27,500 mn vs col AI Rs 25,625 mn. Not changed.',
     ],
   },
   {
     title: 'Row 47 – ACME Sigma Urja (50 MW FDRE, Tata Power-D, Rs 4.43)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Mgmt COD Aug-26 (col Q) is out of date. BESS 50 MW / 209 MWh fully commissioned in two phases, CODs 22-Nov-26 and 26-Nov-26 (Reg-30, 20-Nov and 25-Nov-26); solar timing not disclosed.',
-      'State (G47): Rajasthan (Chittorgarh), not Madhya Pradesh – same site as row 46.',
-      'Config (ACME Projects C47) says solar+wind+BESS; wind is not disclosed.',
-      'Capex: two figures – col T Rs 5,500 mn vs col AI Rs 5,125 mn. Not changed.',
     ],
   },
   {
     title: 'Row 48 – Acme Urja One (380 MW FDRE/Hybrid with peak, SECI, Rs 4.73)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'COD Sep-26 (col Q) is applied to all 380 MW. ACME gives Sep-26 only for the first 190 MW (Q1 FY27 deck, slide 18); the second 190 MW has SCOD 27-Feb-28 (Reg-30, 19-Feb-26).',
       'No commissioning has been filed for the first 190 MW as of 8-Dec-26, so Sep-26 is already missed.',
       'Tariff: second 190 MW PPA is Rs 4.72 (Reg-30, 19-Feb-26) vs Rs 4.73 used for all 380 MW. Small.',
-      'Capex: two figures – col T Rs 41,800 mn vs col AI Rs 45,600 mn. Not changed.',
     ],
   },
   {
     title: 'Row 49 – Acme Urja One (250 MW FDRE, NHPC, Rs 4.33)',
     assumed: [
       'COD Mar-28 (col Q) comes from the general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
-      'Capex: ACME press release (30-Jan-26) says ~Rs 3,700 Cr (14.8 Cr/MW); Project Data gives 13.5–14 Cr/MW (col AI Rs 34,375 mn). Col T Rs 27,500 mn is a third figure. Not changed.',
+      'Capex: ACME press release (30-Jan-26) says ~Rs 3,700 Cr (14.8 Cr/MW); Project Data gives 13.5–14 Cr/MW (col AI Rs 34,375 mn).',
       'Debt vs capex: PFC loan Rs 34,046 mn (press release 29-Jul-26) is 99% of col AI capex.',
-      'State (G49) n.d.; ACME gives Fatehgarh-II, Jaisalmer, Rajasthan and Jamkhambhaliya, Devbhumi Dwarka, Gujarat (press release 29-Jul-26).',
     ],
   },
   {
     title: 'Row 50 – ACME Greentech Seventh (450 MW assured peak, SJVN, Rs 6.74)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'BESS: model 2,000 MWh (Project Data). ACME reports 450 MW / 1,800 MWh discharge (2,385 MWh installed) in two PPAs: 300 MW / 1,200 MWh at Kelan, Bikaner (Bikaner-III) and 150 MW / 600 MWh at Sanawara, Jaisalmer (Fatehgarh-I) (press release 12-Mar-26; Reg-30, 27-Nov-26).',
       'BESS commissioned so far: ~1,340 MWh of 1,800 (Kelan 1,128 MWh to 6-Dec-26; Sanawara 212 MWh, COD 29-Nov-26). Note AN50 (781 MWh) is out of date.',
-      'State (G50) n.d.; it is Rajasthan (Bikaner and Jaisalmer).',
       'Debt vs capex: REC loan Rs 26,466 mn (press release 16-Jul-26) is 94% of col AI capex Rs 28,125 mn.',
-      'Capex: two figures – col T Rs 45,000 mn vs col AI Rs 28,125 mn (gap Rs 17 bn). Not changed.',
     ],
   },
   {
     title: 'Row 51 – ACME Renewtech Sixth (300 MW assured peak, SECI, Rs 6.28)',
     assumed: [
       'COD Mar-28 (col Q) comes from the general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'Debt tied up (col W) shows n.d.; ACME disclosed IIFCL Rs 1,571 Cr = Rs 15,710 mn (press release 27-Aug-26), 84% of col AI capex.',
-      'State (G51) n.d.; ACME says Rajasthan (same press release).',
-      'Config (ACME Projects C51) says solar+wind+BESS; ACME describes solar + BESS only.',
-      'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
     ],
   },
   {
     title: 'Row 52 – ACME Renewtech Fifth (300 MW Hybrid, SECI, Rs 3.25)',
     assumed: [
       'Solar/wind split, capex and CUF are scaled from Project Data row 17 "Renewtech Second" – the name differs, so the match to Renewtech Fifth is our assumption.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'COD Mar-28 (col Q) is a general assumption; ACME discloses the scheduled supply date: 30-Jun-28 (Reg-30, 21-Jul-26).',
-      'Capex: two figures – col T Rs 24,000 mn vs col AI Rs 20,250 mn. Not changed.',
     ],
   },
   {
     title: 'Row 53 – ACME Marigold Urja (130 MW RTC/FDRE, NF Railway via REMCL, Rs 4.35)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 25-Feb-29 (Reg-30, 26-Aug-26).',
       'Note AN53 says PPA signed Oct-26; it was signed with Northeast Frontier Railway on 26-Aug-26 (Reg-30).',
-      'Capex: two figures – col T Rs 14,300 mn (11 Cr/MW) vs col AI Rs 30,550 mn (23.5 Cr/MW, Project Data). Here col T is Rs 16 bn too low. Not changed.',
     ],
   },
   {
     title: 'Row 54 – ACME Greentech Twenty (300 MW assured peak, SECI, Rs 6.00)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 6-Apr-28 (Reg-30, 16-Oct-26).',
       'BESS: model 1,333 MWh (scaled from Greentech Seventh); ACME reports 300 MW / 1,200 MWh (press release 19-Oct-26).',
-      'Config (ACME Projects C56) says solar+wind+BESS; wind is not disclosed.',
-      'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
     ],
   },
   {
@@ -214,47 +145,35 @@ const ROWS = [
   },
   {
     title: 'Row 58 – Acme Alpha Renewables (150 MW Hybrid, NTPC)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Tariff: model Rs 3.32 (Q2 FY27 deck, LoA); signed PPA is Rs 3.21 (Reg-30, 18-Nov-26).',
       'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
-      'Capex: two figures – col T Rs 12,000 mn vs col AI Rs 12,750 mn. Not changed.',
     ],
   },
   {
     title: 'Row 59 – Acme Omega Urja (300 MW Solar, SJVN, Rs 2.52)',
     assumed: [
       'PPA not signed yet; COD Mar-29 is a placeholder. CUF is not given in Project Data (n.a.).',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
-    wrong: [
-      'Capex: two figures – col T Rs 10,500 mn (3.5 Cr/MW) vs col AI Rs 12,000 mn (4 Cr/MW). Not changed.',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 60 – Acme Marigold Urja (400 MW FDRE, NTPC)',
-    assumed: [
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
-    ],
+    assumed: ['None.'],
     wrong: [
       'Tariff: model Rs 4.70 (Q2 FY27 deck, LoA); signed PPA is Rs 4.37 (Reg-30, 28-Oct-26) – 7% lower.',
       'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
-      'Config (ACME Projects C63) says solar+wind+BESS; wind is not disclosed.',
-      'Capex: two figures – col T Rs 44,000 mn vs col AI Rs 41,000 mn. Not changed.',
     ],
   },
   {
     title: 'Row 61 – Acme Greentech Sixteen (220 MW Solar+BESS, MPPMCL/RUMSL, Morena, Rs 2.764)',
     assumed: [
       'Configuration, capex and CUF are taken from Project Data row 33 "Renewtech Fourth" (220 MW) – the name differs, so the match is our assumption.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'COD Mar-29 placeholder; ACME discloses SCOD 31-Dec-27 (Reg-30, 16-Nov-26).',
       'PPA term runs 25 years from PPA signing (16-Nov-26), not from COD (same filing).',
-      'Capex: two figures – col T Rs 22,000 mn vs col AI Rs 14,300 mn. Not changed.',
     ],
   },
   {
@@ -274,16 +193,13 @@ const ROWS = [
     assumed: [
       'Power 245.536 MW and the full-commissioning date 27-May-26 come from a media report. ACME filings give the project as 250 MW / 1,103.392 MWh; the last filing in our set is 11-May-26 at 947.899 MWh. The Q1 FY27 deck shows 1,103 MWh live at Bikaner-II by Jun-26, so the MWh is supported.',
     ],
-    wrong: [
-      'Col G says the BESS is at Fatehgarh-I; it is at Jaimalsar, Bikaner (Bikaner-II).',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 71 – Sun BESS (Operational)',
     assumed: ['None.'],
     wrong: [
       'MWh 1,409.34 (cols J, K) is the earlier planned size. The final filing (12-Jun-26, COD 14-Jun-26) gives 300 MW / 1,404.32 MWh, so hours are 4.68, not 4.70.',
-      'Col G says Fatehgarh-I; it is at Badi Sid, Bap (Bhadla-II).',
     ],
   },
   {
@@ -301,7 +217,6 @@ const ROWS = [
     assumed: ['None.'],
     wrong: [
       'Commissioned 664.261 MWh is stale: 882.585 MWh (211.03 MW) by COD 2-Dec-26 (Reg-30, 30-Nov-26).',
-      'State is Rajasthan (Neemri, Rawatbhata, Chittorgarh), not Madhya Pradesh; Neemuch is only the substation.',
     ],
   },
   {
@@ -323,7 +238,7 @@ const ROWS = [
     title: 'Rows 79–80 – Greentech Ninth (450 MWh) and Tenth (100 MWh), standalone BESS, NHPC',
     assumed: [
       'MW = MWh / 2 hours (225 MW and 50 MW) – ACME discloses MWh only.',
-      'Capex 9.3 Rs mn/MWh (Rs 4,185 mn and Rs 930 mn), debt 75%, COD Mar-27 – all assumptions; ACME gives no capex or COD.',
+      'Capex 9.3 Rs mn/MWh (Rs 4,185 mn and Rs 930 mn) and COD Mar-27 – assumptions; ACME gives no capex or COD.',
     ],
     wrong: [
       'These two SPVs are not in the generation rows, and nothing reads the BESS section, so their capex (Rs 5,115 mn) does not reach the model from the Key Sheet. Check the BESS tab carries them.',
@@ -348,7 +263,6 @@ const ROWS = [
     assumed: ['None.'],
     wrong: [
       'Shown as n.d. with 0 commissioned. ACME disclosed 50 MW / 209 MWh (220 installed), fully commissioned: 148.645 MWh COD 22-Nov-26 plus 60.387 MWh COD 26-Nov-26.',
-      'State is Rajasthan (Neemri, Chittorgarh), not Madhya Pradesh.',
     ],
   },
   {
@@ -383,7 +297,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes (final, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review.',
+  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Rows 40 (Surya) and 41 (Sun) have nothing else open, so they are not listed.',
     { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
   p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
