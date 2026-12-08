@@ -5,20 +5,8 @@ const { Document, Packer, Paragraph, TextRun, LevelFormat, AlignmentType } = req
 
 const F = 'Arial';
 const QS = [
-  {
-    q: 'Debt: for projects where the company gives no debt figure, are we assuming debt = 75% of project cost?',
-    rows: 'Rows 40–43, 46–48, 52–54, 58–61 and 79–80.',
-    points: [],
-  },
-  {
-    q: 'Capex: the Key Sheet has two capex numbers for each project – which one do we use?',
-    rows: 'All under-construction and pipeline projects (rows 40–61).',
-    points: [
-      'Col T: MW × a generic rate by project type (Key Sheet C101–C105). Debt and equity (cols U, V) are currently worked out on this one.',
-      'Col AI: MW × the rate from the company’s Project Data file.',
-      'Example, row 40 Surya: col T Rs 27,500 mn vs col AI Rs 25,625 mn.',
-    ],
-  },
+  'Debt: for projects where the company gives no debt figure, are we assuming debt = 75% of project cost?',
+  'Capex: the Key Sheet has two capex numbers for each project – which one do we use? (Our calculation at Rs 11 Cr/MW for FDRE, 10 for Solar+ESS, 8 for Hybrid, 3.5 for Solar – or the company’s Project Data figure?)',
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });
@@ -28,10 +16,8 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 const body = [
   p([run('ACME Solar – Key Sheet: Questions for Review', { size: 28, bold: true })], { spacing: { after: 160 } }),
 ];
-QS.forEach((x, i) => {
-  body.push(p([run(`Q${i + 1}. `, { bold: true }), run(x.q, { bold: true })], { spacing: { before: 160, after: 60 }, keepNext: true }));
-  body.push(p([run(x.rows, { italics: true, color: '595959' })], { keepNext: x.points.length > 0 }));
-  x.points.forEach(t => body.push(bullet(t)));
+QS.forEach((q, i) => {
+  body.push(p([run(`Q${i + 1}. `, { bold: true }), run(q)], { spacing: { before: 120, after: 80 } }));
 });
 
 const doc = new Document({
