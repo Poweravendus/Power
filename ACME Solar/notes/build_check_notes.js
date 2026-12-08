@@ -127,6 +127,32 @@ const ROWS = [
       'State (G49) n.d.; ACME gives Fatehgarh-II, Jaisalmer, Rajasthan and Jamkhambhaliya, Devbhumi Dwarka, Gujarat (press release 29-Jul-26).',
     ],
   },
+  {
+    title: 'Row 50 – ACME Greentech Seventh (450 MW assured peak, SJVN, Rs 6.74)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'BESS: model 2,000 MWh (Project Data). ACME reports 450 MW / 1,800 MWh discharge (2,385 MWh installed) in two PPAs: 300 MW / 1,200 MWh at Kelan, Bikaner (Bikaner-III) and 150 MW / 600 MWh at Sanawara, Jaisalmer (Fatehgarh-I) (press release 12-Mar-26; Reg-30, 27-Nov-26).',
+      'BESS commissioned so far: ~1,340 MWh of 1,800 (Kelan 1,128 MWh to 6-Dec-26; Sanawara 212 MWh, COD 29-Nov-26). Note AN50 (781 MWh) is out of date.',
+      'State (G50) n.d.; it is Rajasthan (Bikaner and Jaisalmer).',
+      'Debt vs capex: REC loan Rs 26,466 mn (press release 16-Jul-26) is 94% of col AI capex Rs 28,125 mn.',
+      'Capex: two figures – col T Rs 45,000 mn vs col AI Rs 28,125 mn (gap Rs 17 bn). Not changed.',
+    ],
+  },
+  {
+    title: 'Row 51 – ACME Renewtech Sixth (300 MW assured peak, SECI, Rs 6.28)',
+    assumed: [
+      'COD Mar-28 (col Q) comes from the general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Debt tied up (col W) shows n.d.; ACME disclosed IIFCL Rs 1,571 Cr = Rs 15,710 mn (press release 27-Aug-26), 84% of col AI capex.',
+      'State (G51) n.d.; ACME says Rajasthan (same press release).',
+      'Config (ACME Projects C51) says solar+wind+BESS; ACME describes solar + BESS only.',
+      'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
