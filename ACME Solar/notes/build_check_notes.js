@@ -31,6 +31,31 @@ const ROWS = [
       'Capex: two figures (col T vs col AI), as in row 40. Not changed.',
     ],
   },
+  {
+    title: 'Row 42 – Acme Renewtech (300 MW Hybrid, NTPC, Rs 3.36)',
+    assumed: [
+      'Solar 435 MWp (DC) is from Project Data; ACME does not disclose it. Solar 300 MW and wind 100 MW are confirmed by ACME (press release, 16-Sep-26).',
+      'Capex 6.5–7 Cr/MW and CUF 37–39% are from Project Data. The RHP (Jun-24) showed 8.0 Cr/MW and 39.6% CUF.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Config (ACME Projects C42) says "BESS n.d."; the project has no BESS (Q2 FY27 deck, slide 21: BESS "NA").',
+      'Remarks / note AN42 say 133 MW solar commissioned; it is now 250 MW (Reg-30, 26-Nov-26), with 50 MW left.',
+      'Capex: two figures – col T Rs 24,000 mn (8 Cr/MW) vs col AI Rs 20,250 mn (6.75 Cr/MW). Not changed.',
+    ],
+  },
+  {
+    title: 'Row 43 – Acme Platinum Urja (350 MW FDRE Solar+ESS, SECI, Rs 3.42)',
+    assumed: [
+      'Solar ~450 MW / 652.5 MWp and BESS ~600 MWh are from Project Data (marked "~"); ACME does not disclose BESS MWh.',
+      'Capex 6–6.5 Cr/MW and CUF 35% are from Project Data. The RHP (Jun-24) showed 7.3 Cr/MW and 33% CUF.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'COD Feb-27 (col Q) is applied to all 350 MW; ACME gives Feb-27 only for 150 MW (Q1 FY27 deck, slide 18). The other 200 MW is FY28 (Q4 FY26 call).',
+      'Capex: two figures – col T Rs 35,000 mn (10 Cr/MW) vs col AI Rs 21,875 mn (6.25 Cr/MW), a gap of Rs 13 bn. Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
