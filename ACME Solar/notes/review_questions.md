@@ -14,4 +14,9 @@ Where the company gives no debt figure, are we assuming debt = 75% of project co
   - 49 Urja One NHPC 99%;
   - 50 Greentech Seventh 94%;
   - 51 Renewtech Sixth 84%.
-- Row 40 status: no error found. The only assumption is debt.
+
+## Row status
+
+| Row | Project | Feedback kept | Dropped from the earlier notes |
+|---|---|---|---|
+| 40 | Acme Surya Power | Q1 (debt 75%) only | Config text (wind, Fatehgarh-I), state text, two capex figures (T vs AI) |
