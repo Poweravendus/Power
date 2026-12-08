@@ -241,6 +241,108 @@ const ROWS = [
       'Capex: two figures – col T Rs 22,000 mn vs col AI Rs 14,300 mn. Not changed.',
     ],
   },
+  {
+    title: 'BESS section (rows 66–97) – general',
+    assumed: [
+      'BESS timing (col Q) is a placeholder for every UC project (Dec-26 or Mar-27, pipeline Mar-29) and is not linked to the generation-row COD.',
+    ],
+    wrong: [
+      'No formula in the workbook reads rows 70–96, so this section feeds nothing. It is a second set of BESS numbers that does not match col AD of the generation rows (Project Data): Greentech Seventh 1,200 vs 2,000 MWh; Renewtech Sixth and Greentech Twenty 1,200 vs 1,333; Sigma NHPC 1,069 vs 1,100.',
+      'Nine projects show "n.d." although Project Data gives the MWh (gen col AD): Platinum 600, Venus 1,760, Hybrid Urja 1,232, Sigma Tata 220, Urja One SECI 1,500, Urja One NHPC 750, Marigold REMCL 1,550, Marigold NTPC 1,760, Greentech Sixteen 500. UC subtotal (5,219 MWh) and pipeline subtotal (0) are therefore understated.',
+      'Row 97 says Alpha has no BESS, but Project Data gives Alpha 170.51 MWh.',
+      'Commissioned to date (col K) totals 5,313 MWh. ACME filings up to 4-Dec-26 add to ~6,549 MWh (discharge), and ACME states 6.98 GWh (1-Dec-26 update). Col K is stale and misses Hybrid Urja and Sigma Tata.',
+    ],
+  },
+  {
+    title: 'Row 70 – Surya BESS (Operational)',
+    assumed: [
+      'Power 245.536 MW and the full-commissioning date 27-May-26 come from a media report. ACME filings give the project as 250 MW / 1,103.392 MWh; the last filing in our set is 11-May-26 at 947.899 MWh. The Q1 FY27 deck shows 1,103 MWh live at Bikaner-II by Jun-26, so the MWh is supported.',
+    ],
+    wrong: [
+      'Col G says the BESS is at Fatehgarh-I; it is at Jaimalsar, Bikaner (Bikaner-II).',
+    ],
+  },
+  {
+    title: 'Row 71 – Sun BESS (Operational)',
+    assumed: ['None.'],
+    wrong: [
+      'MWh 1,409.34 (cols J, K) is the earlier planned size. The final filing (12-Jun-26, COD 14-Jun-26) gives 300 MW / 1,404.32 MWh, so hours are 4.68, not 4.70.',
+      'Col G says Fatehgarh-I; it is at Badi Sid, Bap (Bhadla-II).',
+    ],
+  },
+  {
+    title: 'Row 72 – Suryodaya BESS (memo)',
+    assumed: [
+      'No long-term PPA (short-term / peak sales), so any price used for this BESS is our assumption.',
+    ],
+    wrong: [
+      'None. 300 MW / 1,354.224 MWh is confirmed by the ACME filing of 27-Aug-26 (COD 29-Aug-26). The sheet cites a media report, but the company filing exists.',
+    ],
+  },
+  {
+    title: 'Row 76 – Sigma NHPC BESS',
+    assumed: ['None.'],
+    wrong: [
+      'Commissioned 664.261 MWh is stale: 882.585 MWh (211.03 MW) by COD 2-Dec-26 (Reg-30, 30-Nov-26).',
+      'State is Rajasthan (Neemri, Rawatbhata, Chittorgarh), not Madhya Pradesh; Neemuch is only the substation.',
+    ],
+  },
+  {
+    title: 'Row 77 – Greentech Seventh BESS',
+    assumed: ['None.'],
+    wrong: [
+      '300 MW / 1,200 MWh covers only the Kelan PPA. The Sanawara (Jaisalmer) 150 MW / 600.166 MWh is left out, so the total is 450 MW / 1,800 MWh.',
+      'Commissioned 781.4 MWh is stale: Kelan 1,128.48 (COD 6-Dec-26) plus Sanawara 211.84 = ~1,340 MWh.',
+    ],
+  },
+  {
+    title: 'Row 78 – Renewtech Sixth BESS',
+    assumed: [
+      '300 MW / 1,200 MWh is from a media report (Energy-Storage.News), not an ACME document; timing Mar-27 is a placeholder.',
+    ],
+    wrong: ['See general: 1,200 vs 1,333 MWh in the generation row.'],
+  },
+  {
+    title: 'Rows 79–80 – Greentech Ninth (450 MWh) and Tenth (100 MWh), standalone BESS, NHPC',
+    assumed: [
+      'MW = MWh / 2 hours (225 MW and 50 MW) – ACME discloses MWh only.',
+      'Capex 9.3 Rs mn/MWh (Rs 4,185 mn and Rs 930 mn), debt 75%, COD Mar-27 – all assumptions; ACME gives no capex or COD.',
+    ],
+    wrong: [
+      'These two SPVs are not in the generation rows, and nothing reads the BESS section, so their capex (Rs 5,115 mn) does not reach the model from the Key Sheet. Check the BESS tab carries them.',
+    ],
+  },
+  {
+    title: 'Row 81 – Greentech Twenty BESS',
+    assumed: ['None.'],
+    wrong: [
+      'BESS timing Mar-27 conflicts with the generation row (Sep-28) and the disclosed SCSD 6-Apr-28.',
+    ],
+  },
+  {
+    title: 'Row 84 – Hybrid Urja BESS',
+    assumed: ['None.'],
+    wrong: [
+      'Shown as n.d. with 0 commissioned. ACME disclosed 280 MW / 1,120 MWh (1,316 installed), and 63.78 MW / 255.12 MWh commissioned, COD 27-Nov-26 (Reg-30, 26-Nov-26).',
+    ],
+  },
+  {
+    title: 'Row 85 – Sigma Tata BESS',
+    assumed: ['None.'],
+    wrong: [
+      'Shown as n.d. with 0 commissioned. ACME disclosed 50 MW / 209 MWh (220 installed), fully commissioned: 148.645 MWh COD 22-Nov-26 plus 60.387 MWh COD 26-Nov-26.',
+      'State is Rajasthan (Neemri, Chittorgarh), not Madhya Pradesh.',
+    ],
+  },
+  {
+    title: 'Rows 92–93 – Pipeline BESS (Marigold NTPC, Greentech Sixteen)',
+    assumed: ['None.'],
+    wrong: [
+      'Both sit under "LoA awarded, PPA not signed", but both PPAs are signed (Marigold NTPC 28-Oct-26, Greentech Sixteen 16-Nov-26).',
+      'Marigold NTPC tariff 4.70 – the signed PPA is 4.37 (the row’s own remark says so).',
+      'Timing Mar-29 placeholder vs disclosed 30-Jun-28 (Marigold NTPC) and SCOD 31-Dec-27 (Greentech Sixteen).',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
