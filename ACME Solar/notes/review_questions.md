@@ -15,6 +15,22 @@ Where the company gives no debt figure, are we assuming debt = 75% of project co
   - 50 Greentech Seventh 94%;
   - 51 Renewtech Sixth 84%.
 
+## Q2. Which project cost is used
+
+The Key Sheet has two capex figures for every project:
+- col T = MW × generic type rate (Key Sheet C101–C105);
+- col AI = MW × Project Data rate.
+
+Debt (col U) and equity (col V) are calculated on col T. Which cost should the model use, and should debt and equity be based on it?
+
+- Rows: all UC and pipeline projects, 40–61.
+- Biggest gaps (T vs AI, Rs mn):
+  - 50 Greentech Seventh 45,000 vs 28,125;
+  - 43 Platinum 35,000 vs 21,875;
+  - 51 Renewtech Sixth and 54 Greentech Twenty 33,000 vs 18,750 each;
+  - 53 Marigold REMCL 14,300 vs 30,550, the opposite direction.
+- Row 40: 27,500 vs 25,625.
+
 ## Row status
 
 | Row | Project | Feedback kept | Dropped from the earlier notes |
