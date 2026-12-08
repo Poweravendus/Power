@@ -72,7 +72,7 @@ C.push(cap('Exhibit 2: IEX day-ahead price, solar hours vs evening peak (Rs./kWh
 C.push(image('chart_4_iex_spread.png', 567, 212));
 C.push(source('Source: IEX (day-ahead market)'));
 C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS (power conversion systems) and EMS (energy management systems), system integration and EPC (engineering, procurement and construction), or owning and operating projects? Which types of players are best positioned?'));
-C.push(q('For renewable developers, storage is moving from an add-on to a requirement: a growing share of new tenders comes with storage attached, such as solar-plus-storage, FDRE (firm and dispatchable renewable energy) and RTC, and plain daytime solar earns less as solar-hour prices fall (Exhibit 2). Will developers who cannot build and run storage at scale lose out in bidding, and does adding storage raise or dilute project returns compared with plain solar?'));
+C.push(q('Renewable developers are now adding batteries at their own solar parks, as Adani Green has done at Khavda, to move cheap daytime output into the evening peak rather than only bidding for storage tenders. Is this likely to become standard for large renewable portfolios, and how do equity returns on such storage compare with plain solar?'));
 
 // ---- 2. Prices and tenders
 C.push(sec('Prices and Tenders'));
@@ -85,7 +85,7 @@ C.push(cap('Exhibit 4: India 2-hour standalone BESS tariffs by tender, last 18 m
 C.push(image('chart_3_india_2h_tariffs.png', 567, 212));
 C.push(source('Source: Avendus Spark Research'));
 C.push(q('Is there a risk of cancellations or renegotiation, either among late-2025 awards bid at ~Rs.1.6-1.9 lakh before costs rose, or among higher-tariff awards that discoms may hold back on as battery prices fall and newer tenders come in cheaper? How significant could this be?'));
-C.push(q('VGF (viability gap funding) supports ~43 GWh of standalone storage (13.2 GWh in the first tranche and 30 GWh in the second, at Rs.18 lakh/MWh). Once it is used up, can standalone storage compete without support, or will storage shift mainly into FDRE, RTC and solar-plus-storage bids?'));
+C.push(q('VGF (viability gap funding) supports ~43 GWh of standalone storage (13.2 GWh in the first tranche and 30 GWh in the second, at Rs.18 lakh/MWh). Once it is used up, can standalone storage compete without support, or will storage shift mainly into FDRE (firm and dispatchable renewable energy), RTC and solar-plus-storage bids?'));
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
