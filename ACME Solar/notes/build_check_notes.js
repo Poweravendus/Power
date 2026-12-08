@@ -303,11 +303,17 @@ const body = [
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
 ];
 for (const r of ROWS) {
+  const has = l => l && l.length && !(l.length === 1 && l[0] === 'None.');
+  if (!has(r.assumed) && !has(r.wrong) && !has(r.ok)) continue;
   body.push(p(r.title, { size: 20, bold: true, para: { spacing: { before: 160, after: 60 }, keepNext: true } }));
-  body.push(p('Assumed / not reported', { bold: true, para: { keepNext: true } }));
-  r.assumed.forEach(t => body.push(bullet(t)));
-  body.push(p('Wrong', { bold: true, para: { keepNext: true, spacing: { before: 60, after: 60 } } }));
-  r.wrong.forEach(t => body.push(bullet(t)));
+  if (has(r.assumed)) {
+    body.push(p('Assumed / not reported', { bold: true, para: { keepNext: true } }));
+    r.assumed.forEach(t => body.push(bullet(t)));
+  }
+  if (has(r.wrong)) {
+    body.push(p('Wrong', { bold: true, para: { keepNext: true, spacing: { before: 60, after: 60 } } }));
+    r.wrong.forEach(t => body.push(bullet(t)));
+  }
   if (r.ok) {
     body.push(p('Checked OK', { bold: true, para: { keepNext: true, spacing: { before: 60, after: 60 } } }));
     r.ok.forEach(t => body.push(bullet(t)));
