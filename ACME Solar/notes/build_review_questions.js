@@ -54,7 +54,14 @@ const QS = [
     sources: [
       { t: 'Greentech Seventh (row 50): 450 MW / 1,800 MWh in two PPAs with SJVN – press release, 12-Mar-26', u: 'https://www.acmesolar.in/assets/pdf/press-release/12.03.2026_Reg30_ACME_PPA_450MW_1800MWh.pdf' },
     ] },
-  { q: 'Battery table (rows 66–97): no formula uses this table, and its battery numbers do not match the ones in the project rows (col AD). Do we need this table, and if yes, which numbers are right – this table or col AD?' },
+  { q: 'Battery table (rows 66–97): its battery numbers do not match the project rows (col AD). Which is right?',
+    items: [
+      '(a) Greentech Seventh: 1,200 MWh in the table vs 2,000 in col AD.',
+      '(b) Renewtech Sixth and Greentech Twenty: 1,200 vs 1,333.',
+      '(c) Sigma NHPC: 1,069 vs 1,100.',
+      '(d) Alpha: table says no battery; col AD has 170.51 MWh.',
+      '(e) Nine projects show “n.d.” in the table, but col AD has their MWh.',
+    ] },
   { q: 'Greentech Ninth and Tenth (battery-only projects, rows 79–80): they appear only in the battery table, which no formula uses. Are they in the model anywhere? Their MW, cost and COD are our own assumptions – are those OK?' },
   { q: 'Summary tables (rows 111–174): these four points look wrong – should they be fixed?',
     items: [
