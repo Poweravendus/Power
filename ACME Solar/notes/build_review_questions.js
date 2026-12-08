@@ -7,7 +7,7 @@ const F = 'Arial';
 const QS = [
   'Debt: for projects where the company gives no debt figure, are we assuming debt = 75% of project cost?',
   'Capex: the Key Sheet has two capex numbers for each project – which one do we use? (Our calculation at Rs 11 Cr/MW for FDRE, 10 for Solar+ESS, 8 for Hybrid, 3.5 for Solar – or the company’s Project Data figure?)',
-  'Partially commissioned projects: the whole project is kept in under-construction with one COD (e.g. Renewtech row 42: all 300 MW from Sep-27). Should capacity already commissioned start earning from its actual COD (Renewtech 250 MW solar since Sep–Nov-26, Sigma 100 MW solar since Nov-26)?',
+  'Partially commissioned projects: the whole project is kept in under-construction with one COD (e.g. Renewtech row 42: all 300 MW from Sep-27). Should capacity already commissioned start earning from its actual COD (Renewtech 250 MW solar since Sep–Nov-26, Sigma 100 MW solar since Nov-26)? Suggestion: split each such project into two rows in the UC section – the commissioned part with its actual COD, and the balance as UC.',
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });
