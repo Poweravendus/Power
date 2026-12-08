@@ -259,7 +259,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes (closed, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('Review closed. Every open item from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet) is now a question (Q1–Q15) in ACME_Review_Questions.docx, so none is repeated here. The Excel has not been changed; fixes depend on the answers. Below is only what was checked and found correct. The item-level history is kept in the build script (notes/build_check_notes.js).',
+  p('Review closed. Every open item from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet) is now a question (Q1–Q13) in ACME_Review_Questions.docx, so none is repeated here. The Excel has not been changed; fixes depend on the answers. Below is only what was checked and found correct. The item-level history is kept in the build script (notes/build_check_notes.js).',
     { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
   p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),

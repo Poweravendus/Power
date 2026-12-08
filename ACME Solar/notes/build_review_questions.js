@@ -67,18 +67,6 @@ const QS = [
       { t: 'PPA-signed 5,080 MW of 5,380 MW under construction – ACME Key Business Update, 1-Dec-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/01.12.2026_Press_Release_ACME_Solar_Key_Business_Update.pdf' },
     ] },
   'Operational plants: the Key Sheet has no CUF, generation, cost or debt for the 31 operating plants (2,990 MW). Where does the model take these from?',
-  'Nirosha (row 24): its PPA is 12 years and ends in 2028. What do we assume after 2028 – renewal at the same tariff, or sale at market price?',
-  { q: 'Entries on the sheet that look wrong – do you agree?',
-    items: [
-      '(a) Gujarat (row 6): tariff is typed as text, so formulas cannot read it. The current tariff is Rs 5.00.',
-      '(b) Nirosha (row 24): label says “Fixed, flat 25 yrs” but the PPA is 12 years.',
-      '(c) Marigold REMCL (row 53): note says PPA signed Oct-26; it was signed on 26-Aug-26.',
-      '(d) Greentech Sixteen (row 61): the 25-year PPA runs from signing (16-Nov-26), not from COD.',
-    ],
-    sources: [
-      { t: 'Marigold REMCL (row 53): PPA with NF Railway – Reg-30, 26-Aug-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/26.08.2026_Regulation_30_Execution_of_Power_Purchase_Agreement.pdf' },
-      { t: 'Greentech Sixteen (row 61): term 25 years from PPA signing – PPA filing, 16-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/16.11.2026_Execution_of_Power_Purchase_Agreement.pdf' },
-    ] },
   { q: 'Points ACME does not give – what do we use?',
     items: [
       '(a) Renewtech Fifth and Greentech Sixteen are not in Project Data by name; the sheet uses “Renewtech Second” and “Renewtech Fourth”. Is that the right match?',
