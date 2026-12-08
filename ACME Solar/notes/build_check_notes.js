@@ -17,7 +17,7 @@ const ROWS = [
     wrong: [
       'Config (ACME Projects C40) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 250 MW / 1,103 MWh at Bikaner (Bikaner-II) and is commissioned (Reg-30, 23-Mar-26).',
       'State (G40) gives only Fatehgarh-II, where the solar is; the BESS is at Bikaner.',
-      'Capex col T used 11 Cr/MW, a second figure alongside col AI (10.25). Fixed: T now = AI.',
+      'Capex: two figures per project – col T (11 Cr/MW, type rate) and col AI (10.25 Cr/MW, Project Data). Not changed.',
     ],
   },
   {
@@ -28,7 +28,7 @@ const ROWS = [
     ],
     wrong: [
       'Config (ACME Projects C41) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 300 MW / 1,404 MWh at Bhadla (Bhadla-II) and is fully commissioned (Reg-30, Jun-26).',
-      'Capex col T: second figure, as in row 40. Fixed: T now = AI.',
+      'Capex: two figures (col T vs col AI), as in row 40. Not changed.',
     ],
   },
 ];
