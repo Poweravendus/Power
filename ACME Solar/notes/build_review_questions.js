@@ -50,26 +50,43 @@ const QS = [
       { t: 'Marigold NTPC (row 60): Rs 4.37 – PPA filing, 28-Oct-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/28.10.2026_Regulation_30_Execution_of_Power_Purchase_Agreement.pdf' },
       { t: 'Urja One SECI (row 48): second 190 MW Rs 4.72 – Reg-30, 19-Feb-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.02.2026_ACME_Urja_One_Private_Limited_has_executed_a_PPA_with_SECI_Limited_to_set_up_a_190_MW_Hybrid_Power_Project.pdf' },
     ] },
-  { q: 'BESS size: where ACME has filed the actual contracted BESS, it is ~10% below the Project Data figure – Hybrid Urja 1,120 vs 1,232 MWh, Greentech Seventh 1,800 vs 2,000, Greentech Twenty 1,200 vs 1,333. Which do we use – Project Data or the filed size?',
-    note: 'Both are company numbers; the filings are later and tied to the signed PPAs. Installed MWh is higher (e.g. Hybrid Urja 1,316, Greentech Seventh 2,385), so Project Data may be a mix of the two.',
+  { q: 'Battery size – Greentech Seventh: Project Data says 2,000 MWh, but ACME’s PPA filing says 1,800 MWh. Which number do we use? (Hybrid Urja and Greentech Twenty are scaled from this project, so they follow whichever we pick.)',
     sources: [
-      { t: 'Hybrid Urja (row 45): 280 MW / 1,120 MWh contracted, 1,316 installed – Reg-30, 26-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/26.11.2026_Regulation_30_Commissioning_of_Battery_Energy_Storage_Systems_BESS_Project.pdf' },
-      { t: 'Greentech Seventh (row 50): 450 MW / 1,800 MWh in two PPAs (Kelan 1,200 + Sanawara 600) – press release, 12-Mar-26', u: 'https://www.acmesolar.in/assets/pdf/press-release/12.03.2026_Reg30_ACME_PPA_450MW_1800MWh.pdf' },
-      { t: 'Greentech Twenty (row 54): 300 MW / 1,200 MWh – press release, 19-Oct-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.10.2026_Press_Release_ACME_Solar_signs_PPA_for_300_MW_1200_MWh_assured_peak_supply_SECI_FDRE_Project_at_INR_6_per_unit.pdf' },
+      { t: 'Greentech Seventh (row 50): 450 MW / 1,800 MWh in two PPAs with SJVN – press release, 12-Mar-26', u: 'https://www.acmesolar.in/assets/pdf/press-release/12.03.2026_Reg30_ACME_PPA_450MW_1800MWh.pdf' },
     ] },
-  { q: 'BESS section (rows 66–97): no formula reads it and it disagrees with col AD (9 projects “n.d.” though Project Data has the MWh, Sanawara 600 MWh missing, Sun 1,409 vs filed 1,404, Alpha shown with no BESS, signed PPAs still under “LoA”) – do we link it to col AD or delete it?' },
-  { q: 'Standalone BESS – Greentech Ninth and Tenth (rows 79–80, 450 + 100 MWh): they exist only in the BESS section, with our own MW (2-hour), capex (Rs 9.3 mn/MWh = Rs 5,115 mn) and COD (Mar-27) – does the model pick them up anywhere, and are those assumptions OK?' },
-  { q: 'Summary tables: “Total” leaves out the pipeline (7,300 vs 8,370 MW), the UC/pipeline split is from the Q2 deck (now UC 5,380 MW, 5,080 PPA-signed; only Omega is LoA), there are four different BESS totals, the check cells are text only, and the waterfall UC bar is a plug (3,760 MW still to build, not 3,460) – should we rebuild the summary from the project rows?',
+  { q: 'Battery table (rows 66–97): no formula uses this table, and its battery numbers do not match the ones in the project rows (col AD). Do we need this table, and if yes, which numbers are right – this table or col AD?' },
+  { q: 'Greentech Ninth and Tenth (battery-only projects, rows 79–80): they appear only in the battery table, which no formula uses. Are they in the model anywhere? Their MW, cost and COD are our own assumptions – are those OK?' },
+  { q: 'Summary tables (rows 111–174): these four points look wrong – should they be fixed?',
+    items: [
+      '(a) “Total” leaves out the pipeline, so it shows 7,300 MW instead of 8,370 MW.',
+      '(b) UC vs pipeline is out of date – Alpha, Marigold NTPC and Greentech Sixteen have signed PPAs, so only Omega is still pipeline.',
+      '(c) The sheet shows four different battery totals (9,086 / 17,796 / 20,226 / 20,654 MWh).',
+      '(d) The “check should be 0” cells are plain text – no actual check formula.',
+    ],
     sources: [
       { t: 'PPA-signed 5,080 MW of 5,380 MW under construction – ACME Key Business Update, 1-Dec-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/01.12.2026_Press_Release_ACME_Solar_Key_Business_Update.pdf' },
     ] },
-  { q: 'Operational plants: the Key Sheet has no CUF, generation, capex or debt for the 31 operational plants (2,990 MW) – where does the model take these from? And for Nirosha (12-year PPA ending 2028), do we assume renewal at the same tariff or merchant after 2028?' },
-  { q: 'Small fixes – OK to correct? Gujarat tariff is text, make it 5.00 (live, year 15); Nirosha label “flat 25 yrs” vs 12-year PPA; Marigold REMCL note AN53 says PPA Oct-26 (signed 26-Aug-26); Greentech Sixteen PPA runs 25 years from signing (16-Nov-26), not from COD.',
+  'Operational plants: the Key Sheet has no CUF, generation, cost or debt for the 31 operating plants (2,990 MW). Where does the model take these from?',
+  'Nirosha (row 24): its PPA is 12 years and ends in 2028. What do we assume after 2028 – renewal at the same tariff, or sale at market price?',
+  { q: 'Entries on the sheet that look wrong – do you agree?',
+    items: [
+      '(a) Gujarat (row 6): tariff is typed as text, so formulas cannot read it. The current tariff is Rs 5.00.',
+      '(b) Nirosha (row 24): label says “Fixed, flat 25 yrs” but the PPA is 12 years.',
+      '(c) Marigold REMCL (row 53): note says PPA signed Oct-26; it was signed on 26-Aug-26.',
+      '(d) Greentech Sixteen (row 61): the 25-year PPA runs from signing (16-Nov-26), not from COD.',
+    ],
     sources: [
       { t: 'Marigold REMCL (row 53): PPA with NF Railway – Reg-30, 26-Aug-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/26.08.2026_Regulation_30_Execution_of_Power_Purchase_Agreement.pdf' },
       { t: 'Greentech Sixteen (row 61): term 25 years from PPA signing – PPA filing, 16-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/16.11.2026_Execution_of_Power_Purchase_Agreement.pdf' },
     ] },
-  { q: 'Assumptions to confirm: Renewtech Fifth = Project Data “Renewtech Second” and Greentech Sixteen = “Renewtech Fourth” (names differ); Omega CUF (not in Project Data); Surya BESS 245.5 MW (media); Suryodaya BESS price (no long-term PPA); UC BESS MW = MWh ÷ 4 hours – OK?' },
+  { q: 'Points ACME does not give – what do we use?',
+    items: [
+      '(a) Renewtech Fifth and Greentech Sixteen are not in Project Data by name; the sheet uses “Renewtech Second” and “Renewtech Fourth”. Is that the right match?',
+      '(b) Omega (row 59): no CUF in Project Data – what CUF do we use?',
+      '(c) Suryodaya battery (row 72): no long-term PPA – what price do we use?',
+      '(d) Surya battery (row 70): 245.5 MW is from a news report, not ACME – OK?',
+      '(e) Summary battery MW = MWh ÷ 4 hours – OK, given ACME gives MW for some projects?',
+    ] },
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });
@@ -82,6 +99,7 @@ const body = [
 QS.forEach((x, i) => {
   const q = typeof x === 'string' ? x : x.q;
   body.push(p([run(`Q${i + 1}. `, { bold: true }), run(q)], { spacing: { before: 120, after: 80 } }));
+  if (x.items) x.items.forEach(t => body.push(p([run(t)], { indent: { left: 360 }, spacing: { after: 40 } })));
   if (x.note) body.push(p([run(x.note, { italics: true, color: '595959', size: 18 })], { indent: { left: 360 } }));
   if (x.sources) {
     body.push(p([run('Sources:', { bold: true, size: 18 })], { indent: { left: 360 }, spacing: { after: 40 }, keepNext: true }));
