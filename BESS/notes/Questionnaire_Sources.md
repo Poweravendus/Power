@@ -83,3 +83,14 @@ Asked from the power-sector (buyer) side only. Company-level progress of cell ma
 - All questions worded neutrally, with no 'you' or 'your', so they work for one expert or a panel.
 - To recheck on the call day: Q13 (any CBIC ruling on MOOWR for BESS), Q20 (whether China extended the 10-Jan-27 suspension), Q8 (latest lithium price).
 - Final version has 20 questions: old Q16 merged into Q15, old Q22 merged into old Q21. Old Q17-Q21 are now Q16-Q20. Exhibit source lines in the document cut to 'IEX' and 'Bloomberg' (price data only); this file keeps the full sourcing.
+
+## Update 8-Dec-26
+
+- Q1 / Ex.1: Adani Green commercially operationalised 3,510 MWh more at Khavda (four step-down SPVs); total operational BESS 10,142 MWh (AGEL regulatory filing 8-Dec-26; [Power Line](https://powerline.net.in/news/adani-green-commissions-3510-mwh-of-bess-capacity-at-khavda-12875780), [HDFC Sky](https://hdfcsky.com/news/adani-green-energy-khavda-battery-storage-capacity), [Sahi](https://www.sahi.com/news/adani-green-energy-operationalizes-3-510-mwh-battery-storage-projects-in-khavda)). Added to database Operational row 59 (hours and merchant route assumed as earlier Khavda tranches). Installed base 20,445 MWh. Shares rounded by largest remainder (ACME 32.45% shown as 33%).
+- Q1 run-rate: (208.25 - 20.4) GWh over ~3.3 years to Mar-30 = ~57 GWh/yr; FY27 additions 17.1 GWh in 252 days = ~25 GWh/yr annualised (~2.3x).
+- Q4: 131.1 GWh awarded / 20.4 GWh installed = 6.4x. Project list: `BESS_Expert_Call_Backup.xlsx`, sheet Awards FY24-27 (269 winning-bidder rows; 39,794 MWh of the total is estimated storage for FDRE/RTC/hybrid awards where the tender does not state MWh).
+- Q5: FY27 merchant 10,244 of 17,092 MWh = 60%.
+- Q1 snip: CEA Optimal Generation Capacity Mix 2029-30 v2.0, p.26 point (vi), cropped from the JMK-hosted copy (cea.nic.in links 404).
+- Q3: [PIB PRID 2225430](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2225430&reg=3&lang=1), Rajya Sabha reply 9-Feb-26: new coal TBCB Rs.5.38-6.30/kWh (2025 bids); same reply compares SECI FDRE Aug-24 Rs.4.98-4.99 and states a direct comparison is not appropriate.
+- Q19: MOFCOM/GAC Announcement No.58 of 2025 (9-Oct-25), official text via [Xinhua](https://www.news.cn/world/20251009/cd64ee37c024486893ac82ba6f76a9ff/c.html): cells/packs >=300 Wh/kg; cell equipment (winding, stacking, electrolyte filling, hot press, formation/grading); LFP cathode >=2.5 g/cm3 and >=156 mAh/g; NCM/NCA precursors; Li-rich Mn cathode; cathode equipment; synthetic and blended graphite anode, equipment and process technology. LFP grid cells (<300 Wh/kg) not covered.
+- Exhibit 4 bidder-level data: `BESS_Expert_Call_Backup.xlsx`, sheet Standalone bids (79 winning bids since Jul-25; 5 rows flagged for unit check in master: UPPCL 6.45, NVVN 6.64/6.65; UPCL tariff missing).

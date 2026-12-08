@@ -2,7 +2,7 @@
 // Questions only; exhibits (chart or table) placed under the question they support.
 const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, AlignmentType,
-        ImageRun, LevelFormat, BorderStyle, Footer, PageNumber, PageBorderOffsetFrom, PageBorderDisplay } = require('docx');
+        ImageRun, ExternalHyperlink, LevelFormat, BorderStyle, Footer, PageNumber, PageBorderOffsetFrom, PageBorderDisplay } = require('docx');
 
 const F = 'Calibri', BLUE = '0F4761', GREY = '595959';
 const LINE = { line: 259, lineRule: 'auto' };
@@ -17,6 +17,13 @@ const q = (t, o = {}) => new Paragraph({ numbering: { reference: 'q', level: 0 }
   spacing: { before: 0, after: 100, ...LINE }, children: runs(t) });
 const cap = t => new Paragraph({ keepNext: true, spacing: { before: 60, after: 40, ...LINE }, indent: { left: 360 }, children: runs(t, { bold: true, underline: true }) });
 const source = (t, o = {}) => new Paragraph({ spacing: { before: 20, after: 140, ...LINE }, indent: { left: o.indent ?? 360 }, children: runs(t, { italics: true, size: 16, color: GREY }) });
+// Source line with hyperlinks: parts are strings or { text, link }
+const sourceLinks = parts => new Paragraph({ spacing: { before: 20, after: 140, ...LINE }, indent: { left: 360 },
+  children: parts.flatMap(x => typeof x === 'string' ? runs(x, { italics: true, size: 16, color: GREY })
+    : [new ExternalHyperlink({ link: x.link, children: [new TextRun({ text: x.text, font: F, size: 16, italics: true, color: '0563C1', underline: {} })] })]) });
+const snip = (file, w, h) => new Paragraph({ keepNext: true, alignment: AlignmentType.CENTER, spacing: { before: 40, after: 0 },
+  indent: { left: 360, right: 0 },
+  children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: w, height: h } })] });
 const image = (file, w, h) => new Paragraph({ keepNext: true, alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0 },
   children: [new ImageRun({ type: 'png', data: fs.readFileSync(file), transformation: { width: w, height: h } })] });
 
@@ -37,32 +44,35 @@ function table(header, rows, widths, right = []) {
 }
 
 const C = [];
-C.push(title('India Battery Storage: Questions for Industry Expert Call'));
+C.push(title('India Battery Storage: Questionnaire'));
 C.push(source('December 2026', { indent: 0 }));
 
 // ---- 1. Ecosystem and market
 C.push(sec('Battery Ecosystem and Market'));
-C.push(q('India has ~17 GWh of BESS (battery energy storage systems) installed today (Exhibit 1). CEA (Central Electricity Authority) plans need ~208 GWh by FY30 and ~236 GWh by FY32, which means adding ~60 GWh a year from here, about three times the current pace. Is this achievable, and what installed base is realistic by FY30?', { keepNext: true }));
-C.push(cap('Exhibit 1: India BESS installed capacity by developer, as of 2-Dec-26 (MWh)'));
+C.push(q('India has ~20 GWh of BESS (battery energy storage systems) installed today (Exhibit 1). CEA (Central Electricity Authority) plans need ~208 GWh by FY30 (extract below) and ~236 GWh by FY32, which means adding ~57 GWh a year from here, more than twice the current pace of ~25 GWh a year. Is this achievable, and what installed base is realistic by FY30?', { keepNext: true }));
+C.push(snip('cea_ogm_snip.png', 520, 95));
+C.push(sourceLinks(['Source: CEA, ', { text: 'Report on Optimal Generation Capacity Mix for 2029-30, Version 2.0 (Apr-23)', link: 'https://jmkresearch.com/wp-content/uploads/2023/05/Report_on_Optimal_Generation_Mix_in_year_2030_1683189805.pdf' }, ', p.26. FY32: CEA National Electricity Plan 2022-32, ', { text: 'PIB, 31-May-23', link: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1928750' }, ' (47.24 GW / 236.22 GWh BESS).']));
+C.push(cap('Exhibit 1: India BESS installed capacity by developer, as of 8-Dec-26 (MWh)'));
 C.push(table(['Developer', 'Installed (MWh)', 'Share'], [
-  ['ACME Solar', '6,635', '39%'],
-  ['Adani Green', '6,632', '39%'],
-  ['Pace Digitek', '975', '6%'],
-  ['IndiGrid', '900', '5%'],
-  ['Juniper Green', '695', '4%'],
-  ['Others', '1,098', '7%'],
-  ['**Total**', '**16,935**', '**100%**'],
+  ['Adani Green', '10,142', '50%'],
+  ['ACME Solar', '6,635', '33%'],
+  ['Pace Digitek', '975', '5%'],
+  ['IndiGrid', '900', '4%'],
+  ['Juniper Green', '695', '3%'],
+  ['Others', '1,098', '5%'],
+  ['**Total**', '**20,445**', '**100%**'],
 ], [3200, 2000, 1400], [1, 2]));
-C.push(source('Note: MWh on discharge basis. Others include BSPGCL (Bihar State Power Generation Company), ReNew, Serentica, SECI (Solar Energy Corporation of India) and Tata Power.'));
+C.push(new Paragraph({ spacing: { after: 100 }, children: [] }));
 C.push(q('The main forces behind storage demand today are discoms (state power distribution companies) using BESS to meet the evening peak, and the emerging need for RTC (round-the-clock) green power from data centres and industry. How are these two likely to grow over the next five years, and which will be the larger? Could anything else, such as grid services (frequency support, easing transmission congestion), become a meaningful source of demand?'));
-C.push(q('Renewable peak power is now priced on par with new coal: SECI’s 4-hour peak-supply tender cleared at ~Rs.6.0/kWh in Aug-26, against Rs.5.4-6.3/kWh for new coal bids in 2025. Yet the government still plans ~97 GW of new coal and lignite capacity by FY35. Will states start choosing storage-backed renewables over new thermal to meet peak demand, or will coal remain the default for firm capacity?'));
-C.push(q('Close to 131 GWh of storage has been awarded since FY24, roughly eight times what is installed. How much of this is likely to get built, and what is the main constraint: discoms signing PSAs (power sale agreements), transmission connectivity or financing?'));
-C.push(q('About half of the capacity added in FY27 so far is merchant, mainly at Adani Green’s Khavda and ACME Solar’s projects, earning from the gap between solar-hour and evening-peak prices on IEX (Indian Energy Exchange). That gap has widened, averaging ~Rs.6.7/kWh over Apr-Oct 2026 against ~Rs.5.4 a year earlier, with evening prices close to the Rs.10/kWh cap (Exhibit 2). Is this sustainable as more storage comes on, or will the spread narrow?', { keepNext: true }));
+C.push(q('Renewable peak power is now priced on par with new coal: SECI’s (Solar Energy Corporation of India) 4-hour peak-supply tender cleared at ~Rs.6.0/kWh in Aug-26, against Rs.5.4-6.3/kWh for new coal bids in 2025, although the Ministry of Power cautions that the two are not directly comparable. Yet the government still plans ~97 GW of new coal and lignite capacity by FY35. Will states start choosing storage-backed renewables over new thermal to meet peak demand, or will coal remain the default for firm capacity?', { keepNext: true }));
+C.push(sourceLinks(['Source: ', { text: 'PIB, Ministry of Power reply in Rajya Sabha, 9-Feb-26', link: 'https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2225430&reg=3&lang=1' }, ' (new coal TBCB tariffs of Rs.5.38-6.30/kWh from 2025 bids; ~97 GW additional coal and lignite capacity by 2034-35).']));
+C.push(q('Close to 131 GWh of storage has been awarded since FY24, over six times what is installed. How much of this is likely to get built, and what is the main constraint: discoms signing PSAs (power sale agreements), transmission connectivity or financing?'));
+C.push(q('About 60% of the capacity added in FY27 so far is merchant, mainly at Adani Green’s Khavda and ACME Solar’s projects, earning from the gap between solar-hour and evening-peak prices on IEX (Indian Energy Exchange). That gap has widened, averaging ~Rs.6.7/kWh over Apr-Oct 2026 against ~Rs.5.4 a year earlier, with evening prices close to the Rs.10/kWh cap (Exhibit 2). Is this sustainable as more storage comes on, or will the spread narrow?', { keepNext: true }));
 C.push(cap('Exhibit 2: IEX day-ahead price, solar hours vs evening peak (Rs./kWh, monthly average)'));
 C.push(image('chart_4_iex_spread.png', 567, 212));
 C.push(source('Source: IEX (day-ahead market)'));
 C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS (power conversion systems) and EMS (energy management systems), system integration and EPC (engineering, procurement and construction), or owning and operating projects? Which types of players are best positioned?'));
-C.push(q('With large developers, conglomerates, and EPC and electrical equipment companies all entering storage, where are equity returns on BESS projects likely to settle, and how do they compare with solar?'));
+C.push(q('Most large renewable developers (e.g. Adani Green, ACME Solar, JSW Energy, NTPC Green and ReNew) are now adding storage, through standalone contracts, storage built into FDRE (firm and dispatchable renewable energy) and RTC bids, or merchant projects. For a renewable developer, which of these models earns the best returns, and how do equity returns on storage compare with plain solar?'));
 
 // ---- 2. Prices and tenders
 C.push(sec('Prices and Tenders'));
@@ -73,9 +83,9 @@ C.push(source('Source: Bloomberg'));
 C.push(q('Winning 2-hour tariffs rose from ~Rs.1.6-1.9 lakh/MW/month in Nov-25 to ~Rs.3.3-3.4 lakh in Apr-May-26 (CESC, PSPCL), alongside the lithium spike and the cut in China’s export rebate, and have since settled at ~Rs.2.3-2.4 lakh in recent awards (Exhibit 4). With lithium now falling back, are tariffs likely to soften further towards earlier levels, or has bidding become more disciplined?', { keepNext: true }));
 C.push(cap('Exhibit 4: India 2-hour standalone BESS tariffs by tender, last 18 months (Rs. lakh/MW/month)'));
 C.push(image('chart_3_india_2h_tariffs.png', 567, 212));
-C.push(new Paragraph({ spacing: { after: 140 }, children: [] }));
+C.push(source('Source: Avendus Spark Research'));
 C.push(q('Is there a risk of cancellations or renegotiation, either among late-2025 awards bid at ~Rs.1.6-1.9 lakh before costs rose, or among higher-tariff awards that discoms may hold back on as battery prices fall and newer tenders come in cheaper? How significant could this be?'));
-C.push(q('VGF (viability gap funding) supports ~43 GWh of standalone storage (13.2 GWh in the first tranche and 30 GWh in the second, at Rs.18 lakh/MWh). Once it is used up, can standalone storage compete without support, or will storage shift mainly into FDRE (firm and dispatchable renewable energy), RTC and solar-plus-storage bids?'));
+C.push(q('VGF (viability gap funding) supports ~43 GWh of standalone storage (13.2 GWh in the first tranche and 30 GWh in the second, at Rs.18 lakh/MWh). Once it is used up, can standalone storage compete without support, or will storage shift mainly into FDRE, RTC and solar-plus-storage bids?'));
 
 // ---- 3. MOOWR
 C.push(sec('Imports under MOOWR'));
@@ -95,7 +105,7 @@ C.push(q('Taken together (removal of China’s export rebate, the outcome on MOO
 
 // ---- 6. Chinese technology / machinery export restrictions
 C.push(sec('Chinese Technology and Machinery Export Restrictions'));
-C.push(q('China has two sets of export curbs. Since Jul-25, Chinese firms need a licence to share LFP (lithium iron phosphate) cathode and lithium-processing technology. A wider set of curbs on battery materials, production equipment and know-how, announced in Oct-25, is on hold until 10-Jan-27. Is China likely to extend this hold again, or let the curbs take effect?'));
+C.push(q('China has two sets of export curbs. Since Jul-25, Chinese firms need a licence to share LFP (lithium iron phosphate) cathode and lithium-processing technology. A wider package from Oct-25, on hold until 10-Jan-27, would require licences for cell-making equipment (winding, stacking, formation), high-grade LFP cathode material, graphite anode material, and the machinery and know-how to produce them. Finished LFP cells for grid storage are not covered. Is China likely to extend the hold again, or let the curbs take effect?'));
 C.push(q('If the curbs take effect, how much would they delay India’s cell and cathode plans, and are non-Chinese alternatives (Korean, Japanese or European equipment, or in-house development) workable at a reasonable cost? Would this make near-term localisation goals, such as domestic content or a battery ALMM, unrealistic?'));
 
 const PB = { style: BorderStyle.SINGLE, size: 12, space: 24, color: 'auto' };
