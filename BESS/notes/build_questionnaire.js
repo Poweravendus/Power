@@ -72,7 +72,7 @@ C.push(cap('Exhibit 2: IEX day-ahead price, solar hours vs evening peak (Rs./kWh
 C.push(image('chart_4_iex_spread.png', 567, 212));
 C.push(source('Source: IEX (day-ahead market)'));
 C.push(q('Where in the BESS value chain will value accrue over the next five years: cell manufacturing, container assembly, PCS (power conversion systems) and EMS (energy management systems), system integration and EPC (engineering, procurement and construction), or owning and operating projects? Which types of players are best positioned?'));
-C.push(q('Most large renewable developers (e.g. Adani Green, ACME Solar, JSW Energy, NTPC Green and ReNew) are now adding storage, through standalone contracts, storage built into FDRE (firm and dispatchable renewable energy) and RTC bids, or merchant projects. For a renewable developer, which of these models earns the best returns, and how do equity returns on storage compare with plain solar?'));
+C.push(q('For renewable developers, storage is moving from an add-on to a requirement: a growing share of new tenders comes with storage attached, such as solar-plus-storage, FDRE (firm and dispatchable renewable energy) and RTC, and plain daytime solar earns less as solar-hour prices fall (Exhibit 2). Will developers who cannot build and run storage at scale lose out in bidding, and does adding storage raise or dilute project returns compared with plain solar?'));
 
 // ---- 2. Prices and tenders
 C.push(sec('Prices and Tenders'));
