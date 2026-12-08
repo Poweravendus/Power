@@ -49,6 +49,35 @@ const ROWS = [
       'Capex: two figures – col T Rs 35,000 mn (10 Cr/MW) vs col AI Rs 21,875 mn (6.25 Cr/MW), a gap of Rs 13 bn. Not changed.',
     ],
   },
+  {
+    title: 'Row 44 – Acme Venus Urja (400 MW FDRE, NHPC, Rs 4.64)',
+    assumed: [
+      'COD Mar-28 (col Q) comes from a general call remark ("UC portfolio commissioned by FY28"); ACME gives no date for this project.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Debt vs capex do not fit: SBI loan Rs 38,920 mn (press release 11-Sep-25) = 9.7 Cr/MW, while model capex is 10.25 Cr/MW. At 75% debt, the loan implies capex of ~13 Cr/MW.',
+      'Config (ACME Projects C44) says solar+wind+BESS; wind is not disclosed anywhere.',
+      'Capex: two figures – col T Rs 44,000 mn vs col AI Rs 41,000 mn. Not changed.',
+    ],
+  },
+  {
+    title: 'Row 45 – Acme Hybrid Urja (280 MW FDRE, NHPC, Rs 4.64)',
+    assumed: [
+      'Debt tied up Rs 31,080 mn (col W) is derived: Rs 7,000 Cr for 680 MW (Q2 FY26 call) less Venus Rs 3,892 Cr. ACME does not give the split.',
+      'COD Mar-28 from the same general call remark as Venus.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Debt Rs 31,080 mn is higher than model capex Rs 28,700 mn (11.1 vs 10.25 Cr/MW).',
+      'BESS: model 1,232 MWh (scaled from Surya); ACME discloses 280 MW / 1,120 MWh contracted (1,316 MWh installed) (Reg-30, 26-Nov-26).',
+      'BESS 63.78 MW / 255 MWh already commissioned, COD 27-Nov-26 – model shows the project as not started (col H "N").',
+      'State (G45) n.d.; ACME gives Mehar Nagar, Pokaran, Jaisalmer, Rajasthan (Reg-30, 26-Nov-26).',
+      'Stake entity says ASHL direct; the shares are held through ACME Sun Power since 4-Jan-25 (FY26 Annual Report). Still 100% owned.',
+      'Config (ACME Projects C45) says solar+wind+BESS; wind is not disclosed.',
+      'Capex: two figures – col T Rs 30,800 mn vs col AI Rs 28,700 mn. Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
