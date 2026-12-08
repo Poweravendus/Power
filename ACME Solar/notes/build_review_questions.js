@@ -1,13 +1,28 @@
 // Builds ACME_Review_Questions.docx – questions for the Key Sheet owner, added as the review goes.
 // Usage: node build_review_questions.js <out.docx>
 const fs = require('fs');
-const { Document, Packer, Paragraph, TextRun, LevelFormat, AlignmentType } = require('docx');
+const { Document, Packer, Paragraph, TextRun, LevelFormat, AlignmentType, ExternalHyperlink } = require('docx');
 
 const F = 'Arial';
 const QS = [
   'Debt: for projects where the company gives no debt figure, are we assuming debt = 75% of project cost?',
   'Capex: the Key Sheet has two capex numbers for each project – which one do we use? (Our calculation at Rs 11 Cr/MW for FDRE, 10 for Solar+ESS, 8 for Hybrid, 3.5 for Solar – or the company’s Project Data figure?)',
-  'Partially commissioned projects: the whole project is kept in under-construction with one COD (e.g. Renewtech row 42: all 300 MW from Sep-27). Should capacity already commissioned start earning from its actual COD (Renewtech 250 MW solar since Sep–Nov-26, Sigma 100 MW solar since Nov-26)? Suggestion: split each such project into two rows in the UC section – the commissioned part with its actual COD, and the balance as UC.',
+  { q: 'Partially commissioned assets: in Renewtech, Sigma NHPC, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya and Sun, part of the capacity or the BESS portion is already commissioned with COD declared (management says these are earning revenue), but the Key Sheet shows each whole project as under construction with one future COD. Should the commissioned part be split into its own row with its actual COD, and the balance kept as UC?',
+    note: 'Revenue is confirmed by management only for projects partly live by 4-Nov-26 (Surya, Sun, Renewtech, Sigma NHPC, Greentech Seventh). Sigma Tata and Hybrid Urja BESS came on in late November – COD declared, revenue not separately confirmed.',
+    sources: [
+      { t: 'Renewtech (row 42): 250.05 MW of 300 MW solar commissioned, CODs 14-Sep to 28-Nov-26 – Reg-30, 26-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/26.11.2026_Regulation_30_Update_on_commissioning_of_Solar_component_of_the_Hybrid_Power_Project.pdf' },
+      { t: 'Sigma NHPC (row 46): first 57.69 MW of FDRE capacity, COD 21-Nov-26 – Reg-30, 19-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.11.2026_Regulation_30_Commissioning_of_Firm_and_Dispatchable_Renewable_Energy_FDRE_Project.pdf' },
+      { t: 'Sigma NHPC (row 46): BESS 882.585 of 1,069 MWh, latest COD 2-Dec-26 – Reg-30, 30-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/30.11.2026_Regulation_30_Update_on_commissioning_of_Battery_Energy_Storage_System_BESS_Project.pdf' },
+      { t: 'Sigma Tata (row 47): BESS 148.645 MWh, COD 22-Nov-26 – Reg-30, 20-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/20.11.2026_Regulation_30_Commissioning_of_Battery_Energy_Storage_Systems_BESS_Project.pdf' },
+      { t: 'Sigma Tata (row 47): BESS +60.387 MWh (full 209 MWh), COD 26-Nov-26 – Reg-30, 25-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/25.11.2026_Regulation_30_Update_on_commissioning_of_Battery_Energy_Storage_System_BESS_Project_2.pdf' },
+      { t: 'Hybrid Urja (row 45): BESS 255.12 of 1,120 MWh, COD 27-Nov-26 – Reg-30, 26-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/26.11.2026_Regulation_30_Commissioning_of_Battery_Energy_Storage_Systems_BESS_Project.pdf' },
+      { t: 'Greentech Seventh (row 50): Kelan BESS 1,128.48 MWh, COD 6-Dec-26 – Reg-30, 4-Dec-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/04.12.2026_Regulation_30_Update_on_commissioning_of_Battery_Energy_Storage_System_BESS_Project.pdf' },
+      { t: 'Greentech Seventh (row 50): Sanawara BESS 211.84 MWh, COD 29-Nov-26 – Reg-30, 27-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/27.11.2026_Regulation_30_Update_on_commissioning_of_Battery_Energy_Storage_System_BESS_Project.pdf' },
+      { t: 'Sun (row 41): BESS fully commissioned, 300 MW / 1,404.32 MWh, COD 14-Jun-26 – Reg-30, 12-Jun-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/Update-on-commissioning-of-additional-capacity-of-BESS-project-in-Rajasthan.pdf' },
+      { t: 'Surya (row 40): BESS 1,103 MWh commissioned at Bikaner-II by Q1 FY27 – Q1 FY27 deck, slide 18', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q1_FY_27_Investor_Presentation.pdf' },
+      { t: 'Surya, Sun: BESS “Commissioned”, solar “Under installation”; Renewtech, Sigma, Greentech Seventh “Partially Commissioned” – Q2 FY27 deck, slide 21', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q2_FY_27_Investor_Presentation.pdf' },
+      { t: 'Revenue: partially commissioned projects (excl. Suryodaya) “are under PPAs and … generating revenues” – Q2 FY27 earnings call, 4-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Webcasts-and-Transcripts/04.11.2026_Q2_FY27_Earning_Call_Transcript.pdf' },
+    ] },
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });
@@ -17,8 +32,15 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 const body = [
   p([run('ACME Solar – Key Sheet: Questions for Review', { size: 28, bold: true })], { spacing: { after: 160 } }),
 ];
-QS.forEach((q, i) => {
+QS.forEach((x, i) => {
+  const q = typeof x === 'string' ? x : x.q;
   body.push(p([run(`Q${i + 1}. `, { bold: true }), run(q)], { spacing: { before: 120, after: 80 } }));
+  if (x.note) body.push(p([run(x.note, { italics: true, color: '595959', size: 18 })], { indent: { left: 360 } }));
+  if (x.sources) {
+    body.push(p([run('Sources:', { bold: true, size: 18 })], { indent: { left: 360 }, spacing: { after: 40 }, keepNext: true }));
+    x.sources.forEach(sr => body.push(new Paragraph({ numbering: { reference: 'b', level: 0 }, spacing: { after: 30 },
+      children: [run(sr.t + ' – ', { size: 18 }), new ExternalHyperlink({ link: sr.u, children: [new TextRun({ text: 'link', style: 'Hyperlink', font: F, size: 18 })] })] })));
+  }
 });
 
 const doc = new Document({
