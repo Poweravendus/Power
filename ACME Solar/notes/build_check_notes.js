@@ -29,7 +29,7 @@ const ROWS = [
       'Debt is 75% of capex; ACME shows debt as tied up but gives no amount.',
     ],
     wrong: [
-      'Config (ACME Projects C40) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 250 MW / 1,103 MWh at Bikaner (Bikaner-II) and is commissioned (Reg-30, 23-Mar-26).',
+      'Config (ACME Projects C40) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 250 MW / 1,103 MWh at Jaimalsar, Bikaner (Bikaner-II) and is live (Reg-30 filings from 23-Mar-26; Q1 FY27 deck shows 1,103 MWh commissioned).',
       'State (G40) gives only Fatehgarh-II, where the solar is; the BESS is at Bikaner.',
       'Capex: two figures per project – col T (11 Cr/MW, type rate) and col AI (10.25 Cr/MW, Project Data). Not changed.',
     ],
@@ -87,7 +87,7 @@ const ROWS = [
     wrong: [
       'Debt Rs 31,080 mn is higher than model capex Rs 28,700 mn (11.1 vs 10.25 Cr/MW).',
       'BESS: model 1,232 MWh (scaled from Surya); ACME discloses 280 MW / 1,120 MWh contracted (1,316 MWh installed) (Reg-30, 26-Nov-26).',
-      'BESS 63.78 MW / 255 MWh already commissioned, COD 27-Nov-26 – model shows the project as not started (col H "N").',
+      'BESS 63.78 MW / 255 MWh already commissioned, COD 27-Nov-26, but ACME Projects col H still says "N" (should be "Partial", as for Sigma).',
       'State (G45) n.d.; ACME gives Mehar Nagar, Pokaran, Jaisalmer, Rajasthan (Reg-30, 26-Nov-26).',
       'Stake entity says ASHL direct; the shares are held through ACME Sun Power since 4-Jan-25 (FY26 Annual Report). Still 100% owned.',
       'Config (ACME Projects C45) says solar+wind+BESS; wind is not disclosed.',
@@ -291,8 +291,9 @@ const ROWS = [
     assumed: [
       'No long-term PPA (short-term / peak sales), so any price used for this BESS is our assumption.',
     ],
-    wrong: [
-      'None. 300 MW / 1,354.224 MWh is confirmed by the ACME filing of 27-Aug-26 (COD 29-Aug-26). The sheet cites a media report, but the company filing exists.',
+    wrong: ['None.'],
+    ok: [
+      '300 MW / 1,354.224 MWh is confirmed by the ACME filing of 27-Aug-26 (COD 29-Aug-26). The sheet cites a media report, but the company filing exists.',
     ],
   },
   {
@@ -332,7 +333,7 @@ const ROWS = [
     title: 'Row 81 – Greentech Twenty BESS',
     assumed: ['None.'],
     wrong: [
-      'BESS timing Mar-27 conflicts with the generation row (Sep-28) and the disclosed SCSD 6-Apr-28.',
+      'BESS timing Mar-27 conflicts with the generation row (Sep-28) and the disclosed scheduled supply date 6-Apr-28.',
     ],
   },
   {
@@ -381,8 +382,10 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
   children: [new TextRun({ text, font: F, size: 18 })] });
 
 const body = [
-  p('ACME Solar – Project List Check Notes', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('This is a running log of the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet). For each project it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out.',
+  p('ACME Solar – Project List Check Notes (final, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
+  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review.',
+    { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
+  p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
 ];
 for (const r of ROWS) {
