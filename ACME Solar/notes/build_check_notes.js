@@ -153,6 +153,28 @@ const ROWS = [
       'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
     ],
   },
+  {
+    title: 'Row 52 – ACME Renewtech Fifth (300 MW Hybrid, SECI, Rs 3.25)',
+    assumed: [
+      'Solar/wind split, capex and CUF are scaled from Project Data row 17 "Renewtech Second" – the name differs, so the match to Renewtech Fifth is our assumption.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'COD Mar-28 (col Q) is a general assumption; ACME discloses the scheduled supply date: 30-Jun-28 (Reg-30, 21-Jul-26).',
+      'Capex: two figures – col T Rs 24,000 mn vs col AI Rs 20,250 mn. Not changed.',
+    ],
+  },
+  {
+    title: 'Row 53 – ACME Marigold Urja (130 MW RTC/FDRE, NF Railway via REMCL, Rs 4.35)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 25-Feb-29 (Reg-30, 26-Aug-26).',
+      'Note AN53 says PPA signed Oct-26; it was signed with Northeast Frontier Railway on 26-Aug-26 (Reg-30).',
+      'Capex: two figures – col T Rs 14,300 mn (11 Cr/MW) vs col AI Rs 30,550 mn (23.5 Cr/MW, Project Data). Here col T is Rs 16 bn too low. Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
