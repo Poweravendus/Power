@@ -175,6 +175,18 @@ const ROWS = [
       'Capex: two figures – col T Rs 14,300 mn (11 Cr/MW) vs col AI Rs 30,550 mn (23.5 Cr/MW, Project Data). Here col T is Rs 16 bn too low. Not changed.',
     ],
   },
+  {
+    title: 'Row 54 – ACME Greentech Twenty (300 MW assured peak, SECI, Rs 6.00)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'COD Sep-28 (col Q) was assumed as PPA + 24 months; ACME discloses the scheduled supply date: 6-Apr-28 (Reg-30, 16-Oct-26).',
+      'BESS: model 1,333 MWh (scaled from Greentech Seventh); ACME reports 300 MW / 1,200 MWh (press release 19-Oct-26).',
+      'Config (ACME Projects C56) says solar+wind+BESS; wind is not disclosed.',
+      'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
