@@ -343,6 +343,20 @@ const ROWS = [
       'Timing Mar-29 placeholder vs disclosed 30-Jun-28 (Marigold NTPC) and SCOD 31-Dec-27 (Greentech Sixteen).',
     ],
   },
+  {
+    title: 'Summary tables (Key Sheet rows 111–174)',
+    assumed: [
+      'UC BESS MW (H123, 3,620 MW) = Project Data MWh ÷ 4 hours (D128). Where ACME discloses MW the 4-hour figure is higher: Sigma 275 vs 250, Sigma Tata 55 vs 50, Hybrid Urja 308 vs 280, Greentech Seventh 500 vs 450, Renewtech Sixth and Greentech Twenty 333 vs 300.',
+      'Operational BESS (846 MW / 3,867 MWh) counts only fully commissioned BESS (Surya, Sun, Suryodaya). ACME counts 6,982 MWh operational (1-Dec-26), because ~2.7 GWh is already live on UC projects. This is a definition choice, but label it.',
+    ],
+    wrong: [
+      'Table 1 "Total" column (rows 111–127) = Operational + UC only. It leaves out the 1,070 MW pipeline and its ~2,430 MWh BESS, so contracted MW shows 7,300, not the 8,370 portfolio.',
+      'Tables 1 and 2 use the Q2 deck split (UC 4,310 / pipeline 1,070). ACME’s 1-Dec-26 update: UC 5,380 MW, of which 5,080 PPA-signed; only Omega (300 MW) is still LoA-only.',
+      'Table 2 BESS rows (149–152) pull from the BESS section, so UC shows 5,219 MWh and pipeline 0. Table 1 shows UC 13,929 MWh for the same projects. The sheet carries four BESS totals: 9,086 (P139), 17,796 (L124), 20,226 (I174), 20,654 (P141).',
+      'The "check vs segment Sub Total (should be 0)" cells (E147, I147, M147, Q136) are text only; no check formula exists.',
+      'Waterfall (row 160): the UC bar E160 is a plug (= 5,380 − 1,920). Partially commissioned 1,920 includes Suryodaya’s 300 MW BESS, which is not in the 8,370 generation MW, so generation still to build is 3,760 MW, not 3,460. The deck has the same netting, so the table ties to the deck but should not feed the model.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
