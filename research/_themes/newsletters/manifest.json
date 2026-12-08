@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-08",
+  "id": "daily-2026-12-08",
+  "title": "Daily theme letter, Tuesday 8 December 2026",
+  "headline": "Flat market; a press report that the RBI may raise the microfinance income cap lifted Satin 6.6%. Not confirmed, so no call changes; Europe+1 names ran up 7% ahead of the EU signing.",
+  "html": "editions/daily-2026-12-08.html",
+  "pdf": "pdf/Daily_2026-12-08.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-08.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-07",
   "id": "daily-2026-12-07",
   "title": "Daily theme letter, Monday 7 December 2026",

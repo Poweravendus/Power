@@ -162,6 +162,15 @@
   "note": ""
  },
  {
+  "id": "L7",
+  "theme": "Small-loan lenders",
+  "trigger": "RBI microfinance rules: borrower household income cap (Rs. 3 lakh), 50% repayment limit",
+  "how": "RBI notifications; web search",
+  "status": "building",
+  "last_change": "2026-12-08",
+  "note": "Moneycontrol (8-Dec-2026, unnamed sources): RBI may raise the cap to Rs. 5 lakh. Not confirmed by RBI."
+ },
+ {
   "id": "E1",
   "theme": "Europe+1",
   "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
@@ -212,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-08",
+  "note": "Brent about $90 on 8-Dec-2026, fourth day down; further from $100."
  },
  {
   "id": "S3",
@@ -230,7 +239,7 @@
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
   "status": "building",
-  "last_change": "2026-12-07",
-  "note": "US Fed widely expected to raise rates 0.25% on 9-Dec-2026 (to 4.00-4.25%)."
+  "last_change": "2026-12-08",
+  "note": "Fed decision due 12:30 AM IST on 10-Dec-2026; 0.25% hike to 4.00-4.25% widely expected. Rupee 92.54 (8-Dec), Brent about $90."
  }
 ]
