@@ -187,6 +187,60 @@ const ROWS = [
       'Capex: two figures – col T Rs 33,000 mn vs col AI Rs 18,750 mn (gap Rs 14 bn). Not changed.',
     ],
   },
+  {
+    title: 'Pipeline – general',
+    assumed: [
+      'All four pipeline rows use COD Mar-29 as a placeholder (col Q).',
+    ],
+    wrong: [
+      'Three of the four have since signed PPAs (Alpha, Marigold NTPC, Greentech Sixteen), so only Omega Urja is still LoA-only. ACME: PPA-signed 5,080 MW of 5,380 MW under construction (1-Dec-26 update).',
+    ],
+  },
+  {
+    title: 'Row 58 – Acme Alpha Renewables (150 MW Hybrid, NTPC)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Tariff: model Rs 3.32 (Q2 FY27 deck, LoA); signed PPA is Rs 3.21 (Reg-30, 18-Nov-26).',
+      'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
+      'Capex: two figures – col T Rs 12,000 mn vs col AI Rs 12,750 mn. Not changed.',
+    ],
+  },
+  {
+    title: 'Row 59 – Acme Omega Urja (300 MW Solar, SJVN, Rs 2.52)',
+    assumed: [
+      'PPA not signed yet; COD Mar-29 is a placeholder. CUF is not given in Project Data (n.a.).',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Capex: two figures – col T Rs 10,500 mn (3.5 Cr/MW) vs col AI Rs 12,000 mn (4 Cr/MW). Not changed.',
+    ],
+  },
+  {
+    title: 'Row 60 – Acme Marigold Urja (400 MW FDRE, NTPC)',
+    assumed: [
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'Tariff: model Rs 4.70 (Q2 FY27 deck, LoA); signed PPA is Rs 4.37 (Reg-30, 28-Oct-26) – 7% lower.',
+      'COD Mar-29 placeholder; ACME discloses the scheduled supply date: 30-Jun-28 (same filing).',
+      'Config (ACME Projects C63) says solar+wind+BESS; wind is not disclosed.',
+      'Capex: two figures – col T Rs 44,000 mn vs col AI Rs 41,000 mn. Not changed.',
+    ],
+  },
+  {
+    title: 'Row 61 – Acme Greentech Sixteen (220 MW Solar+BESS, MPPMCL/RUMSL, Morena, Rs 2.764)',
+    assumed: [
+      'Configuration, capex and CUF are taken from Project Data row 33 "Renewtech Fourth" (220 MW) – the name differs, so the match is our assumption.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
+    ],
+    wrong: [
+      'COD Mar-29 placeholder; ACME discloses SCOD 31-Dec-27 (Reg-30, 16-Nov-26).',
+      'PPA term runs 25 years from PPA signing (16-Nov-26), not from COD (same filing).',
+      'Capex: two figures – col T Rs 22,000 mn vs col AI Rs 14,300 mn. Not changed.',
+    ],
+  },
 ];
 
 const p = (text, opts = {}) => new Paragraph({ spacing: { after: 60 }, ...opts.para,
