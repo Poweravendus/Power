@@ -7,6 +7,22 @@ const { Document, Packer, Paragraph, TextRun, LevelFormat, AlignmentType } = req
 const F = 'Arial';
 const ROWS = [
   {
+    title: 'Operational plants (Key Sheet rows 6–36, 2,990 MW)',
+    assumed: [
+      'No CUF, generation, capex or debt for operational plants on the Key Sheet (cols Q–AM are blank). Whatever the model uses for operational generation comes from somewhere else or is our assumption.',
+      'Nirosha (row 24): PPA is 12 years, ending 2028, "renewable for another 13 years". The renewal and its tariff are not reported, so anything after 2028 is our assumption.',
+      'PPA end year (col M) = final-phase COD year + tenor. Earlier phases end up to a year sooner (e.g. Raisar 272 MW from Dec-24). Small, and ACME gives only the COD.',
+    ],
+    wrong: [
+      'Row 24 Nirosha: tariff type says "Fixed, flat 25 yrs" but the PPA is 12 years (col L) – the label contradicts the term.',
+      'Row 6 Gujarat: tariff is text ("15.00 (yr 1-12) / 5.00 (yr 13-25)"), so a formula cannot read it. The plant is in year 15, so the live tariff is 5.00; the deck’s 3.41 weighted average only ties (3.40) if 5.00 is used.',
+    ],
+    ok: [
+      'Capacity, offtaker, tariff, COD and PPA tenor for all 31 plants match the Q2 FY27 deck (printed slides 27–28). Eco Clean’s stake (Pokhran Solar 51% + ASHL 49%) matches the FY26 Annual Report.',
+      'Definition point: 2,990 MW excludes ~350 MW of solar already live on UC projects (Renewtech 250.05, Sigma 100.02). ACME’s 1-Dec-26 figure is ~3,340 MW operational.',
+    ],
+  },
+  {
     title: 'Row 40 – Acme Surya Power (250 MW FDRE, SJVN, Rs 4.38)',
     assumed: [
       'PPA covers 100% of capacity; tariff type "Fixed (e-RA)" – ACME does not state either.',
@@ -354,7 +370,7 @@ const ROWS = [
       'Tables 1 and 2 use the Q2 deck split (UC 4,310 / pipeline 1,070). ACME’s 1-Dec-26 update: UC 5,380 MW, of which 5,080 PPA-signed; only Omega (300 MW) is still LoA-only.',
       'Table 2 BESS rows (149–152) pull from the BESS section, so UC shows 5,219 MWh and pipeline 0. Table 1 shows UC 13,929 MWh for the same projects. The sheet carries four BESS totals: 9,086 (P139), 17,796 (L124), 20,226 (I174), 20,654 (P141).',
       'The "check vs segment Sub Total (should be 0)" cells (E147, I147, M147, Q136) are text only; no check formula exists.',
-      'Waterfall (row 160): the UC bar E160 is a plug (= 5,380 − 1,920). Partially commissioned 1,920 includes Suryodaya’s 300 MW BESS, which is not in the 8,370 generation MW, so generation still to build is 3,760 MW, not 3,460. The deck has the same netting, so the table ties to the deck but should not feed the model.',
+      'Waterfall (row 160): the UC bar E160 is a balancing figure (= 5,380 − 1,920). Partially commissioned 1,920 includes Suryodaya’s 300 MW BESS, which is not in the 8,370 generation MW, so generation still to build is 3,760 MW, not 3,460. The deck has the same netting, so the table ties to the deck but should not feed the model.',
     ],
   },
 ];
@@ -375,6 +391,10 @@ for (const r of ROWS) {
   r.assumed.forEach(t => body.push(bullet(t)));
   body.push(p('Wrong', { bold: true, para: { keepNext: true, spacing: { before: 60, after: 60 } } }));
   r.wrong.forEach(t => body.push(bullet(t)));
+  if (r.ok) {
+    body.push(p('Checked OK', { bold: true, para: { keepNext: true, spacing: { before: 60, after: 60 } } }));
+    r.ok.forEach(t => body.push(bullet(t)));
+  }
 }
 
 const doc = new Document({
