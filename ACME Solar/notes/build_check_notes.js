@@ -19,15 +19,12 @@ const ROWS = [
     ],
     ok: [
       'Capacity, offtaker, tariff, COD and PPA tenor for all 31 plants match the Q2 FY27 deck (printed slides 27–28). Eco Clean’s stake (Pokhran Solar 51% + ASHL 49%) matches the FY26 Annual Report.',
-      'Definition point: 2,990 MW excludes ~350 MW of solar already live on UC projects (Renewtech 250.05, Sigma 100.02). ACME’s 1-Dec-26 figure is ~3,340 MW operational.',
     ],
   },
   {
     title: 'Row 42 – Acme Renewtech (300 MW Hybrid, NTPC, Rs 3.36)',
     assumed: ['None.'],
-    wrong: [
-      'Remarks / note AN42 say 133 MW solar commissioned; it is now 250.05 MW (CODs 14-Sep, 7-Oct, 4-Nov and 28-Nov-26), with 50 MW left. Not counted in operational capacity – see Q3.',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 43 – Acme Platinum Urja (350 MW FDRE Solar+ESS, SECI, Rs 3.42)',
@@ -54,23 +51,17 @@ const ROWS = [
     wrong: [
       'Debt Rs 31,080 mn is higher than model capex Rs 28,700 mn (11.1 vs 10.25 Cr/MW).',
       'BESS: model 1,232 MWh (scaled from Surya); ACME discloses 280 MW / 1,120 MWh contracted (1,316 MWh installed) (Reg-30, 26-Nov-26).',
-      'BESS 63.78 MW / 255 MWh already commissioned, COD 27-Nov-26, but ACME Projects col H still says "N" (should be "Partial", as for Sigma).',
     ],
   },
   {
     title: 'Row 46 – ACME Sigma Urja (250 MW FDRE, NHPC, Rs 4.56)',
     assumed: ['None.'],
-    wrong: [
-      'Mgmt COD Aug-26 (col Q) is out of date. BESS phases began 2-Oct-26; first 57.69 MW of FDRE contracted capacity has COD 21-Nov-26 (Reg-30, 19-Nov-26); ACME expects the full solar component within six months of 1-Dec-26 (~May-27).',
-      'Note AN46 says 664 MWh BESS live; it is now 882.6 MWh of 1,069 MWh discharge (Reg-30, 30-Nov-26).',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 47 – ACME Sigma Urja (50 MW FDRE, Tata Power-D, Rs 4.43)',
     assumed: ['None.'],
-    wrong: [
-      'Mgmt COD Aug-26 (col Q) is out of date. BESS 50 MW / 209 MWh fully commissioned in two phases, CODs 22-Nov-26 and 26-Nov-26 (Reg-30, 20-Nov and 25-Nov-26); solar timing not disclosed.',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 48 – Acme Urja One (380 MW FDRE/Hybrid with peak, SECI, Rs 4.73)',
@@ -96,7 +87,6 @@ const ROWS = [
     assumed: ['None.'],
     wrong: [
       'BESS: model 2,000 MWh (Project Data). ACME reports 450 MW / 1,800 MWh discharge (2,385 MWh installed) in two PPAs: 300 MW / 1,200 MWh at Kelan, Bikaner (Bikaner-III) and 150 MW / 600 MWh at Sanawara, Jaisalmer (Fatehgarh-I) (press release 12-Mar-26; Reg-30, 27-Nov-26).',
-      'BESS commissioned so far: ~1,340 MWh of 1,800 (Kelan 1,128 MWh to 6-Dec-26; Sanawara 212 MWh, COD 29-Nov-26). Note AN50 (781 MWh) is out of date.',
       'Debt vs capex: REC loan Rs 26,466 mn (press release 16-Jul-26) is 94% of col AI capex Rs 28,125 mn.',
     ],
   },
@@ -185,7 +175,6 @@ const ROWS = [
       'No formula in the workbook reads rows 70–96, so this section feeds nothing. It is a second set of BESS numbers that does not match col AD of the generation rows (Project Data): Greentech Seventh 1,200 vs 2,000 MWh; Renewtech Sixth and Greentech Twenty 1,200 vs 1,333; Sigma NHPC 1,069 vs 1,100.',
       'Nine projects show "n.d." although Project Data gives the MWh (gen col AD): Platinum 600, Venus 1,760, Hybrid Urja 1,232, Sigma Tata 220, Urja One SECI 1,500, Urja One NHPC 750, Marigold REMCL 1,550, Marigold NTPC 1,760, Greentech Sixteen 500. UC subtotal (5,219 MWh) and pipeline subtotal (0) are therefore understated.',
       'Row 97 says Alpha has no BESS, but Project Data gives Alpha 170.51 MWh.',
-      'Commissioned to date (col K) totals 5,313 MWh. ACME filings up to 4-Dec-26 add to ~6,549 MWh (discharge), and ACME states 6.98 GWh (1-Dec-26 update). Col K is stale and misses Hybrid Urja and Sigma Tata.',
     ],
   },
   {
@@ -215,16 +204,13 @@ const ROWS = [
   {
     title: 'Row 76 – Sigma NHPC BESS',
     assumed: ['None.'],
-    wrong: [
-      'Commissioned 664.261 MWh is stale: 882.585 MWh (211.03 MW) by COD 2-Dec-26 (Reg-30, 30-Nov-26).',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 77 – Greentech Seventh BESS',
     assumed: ['None.'],
     wrong: [
       '300 MW / 1,200 MWh covers only the Kelan PPA. The Sanawara (Jaisalmer) 150 MW / 600.166 MWh is left out, so the total is 450 MW / 1,800 MWh.',
-      'Commissioned 781.4 MWh is stale: Kelan 1,128.48 (COD 6-Dec-26) plus Sanawara 211.84 = ~1,340 MWh.',
     ],
   },
   {
@@ -255,14 +241,14 @@ const ROWS = [
     title: 'Row 84 – Hybrid Urja BESS',
     assumed: ['None.'],
     wrong: [
-      'Shown as n.d. with 0 commissioned. ACME disclosed 280 MW / 1,120 MWh (1,316 installed), and 63.78 MW / 255.12 MWh commissioned, COD 27-Nov-26 (Reg-30, 26-Nov-26).',
+      'Shown as n.d.; ACME disclosed 280 MW / 1,120 MWh (1,316 installed) (Reg-30, 26-Nov-26).',
     ],
   },
   {
     title: 'Row 85 – Sigma Tata BESS',
     assumed: ['None.'],
     wrong: [
-      'Shown as n.d. with 0 commissioned. ACME disclosed 50 MW / 209 MWh (220 installed), fully commissioned: 148.645 MWh COD 22-Nov-26 plus 60.387 MWh COD 26-Nov-26.',
+      'Shown as n.d.; ACME disclosed 50 MW / 209 MWh (220 installed) (Reg-30, 20-Nov and 25-Nov-26).',
     ],
   },
   {
@@ -278,7 +264,6 @@ const ROWS = [
     title: 'Summary tables (Key Sheet rows 111–174)',
     assumed: [
       'UC BESS MW (H123, 3,620 MW) = Project Data MWh ÷ 4 hours (D128). Where ACME discloses MW the 4-hour figure is higher: Sigma 275 vs 250, Sigma Tata 55 vs 50, Hybrid Urja 308 vs 280, Greentech Seventh 500 vs 450, Renewtech Sixth and Greentech Twenty 333 vs 300.',
-      'Operational BESS (846 MW / 3,867 MWh) counts only fully commissioned BESS (Surya, Sun, Suryodaya). ACME counts 6,982 MWh operational (1-Dec-26), because ~2.7 GWh is already live on UC projects. This is a definition choice, but label it.',
     ],
     wrong: [
       'Table 1 "Total" column (rows 111–127) = Operational + UC only. It leaves out the 1,070 MW pipeline and its ~2,430 MWh BESS, so contracted MW shows 7,300, not the 8,370 portfolio.',
@@ -297,7 +282,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes (final, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Rows 40 (Surya) and 41 (Sun) have nothing else open, so they are not listed.',
+  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Commissioning already done on UC projects (Renewtech, Sigma, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya, Sun) is question Q3, so it is not repeated here. Projects with nothing else open are not listed.',
     { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
   p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
