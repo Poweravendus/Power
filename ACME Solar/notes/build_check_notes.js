@@ -9,8 +9,6 @@ const ROWS = [
   {
     title: 'Row 40 – Acme Surya Power (250 MW FDRE, SJVN, Rs 4.38)',
     assumed: [
-      'Capex 10–10.5 Cr/MW and CUF 48–49% are from Project Data, not from ACME. The RHP (Jun-24) showed 14.9 Cr/MW and 56% CUF.',
-      'Solar 440 MW AC / 638 MWp is from Project Data; ACME does not disclose it.',
       'PPA covers 100% of capacity; tariff type "Fixed (e-RA)" – ACME does not state either.',
       'Debt is 75% of capex; ACME shows debt as tied up but gives no amount.',
     ],
@@ -23,8 +21,7 @@ const ROWS = [
   {
     title: 'Row 41 – Acme Sun Power (320 MW FDRE, SJVN, Rs 4.38)',
     assumed: [
-      'Capex 10–10.5 Cr/MW and CUF 48–49% are copied from Surya because Project Data row 4 is blank.',
-      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed, as for Surya.',
+      'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
       'Config (ACME Projects C41) says wind and a BESS at Fatehgarh-I. There is no wind; the BESS is 300 MW / 1,404 MWh at Bhadla (Bhadla-II) and is fully commissioned (Reg-30, Jun-26).',
@@ -34,8 +31,6 @@ const ROWS = [
   {
     title: 'Row 42 – Acme Renewtech (300 MW Hybrid, NTPC, Rs 3.36)',
     assumed: [
-      'Solar 435 MWp (DC) is from Project Data; ACME does not disclose it. Solar 300 MW and wind 100 MW are confirmed by ACME (press release, 16-Sep-26).',
-      'Capex 6.5–7 Cr/MW and CUF 37–39% are from Project Data. The RHP (Jun-24) showed 8.0 Cr/MW and 39.6% CUF.',
       'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
@@ -47,8 +42,6 @@ const ROWS = [
   {
     title: 'Row 43 – Acme Platinum Urja (350 MW FDRE Solar+ESS, SECI, Rs 3.42)',
     assumed: [
-      'Solar ~450 MW / 652.5 MWp and BESS ~600 MWh are from Project Data (marked "~"); ACME does not disclose BESS MWh.',
-      'Capex 6–6.5 Cr/MW and CUF 35% are from Project Data. The RHP (Jun-24) showed 7.3 Cr/MW and 33% CUF.',
       'PPA covers 100% of capacity; tariff type and the 75% debt share are assumed.',
     ],
     wrong: [
@@ -65,7 +58,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('This is a running log of the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet). For each project it lists what is assumed or not reported by ACME, and what was found wrong. It leaves out capacity splits scaled pro-rata (as the file already states) and commissioning delays.',
+  p('This is a running log of the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet). For each project it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out.',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
 ];
 for (const r of ROWS) {
