@@ -23,6 +23,13 @@ const QS = [
       { t: 'Surya, Sun: BESS “Commissioned”, solar “Under installation”; Renewtech, Sigma, Greentech Seventh “Partially Commissioned” – Q2 FY27 deck, slide 21', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q2_FY_27_Investor_Presentation.pdf' },
       { t: 'Revenue: partially commissioned projects (excl. Suryodaya) “are under PPAs and … generating revenues” – Q2 FY27 earnings call, 4-Nov-26', u: 'https://www.acmesolar.in/assets/pdf/Webcasts-and-Transcripts/04.11.2026_Q2_FY27_Earning_Call_Transcript.pdf' },
     ] },
+  { q: 'Phased projects: some projects are built in two parts with different dates, but the Key Sheet gives the whole project one COD – Platinum (row 43): 150 MW Feb-27, balance 200 MW no date given (only the general ‘by FY28’), sheet has all 350 MW at Feb-27; Urja One SECI (row 48): first 190 MW Sep-26, second 190 MW SCOD 27-Feb-28, sheet has all 380 MW at Sep-26. Should each part get its own row and date?',
+    sources: [
+      { t: 'Platinum: 150 MW at Tumkur-I, commissioning Feb-27; only these 150 MW are in the FY27 commissioning list – Q1 FY27 deck, slide 18', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q1_FY_27_Investor_Presentation.pdf' },
+      { t: 'Platinum balance 200 MW: only the general remark that PPA-signed UC projects ‘will be commissioned by FY28’ – Q4 FY26 earnings call, 8-May-26', u: 'https://www.acmesolar.in/assets/pdf/Webcasts-and-Transcripts/08.05.2026_Q4_FY26_Earning_Call_Transcript.pdf' },
+      { t: 'Urja One SECI: first 190 MW Sep-26 onwards – Q1 FY27 deck, slide 18', u: 'https://www.acmesolar.in/assets/pdf/Results-and-Presentations/Investors-Presentation/Q1_FY_27_Investor_Presentation.pdf' },
+      { t: 'Urja One SECI: second 190 MW PPA, SCOD 27-Feb-28, tariff Rs 4.72 – Reg-30, 19-Feb-26', u: 'https://www.acmesolar.in/assets/pdf/Stock-Exchange-Disclosures/19.02.2026_ACME_Urja_One_Private_Limited_has_executed_a_PPA_with_SECI_Limited_to_set_up_a_190_MW_Hybrid_Power_Project.pdf' },
+    ] },
 ];
 
 const run = (text, o = {}) => new TextRun({ text, font: F, size: o.size || 20, bold: o.bold, italics: o.italics, color: o.color });

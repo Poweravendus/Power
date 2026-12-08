@@ -29,9 +29,7 @@ const ROWS = [
   {
     title: 'Row 43 – Acme Platinum Urja (350 MW FDRE Solar+ESS, SECI, Rs 3.42)',
     assumed: ['None.'],
-    wrong: [
-      'COD Feb-27 (col Q) is applied to all 350 MW; ACME gives Feb-27 only for 150 MW (Q1 FY27 deck, slide 18). The other 200 MW is FY28 (Q4 FY26 call).',
-    ],
+    wrong: ['None.'],
   },
   {
     title: 'Row 44 – Acme Venus Urja (400 MW FDRE, NHPC, Rs 4.64)',
@@ -67,7 +65,6 @@ const ROWS = [
     title: 'Row 48 – Acme Urja One (380 MW FDRE/Hybrid with peak, SECI, Rs 4.73)',
     assumed: ['None.'],
     wrong: [
-      'COD Sep-26 (col Q) is applied to all 380 MW. ACME gives Sep-26 only for the first 190 MW (Q1 FY27 deck, slide 18); the second 190 MW has SCOD 27-Feb-28 (Reg-30, 19-Feb-26).',
       'No commissioning has been filed for the first 190 MW as of 8-Dec-26, so Sep-26 is already missed.',
       'Tariff: second 190 MW PPA is Rs 4.72 (Reg-30, 19-Feb-26) vs Rs 4.73 used for all 380 MW. Small.',
     ],
@@ -282,7 +279,7 @@ const bullet = text => new Paragraph({ numbering: { reference: 'b', level: 0 }, 
 
 const body = [
   p('ACME Solar – Project List Check Notes (final, 8-Dec-26)', { size: 28, bold: true, para: { spacing: { after: 80 } } }),
-  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Commissioning already done on UC projects (Renewtech, Sigma, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya, Sun) is question Q3, so it is not repeated here. Projects with nothing else open are not listed.',
+  p('Notes from the row-by-row check of ACME_Solar_Project_List.xlsx (Key Sheet), covering operational plants, under-construction and pipeline projects, the BESS section and the summary tables. For each item it lists what is assumed or not reported by ACME, and what was found wrong. Anything taken from the company’s Project Data file is treated as reported, so it is not listed. Capacity splits scaled pro-rata and commissioning delays are also left out. The Excel has not been changed; fixes are to be decided in the review. The debt assumption (75%) and the choice between the two capex figures are now questions Q1 and Q2 in ACME_Review_Questions.docx, so they are not repeated here; location and configuration labels are also left out. Commissioning already done on UC projects (Renewtech, Sigma, Sigma Tata, Hybrid Urja, Greentech Seventh, Surya, Sun) is question Q3, so it is not repeated here. Phased CODs (Platinum, Urja One SECI) are question Q4. Projects with nothing else open are not listed.',
     { italics: true, color: '595959', para: { spacing: { after: 60 } } }),
   p('Key: UC = under construction; n.d. = not disclosed; Reg-30 = ACME stock-exchange filing; col T = capex at the type rate (Key Sheet C101–C105); col AI = capex from Project Data; Cr = Rs crore (Rs 10 mn).',
     { italics: true, color: '595959', para: { spacing: { after: 160 } } }),
