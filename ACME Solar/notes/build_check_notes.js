@@ -26,7 +26,7 @@ const ROWS = [
     title: 'Row 42 – Acme Renewtech (300 MW Hybrid, NTPC, Rs 3.36)',
     assumed: ['None.'],
     wrong: [
-      'Remarks / note AN42 say 133 MW solar commissioned; it is now 250 MW (Reg-30, 26-Nov-26), with 50 MW left.',
+      'Remarks / note AN42 say 133 MW solar commissioned; it is now 250.05 MW (CODs 14-Sep, 7-Oct, 4-Nov and 28-Nov-26), with 50 MW left. Not counted in operational capacity – see Q3.',
     ],
   },
   {
