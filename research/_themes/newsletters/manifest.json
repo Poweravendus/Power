@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-09",
+  "id": "daily-2026-12-09",
+  "title": "Daily theme letter, Wednesday 9 December 2026",
+  "headline": "Quiet market before the Fed. Nelcast up 14% to a record; Europe+1 basket +10.6% in three days, so book some profit before the 16-Dec EU signing. Ujjivan down 7.8% this week on no news.",
+  "html": "editions/daily-2026-12-09.html",
+  "pdf": "pdf/Daily_2026-12-09.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-09.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-08",
   "id": "daily-2026-12-08",
   "title": "Daily theme letter, Tuesday 8 December 2026",
