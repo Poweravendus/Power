@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily theme letter, Thursday 10 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Daily 10 Dec</span>
+<h1>Daily theme letter, Thursday 10 December 2026</h1>
+<div class="lede"><p><strong>Data as of 10-Dec-2026, 7:00 PM IST.</strong> Prices are today's closes. News checked up to 7:00 PM IST. Read it at the end of the day. Sources are in the notes at the end. Management, broker and press views are opinion.</p>
+<p><strong>Today in one line:</strong> the US Fed raised rates and signalled two more hikes in 2027, tougher than hoped; the Nifty fell 0.9% and every sector closed lower. This is the macro trigger we have tracked since Monday, and it adds weight against cheap-money themes, which is why lenders stay on "wait for data".</p></div></header>
+<nav class="links"><a href="#1-markets-today">1</a><a href="#2-macro-and-policy">2</a><a href="#3-news-on-our-themes">3</a><a href="#4-triggers-hit-today">4</a><a href="#5-our-calls-today">5</a><a href="#6-tomorrow">6</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-markets-today">1. Markets today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Today</th>
+<th>Change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,719</td>
+<td>-0.9%</td>
+<td>Ends a four-day rise; 37 of 50 stocks fell</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>18,131</td>
+<td>-0.7%</td>
+<td></td>
+</tr>
+<tr>
+<td>Worst sectors</td>
+<td>Media -1.9%, IT -1.9%, Metals -1.6%, Oil and gas -1.5%</td>
+<td></td>
+<td>Every sector fell</td>
+</tr>
+<tr>
+<td>Top Nifty movers</td>
+<td>BEL +1.9%, Maruti +1.2%; Reliance -3.5%, JSW Steel -3.2%, HCL Tech -3.0%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>about Rs. 92.67 per dollar</td>
+<td>weaker by about 0.15%</td>
+<td>Gained early, gave it back after the Fed message sank in</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>about $90 a barrel</td>
+<td>about flat</td>
+<td></td>
+</tr>
+<tr>
+<td>India 10-year bond</td>
+<td>about 7.2%</td>
+<td>rally paused</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In plain words:</strong> the hike itself was expected; the warning of more to come was not fully priced. Higher US rates make US bonds more attractive and pull money away from markets like India.</p>
+<h2 id="2-macro-and-policy">2. Macro and policy</h2>
+<ul>
+<li><strong>US Fed (trigger M1, hit):</strong> on 9-Dec-2026 it raised rates by 0.25% to 4.00-4.25%, all 12 members agreeing. Officials now expect rates near 4.6% by end-2027, which means two more hikes, up from one in September. Futures put a 67% chance on another hike in January. <strong>Why it matters to us:</strong> it keeps pressure on the rupee and foreign flows, and makes a further RBI hike in February (trigger L3) more likely. That hurts lenders' borrowing costs most (theme 3) and helps nothing on our list. India's November inflation, due about 12-Dec, is the next test.</li>
+<li><strong>Exports to India's trade-deal partners rose 22%</strong> to $42.2 billion in July-September 2026 (NITI Aayog, 10-Dec-2026). Tyre exports rose 19% in April-September. <strong>Why it matters:</strong> early evidence that trade deals turn into orders, which is the bet behind Europe+1 (theme 4).</li>
+<li><strong>Rural stress in Tamil Nadu:</strong> about 5,000 acres of paddy are withering in Tiruvarur after the Mettur dam was shut (10-Dec-2026). Small, but it is in a microfinance-heavy state (trigger L4).</li>
+</ul>
+<h2 id="3-news-on-our-themes">3. News on our themes</h2>
+<ul>
+<li><strong>Small-loan lenders (Act on Dec-Jan data):</strong> the Fed message is a headwind. L&amp;T Finance -1.8%, Ujjivan -1.0% (now -3.8% since our call), Satin +0.6%. Still no RBI circular on the microfinance income limit. No change to the call.</li>
+<li><strong>Steady power (Act):</strong> power and data-centre equipment shares rallied in the morning (Hitachi Energy +4.5%, CG Power +3%; Thermax was up 2% early, 10-Dec-2026), but most gave it back. Thermax closed -0.9%, Ratnamani -1.3% (third fall in a row, no news), KSB -1.3%, Power Mech +1.6%. Crisil expects India's wire and cable market to double by FY31 on power and data-centre spending (10-Dec-2026), which supports the theme but not our four names directly.</li>
+<li><strong>GLP-1 exports and devices (Act selectively):</strong> Shaily rose 4.0% to Rs. 3,585.60 with no news we found; OneSource fell 1.0%.</li>
+<li><strong>Europe+1 (Prepare):</strong> Nelcast eased 1.6% from its record; Menon rose 4.0%. Basket still up 11.6% since 4-Dec. Our advice from yesterday stands: book some profit before the 16-Dec signing.</li>
+<li><strong>Spending after tax cuts (Wait):</strong> Maruti +1.2% after Motilal Oswal reiterated "buy" with a Rs. 16,200 target, citing market-share gains in small cars (opinion, 10-Dec-2026). JP Morgan named Hero among its preferred auto picks (opinion). Brokers are split on Maruti (Kotak cut it to "reduce" on 7-Dec). We still wait for December retail sales.</li>
+<li><strong>AI and IT services (Avoid):</strong> IT fell 1.9% today after a near-9% run from 3-Dec to 9-Dec; the call is now 4.7% against us. On the other side, Raamdeo Agrawal of Motilal Oswal said beaten-down IT "could surprise" over the next few years (opinion, 10-Dec-2026). A respected contrarian view; we will weigh it in Saturday's review.</li>
+</ul>
+<h2 id="4-triggers-hit-today">4. Triggers hit today</h2>
+<ul>
+<li><strong>US Fed and rates (M1), macro: hit.</strong> Hike to 4.00-4.25% and two more signalled for 2027. Negative for lenders; no call change, as we were already waiting on them.</li>
+<li><strong>Rural stress (L4), small-loan lenders:</strong> paddy damage in Tiruvarur, Tamil Nadu. Watch only.</li>
+<li><strong>Exports to EU (E2), Europe+1:</strong> no EU figure yet, but exports to trade-deal partners up 22% in July-September. Supportive.</li>
+</ul>
+<p>All other 24 triggers: no change today. Microfinance income limit (L7) still a press report; EU signing (E1) on 16-Dec.</p>
+<h2 id="5-our-calls-today">5. Our calls today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Entry (4-Dec)</th>
+<th>Today</th>
+<th>Return</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Mech (Top buy)</td>
+<td>Rs. 2,527.20</td>
+<td>Rs. 2,503.80</td>
+<td>-0.9%</td>
+<td>-1.6%</td>
+</tr>
+<tr>
+<td>L&amp;T Finance (Top buy)</td>
+<td>Rs. 263.30</td>
+<td>Rs. 264.35</td>
+<td>+0.4%</td>
+<td>+0.3%</td>
+</tr>
+<tr>
+<td>Ujjivan SFB (Top buy)</td>
+<td>Rs. 54.30</td>
+<td>Rs. 52.22</td>
+<td>-3.8%</td>
+<td>-4.5%</td>
+</tr>
+<tr>
+<td>Thermax (Top buy)</td>
+<td>Rs. 2,746.90</td>
+<td>Rs. 2,693.90</td>
+<td>-1.9%</td>
+<td>-2.6%</td>
+</tr>
+<tr>
+<td>KSB (Top buy)</td>
+<td>Rs. 650.95</td>
+<td>Rs. 649.00</td>
+<td>-0.3%</td>
+<td>-1.0%</td>
+</tr>
+<tr>
+<td>Ratnamani (next in line)</td>
+<td>Rs. 2,246.70</td>
+<td>Rs. 2,186.90</td>
+<td>-2.7%</td>
+<td>-3.4%</td>
+</tr>
+<tr>
+<td>Satin (next in line)</td>
+<td>Rs. 233.78</td>
+<td>Rs. 245.79</td>
+<td>+5.1%</td>
+<td>+4.4%</td>
+</tr>
+<tr>
+<td>OneSource (next in line)</td>
+<td>Rs. 1,447.90</td>
+<td>Rs. 1,419.40</td>
+<td>-2.0%</td>
+<td>-2.7%</td>
+</tr>
+<tr>
+<td>Steady power basket</td>
+<td></td>
+<td></td>
+<td>-1.5%</td>
+<td>-2.1%</td>
+</tr>
+<tr>
+<td>GLP-1 basket</td>
+<td></td>
+<td></td>
+<td>+1.1%</td>
+<td>+0.4%</td>
+</tr>
+<tr>
+<td>Small-loan lenders basket</td>
+<td></td>
+<td></td>
+<td>+0.8%</td>
+<td>+0.1%</td>
+</tr>
+<tr>
+<td>Europe+1 basket (Nelcast, Menon)</td>
+<td></td>
+<td></td>
+<td>+11.6%</td>
+<td>+10.9%</td>
+</tr>
+<tr>
+<td>Spending basket (Hero, Maruti)</td>
+<td></td>
+<td></td>
+<td>+0.5%</td>
+<td>+0.4%</td>
+</tr>
+<tr>
+<td>AI and IT (Avoid)</td>
+<td>Nifty IT 32,924</td>
+<td>34,495</td>
+<td>+4.8%</td>
+<td>+4.7% (against us)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmark: Smallcap 250 for small and mid names, Nifty 50 for large caps and IT. <strong>Score after four days:</strong> Top buys on average 1.9% behind their benchmark; Ujjivan is the weakest and the one we are watching most closely.</p>
+<h2 id="6-tomorrow">6. Tomorrow</h2>
+<ul>
+<li>India's November retail inflation is due about 12-Dec; a high number with the Fed's message would raise the odds of another RBI hike.</li>
+<li>AMFI's November fund flows about 10-11 Dec. Weekly letter on Saturday 12-Dec, with a full review of the IT call and of Ujjivan.</li>
+</ul>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Index closes, sectors, Nifty movers, rupee: The Library market closing report, 10-Dec-2026, cross-checked with StockScans closes, 10-Dec-2026. Rupee early trade and bonds: Business Standard and Univest, 10-Dec-2026.</li>
+<li>Fed decision, dot plot and January odds: J.P. Morgan (Chase) summary, 10-Dec-2026; CNBC and Fox Business, 9-Dec-2026.</li>
+<li>Exports to trade partners: CNBC-TV18, citing NITI Aayog, 10-Dec-2026. Tyres: BusinessLine, citing ATMA, 10-Dec-2026. Tiruvarur paddy: CNBC-TV18, 10-Dec-2026.</li>
+<li>Power capex rally: Economic Times, 10-Dec-2026. Cables: Business Standard, citing Crisil, 10-Dec-2026.</li>
+<li>Maruti (Motilal Oswal), Hero (JP Morgan): Financial Express and CNBC-TV18, 10-Dec-2026. Raamdeo Agrawal on IT: Economic Times, 10-Dec-2026. No company news found for Ratnamani, Shaily, Ujjivan, Menon (StockScans, 9-10 Dec).</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>

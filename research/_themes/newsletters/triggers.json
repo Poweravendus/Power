@@ -140,8 +140,8 @@
   "trigger": "Rabi sowing in drought states",
   "how": "web search agriculture ministry",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-10",
+  "note": "About 5,000 acres of paddy withering in Tiruvarur, Tamil Nadu after Mettur dam closure (CNBC-TV18, 10-Dec-2026). Cyclone Kaani alert 9-Dec."
  },
  {
   "id": "L5",
@@ -238,8 +238,8 @@
   "theme": "Macro",
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
-  "status": "building",
-  "last_change": "2026-12-09",
-  "note": "Fed decision due 12:30 AM IST on 10-Dec-2026; 0.25% hike from 3.75-4.00% widely expected, markets price about three more hikes by mid-2027. Rupee 92.53 (9-Dec). India 10-year 7.24%."
+  "status": "hit",
+  "last_change": "2026-12-10",
+  "note": "US Fed raised 0.25% to 4.00-4.25% on 9-Dec-2026 (12-0); dot plot median 4.6% for end-2027 (two more hikes). Nifty -0.9% on 10-Dec; rupee about 92.67. Next: India CPI about 12-Dec; RBI 3-5 Feb 2027."
  }
 ]
