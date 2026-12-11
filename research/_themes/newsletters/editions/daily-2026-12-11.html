@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily theme letter, Friday 11 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Daily 11 Dec</span>
+<h1>Daily theme letter, Friday 11 December 2026</h1>
+<div class="lede"><p><strong>Data as of 11-Dec-2026, 7:00 PM IST.</strong> Prices are today's closes. News checked up to 7:00 PM IST. Read it at the end of the day. Sources are in the notes at the end. Management, broker and press views are opinion.</p>
+<p><strong>Today in one line:</strong> oil fell 5% to about $85, its lowest since August, and the Nifty rose 0.8% on banks and autos. That pushes our "Brent above $100" risk (S2) further away, which helps the spending theme. But our first-ranked theme, steady power, is now the worst of our baskets after one week, and we say so plainly.</p></div></header>
+<nav class="links"><a href="#1-markets-today">1</a><a href="#2-macro-and-policy">2</a><a href="#3-news-on-our-themes">3</a><a href="#4-triggers-hit-today">4</a><a href="#5-our-calls-today">5</a><a href="#6-next-week">6</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-markets-today">1. Markets today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Today</th>
+<th>Change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,922</td>
+<td>+0.8%</td>
+<td>Recovered all of Thursday's Fed fall</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>18,087</td>
+<td>-0.2%</td>
+<td>Small caps did not join in: the rally was in big names</td>
+</tr>
+<tr>
+<td>Best sectors</td>
+<td>Auto +1.6%, Financials +1.4%, Banks +1.1%</td>
+<td></td>
+<td>TVS Motor +3.7%, Tata Motors PV +3.4%, Axis Bank +3.1%</td>
+</tr>
+<tr>
+<td>Weak spots</td>
+<td>IT -0.9%, Metals -0.9%</td>
+<td></td>
+<td>GE Vernova T&amp;D -4.0%, Hitachi Energy -3.5%, Dr Reddy's -3.5%</td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>about Rs. 92.45 per dollar</td>
+<td>stronger by 28 paise</td>
+<td>Cheaper oil</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>about $85 a barrel</td>
+<td>-5%</td>
+<td>Lowest since August; down 7% this week</td>
+</tr>
+<tr>
+<td>India 10-year bond</td>
+<td>7.23%</td>
+<td>down 8 basis points this week</td>
+<td>First weekly gain for bonds in three weeks</td>
+</tr>
+<tr>
+<td>Gold (Delhi)</td>
+<td>Rs. 1,31,800 per 10 g</td>
+<td>-Rs. 1,200</td>
+<td>Stronger rupee</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In plain words:</strong> oil is India's biggest import, so a $5 fall helps the rupee, inflation and company costs all at once. Foreign investors bought nearly Rs. 5,000 crore of shares on Thursday, and the big banks and carmakers took the gains today.</p>
+<h2 id="2-macro-and-policy">2. Macro and policy</h2>
+<ul>
+<li><strong>Why oil fell:</strong> the US House narrowly voted on 10-Dec-2026 to curb US involvement in the war on Iran, and Israel changed government the same day. Both cut the war-risk premium that has been in oil since March. <strong>Why it matters to us:</strong> good for spending (theme 5), for lenders' rural borrowers through lower diesel costs (theme 3), and for India's inflation, which reports for November about 12-Dec. It is a political move, so it can reverse quickly.</li>
+<li><strong>Trade deals keep coming:</strong> India and Canada are expected to announce a finished trade deal when the Prime Minister visits Ottawa on 12-Dec-2026, four days before the EU signing in Brussels on 16-Dec. India and Israel finished a third round of talks (11-Dec-2026).</li>
+<li><strong>Banks keep raising deposit rates:</strong> Indian Overseas Bank raised fixed deposit rates from 10-Dec-2026, after Federal Bank on 8-Dec. Higher funding costs for lenders.</li>
+<li><strong>Forex reserves</strong> fell $0.8 billion to $698.6 billion in the week to 4-Dec-2026 (RBI, 11-Dec-2026).</li>
+</ul>
+<h2 id="3-news-on-our-themes">3. News on our themes</h2>
+<ul>
+<li><strong>Steady power (Act), our first-ranked theme, is lagging.</strong> Power Mech -1.8%, KSB -2.0%, Thermax -0.8%, Ratnamani +0.6%. The basket is down 2.4% since 4-Dec, 2.9% behind small caps.</li>
+<li><strong>Why Thermax did not react to good news:</strong> Jefferies set targets implying 50% upside for Thermax, 63% for KEI and 46% for Hitachi Energy, expecting power-line orders to double over four years (opinion, 11-Dec-2026). Thermax still fell, and Hitachi Energy and GE Vernova T&amp;D were among the day's worst. Our reading: money left the crowded power-equipment trade and went into banks and autos as oil fell. Broker targets do not move a stock when the whole group is being sold.</li>
+<li><strong>BHEL won a Rs. 2,000-2,500 crore export order</strong> for nine gas turbine packages from Nigeria's Dangote group (signed 11-Dec-2026). Good for BHEL, but it is not the coal-plant order our trigger P1 waits for.</li>
+<li><strong>Our view, stress-tested:</strong> one week is too short to judge a 3-to-6-month call, and nothing in the theme's business has changed. But we will not hide it. If the basket is still trailing after the December order data, we will look again at whether "Act" was too early.</li>
+<li><strong>Small-loan lenders (Act on Dec-Jan data):</strong> all four rose: L&amp;T Finance +1.5%, Satin +1.3%, CreditAccess +0.9%, Ujjivan +0.3%. <strong>New supply:</strong> Svatantra Microfin, the second-largest microfinance lender, opens a Rs. 2,115 crore share sale on 16-Dec-2026 at Rs. 104-110 a share. Its pricing will be a market test of what investors will pay for the sector. No change to the call.</li>
+<li><strong>Europe+1 (Prepare):</strong> Nelcast -3.0%, Menon -1.4%, giving back some of the run-up. Basket still +9.2% since 4-Dec. Our "take some profit" advice stands.</li>
+<li><strong>GLP-1 exports and devices (Act selectively):</strong> Shaily -1.7%, OneSource -0.5%; no news. Dr Reddy's fell 3.5%.</li>
+<li><strong>Spending after tax cuts (Wait):</strong> Hero +1.7%, Maruti +0.7%, helped by cheaper oil. Maruti is offering December discounts of up to Rs. 2.35 lakh on some models (10-Dec-2026), normal for year-end but worth watching for margins.</li>
+<li><strong>AI and IT services (Avoid):</strong> IT fell 0.9%, Infosys -2.0%. The call is now 3.0% against us, down from 5.7% on Wednesday.</li>
+</ul>
+<h2 id="4-triggers-hit-today">4. Triggers hit today</h2>
+<ul>
+<li><strong>Brent above $100 (S2), spending:</strong> Brent near $85, lowest since August. The risk is receding; supportive for theme 5. No call change yet; we still want December sales data.</li>
+<li><strong>Capital raises (L5), small-loan lenders:</strong> Svatantra's Rs. 2,115 crore share sale from 16-Dec. Watch its demand and price.</li>
+<li><strong>Coal orders (P1), steady power:</strong> BHEL's export gas-turbine order is related, but the coal order is not yet here.</li>
+</ul>
+<p>All other 24 triggers: no change today. Next: India's November inflation (M1) about 12-Dec; EU signing (E1) 16-Dec.</p>
+<h2 id="5-our-calls-today">5. Our calls today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Entry (4-Dec)</th>
+<th>Today</th>
+<th>Return</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Mech (Top buy)</td>
+<td>Rs. 2,527.20</td>
+<td>Rs. 2,459.40</td>
+<td>-2.7%</td>
+<td>-3.1%</td>
+</tr>
+<tr>
+<td>L&amp;T Finance (Top buy)</td>
+<td>Rs. 263.30</td>
+<td>Rs. 268.20</td>
+<td>+1.9%</td>
+<td>+1.0%</td>
+</tr>
+<tr>
+<td>Ujjivan SFB (Top buy)</td>
+<td>Rs. 54.30</td>
+<td>Rs. 52.40</td>
+<td>-3.5%</td>
+<td>-4.0%</td>
+</tr>
+<tr>
+<td>Thermax (Top buy)</td>
+<td>Rs. 2,746.90</td>
+<td>Rs. 2,673.60</td>
+<td>-2.7%</td>
+<td>-3.1%</td>
+</tr>
+<tr>
+<td>KSB (Top buy)</td>
+<td>Rs. 650.95</td>
+<td>Rs. 636.25</td>
+<td>-2.3%</td>
+<td>-2.7%</td>
+</tr>
+<tr>
+<td>Ratnamani (next in line)</td>
+<td>Rs. 2,246.70</td>
+<td>Rs. 2,199.40</td>
+<td>-2.1%</td>
+<td>-2.6%</td>
+</tr>
+<tr>
+<td>Satin (next in line)</td>
+<td>Rs. 233.78</td>
+<td>Rs. 248.95</td>
+<td>+6.5%</td>
+<td>+6.0%</td>
+</tr>
+<tr>
+<td>OneSource (next in line)</td>
+<td>Rs. 1,447.90</td>
+<td>Rs. 1,411.70</td>
+<td>-2.5%</td>
+<td>-3.0%</td>
+</tr>
+<tr>
+<td>Steady power basket</td>
+<td></td>
+<td></td>
+<td>-2.4%</td>
+<td>-2.9%</td>
+</tr>
+<tr>
+<td>GLP-1 basket</td>
+<td></td>
+<td></td>
+<td>0.0%</td>
+<td>-0.5%</td>
+</tr>
+<tr>
+<td>Small-loan lenders basket</td>
+<td></td>
+<td></td>
+<td>+1.8%</td>
+<td>+1.4%</td>
+</tr>
+<tr>
+<td>Europe+1 basket (Nelcast, Menon)</td>
+<td></td>
+<td></td>
+<td>+9.2%</td>
+<td>+8.7%</td>
+</tr>
+<tr>
+<td>Spending basket (Hero, Maruti)</td>
+<td></td>
+<td></td>
+<td>+1.7%</td>
+<td>+0.8%</td>
+</tr>
+<tr>
+<td>AI and IT (Avoid)</td>
+<td>Nifty IT 32,924</td>
+<td>34,192</td>
+<td>+3.9%</td>
+<td>+3.0% (against us)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Benchmark: Smallcap 250 for small and mid names, Nifty 50 for large caps and IT. <strong>Score after week one:</strong> Top buys on average 2.4% behind their benchmark. The lenders we said to wait on are ahead; the power names we said to act on are behind.</p>
+<h2 id="6-next-week">6. Next week</h2>
+<ul>
+<li>Saturday 12-Dec: weekly letter, with the full trigger table and a review of the power and IT calls.</li>
+<li>India's November inflation about 12-Dec; India-Canada deal 12-Dec; EU signing and Svatantra share sale both 16-Dec.</li>
+</ul>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Index closes, sectors, movers, rupee, FII flows: The Library closing report (PTI), 11-Dec-2026, and Economic Times, 11-Dec-2026; closes: StockScans, 11-Dec-2026. Rupee close: Deccan Herald (PTI), 11-Dec-2026.</li>
+<li>Oil: Moneycontrol (Reuters), 11-Dec-2026. Bonds: Economic Times, 11-Dec-2026. Gold: Moneycontrol, 11-Dec-2026. Forex reserves: Economic Times, citing RBI, 11-Dec-2026.</li>
+<li>India-Canada: Economic Times, 11-Dec-2026. India-Israel: CNBC-TV18, 11-Dec-2026. IOB deposit rates: CNBC-TV18, 11-Dec-2026.</li>
+<li>Jefferies power stocks: Financial Express, 11-Dec-2026. BHEL order: Business Today, 11-Dec-2026.</li>
+<li>Svatantra IPO: Financial Express and Business Today, 11-Dec-2026. Maruti discounts: Mint, 10-Dec-2026. No company news found for Power Mech, KSB, Shaily, OneSource, Nelcast, Menon (StockScans, 10-11 Dec).</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>

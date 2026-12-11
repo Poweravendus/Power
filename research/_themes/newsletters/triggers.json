@@ -5,8 +5,8 @@
   "trigger": "BHEL and L&T coal unit orders",
   "how": "Exchange filings, getNews BHEL/LT 'order'",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-11",
+  "note": "No coal unit order yet. BHEL won Rs. 2,000-2,500 crore gas turbine export order from Dangote (Nigeria), signed 11-Dec-2026: related, not the trigger."
  },
  {
   "id": "P2",
@@ -149,8 +149,8 @@
   "trigger": "Capital raises: Ujjivan QIP up to Rs. 1,500 crore; Spandana",
   "how": "getNews",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-11",
+  "note": "Svatantra Microfin IPO Rs. 2,115 crore opens 16-Dec-2026 (price band Rs. 104-110): new supply and a valuation marker for listed MFIs. Ujjivan QIP still pending."
  },
  {
   "id": "L6",
@@ -221,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "not yet",
-  "last_change": "2026-12-08",
-  "note": "Brent about $90 on 8-Dec-2026, fourth day down; further from $100."
+  "last_change": "2026-12-11",
+  "note": "Brent fell about 5% to about $85 on 11-Dec-2026, lowest since August, after a US House vote to curb the Iran war and a change of government in Israel. Risk of $100 receding."
  },
  {
   "id": "S3",
@@ -239,7 +239,7 @@
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
   "status": "hit",
-  "last_change": "2026-12-10",
-  "note": "US Fed raised 0.25% to 4.00-4.25% on 9-Dec-2026 (12-0); dot plot median 4.6% for end-2027 (two more hikes). Nifty -0.9% on 10-Dec; rupee about 92.67. Next: India CPI about 12-Dec; RBI 3-5 Feb 2027."
+  "last_change": "2026-12-11",
+  "note": "Fed hiked to 4.00-4.25% on 9-Dec-2026, two more hikes signalled for 2027. India CPI for November due about 12-Dec. Rupee about 92.45 on 11-Dec; India 10-year 7.23%, first weekly fall in three weeks."
  }
 ]
