@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly theme letter, week ending 11 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Weekly 12 Dec</span>
+<h1>Weekly theme letter, week ending 11 December 2026</h1>
+<div class="lede"><p><strong>Data as of 12-Dec-2026, 9:00 AM IST.</strong> Prices are Friday 11-Dec closes (StockScans). News checked through Saturday morning. Facts carry their date; sources are in the notes at the end. Management and broker views are opinion.</p>
+<p><strong>The week in one line:</strong> the US Fed hiked and promised more, oil fell 7% to about $85, and the Nifty still ended up 0.9%. But week one of our calls is a poor start: the theme we ranked first, steady power, is our worst basket, while Europe+1, ranked fourth, ran 9% and now looks crowded. We keep both calls, change neither on one week's prices, and set clear tests for each below.</p></div></header>
+<nav class="links"><a href="#1-the-market-this-week">1</a><a href="#2-theme-moves">2</a><a href="#3-new-signals">3</a><a href="#4-stock-updates">4</a><a href="#5-trigger-tracker-all-27-triggers">5</a><a href="#6-call-tracker">6</a><a href="#7-next-week">7</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-the-market-this-week">1. The market this week</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>4-Dec</th>
+<th>11-Dec</th>
+<th>Week</th>
+<th>Month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,699</td>
+<td>25,922</td>
+<td>+0.9%</td>
+<td>+2.6%</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>18,006</td>
+<td>18,087</td>
+<td>+0.5%</td>
+<td>+1.6%</td>
+</tr>
+<tr>
+<td>Nifty IT</td>
+<td>32,924</td>
+<td>34,192</td>
+<td>+3.9%</td>
+<td>+5.9%</td>
+</tr>
+<tr>
+<td>Nifty Bank</td>
+<td></td>
+<td>64,553</td>
+<td>+0.7%</td>
+<td>+6.2%</td>
+</tr>
+<tr>
+<td>Nifty Auto</td>
+<td></td>
+<td>28,700</td>
+<td>+2.7%</td>
+<td>+0.6%</td>
+</tr>
+<tr>
+<td>Nifty Pharma</td>
+<td></td>
+<td>30,224</td>
+<td>+1.3%</td>
+<td>+5.0%</td>
+</tr>
+<tr>
+<td>Brent crude ($)</td>
+<td>about 93</td>
+<td>about 85</td>
+<td>about -8%</td>
+<td></td>
+</tr>
+<tr>
+<td>Rupee (per $)</td>
+<td></td>
+<td>about 92.45</td>
+<td>stronger</td>
+<td></td>
+</tr>
+<tr>
+<td>India 10-year bond</td>
+<td>7.31%</td>
+<td>7.23%</td>
+<td>-8 bp</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Breadth (stocks over Rs. 1,000 crore, StockScans, 11-Dec-2026):</strong> only 46% of stocks are above their 200-day average, the same as a week ago, even though the Nifty is within 1% of its three-month high. Stocks near a 52-week low rose to 163 from 141, and stocks near a high stayed flat at 175. <strong>In plain words:</strong> the index is being carried by a small group of large banks, autos and IT names. The typical stock is not rising. That matters for us because most of our names are small and mid caps.</p>
+<p><strong>Sector strength (StockScans, 11-Dec-2026):</strong> the industries gaining most strength over the past month are other NBFCs, defence equipment, PSU banks, hospitals, castings and forgings, auto components and bearings. Castings and bearings are our Europe+1 names: that group is now strong and visible, which means less of a hidden opportunity.</p>
+<p><strong>Flows:</strong> foreign investors bought about Rs. 12,700 crore in the first four sessions of December (to 4-Dec) and nearly Rs. 5,000 crore on Thursday 10-Dec alone (provisional). They cut 2026's net selling to about Rs. 1.26 lakh crore. They are buying large banks first.</p>
+<p><strong>Macro of the week, each with why it matters to us:</strong></p>
+<ul>
+<li><strong>US Fed, 9-Dec-2026:</strong> raised rates by 0.25% to 4.00-4.25%, all 12 members agreeing, and its officials now expect rates near 4.6% by end-2027, which means two more hikes. <strong>Why it matters:</strong> another RBI hike in February (3-5 Feb 2027) is more likely, which raises lenders' funding costs (theme 3). Two banks raised deposit rates this week (Federal Bank 8-Dec, Indian Overseas Bank 10-Dec).</li>
+<li><strong>Oil, 11-Dec-2026:</strong> Brent fell about 5% in a day to about $85, its lowest since August, after the US House voted to curb the Iran war and Israel changed government. <strong>Why it matters:</strong> cheaper fuel helps inflation, the rupee and household budgets (theme 5), and it is the reason Indian bonds had their first good week in three. It is political, so it can reverse.</li>
+<li><strong>Inflation:</strong> October retail inflation was 6.09%, just above the RBI's 6% upper limit. November's figure is due on Monday 14-Dec, as the 12th falls on a Saturday. A high number plus the Fed's message would make a February RBI hike close to certain.</li>
+<li><strong>Trade:</strong> the India-EU deal is set for signing in Brussels on 16-Dec-2026. India and Canada are "finalising" their deal during the Prime Minister's visit (11-12 Dec), but nothing was signed as of Saturday morning. Exports to India's trade-deal partners rose 22% to $42.2 billion in July-September (NITI Aayog, 10-Dec-2026).</li>
+<li><strong>Rural and weather:</strong> CNBC-TV18 reported on 9-Dec-2026 that microfinance defaults are falling (Crisil says collections stayed near 98% through September), but drought in six states threatens rural borrowers. In Tamil Nadu, about 5,000 acres of paddy are withering in Tiruvarur after the Mettur dam was closed (10-Dec-2026).</li>
+<li><strong>Government spending approved:</strong> a Rs. 31,428 crore power line scheme for Leh (8-Dec), Sagarmala 2.0 ports at Rs. 8,872 crore (9-Dec), and a Rs. 5,451 crore rail line (9-Dec). The Finance Minister meets state finance ministers on 14-Dec for Budget inputs.</li>
+</ul>
+<h2 id="2-theme-moves">2. Theme moves</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Theme</th>
+<th>Call last week</th>
+<th>Call now</th>
+<th>Stage</th>
+<th>What moved it this week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Steady power</td>
+<td>Act</td>
+<td>Act, no new money until order data</td>
+<td>Early to middle</td>
+<td>Basket -2.4%; power-equipment shares sold as money moved to banks and autos</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GLP-1 exports and devices</td>
+<td>Act selectively</td>
+<td>Act selectively</td>
+<td>Early</td>
+<td>Basket flat; large pharma led, small device names did not</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Small-loan lenders</td>
+<td>Act on Dec-Jan data</td>
+<td>Act on Dec-Jan data</td>
+<td>Turning</td>
+<td>Basket +1.8%; report of a looser RBI income cap; Fed raises funding risk</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Europe+1</td>
+<td>Prepare</td>
+<td>Prepare; take some profit in Nelcast</td>
+<td>Early, now crowded in castings</td>
+<td>Basket +9.2%; EU signing confirmed for 16-Dec</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Spending after tax cuts</td>
+<td>Wait</td>
+<td>Wait</td>
+<td>Middle</td>
+<td>Basket +1.7%; oil fell, brokers split on Maruti</td>
+</tr>
+<tr>
+<td>16</td>
+<td>AI and IT services</td>
+<td>Avoid</td>
+<td>Avoid, with a test set below</td>
+<td>Late</td>
+<td>Nifty IT +3.9%; rotation from Asian AI hardware</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steady power, stress-tested.</strong> Our four names (Power Mech, Thermax, KSB, Ratnamani) are down 2.4% since 4-Dec, 2.9% behind small caps. Nothing in the business case changed this week: no order was cancelled and no tender was delayed. What changed is price. Power-equipment shares as a group were sold: Hitachi Energy fell 5.6% this week and GE Vernova T&amp;D 4.0% on Friday alone. Thermax fell even after Jefferies called 50% upside (opinion, 11-Dec-2026), and mutual funds were adding to Thermax in November (15 new fund entries, including ICICI Pru Mid Cap and UTI Infrastructure). <strong>Our view:</strong> this is a crowded group losing short-term favour, not a broken theme. But one fact counts against us: the orders we said would come (trigger P1, coal units for BHEL and L&T; P3, supplier wins) have not arrived yet. <strong>The test:</strong> if no P1 or P3 order arrives by the January monthly, we cut steady power from "Act" to "Prepare". Until then, no new money.</p>
+<p><strong>Europe+1, stress-tested.</strong> Nelcast has run 16% this week and is the top-scored stock in its industry on StockScans. No mutual fund holds it (November disclosures), so this rally is driven by individual and short-term buyers, not institutions. That can reverse fast. The signing itself is now known, and the tariff cuts only start once the deal comes into force, which has no date yet. <strong>Our view:</strong> the theme is right, but the easy part of the price move in castings is done. Take some profit in Nelcast; look for the next names below.</p>
+<p><strong>AI and IT, stress-tested.</strong> We said avoid on 4-Dec. IT is up 3.9% since, and 5.9% over the month. The case against us: Raamdeo Agrawal of Motilal Oswal said beaten-down IT "could surprise" over the next few years (opinion, 10-Dec-2026), and the sector's strength score is now high. The case for us: the rally came from money leaving Asian AI hardware shares, not from better orders or pricing. Blackstone used the rally to sell 9% of Mphasis (9-Dec-2026), and IT fell 1.9% on the day of the Fed hike. <strong>The test:</strong> if Nifty IT closes above 35,500 (about 1% above this week's high) or the January results show deal wins and pricing holding, we move IT from "Avoid" to "Watch". We do not change a call on one week of price.</p>
+<h2 id="3-new-signals">3. New signals</h2>
+<ul>
+<li><strong>Textile exporters are moving on the EU deal (research next week).</strong> "EU FTA" appeared on 33 filing pages from 21 companies since 1-Nov, and the most frequent were textile makers: Filatex (6 pages), Gokaldas Exports, Indo Rama, Nitin Spinners, Sanathan, Banswara. Gokaldas rose 14.1% this week and 31.2% in a month; home textiles rank fifth of 247 industries on strength. The EU deal removes tariffs of up to 10% on labour-heavy goods. This could become a second leg of Europe+1, outside castings.</li>
+<li><strong>Data-centre orders are reaching small suppliers (watch).</strong> "Data centre orders" appears in filings of 10 companies since 1-Nov, led by Powerica (9 pages), Diamond Power, Jash Engineering and Venus Pipes. Crisil expects the wire and cable market to double by FY31 (10-Dec-2026). Most big names are already expensive.</li>
+<li><strong>Semaglutide talk is broad (watch).</strong> 19 companies mentioned semaglutide in filings since 1-Nov, led by Natco (9 pages), Remus, Biocon, Shilpa, Alkem, Sun. OneSource and Shaily appear too. The theme is widely known; the edge is in the suppliers, which is where we already are.</li>
+<li><strong>A big microfinance share sale (watch).</strong> Svatantra Microfin, the second-largest lender in the sector, opens a Rs. 2,115 crore share sale on 16-Dec at Rs. 104-110 a share. Its draft papers cite Crisil: early-stage defaults fell to 0.82% in the March 2026 quarter from 2.73% a year earlier. Strong demand would support listed lenders; weak demand would warn us.</li>
+<li><strong>Price signals:</strong> defence equipment and PSU banks gained the most strength in the month, without a single obvious trigger this week. Both are crowded and already well covered; we <strong>drop</strong> them as new ideas for now.</li>
+</ul>
+<h2 id="4-stock-updates">4. Stock updates</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Role</th>
+<th>4-Dec</th>
+<th>11-Dec</th>
+<th>Since call</th>
+<th>Week's news</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Mech</td>
+<td>Top buy</td>
+<td>2,527.20</td>
+<td>2,459.40</td>
+<td>-2.7%</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>L&amp;T Finance</td>
+<td>Top buy</td>
+<td>263.30</td>
+<td>268.20</td>
+<td>+1.9%</td>
+<td>Microfinance income-cap report (8-Dec)</td>
+</tr>
+<tr>
+<td>Ujjivan SFB</td>
+<td>Top buy</td>
+<td>54.30</td>
+<td>52.40</td>
+<td>-3.5%</td>
+<td>None found; 15 funds entered in November</td>
+</tr>
+<tr>
+<td>Thermax</td>
+<td>Top buy</td>
+<td>2,746.90</td>
+<td>2,673.60</td>
+<td>-2.7%</td>
+<td>Jefferies 50% upside (opinion); 15 new fund entries in November</td>
+</tr>
+<tr>
+<td>KSB</td>
+<td>Top buy</td>
+<td>650.95</td>
+<td>636.25</td>
+<td>-2.3%</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Ratnamani</td>
+<td>Next in line</td>
+<td>2,246.70</td>
+<td>2,199.40</td>
+<td>-2.1%</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Satin</td>
+<td>Next in line</td>
+<td>233.78</td>
+<td>248.95</td>
+<td>+6.5%</td>
+<td>Income-cap report (8-Dec)</td>
+</tr>
+<tr>
+<td>OneSource</td>
+<td>Next in line</td>
+<td>1,447.90</td>
+<td>1,411.70</td>
+<td>-2.5%</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>CreditAccess</td>
+<td>Lenders</td>
+<td>939.00</td>
+<td>961.40</td>
+<td>+2.4%</td>
+<td>$175 million overseas loan approval sought (October data, 7-Dec)</td>
+</tr>
+<tr>
+<td>Shaily</td>
+<td>GLP-1</td>
+<td>3,442.30</td>
+<td>3,525.80</td>
+<td>+2.4%</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Nelcast</td>
+<td>Europe+1</td>
+<td>160.73</td>
+<td>186.96</td>
+<td>+16.3%</td>
+<td>All-time high 9-Dec; no fund holders</td>
+</tr>
+<tr>
+<td>Menon Bearings</td>
+<td>Europe+1</td>
+<td>338.40</td>
+<td>345.15</td>
+<td>+2.0%</td>
+<td>Mentions EU FTA in filings</td>
+</tr>
+<tr>
+<td>Hero MotoCorp</td>
+<td>Spending</td>
+<td>5,413.00</td>
+<td>5,502.50</td>
+<td>+1.7%</td>
+<td>JP Morgan preferred pick (opinion)</td>
+</tr>
+<tr>
+<td>Maruti</td>
+<td>Spending</td>
+<td>13,521.00</td>
+<td>13,750.00</td>
+<td>+1.7%</td>
+<td>Motilal buy, Rs. 16,200 target; Kotak "reduce" (both opinion)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it did not react:</strong></p>
+<ul>
+<li><strong>Ujjivan:</strong> mutual funds were buyers in November: 15 new funds entered, including Axis Small Cap, Bandhan Small Cap and Franklin India Opportunities, and funds now hold 29.5% of the bank. Yet the stock fell 3.5%. The most likely reasons: the planned share sale of up to Rs. 1,500 crore (trigger L5) will add supply, and higher deposit rates after the RBI hike squeeze a small bank's margin. This is our guess, not confirmed.</li>
+<li><strong>Thermax:</strong> covered above. A positive broker report could not beat a sector-wide sell-off in power equipment.</li>
+</ul>
+<p><strong>Who moved, who could be next (Europe+1 castings):</strong> Nelcast (+16% this week) and Alicon Castalloy (+23% this month) have moved. Peers with European customers that have not moved: <strong>Happy Forgings</strong> (-2.6% this week, +2.9% this month), <strong>Synergy Green</strong>, which makes castings for wind turbines sold to European makers (+5.9% this week, flat for the month), and <strong>Uniparts</strong>, which sells farm and construction machine parts into the US and Europe (-6.4% this week). These are names to research, not buys: we have not checked their EU revenue share or valuation yet. Uniparts and Synergy Green are small; check liquidity before any position.</p>
+<p><strong>Small and SME names:</strong> nothing material this week beyond Nelcast. Nelcast's rally has no institutional holder behind it; treat it as a high-liquidity-risk position for size.</p>
+<h2 id="5-trigger-tracker-all-27-triggers">5. Trigger tracker (all 27 triggers)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Theme</th>
+<th>Trigger</th>
+<th>Status</th>
+<th>Last change</th>
+<th>Next date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Steady power</td>
+<td>BHEL and L&amp;T coal unit orders</td>
+<td>not yet</td>
+<td>11-Dec</td>
+<td>Any day; watch BHEL filings</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Steady power</td>
+<td>Mahi Banswara nuclear main contract award; reactor-parts tenders...</td>
+<td>not yet</td>
+<td>none</td>
+<td>NPCIL award, no date</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Steady power</td>
+<td>Supplier order wins: KSB, Thermax, Power Mech, Ratnamani, Kilburn,...</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Steady power</td>
+<td>Metal prices: steel, copper, nickel (supplier margins)</td>
+<td>not yet</td>
+<td>none</td>
+<td>Monthly, early Jan</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Steady power</td>
+<td>US Section 301 tariff hearings from 25-Jan-2027</td>
+<td>not yet</td>
+<td>none</td>
+<td>25-Jan-2027</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Steady power</td>
+<td>Coal stocks at plants and peak power demand</td>
+<td>not yet</td>
+<td>none</td>
+<td>Monthly CEA data, early Jan</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>GLP-1</td>
+<td>New semaglutide approvals for Indian makers (Brazil, Turkey,...</td>
+<td>not yet</td>
+<td>7-Dec</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>GLP-1</td>
+<td>Dr Reddy's supply after 1-Dec-2026 restart; any quality issue</td>
+<td>not yet</td>
+<td>none</td>
+<td>Q3 results, late Jan</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>GLP-1</td>
+<td>OneSource third cartridge line start (Jan-Mar 2027 target)</td>
+<td>not yet</td>
+<td>none</td>
+<td>Jan-Mar 2027</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>GLP-1</td>
+<td>Shaily new pen line sales from Dec-2026</td>
+<td>not yet</td>
+<td>none</td>
+<td>Q3 results, early Feb</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>GLP-1</td>
+<td>Semaglutide export pricing in Canada and Brazil</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>GLP-1</td>
+<td>Novo Nordisk / Eli Lilly price cuts in emerging markets</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Lenders</td>
+<td>Dec and Jan collection rates, Maharashtra and Karnataka</td>
+<td>not yet</td>
+<td>none</td>
+<td>Lender updates, early Jan</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Lenders</td>
+<td>Maharashtra collection-halt order text; any other state following</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Lenders</td>
+<td>RBI decision 3-5 Feb 2027; lender borrowing costs</td>
+<td>not yet</td>
+<td>none</td>
+<td>3-5 Feb 2027</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Lenders</td>
+<td>Rabi sowing in drought states</td>
+<td>not yet</td>
+<td>10-Dec</td>
+<td>Rabi sowing data weekly</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Lenders</td>
+<td>Capital raises: Ujjivan QIP up to Rs. 1,500 crore; Spandana</td>
+<td>not yet</td>
+<td>11-Dec</td>
+<td>Svatantra IPO 16-Dec</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>Lenders</td>
+<td>Ujjivan permanent CEO appointment</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Lenders</td>
+<td>RBI microfinance rules: borrower household income cap (Rs. 3...</td>
+<td>building</td>
+<td>8-Dec</td>
+<td>RBI circular, no date</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Europe+1</td>
+<td>India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force</td>
+<td>building</td>
+<td>9-Dec</td>
+<td>Signing 16-Dec</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Europe+1</td>
+<td>Monthly exports to EU by category</td>
+<td>not yet</td>
+<td>none</td>
+<td>Trade data about 15-Dec</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Europe+1</td>
+<td>European contract announcements by Indian engineering, castings,...</td>
+<td>not yet</td>
+<td>none</td>
+<td>Any day</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Europe+1</td>
+<td>EU CBAM changes affecting steel and aluminium exporters</td>
+<td>not yet</td>
+<td>none</td>
+<td>EU, early 2027</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Spending</td>
+<td>Monthly vehicle sales (1st) and FADA retail (early month)</td>
+<td>not yet</td>
+<td>none</td>
+<td>1-Jan (Dec sales); FADA about 7-Jan</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Spending</td>
+<td>Brent crude above $100</td>
+<td>not yet</td>
+<td>11-Dec</td>
+<td>Daily</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Spending</td>
+<td>Car and two-wheeler price increases</td>
+<td>not yet</td>
+<td>none</td>
+<td>January price lists</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Macro</td>
+<td>RBI policy, CPI (about 12th), GDP, rupee, US Fed</td>
+<td>hit</td>
+<td>11-Dec</td>
+<td>India CPI about 14-Dec; RBI 3-5 Feb</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Changes this week:</strong> M1 (macro) hit on the Fed. E1 (EU signing) building, date confirmed. L7 (income cap) added on 8-Dec as building. S2 (Brent above $100) moved further away. P1, L4 and L5 have new notes but no change of status.</p>
+<h2 id="6-call-tracker">6. Call tracker</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Benchmark</th>
+<th>Return since 4-Dec</th>
+<th>Benchmark</th>
+<th>Ahead or behind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady power basket (Act)</td>
+<td>Smallcap 250</td>
+<td>-2.4%</td>
+<td>+0.5%</td>
+<td>-2.9%</td>
+</tr>
+<tr>
+<td>GLP-1 basket (Act selectively)</td>
+<td>Smallcap 250</td>
+<td>0.0%</td>
+<td>+0.5%</td>
+<td>-0.5%</td>
+</tr>
+<tr>
+<td>Small-loan lenders basket (Act on data)</td>
+<td>Smallcap 250</td>
+<td>+1.8%</td>
+<td>+0.5%</td>
+<td>+1.4%</td>
+</tr>
+<tr>
+<td>Europe+1 basket (Prepare)</td>
+<td>Smallcap 250</td>
+<td>+9.2%</td>
+<td>+0.5%</td>
+<td>+8.7%</td>
+</tr>
+<tr>
+<td>Spending basket (Wait)</td>
+<td>Nifty 50</td>
+<td>+1.7%</td>
+<td>+0.9%</td>
+<td>+0.8%</td>
+</tr>
+<tr>
+<td>AI and IT (Avoid)</td>
+<td>Nifty 50</td>
+<td>+3.9%</td>
+<td>+0.9%</td>
+<td>+3.0% against us</td>
+</tr>
+<tr>
+<td>Five Top buys, average</td>
+<td></td>
+<td></td>
+<td></td>
+<td>-2.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>No 3-month or 6-month checks fell due this week; the first are due on 4-Mar-2027. No calls were added or changed this week.</p>
+<h2 id="7-next-week">7. Next week</h2>
+<ul>
+<li><strong>Mon 14-Dec:</strong> India's November retail inflation; Finance Minister meets state finance ministers on the Budget.</li>
+<li><strong>About 15-Dec:</strong> India's November trade data, including exports to the EU (trigger E2).</li>
+<li><strong>Wed 16-Dec:</strong> India-EU deal signing in Brussels (E1); Svatantra Microfin share sale opens (L5).</li>
+<li><strong>Any day:</strong> RBI circular on the microfinance income cap (L7); BHEL or L&amp;T coal orders (P1).</li>
+<li>Daily letters each weekday at 7 PM IST; next weekly on Saturday 19-Dec.</li>
+</ul>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Prices, index levels, breadth and sector strength: StockScans, closes of 11-Dec-2026. Mutual fund holdings: StockScans, from fund disclosures to 30-Nov-2026. Filing word counts: StockScans document search, 1-Nov to 12-Dec-2026.</li>
+<li>Fed decision and projections: J.P. Morgan (Chase) summary, 10-Dec-2026; CNBC and Fox Business, 9-Dec-2026.</li>
+<li>Oil: Moneycontrol (Reuters), 11-Dec-2026. Bonds: Economic Times, 11-Dec-2026. Rupee: Deccan Herald (PTI), 11-Dec-2026.</li>
+<li>Foreign flows: Finexus, 6-Dec-2026; The Library closing report (PTI), 11-Dec-2026.</li>
+<li>October inflation: DD News, citing MoSPI, November 2026. Deposit rates: CNBC-TV18, 8-Dec and 11-Dec-2026.</li>
+<li>India-EU signing: Business Standard, 7-Dec-2026. India-Canada: Business Standard, 12-Dec-2026. Trade with partners: CNBC-TV18, citing NITI Aayog, 10-Dec-2026.</li>
+<li>Microfinance and drought: CNBC-TV18, 9-Dec-2026. Tiruvarur paddy: CNBC-TV18, 10-Dec-2026. Svatantra: Financial Express and Business Today, 11-Dec-2026; Crisil data from its draft offer document, December 2026.</li>
+<li>Government schemes: Economic Times and Business Standard, 9-Dec-2026.</li>
+<li>Jefferies on power stocks: Financial Express, 11-Dec-2026. Mphasis block deal: CNBC-TV18, 9-Dec-2026. Raamdeo Agrawal: Economic Times, 10-Dec-2026. Maruti and Hero broker views: Financial Express, Moneycontrol and CNBC-TV18, 7-10 Dec-2026.</li>
+<li>Cables: Business Standard, citing Crisil, 10-Dec-2026. CreditAccess overseas loan: Economic Times, citing RBI data, 7-Dec-2026.</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>

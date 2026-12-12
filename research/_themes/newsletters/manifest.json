@@ -1,5 +1,15 @@
 [
  {
+  "type": "weekly",
+  "date": "2026-12-12",
+  "id": "weekly-2026-12-12",
+  "title": "Weekly theme letter, week ending 11 December 2026",
+  "headline": "Fed hiked, oil fell 7%, Nifty +0.9%. Week one: steady power (ranked 1st) is our worst basket, Europe+1 (4th) ran 9% and is crowded. Both calls kept, with clear tests. New lead: textile exporters on the EU deal.",
+  "html": "editions/weekly-2026-12-12.html",
+  "pdf": "pdf/Weekly_2026-12-12.pdf",
+  "md": "research/_themes/newsletters/weekly/2026-12-12.md"
+ },
+ {
   "type": "daily",
   "date": "2026-12-11",
   "id": "daily-2026-12-11",
