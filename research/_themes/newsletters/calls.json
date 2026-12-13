@@ -475,6 +475,53 @@
    "check_6m": null,
    "status": "open",
    "note": ""
+  },
+  {
+   "id": "2026-12-N1",
+   "call": "Cybersecurity, new on radar (watch basket)",
+   "kind": "theme",
+   "theme": "Cybersecurity",
+   "stance": "Watch",
+   "tickers": [
+    "EMUDHRA",
+    "QUICKHEAL",
+    "TECHD",
+    "IVALUE",
+    "SAKSOFT",
+    "TAC"
+   ],
+   "entry_date": "2026-12-11",
+   "entry_prices": {
+    "EMUDHRA": 557.95,
+    "QUICKHEAL": 232.21,
+    "TECHD": 640.15,
+    "IVALUE": 286.03,
+    "SAKSOFT": 165.28,
+    "TAC": 298.95
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25921.8,
+   "entry_smallcap": 18086.95,
+   "source": "special-2026-12-13-cybersecurity",
+   "due_3m": "2027-03-11",
+   "due_6m": "2027-06-11",
+   "latest": {
+    "date": "2026-12-11",
+    "prices": {
+     "EMUDHRA": 557.95,
+     "QUICKHEAL": 232.21,
+     "TECHD": 640.15,
+     "IVALUE": 286.03,
+     "SAKSOFT": 165.28,
+     "TAC": 298.95
+    },
+    "nifty": 25921.8,
+    "smallcap": 18086.95
+   },
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": "Watch, not buy: logged so the record shows whether waiting was right. Research eMudhra and TechD."
   }
  ]
 }

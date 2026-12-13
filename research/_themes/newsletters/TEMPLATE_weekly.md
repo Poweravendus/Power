@@ -19,7 +19,9 @@
 
 Then a short paragraph for each theme whose stage, call or risk changed. If a theme's call changes, log the change in the call tracker with today's prices.
 
-## 3. New signals
+## 3. New on radar (new signals)
+
+Run the open scans in RUNBOOK.md over the full week, plus the open filings scan. Every NEW item from the week's dailies is reviewed here; anything that appeared in two dailies gets a full theme section (what is happening, history test, value chain, stocks one by one, triggers, call). Then the standard signal list:
 
 What could become a theme. Each with the evidence and a date:
 - **Company filings:** phrases rising in this week's filings and results calls (word tracker).

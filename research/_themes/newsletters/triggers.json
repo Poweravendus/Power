@@ -241,5 +241,50 @@
   "status": "hit",
   "last_change": "2026-12-11",
   "note": "Fed hiked to 4.00-4.25% on 9-Dec-2026, two more hikes signalled for 2027. India CPI for November due about 12-Dec. Rupee about 92.45 on 11-Dec; India 10-year 7.23%, first weekly fall in three weeks."
+ },
+ {
+  "id": "C1",
+  "theme": "Cybersecurity",
+  "trigger": "RBI circular adopting the Q-SAFE quantum-safe plan with binding dates",
+  "how": "RBI notifications",
+  "status": "building",
+  "last_change": "2026-12-13",
+  "note": "RBI panel report 9-Dec-2026: CBOM, board policy; deadlines Dec-2027/28/29; vendor CBOM in procurement from FY28."
+ },
+ {
+  "id": "C2",
+  "theme": "Cybersecurity",
+  "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
+  "how": "filings, results",
+  "status": "not yet",
+  "last_change": "2026-12-13",
+  "note": ""
+ },
+ {
+  "id": "C3",
+  "theme": "Cybersecurity",
+  "trigger": "Budget FY28 money for cybersecurity, quantum security, CERT-In",
+  "how": "Budget 1-Feb-2027",
+  "status": "not yet",
+  "last_change": "2026-12-13",
+  "note": ""
+ },
+ {
+  "id": "C4",
+  "theme": "Cybersecurity",
+  "trigger": "Dec-quarter results: eMudhra and TechD growth above 20%",
+  "how": "results Jan-Feb 2027",
+  "status": "not yet",
+  "last_change": "2026-12-13",
+  "note": ""
+ },
+ {
+  "id": "C5",
+  "theme": "Cybersecurity",
+  "trigger": "Global cyber stocks hold 3-Dec gains, or a major attack on an Indian bank",
+  "how": "daily price and news",
+  "status": "building",
+  "last_change": "2026-12-13",
+  "note": "NSA warning 3-Dec-2026: CrowdStrike, Palo Alto, Cloudflare, Zscaler +11-15% intraday."
  }
 ]

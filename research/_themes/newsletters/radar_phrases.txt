@@ -1,0 +1,22 @@
+# Standing phrases for the weekly open filings scan (company counts vs a year earlier, normalised by "working capital").
+# Add phrases from each week's news. Remove ones that become ranked themes.
+cybersecurity
+post-quantum
+data centre
+defence exports
+GLP-1
+semaglutide
+EU FTA
+transformer
+nuclear
+pumped storage
+battery storage
+rare earth
+semiconductor
+drone
+critical minerals
+generic injectables
+CDMO
+hospital beds
+quick commerce
+gold loan

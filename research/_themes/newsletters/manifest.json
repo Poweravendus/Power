@@ -1,5 +1,15 @@
 [
  {
+  "type": "special",
+  "date": "2026-12-13",
+  "id": "special-2026-12-13-cybersecurity",
+  "title": "New on radar: cybersecurity, 13 December 2026",
+  "headline": "NEW: US quantum-encryption warning (3-Dec) and RBI 2029 quantum-safe deadline (9-Dec) made cybersecurity a live theme; Indian cyber stocks +15-55% in a month. Watch; research eMudhra and TechD; we missed it and fixed the process.",
+  "html": "editions/special-2026-12-13-cybersecurity.html",
+  "pdf": "pdf/NewOnRadar_Cybersecurity_2026-12-13.pdf",
+  "md": "research/_themes/newsletters/special/2026-12-13-cybersecurity.md"
+ },
+ {
   "type": "weekly",
   "date": "2026-12-12",
   "id": "weekly-2026-12-12",

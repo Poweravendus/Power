@@ -9,6 +9,16 @@ Scheduled sessions follow this file. Repo: Poweravendus/Power, branch `claude/pe
 - **Freshness first (non-negotiable):** before writing, run a live web search for the last 24 hours (daily) or 7 days (weekly, monthly) on: RBI, inflation, GDP, rupee, crude, gold, US Fed and tariffs, monsoon/crops, and every theme in the current ranking. Then StockScans getNews for every named stock. A letter that misses a major policy move is a failed letter (the first December monthly missed the 4-Dec-2026 RBI hike).
 - The user's email is private. Never put it in any external request.
 
+## New on radar scan (every daily and weekly, added 13-Dec-2026)
+The letters must not only track last month's themes. The user's rule: "we can't stick to one thing for a whole month". Cybersecurity was missed in the week of 3-11 Dec-2026 even though its triggers (NSA warning 3-Dec, Microsoft warning 8-Dec, RBI Q-SAFE 2029 deadline 9-Dec) were in our raw news.
+Every **daily** runs four open scans before writing, and puts anything that passes in section "New on radar", tagged NEW, with a call of watch, research or drop:
+1. Open news scan: StockScans getNews with no company filter (limit 50, today) plus web search "India stocks sector rally today" and "global sector stocks surge today". Look for a policy, event or demand shift that creates new spending.
+2. Price scan: getSectorStrength (top movers by 1M change) and any group of 3 or more related stocks up 10% or more in a week, on or off our list.
+3. Global scan: the biggest US, Europe and Asia sector moves of the day, and whether an Indian listed company has the same driver.
+4. Regulator scan: RBI, SEBI, ministries, CERT-In, PIB: documents with dates or budgets.
+Every **weekly** adds an open filings scan: searchDocuments groupBy=company for candidate phrases from the week's news and for the standing list in `radar_phrases.txt`; compare company counts with the same window a year earlier, normalised by the control phrase "working capital". A NEW item that appears in two dailies gets a full theme section in the weekly. The **monthly** re-ranks all themes from scratch.
+Log new themes in `calls.json` as a watch call at the last close, and add their triggers to `triggers.json`.
+
 ## Steps for every run
 1. Clone or pull the branch. If push is refused, attach the repo with add_repo (Poweravendus/Power, push).
 2. Read the latest monthly (`../monthly/RADAR_YYYY-MM.md`) for the current ranking, named stocks and calls; read `triggers.json` and `calls.json`.
