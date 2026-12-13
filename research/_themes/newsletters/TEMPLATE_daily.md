@@ -23,6 +23,8 @@ Two or three sentences in plain words: what moved the market and whether it touc
 
 Results of the four open scans in RUNBOOK.md (news, price, global, regulator), run before writing. For each item tagged **NEW**: what happened (dated), which Indian listed companies have the same driver (large, mid, small, SME with liquidity and governance flag), how far prices have already moved, and the call: watch, research or drop. Items already on radar from earlier days: one line on what changed. If nothing passed, say "Nothing new passed the scans today" and name the closest candidate that did not.
 
+**Early movers today:** companies moving into any of our themes or a NEW theme (launch, partnership, subsidiary, acquisition, capex, hire, tender, management comment), from Indian and global news, management interviews and press releases. For each: what they did (dated), tag Proven / Early: needs a management check / Story, and 2-4 questions for management.
+
 ## 3. Macro and policy
 
 Only what happened today (or overnight abroad). For each item: what happened, then **why it matters to us** in one line, naming the theme. If nothing material happened, say so in one line.

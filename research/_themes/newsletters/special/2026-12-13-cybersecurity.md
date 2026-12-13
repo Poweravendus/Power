@@ -104,6 +104,143 @@ Anything that passes goes into the letter that evening, tagged **NEW**, with a c
 - We cannot see X (Twitter), Bloomberg, broker chat or paid research. YouTube reaches us only through StockScans' index of management interviews.
 - A scan finds what it is built to look for. The open scans above widen that a lot, but they will not catch everything.
 
+## 7. Early movers: companies moving into cyber now (added 13-Dec-2026, evening)
+
+**Why this section exists.** If we wait for cyber revenue to show up in the numbers, the stock has usually moved already. So this list is about direction, not history: who is building, buying, partnering or hiring for cyber right now. Each name has a tag:
+
+- **Proven**: cyber revenue already shows in reported numbers.
+- **Early**: real signs (deal, launch, subsidiary, money spent), but the numbers are not proven yet. Needs a management check.
+- **Story**: the claim is bigger than the evidence. Do not act until management answers the questions below.
+
+Prices are 11-Dec-2026 closes. P/E is trailing (StockScans).
+
+### 63 Moons Technologies (63SATS Cybertech): Early. Revenue is showing, profit is not
+
+- **What it is doing.** It holds 65.27% of 63SATS Cybertech. 63SATS raised Rs. 245 crore in Sep-Oct 2025 and has three arms. CSF serves companies, with 72 large clients in FY26 including Times Group, ICICI Securities and Indus Towers. CyberDome serves government and critical sites (a key airport). CYBX is a consumer app with 18 lakh downloads and 2.32 lakh paying users.
+- **Partnerships.** Palo Alto, Fortinet, CrowdStrike and Claroty (exclusive regional partner for factory and plant security). The chairman of 63SATS is a former National Cyber Security Coordinator.
+- **Numbers so far.** FY26 revenue was Rs. 87 crore, up from Rs. 3.6 crore. H1 FY27 billing was Rs. 218 crore (provisional), on an order book of Rs. 400 crore. FY27 guidance was raised to Rs. 600 crore on 12-Oct-2026.
+- **But it is losing money.** At group level, Q2 FY27 revenue was Rs. 153 crore, operating profit was minus Rs. 88 crore and net loss was Rs. 40 crore. Management says operating profit turns positive in FY28.
+- **Stock.** Rs. 969.85; up 26.5% in a year and 8.6% in the past week; price to book 1.3x.
+- **Who owns it.** No active mutual fund holds it (only 4 passive funds). Foreign investors hold 1.66%. Promoters hold 45.59% (Jignesh Shah group), with no pledge.
+- **Against.**
+  - The promoter group carries the NSEL history. The Rs. 1,950 crore settlement was only approved in Nov-2025.
+  - The investor deck compares 63SATS with Google buying Wiz at 100 times sales. That is a sales pitch, not evidence.
+  - A crypto-style "CYBX Coin" is planned for FY27, which adds regulatory risk.
+  - The FY26 deck gives two different numbers for the same product: Rs. 30 crore in one table and Rs. 40 crore in another.
+- **Questions for management:**
+  1. Of the Rs. 218 crore H1 billing, how much is your own product and how much is resale of Palo Alto or Fortinet boxes (low margin)?
+  2. Why does the FY26 deck show AI CyberOps at Rs. 30 crore in one table and Rs. 40 crore in another?
+  3. When will the audited H1 numbers match the provisional Rs. 218 crore?
+  4. What is cash burn per quarter? How much of the Rs. 245 crore is left? Will you raise more money, and at what dilution to the parent?
+  5. What is the full-year target for operating profit or loss in FY27? What has to happen for FY28 to be positive?
+  6. Who are the top 5 clients, and what share of revenue do they give?
+  7. How many CYBX app users renew after year one?
+  8. Is CYBX Coin a token? Has any regulator looked at it? Will it be dropped if the RBI or SEBI objects?
+  9. Is the plan to list 63SATS separately? If so, when, and what happens to the parent's 65%?
+
+### Protean eGov Technologies: Early
+
+- **What it is doing.** Its new cloud and security line includes a managed security operations centre, a "Made in India" quantum-safe data vault linked to e-Sign, and data-privacy (DPDP) compliance work through Protean Infosec.
+- **Stock.** Rs. 649.55; P/E 35x; down 16% in a year but up 32% in 3 months.
+- **Against.** It does not report cyber revenue separately. The core business is government tax and pension work, and some of those contracts are up for renewal.
+- **Questions for management:**
+  1. What was revenue from cloud and security in H1 FY27? What is the target for FY28?
+  2. How many banks or government bodies use the quantum-safe vault today, and is any of it paid?
+  3. Does the RBI quantum-safe timeline (first deadline Dec-2027) give you a pipeline? How big is it?
+  4. How many people work in security, and how many did you hire this year?
+
+### Rashi Peripherals: Early
+
+- **What it is doing.** It is buying 67% of VDA Infosolutions for Rs. 368.5 crore cash (agreed 23-Jun-2026). VDA sells cloud, data centre, cybersecurity and managed services to companies. This moves Rashi from distributing hardware towards services.
+- **Stock.** Rs. 657.60; P/E 11x; up 96% in a year but down 31% from its high.
+- **Against.** Cyber is only one part of VDA. Rashi is a low-margin distributor, and the deal is not yet in the numbers.
+- **Questions for management:**
+  1. What share of VDA revenue is cybersecurity, and at what margin?
+  2. Has the deal closed? When does VDA show in the consolidated accounts?
+  3. What cyber brands do you distribute, and how fast did that grow in H1?
+  4. What is the timeline and price for buying the remaining 33%?
+
+### RailTel: Early
+
+- **What it is doing.** It offers a managed security operations centre, security testing and consulting to government and PSU clients. "Security operations centre" appears on 23 filing pages in 2026, the second highest of any company.
+- **Stock.** Rs. 242.97; P/E 23x; down 27% in a year.
+- **Against.** It does not report cyber revenue. The work is mostly as a system integrator, which means thin margins.
+- **Questions for management:**
+  1. What share of the order book is cybersecurity?
+  2. Are you bidding for bank or PSU security work linked to the RBI quantum-safe rules?
+  3. What is your margin on security work compared with telecom work?
+
+### ESDS Software Solution: Early. Expensive and newly listed
+
+- **What it is doing.** Security-as-a-service: a security operations centre, ransomware protection and threat monitoring, on top of its cloud and data centres. It listed in Sep-2026.
+- **Stock.** Rs. 1,000.10; P/E 88x; down 42.5% in 3 months.
+- **Questions for management:**
+  1. What share of revenue is security, and how fast is it growing?
+  2. How many security clients are banks?
+  3. Where did the IPO money go, and how much went to security?
+
+### Orient Technologies: Early
+
+- **What it is doing.** An IT systems and services company shifting to managed services, including cyber. Q2 FY27 operating profit rose 45.6% from the previous quarter.
+- **Stock.** Rs. 196.52; down 35% in a year.
+- **Questions for management:**
+  1. What was cyber revenue in H1?
+  2. Which security brands do you resell, and what are you building in-house?
+  3. Is the margin gain from security, or from other managed services?
+
+### Valiant Communications: Early. The stock has already run
+
+- **What it is doing.** On 13-Mar-2026 it partnered with Fortytwo42 Labs (Pune) on quantum-safe storage and login servers for defence, government and banks.
+- **Stock.** Rs. 1,577.55; P/E 62x; up 106% in a year.
+- **Against.** It is a small company, and the price already assumes a lot.
+- **Questions for management:**
+  1. Is there any paid quantum-safe order yet? From whom?
+  2. What revenue do you expect from it in FY28?
+  3. Who owns the cryptography IP: you or Fortytwo42?
+
+### Sterlite Technologies: Story, for cyber
+
+- **What it is doing.** It ran India's first quantum key distribution over multi-core fibre with C-DOT, plus trials with Colt in the UK.
+- **Why it is only a story for cyber.** This is a fibre company. Quantum-safe networking is a long-dated option, not a revenue line.
+- **Stock.** Rs. 584.90; P/E 38x; up 498% in a year but down 35% in 3 months. The rally was about AI data-centre fibre, not cyber.
+- **Questions for management:**
+  1. Is there any commercial quantum-safe fibre order?
+  2. When could it be more than 5% of revenue?
+
+### Accel Ltd: Story
+
+- **What it is doing.** On 18-Nov-2026 it took its stake in Secureinteli Technologies, a cyber consulting firm, to 84.1%.
+- **Why it is only a story.** Secureinteli's turnover fell to Rs. 9.1 crore in FY26 from Rs. 12.1 crore in FY25. The seller is a related party: the CMD sits on its board.
+- **Stock.** Rs. 10.30.
+- **Questions for management:**
+  1. Why buy more of a business whose sales are falling?
+  2. What is the growth plan, and how much will you invest?
+
+### Blue Cloud Softech: Story, with red flags
+
+- **What it claims.** Cyber is 25-30% of revenue (CEO on NDTV Profit, 7-Jul-2026). It also announced a $150 million contract with "SpaceX International", a Malaysian entity, for AI infrastructure and cyber work (10-Aug-2026).
+- **Red flags.**
+  - Its own Aug-2026 exchange filing contains an unedited drafting note: "These figures should be retained only after confirming exact consistency with the Company's formally disclosed FY26 financial results."
+  - It is unclear how the Malaysian entity is linked to SpaceX.
+  - The stock is down 39% in a year.
+- **Questions for management (if the user wants to spend the time):**
+  1. Who exactly is SpaceX International Ltd, and is it part of the US SpaceX group?
+  2. How much has been billed under the contract so far?
+  3. Why did the filing carry that note?
+
+### Already in the numbers (see section 4)
+
+- **Proven:** eMudhra, TechD (SME), iValue, Sattrix (SME).
+- **Proven but shrinking:** Quick Heal.
+- **Watch, already a deal-maker:** TAC Infosec announced the purchase of Safehouse Technologies, an Israeli consumer cyber firm (web reports, Jul-2026). That is the same push into consumers as 63SATS's CYBX app.
+- **Large caps:** HCL Tech, Tech Mahindra and Tata Communications sell security inside bigger IT deals.
+
+### Who to call first
+
+1. **63 Moons.** It has the biggest gap between what is promised (Rs. 600 crore in FY27, profit from FY28) and what is proven (losses). The answers to questions 1, 4 and 5 decide whether this is real.
+2. **Protean.** It is cheapest to check, and the RBI quantum-safe rules fit its vault directly.
+3. **Rashi.** It is the cheapest stock (P/E 11x), and the VDA deal is a real cash commitment.
+
 ## Notes and sources
 
 1. NSA warning and the eight-firm statement; US cyber stock moves: The Company Chronicle, 3-Dec-2026; CNBC, 3-Dec-2026; Motley Fool, 3-Dec-2026.
@@ -112,3 +249,4 @@ Anything that passes goes into the letter that evening, tagged **NEW**, with a c
 4. Prices, P/E, results, fund holdings, business descriptions and filing counts: StockScans, data to 11-13 Dec-2026 (fund holdings as of 30-Nov-2026).
 5. eMudhra certificate incident and CERT-In advisory: Lapaas Voice, 9-10 Dec-2026, citing the IT ministry; we have not read the original advisory.
 6. Rough valuation: our own assumptions on StockScans' trailing P/E; not a forecast.
+- Early movers (section 7): 63 Moons FY26 annual report and 63SATS investor updates (Apr-2026, H1 FY27 Oct-2026); 63 Moons Q2 FY27 results (4-Nov-2026) and shareholding Sep-2026; Economic Times 12-Oct-2026 (guidance Rs. 600 crore); Protean FY26 annual report and Q4 FY26 presentation; Rashi Peripherals filing and Business Standard, 23-24 Jun-2026; RailTel FY26 annual report; ESDS DRHP and FY26 annual report; Orient Technologies Q2 FY27 release (Nov-2026); Valiant Communications filing 13-Mar-2026; Sterlite Technologies Q3 and Q4 FY26 calls; Accel filing 18-Nov-2026; Blue Cloud Softech filing Aug-2026, Business Standard 10-Aug-2026, NDTV Profit interview 7-Jul-2026; TAC Infosec on Safehouse, web reports Jul-2026. Prices and valuations: StockScans, 11-Dec-2026 closes.

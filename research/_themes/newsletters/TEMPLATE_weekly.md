@@ -30,6 +30,8 @@ What could become a theme. Each with the evidence and a date:
 - **Price signals:** groups of stocks moving together without an obvious reason.
 Each signal ends with "watch", "research next week" or "drop".
 
+**Early movers this week:** the week's list of companies moving into each theme (from news, interviews, press releases, deals), each tagged Proven / Early: needs a management check / Story, with questions for management. Carry forward names still waiting for a management check.
+
 ## 4. Stock updates
 
 For every stock in the Top buys, next-in-line and theme lists of the latest monthly:

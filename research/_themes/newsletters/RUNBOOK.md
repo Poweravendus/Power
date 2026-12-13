@@ -19,6 +19,23 @@ Every **daily** runs four open scans before writing, and puts anything that pass
 Every **weekly** adds an open filings scan: searchDocuments groupBy=company for candidate phrases from the week's news and for the standing list in `radar_phrases.txt`; compare company counts with the same window a year earlier, normalised by the control phrase "working capital". A NEW item that appears in two dailies gets a full theme section in the weekly. The **monthly** re-ranks all themes from scratch.
 Log new themes in `calls.json` as a watch call at the last close, and add their triggers to `triggers.json`.
 
+### Early movers scan (every daily, added 13-Dec-2026)
+User's rule: "if you judge everything on history you will always miss the bus." For every ranked theme and every NEW theme, look for companies **moving into** it before the numbers show it: launches, partnerships, new subsidiaries, acquisitions, capex, key hires, tenders won, and management comments. Named sources, run every day:
+1. **Indian news:** getNews with no company filter (today, limit 50), plus a query per theme keyword.
+2. **Global news:** a live web search for each theme (global moves, deals, regulation) and "India company enters <theme>".
+3. **Management interviews:** getManagementInterviews with no filter (newest) and with each theme keyword (last 7 days).
+4. **Press releases and deals:** searchDocuments sort=newest, dateFrom=yesterday, docType in turn "Press Release", "M&A / Restructuring", "Orders / Contracts", with short queries (1-2 words, such as "cyber", "quantum"). Long multi-word queries return nothing.
+5. getCorporateEvents only for named stocks (it lists dividends, splits, mergers and board dates; it is not a press-release feed).
+
+Tag every company: **Proven** (in reported numbers) / **Early: needs a management check** / **Story** (claim bigger than evidence). Every Early or Story name gets 3-6 questions for management, because the user calls management to check. Flag governance and related-party issues plainly. Keep a running list per theme in the theme's special note or the weekly.
+
+Known gaps (tell the user, do not hide):
+- Interviews come only from channels StockScans transcribes (mainly ET Now, CNBC, NDTV Profit, Zee Business and Moneycontrol). Podcasts, small YouTube channels and conference talks are missed.
+- Paywalled news (ET Prime, Mint, Bloomberg, Reuters) gives only headlines and leads.
+- BSE and NSE sites are blocked from the cloud, so filings come through StockScans, hours to a day late.
+- There is no X/Twitter, Telegram or broker chat.
+- searchDocuments is limited to 10 calls a minute.
+
 ## Steps for every run
 1. Clone or pull the branch. If push is refused, attach the repo with add_repo (Poweravendus/Power, push).
 2. Read the latest monthly (`../monthly/RADAR_YYYY-MM.md`) for the current ranking, named stocks and calls; read `triggers.json` and `calls.json`.
