@@ -1,0 +1,48 @@
+Source: Andhra Pradesh Maritime Board official website, page "Ports > Ramayapatnam Port"
+URL: https://apmaritime.in/ports/ramayapatnam-port   (content extracted verbatim from the page's public JS bundle on 2026-12-14; progress figures stated "as of 16-Apr-26")
+
+GREENFIELD PORT — UNDER DEVELOPMENT
+RAMAYAPATNAM PORT (RPDCL — Ramayapatnam Port Development Corporation Ltd)
+
+Ramayapatnam Port is located in Prakasam District, about 90 km north of Krishnapatnam Port, with excellent connectivity
+to National Highway 16 and South-Central Railway line, both within 5 km. The port is being developed under Phase-I with
+4 berths designed to handle 34.04 MMTPA with an 80,000 DWT vessel capacity.
+
+SALIENT FEATURES
+SPV                      RPDCL (Ramayapatnam Port Development Corporation Ltd)
+Phase-I Capacity         34.04 MMTPA
+Phase-I Berths           4 Berths
+Phase-I Vessel Size      80,000 DWT
+Phase-I Depth            (-) 16.0 m CD
+Phase-I Land             850.79 Ac
+Master Plan Capacity     138.54 MMTPA
+Master Plan Berths       19 Berths
+Master Plan Vessel       2,00,000 DWT
+Master Plan Depth        (-) 20.2 m CD
+Master Plan Land         3775.24 Ac
+
+CONSTRUCTION DETAILS
+South Breakwater         3,700 mtr (Rock: 54.19 Lac MT)
+North Breakwater         1,350 mtr (Rock: 16.59 Lac MT)
+Dredging                 14.96 Million Cum (Reclamation: 66 Ha)
+Approach Channel         13.8 Km, Turning Circle 500 mtr
+Power                    8 MVA from Kandukur @ 35 Km
+Water Supply             0.5 MLD from Kavali Canal @ 17 Km
+Road Connectivity        5.5 Km 4-Lane from NH-16 (ROW 80m)
+Rail Connectivity        5.0 Km
+
+PROJECT OVERVIEW
+Contractor               M/s Navayuga Engineering Co. Ltd + Aurobindo Realty (JV)
+PMC / IE                 M/s AECOM + M/s URS ScottWilson (JV)
+Agreement Date           30-Jul-2021
+Commencement             24-Jun-2022
+Original Completion      23-Jun-2025
+Likely Completion        27-Apr-2026
+Physical Progress (as of 16-Apr-26)   77.92%
+Land Acquired            Ac. 812.76 / Ac. 850.79 (95.53%)
+R&R Status               Mondivaripalem & Avulavaripalem — completed; Karlapalem & Salipeta — yet to be evacuated
+
+HINTERLAND
+Primary:   Nellore, Prakasam, Guntur, Kurnool (AP)
+Secondary: Central AP, Telangana, Southern Orissa, Eastern MP & Chhattisgarh
+(Port-limit coordinates Point A–D are rendered on the page but not captured here.)
