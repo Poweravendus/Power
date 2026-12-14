@@ -1,6 +1,6 @@
 # Ramayapatnam Port: public document pack
 
-Compiled 14 Dec 2026, after JSW Infrastructure's Letter of Award (8 Dec 2026).
+Compiled 14 Dec 2026 (all blocked downloads retried the same day: same result), after JSW Infrastructure's Letter of Award (8 Dec 2026).
 Scope: public primary documents on the port from the period when the Andhra Pradesh government / APMB / RPDCL was developing it, plus related filings.
 Files are in `raw/`. Every file is named `YYYY-MM-DD_<issuer>_<subject>`.
 
@@ -8,12 +8,17 @@ Files are in `raw/`. Every file is named `YYYY-MM-DD_<issuer>_<subject>`.
 
 ---
 
-## A. Downloaded (25 files, ~12 MB)
+## A. Downloaded (26 files, ~14 MB)
 
 ### A1. APMB / developer
 | File | What it is | Key content |
 |---|---|---|
 | `apmb/2026-04-16_APMB_website_Ramayapatnam_port_factsheet.txt` | APMB's official port page (apmaritime.in/ports/ramayapatnam-port), extracted verbatim | Phase-I 34.04 MTPA, 4 berths, 80k DWT, -16 m CD, 850.79 ac. Master plan 138.54 MTPA, 19 berths, 200k DWT, 3,775 ac. EPC: Navayuga + Aurobindo Realty JV; PMC/IE: AECOM + URS ScottWilson. Agreement 30-Jul-21; start 24-Jun-22; original completion 23-Jun-25, likely 27-Apr-26. **Physical progress 77.92% as of 16-Apr-26.** Land 95.5% acquired. **R&R: Karlapalem & Salipeta villages "yet to be evacuated".** |
+
+### A1b. Tender
+| File | What it is | Key content |
+|---|---|---|
+| `tender/2024-10-10_APMB_EoI_port_operators_incl_Ramayapatnam_DOP-12-29-2024.pdf` | APMB Expression of Interest for construction, development, O&M of ports (File No. DOP-12/29/2024-ZO-PO-EG-KKD-DOP), 21 pp; copy hosted by the Indian Embassy Berlin | Sec 3.1 "About Ramayapatnam Port": 16 m draft, 4 berths, 80k DWT Phase-I / 1.2 lakh DWT Phase-II, 34.04 → 138.54 MMTPA; primary hinterland Nellore, Prakasam, Guntur, Kurnool + Telangana (Nalgonda, Mahbubnagar, Ranga Reddy, Hyderabad). Layout drawing included. |
 
 ### A2. Environment
 | File | What it is | Key content |
@@ -53,7 +58,6 @@ Files are in `raw/`. Every file is named `YYYY-MM-DD_<issuer>_<subject>`.
 
 | Document | Where / reference | Why it matters |
 |---|---|---|
-| **EoI for port operators (APMB, ~Oct 2024)**, File No. DOP-12/29/2024-ZO-PO-EG-KKD-DOP, with an "About Ramayapatnam Port" section; deadline 04-Nov-2024 | https://indembassybern.gov.in/newsImage/1728622893_7774_EoI%20Tender.pdf ; UAE embassy copy: https://www.indembassyuae.gov.in/pdf/Tender%20Invitation%20from%20Andra%20Pradesh%20Port%20and%20Harbour%20Projects.pdf | The state's own pitch: traffic, scope, structure. |
 | **RFP for DBFOT port operator (2026)** and pre-bid replies | APMB / AP e-procurement (tender.apeprocurement.gov.in). Approved after the Tender Evaluation & EPC Committee meeting of 23-Apr-2026. Aggregator listing showed a 13-Jul-2026 closing date. | Draft concession agreement terms: revenue-share base, minimum guaranteed throughput, capex obligations, APMB's 12% equity mechanics. |
 | **Environmental & CRZ clearance letter + final EIA/EMP** | Parivesh: proposal IA/AP/MIS/136641/2020, F.No. 10-8/2020-IA-III (EIA by Indomer; RITES also did EIA work per its FY22 Annual Report p.98) | EC conditions, dredging and disposal limits, validity. |
 | **DPR (RITES), approved June 2020** | AP govt GO (goir.ap.gov.in). Phase-I ₹3,736 cr, 36 months. | Base traffic forecast and cost. |
