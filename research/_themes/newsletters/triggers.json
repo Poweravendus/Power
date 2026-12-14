@@ -139,9 +139,9 @@
   "theme": "Small-loan lenders",
   "trigger": "Rabi sowing in drought states",
   "how": "web search agriculture ministry",
-  "status": "not yet",
-  "last_change": "2026-12-10",
-  "note": "About 5,000 acres of paddy withering in Tiruvarur, Tamil Nadu after Mettur dam closure (CNBC-TV18, 10-Dec-2026). Cyclone Kaani alert 9-Dec."
+  "status": "hit (negative)",
+  "last_change": "2026-12-14",
+  "note": "Wheat sowing down 11.25% at 2.49 crore hectares to 11-Dec-2026 on dry soils after weak monsoon; Rajasthan drought aid. Bad for rural borrowers in drought states."
  },
  {
   "id": "L5",
@@ -176,8 +176,8 @@
   "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
   "how": "web search",
   "status": "building",
-  "last_change": "2026-12-09",
-  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec."
+  "last_change": "2026-12-14",
+  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec. India-Canada CEPA talks concluded 12-Dec-2026 (signing in 2027; Canada removes tariffs on 97.77% of lines). EU signing still 16-Dec."
  },
  {
   "id": "E2",
@@ -229,9 +229,9 @@
   "theme": "Spending",
   "trigger": "Car and two-wheeler price increases",
   "how": "getNews",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-14",
+  "note": "MoRTH draft (Dec-2026): ABS mandatory for a class of two-wheelers from Apr-2028 plus two helmets per vehicle. Cost increase for entry bikes; Hero -4.5% on 14-Dec."
  },
  {
   "id": "M1",
@@ -239,8 +239,8 @@
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
   "status": "hit",
-  "last_change": "2026-12-11",
-  "note": "Fed hiked to 4.00-4.25% on 9-Dec-2026, two more hikes signalled for 2027. India CPI for November due about 12-Dec. Rupee about 92.45 on 11-Dec; India 10-year 7.23%, first weekly fall in three weeks."
+  "last_change": "2026-12-14",
+  "note": "Nov CPI 6.17% (released 14-Dec-2026), above 6% for a second month; food 9.04%. Fed hiked 9-Dec. Raises odds of another RBI hike on 3-5 Feb 2027."
  },
  {
   "id": "C1",
@@ -284,7 +284,25 @@
   "trigger": "Global cyber stocks hold 3-Dec gains, or a major attack on an Indian bank",
   "how": "daily price and news",
   "status": "building",
-  "last_change": "2026-12-13",
-  "note": "NSA warning 3-Dec-2026: CrowdStrike, Palo Alto, Cloudflare, Zscaler +11-15% intraday."
+  "last_change": "2026-12-14",
+  "note": "NSA warning 3-Dec-2026: CrowdStrike, Palo Alto, Cloudflare, Zscaler +11-15% intraday. 14-Dec-2026: global Microsoft Azure outage (IndiGo cancelled 287 flights) and a Kotak Mahindra Bank outage of UPI, app and ATMs; cause not disclosed, no attack confirmed. Still building, not hit."
+ },
+ {
+  "id": "D1",
+  "theme": "Data centres",
+  "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
+  "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
+  "status": "building",
+  "last_change": "2026-12-14",
+  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec)."
+ },
+ {
+  "id": "D2",
+  "theme": "Data centres",
+  "trigger": "Binding contracts behind MoUs (SETL/GScale-Schneider), Indian data-centre capacity and power deals",
+  "how": "Company filings, state MoUs, getManagementInterviews",
+  "status": "not yet",
+  "last_change": "2026-12-14",
+  "note": "SETL subsidiary GScale: Telangana MoU Rs. 1,000 crore; Schneider MoU non-binding (management, ET Now 14-Dec-2026)."
  }
 ]

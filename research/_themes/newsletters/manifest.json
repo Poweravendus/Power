@@ -1,5 +1,15 @@
 [
  {
+  "type": "daily",
+  "date": "2026-12-14",
+  "id": "daily-2026-12-14",
+  "title": "Daily theme letter, Monday 14 December 2026",
+  "headline": "Inflation 6.17%, above 6% again: February hike risk up. NEW: AI data centres (Black Box Rs. 5,000 crore US order) added as a watch call. Cyber names keep running; two-wheeler ABS rule hits Hero.",
+  "html": "editions/daily-2026-12-14.html",
+  "pdf": "pdf/Daily_2026-12-14.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-14.md"
+ },
+ {
   "type": "special",
   "date": "2026-12-13",
   "id": "special-2026-12-13-cybersecurity",

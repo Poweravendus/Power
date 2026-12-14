@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily theme letter, Monday 14 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Daily</span>
+<h1>Inflation 6.17%; NEW: AI data centres (Black Box Rs. 5,000 crore order)</h1>
+<div class="lede"><p><strong>Data as of 14-Dec-2026, 7:00 PM IST.</strong> Prices are today's closes. News checked up to 7:00 PM IST. Read it at the end of the day. Sources are in the notes at the end. Management, broker and press views are opinion.</p>
+<p><strong>Today in one line:</strong> inflation came in at 6.17%, above the RBI's 6% limit for a second month, so another rate rise in February is now more likely. The market was flat, but a new theme passed our scans: AI data centres. Black Box won a Rs. 5,000 crore order from a US hyperscaler (one of the giant cloud companies), and we add data centres as a watch call. Cyber stocks kept running: Quick Heal hit its upper limit and TechD jumped 20%.</p></div></header>
+<nav class="links"><a href="#1-markets-today">1</a><a href="#2-new-on-radar">2</a><a href="#3-macro-and-policy">3</a><a href="#4-news-on-our-themes">4</a><a href="#5-triggers-hit-today">5</a><a href="#6-our-calls-today">6</a><a href="#7-tomorrow">7</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-markets-today">1. Markets today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Today</th>
+<th>Change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,932</td>
+<td>flat</td>
+<td>Narrow range; analysts call it a pause, not a fall</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>18,079</td>
+<td>flat</td>
+<td>No direction</td>
+</tr>
+<tr>
+<td>Best</td>
+<td>Pharma (Sun Pharma +4% after closing its Organon deal), auto parts</td>
+<td></td>
+<td>Endurance and Studds rose on the new two-wheeler safety rules</td>
+</tr>
+<tr>
+<td>Worst</td>
+<td>PSU banks -2.6%, two-wheelers</td>
+<td></td>
+<td>Supreme Court pension order; ABS rule</td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>Rs. 92.19 per dollar</td>
+<td>stronger by 32 paise</td>
+<td>Two-week high; foreign buying, cheaper oil</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>about $86</td>
+<td>up slightly</td>
+<td>Trump warned the US may "finish off" the Iran war</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-new-on-radar">2. New on radar</h2>
+<ul>
+<li><strong>NEW: AI data centres (Watch).</strong> Black Box won its largest order ever: over $500 million (about Rs. 5,000 crore) for fibre and network work at a US hyperscaler data centre, delivered over 24-36 months (14-Dec-2026). Aurionpro's CEO said it has Rs. 350-400 crore of data-centre orders (ET Now, 14-Dec). We first flagged data-centre orders in Saturday's weekly, and this is the second sighting, so it becomes a watch call at today's closes.</li>
+<li><strong>Black Box: Proven.</strong> The orders are real, and 9 active funds hold it (Quant bought heavily in November).</li>
+<li><strong>But it did not react.</strong> The stock hit Rs. 1,158 in the morning (+7.6%), then closed at Rs. 1,065, down 1%. It had doubled in a year and trades at 72 times earnings, so the news was already in the price.</li>
+<li><strong>Aurionpro: Early.</strong> It is a banking software company moving into data-centre building. The stock is down 43% in a year and trades at 18 times earnings.</li>
+<li><strong>Standard Engineering (SETL): Story.</strong> Its subsidiary GScale signed a Telangana MoU for Rs. 1,000 crore of data-centre equipment manufacturing. Management itself said the Schneider Electric agreement is "non-binding." The stock trades at 94 times earnings and is up 179% in a year.</li>
+<li><strong>Questions:</strong> Black Box: what margin and working capital does the order carry, and how much revenue comes from one customer? Aurionpro: what share of revenue is data centres, and why has debt risen? SETL: when does the Schneider deal become binding?</li>
+<li><strong>NEW: two-wheeler safety rules (Watch, seen once).</strong> The road ministry's draft makes ABS braking compulsory for a class of two-wheelers from April 2028, with two helmets per bike.</li>
+<li>Brake and parts makers gain: Endurance is up 18.6% this week and Studds 11%. Entry-level bike makers lose: Hero fell 4.5%, because 90% of its home volume is under 125cc (Axis Securities). This hits our spending call.</li>
+<li><strong>Cyber: still running.</strong> Quick Heal hit its 10% upper limit after a Rs. 31 crore block deal at a 9.4% premium (up 81% in 9 sessions). TechD rose 20%, iValue 13% and eMudhra 5%. Our basket is up 9% in one day on sentiment, not news. We stay at Watch and would not chase.</li>
+<li><strong>Outages, not attacks.</strong> A Microsoft Azure outage forced IndiGo to cancel flights, and Kotak's UPI, app and ATMs went down (14-Dec). No cause was given and nothing points to an attack.</li>
+<li><strong>Early mover, nuclear (steady power): Walchandnagar Industries, Early.</strong> It makes reactor parts and plans about Rs. 800 crore of capex once the nuclear rules come out (ET Now, 14-Dec). Questions: what is the nuclear order book, and is any capex committed?</li>
+</ul>
+<h2 id="3-macro-and-policy">3. Macro and policy</h2>
+<ul>
+<li><strong>Inflation 6.17% in November</strong> (released 14-Dec-2026), up from 6.09%. Food is up 9.04%, and prices rose in 10 of 12 categories. <strong>Why it matters:</strong> the RBI raised rates by 50 basis points to 6% on 4-Dec. Two months over the 6% limit make another rise on 3-5 Feb more likely. That is bad for lenders' borrowing costs (theme 3) and for spending (theme 5).</li>
+<li><strong>Trade deficit hit $49.6 billion in November</strong> as imports jumped 45% (oil, gold, electronics). That will pressure the rupee once foreign buying slows.</li>
+<li><strong>Wheat sowing is down 11%</strong> because a weak monsoon left soils dry. Rajasthan is giving drought aid. <strong>Why it matters:</strong> rural borrowers in drought states may struggle to repay. That is our trigger L4, and it is bad for small-loan lenders.</li>
+<li><strong>India-Canada trade deal concluded</strong> on 12-Dec (Canada drops duty on 97.8% of lines; signing in 2027). EU signs on 16-Dec. Both help Europe+1, textiles and leather.</li>
+<li><strong>Also:</strong> PSU banks fell 2.6% on a Supreme Court pension order (arrears from March 2019). Petronet said Qatar will cut its 2027 LNG supply by one third, which supports coal power (our steady power theme).</li>
+</ul>
+<h2 id="4-news-on-our-themes">4. News on our themes</h2>
+<ul>
+<li><strong>Steady power (Act):</strong> Power Mech +0.8%, KSB -1.1%, others flat; no order news.</li>
+<li><strong>Small-loan lenders (Act on Dec-Jan data):</strong> Satin +1.1%, L&amp;T Finance +0.3%, CreditAccess +0.3%, Ujjivan -0.7%. The drought and inflation news is bad for the sector. The Svatantra share sale opens on 16-Dec.</li>
+<li><strong>Europe+1 (Prepare):</strong> Nelcast +7.1% to Rs. 200 (up 20% in a week, no fund holders), Menon +2.6%. The basket is 14% ahead in ten days; we repeat: take some profit.</li>
+<li><strong>Spending (Wait):</strong> Hero -4.5% on the ABS rule. Maruti -0.7% after a supplier fire cut parts to its Haryana plants.</li>
+<li><strong>GLP-1 (Act selectively):</strong> flat, no news. <strong>AI and IT (Avoid):</strong> Nifty IT -0.7%; the call is 2.2% against us, down from 3.0%.</li>
+</ul>
+<h2 id="5-triggers-hit-today">5. Triggers hit today</h2>
+<ul>
+<li><strong>Hit:</strong> M1 (inflation 6.17%) and L4 (wheat sowing down 11%; bad for lenders).</li>
+<li><strong>Building:</strong> S3 (ABS costs from April 2028), E1 (Canada concluded; EU signs on 16-Dec), and the new D1 (data-centre orders).</li>
+<li><strong>Not hit:</strong> C5. The outages were not shown to be attacks.</li>
+</ul>
+<p>The other 27 of our 34 triggers did not change.</p>
+<h2 id="6-our-calls-today">6. Our calls today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Return since entry</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top buys: Power Mech, L&amp;T Fin, Ujjivan, Thermax, KSB</td>
+<td>-1.9%, +2.2%, -4.2%, -2.5%, -3.4%</td>
+<td>average -2.5%</td>
+</tr>
+<tr>
+<td>Steady power / Lenders / Europe+1</td>
+<td>-2.4% / +2.1% / +14.6%</td>
+<td>-2.8% / +1.7% / +14.2%</td>
+</tr>
+<tr>
+<td>Spending (Wait) / AI and IT (Avoid)</td>
+<td>-0.9% / +3.1%</td>
+<td>-1.8% / +2.2% against us</td>
+</tr>
+<tr>
+<td>Cyber (Watch, 11-Dec) / Data centres (Watch, new)</td>
+<td>+9.0% / 0.0%</td>
+<td>+9.1% / 0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Entry for the first five rows is 4-Dec.</p>
+<h2 id="7-tomorrow">7. Tomorrow</h2>
+<ul>
+<li>16-Dec: EU trade deal signing and the Svatantra share sale. We will also watch whether Black Box holds Rs. 1,050.</li>
+</ul>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Markets: Business Today and Kotak Neo closing reports; rupee, CNBC-TV18 (PTI); all 14-Dec-2026. Prices and sector table: StockScans.</li>
+<li>Macro: CPI and trade data, Business Standard; wheat, CNBC-TV18; CEPA, Business Standard, 13-Dec; PSU pensions, Mint and Zee Business; Petronet, Business Standard; all 14-Dec unless stated.</li>
+<li>Companies: Black Box, Moneycontrol and Business Standard; Aurionpro, SETL and Walchandnagar, ET Now interviews; ABS draft, Business Standard and Business Today (Axis Securities); Quick Heal, Moneycontrol; outages, Moneycontrol and Inc42; Maruti, company filing (13-Dec); all 14-Dec unless stated. Fund holdings: StockScans, 30-Nov. No news on the other named stocks.</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>
