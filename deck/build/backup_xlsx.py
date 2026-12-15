@@ -13,7 +13,7 @@ OUT = sys.argv[1]
 U = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/'
 MF = {'JSW': U + 'c219c839-JSW_Infra_2.xlsx', 'OLD': U + '23690ef9-JSW_Infra_1.xlsx',
       'APSEZ': U + '56c61a15-Adani_Ports__SEZ_1.xlsx', 'BAND': U + 'a9e0e84c-valuation_band_JSW_Infra.xlsx'}
-MNAME = {'JSW': 'JSW_Infra_2.xlsx', 'OLD': 'JSW_Infra_1.xlsx', 'APSEZ': 'Adani_Ports__SEZ_1.xlsx', 'BAND': 'valuation_band_JSW_Infra.xlsx'}
+MNAME = {'JSW': 'JSW Infra_2.xlsx', 'OLD': 'JSW Infra_1.xlsx', 'APSEZ': 'Adani Ports & SEZ_1.xlsx', 'BAND': 'valuation band_JSW Infra.xlsx'}
 _wb = {}
 def MW(k):
     if k not in _wb: _wb[k] = openpyxl.load_workbook(MF[k], data_only=True)
@@ -41,6 +41,7 @@ BASIS_FILL = {'Public': PUB, 'Model': LIGHT, 'Calc': CALC, 'Estimate': EST, 'Mgm
 wb = Workbook(); wb.remove(wb.active)
 LINKS = []        # (sheet, cell, value, model key, model ref, description)
 def link(ws, cell, k, ref, desc, fmt=None):
+    ref = ref.replace("'Ramayapatnam Valuation'!", '\x00').replace('Ramayapatnam Valuation!', "'Ramayapatnam Valuation'!").replace('\x00', "'Ramayapatnam Valuation'!")
     v = mv(k, ref)
     c = ws[cell]; c.value = v; c.font = font(col=BLUE); c.number_format = fmt or c.number_format
     LINKS.append((ws.title, cell, v, k, ref, desc))
@@ -195,7 +196,7 @@ RVq = "'Ramayapatnam Valuation'"
 ws = new(2, 'FrontPage', 'First page: Ramayapatnam: Paying Up for Time', 'ADD, TP Rs 360; key messages of the note')
 ex = 40; names = {}
 r = block_hdr(ws, ex, 'Workings')
-ws.cell(r, 2, 'CMP, Rs'); ws.cell(r, 4, 318.3).font = font(col=BLUE); names['cmp'] = f'D{r}'; ws.cell(r, 7, 'I07'); r += 1
+ws.cell(r, 2, 'CMP, Rs'); link(ws, f'D{r}', 'JSW', 'Valuation!C2', 'CMP (model Valuation sheet)'); names['cmp'] = f'D{r}'; ws.cell(r, 7, 'I07'); CMPREF = f"'S02_FrontPage'!D{r}"; r += 1
 ws.cell(r, 2, 'TP @18x FY28E EV/EBITDA, Rs'); link(ws, f'D{r}', 'JSW', 'Valuation!H34', 'TP 18x FY28E'); names['tp'] = f'D{r}'; r += 1
 ws.cell(r, 2, 'Upside'); ws.cell(r, 4, f'=ROUND({names["tp"]},-1)/{names["cmp"]}-1').number_format = '0.0%'; names['up'] = f'D{r}'; r += 1
 ws.cell(r, 2, 'Capex FY27E–FY30E, Rs mn'); ws.cell(r, 4, '=SUM(F{0}:I{0})'.format(r + 1)); names['capex'] = f'D{r}'
@@ -402,7 +403,7 @@ p = table(ws, r, 2, ['Item', 'Ramayapatnam', 'Krishnapatnam', 'Unit'], [
  ('Revenue FY30E', [('L', 'JSW', 'Ramayapatnam!S16'), ('L', 'APSEZ', 'Krishnapatnam!Y65'), 'Rs mn']),
  ('EBITDA FY30E', [('L', 'JSW', 'Ramayapatnam!S23'), ('L', 'APSEZ', 'Krishnapatnam!Y74'), 'Rs mn']),
  ('EBITDA FY26', [None, ('L', 'APSEZ', 'Krishnapatnam!U74'), 'Rs mn']),
- ('Revenue share to state', [0.1008, ('L', 'APSEZ', 'Krishnapatnam!Y68'), '%']),
+ ('Revenue share to state', [('L', 'JSW', 'Ramayapatnam!N211'), ('L', 'APSEZ', 'Krishnapatnam!Y68'), '%']),
  ('Gross block FY26 (book)', [('L', 'JSW', f'{RV}!D111'), ('L', 'APSEZ', 'Krishnapatnam!U78'), 'Rs mn']),
  ('Adani purchase EV (100%)', [None, 136750, 'Rs mn']),
  ('Capacity at acquisition', [None, 64, 'MTPA']),
@@ -549,9 +550,9 @@ L_ = [
  ('EBITDA margin (after revenue share), %', ('L', 'JSW', f'{RV}!C115'), ('L', 'JSW', f'{RV}!D115'), '0%'),  # 10
  ('Capex / tonne, Rs/t', '=C7/C6', '=D7/D6', '#,##0'),                                                     # 11
  ('Utilisation, %', ('L', 'JSW', f'{RV}!C116'), ('L', 'JSW', f'{RV}!D116'), '0%'),                         # 12
- ('Depreciation rate, % of capital', 0.045, 0.045, '0.0%'),                                                 # 13
- ('Tax rate, %', 0.2517, 0.2517, '0.00%'),                                                                  # 14
- ('Revenue share to state, %', 0, 0.1008, '0.00%'),                                                         # 15
+ ('Depreciation rate, % of capital', ('L', 'JSW', 'Assumptions!BD1634'), ('L', 'JSW', 'Assumptions!BD1641'), '0.0%'),                                                 # 13
+ ('Tax rate, %', ('L', 'JSW', 'Ramayapatnam!N213'), ('L', 'JSW', 'Ramayapatnam!N213'), '0.00%'),                                                                  # 14
+ ('Revenue share to state, %', 0, ('L', 'JSW', 'Ramayapatnam!N211'), '0.00%'),                                                         # 15
  ('Volume, MT', '=C6*C12', '=D6*D12', '0.0'),                                                               # 16
  ('EBITDA', '=C6*C12*C9*C10', '=D6*D12*D9*D10', '#,##0'),                                                   # 17
  ('EBITDA / tonne, Rs/t', '=C17/C16', '=D17/D16', '#,##0'),                                                 # 18
@@ -640,6 +641,10 @@ for i, (lab, a, b, c_, d, f_) in enumerate(VF):
         cc = ws.cell(rr, col, v if v != '' else None); cc.number_format = ff; cc.border = BOX
         cc.font = font(lab.startswith('Value'), BLUE if isinstance(v, (int, float)) and not isinstance(v, bool) else BLACK)
 ws['D25'] = '=C24/C15'; ws['F25'] = '=E24/E15'   # % of EV reaching JSW
+link(ws, 'C22', 'JSW', 'Ramayapatnam!N212', 'APMB equity stake'); ws['C22'].number_format = '0%'
+for cc in ('C14', 'E14', 'C20', 'E20'): ws[cc].fill = PatternFill('solid', fgColor='FFFF00')
+ws['G14'] = 'Analyst assumption (yellow): 18x as in TP'; ws['G20'] = 'Analyst assumption (yellow): 80:20 project debt'
+for cc in ('G14', 'G20'): ws[cc].font = font(i=True, col=GREY)
 ws.cell(25, 4).number_format = '0%'; ws.cell(25, 6).number_format = '0%'
 # 15x sensitivity
 s = 28
@@ -746,7 +751,7 @@ lc.x_axis.delete = False; lc.y_axis.delete = False; lc.x_axis.number_format = 'm
 ws.add_chart(lc, f'J{b0}')
 rows = [
  ('Headline', 'TP Rs 360 = 18x FY28E EV/EBITDA (Rs 357 rounded)', f'={tpcell}', 'fmt:0.0', 'Model', 'I01', 'Valuation!H34', '', 'OPEN: Rs 40 bn in Consol!P80/P111 lifts TP by ~Rs 17'),
- ('Headline', '~13% upside', f'=ROUND({tpcell},-1)/318.3-1', 'fmt:0%', 'Calc', 'I07', '', '', ''),
+ ('Headline', '~13% upside', f'=ROUND({tpcell},-1)/{CMPREF}-1', 'fmt:0%', 'Calc', 'I07', '', '', ''),
  ('Headline', '~Rs 283 bn FY27–30E capex', f'=N{p["Capex"]}', 'fmt:#,##0', 'Calc', 'I01', 'Consol!P190:S190', '', ''),
  ('Headline', 'FCFF negative until FY30E', f'=N{p["Free cash flow to firm (FCFF)"]}', 'fmt:#,##0;(#,##0)', 'Calc', 'I01', 'Consol!P200:S200', '', ''),
  ('Band', 'Latest 19.4x; average 23.9x; –2 SD 18.4x', f'=C{srow+n-1}', 'fmt:0.0', 'Model', 'I04', "'Valuation Band'!T (last row) / AF12:AJ12", '', ''),
@@ -762,8 +767,8 @@ Y5 = list(NF)
 t = 5
 ws.cell(t, 2, 'Inputs').font = font(True, NAVY)
 inp = table(ws, t + 1, 2, ['Company', 'CMP, Rs', 'Shares, mn', 'FY26 net debt, Rs mn', 'Mcap, Rs bn', 'EV, Rs bn', 'TP, Rs', 'Basis'], [
- ('Adani Ports', [1837.9, ('L', 'APSEZ', "'New FinSumm'!AA76"), ('L', 'APSEZ', "'New FinSumm'!Y34"), f'=C{t+2}*D{t+2}/1000', f'=F{t+2}+E{t+2}/1000', 2180, '18x FY28E EV/EBITDA']),
- ('JSW Infra', [318.3, 2330, ('L', 'JSW', 'Consol!O233'), f'=C{t+3}*D{t+3}/1000', f'=F{t+3}+E{t+3}/1000', ('L', 'JSW', 'Valuation!H34'), '18x FY28E EV/EBITDA']),
+ ('Adani Ports', [1837.9, ('L', 'APSEZ', "'New FinSumm'!AA76"), ('L', 'APSEZ', "'New FinSumm'!Y34"), f'=C{t+2}*D{t+2}/1000', f'=F{t+2}+E{t+2}/1000', ('L', 'APSEZ', "'Put it briefly'!G44"), '18x FY28E EV/EBITDA']),
+ ('JSW Infra', [('L', 'JSW', 'Valuation!C2'), ('L', 'JSW', 'NewFinSumm!L75'), ('L', 'JSW', 'Consol!O233'), f'=C{t+3}*D{t+3}/1000', f'=F{t+3}+E{t+3}/1000', ('L', 'JSW', 'Valuation!H34'), '18x FY28E EV/EBITDA']),
 ], fmt=['#,##0.0', '#,##0.0', '#,##0', '#,##0', '#,##0', '#,##0', '@'])
 ws.cell(t + 2, 3).font = font(col=BLUE); ws.cell(t + 2, 8).font = font(col=BLUE); ws.cell(t + 3, 3).font = font(col=BLUE); ws.cell(t + 3, 4).font = font(col=BLUE)
 ws.cell(t + 4, 2, 'CMP: StockScans 15-Dec-26 (I07). APSEZ TP 2,180 = 18x FY28E EV/EBITDA per APSEZ model (I03). JSW shares 2,330 mn post Jun-26 QIP (W19 p.1).').font = font(i=True, col=GREY)

@@ -3,10 +3,10 @@
 Before you paste the prompt, open these five workbooks in the same Excel session. Use the exact file names below, or change the names in the prompt to match yours.
 
 1. `JSW_Infra_Ramayapatnam_Backup.xlsx` (the backup; this is the one being edited)
-2. `JSW_Infra_2.xlsx` (latest JSW Infra model)
-3. `JSW_Infra_1.xlsx` (previous JSW Infra model, before the award)
-4. `Adani_Ports__SEZ_1.xlsx` (APSEZ model)
-5. `valuation_band_JSW_Infra.xlsx` (EV/EBITDA band data)
+2. `JSW Infra_2.xlsx` (latest JSW Infra model)
+3. `JSW Infra_1.xlsx` (previous JSW Infra model, before the award)
+4. `Adani Ports & SEZ_1.xlsx` (APSEZ model)
+5. `valuation band_JSW Infra.xlsx` (EV/EBITDA band data)
 
 ---
 
@@ -58,3 +58,52 @@ When you finish, tell me:
 - how many links were made;
 - how many mismatches and errors there are;
 - the five largest differences.
+
+
+---
+
+## Follow-up prompt: for the copy you have already linked (15-Dec run)
+
+Use this on the backup you've already linked. It adds the 11 inputs the first run found unlinked, plus the two fixes it reported. Don't re-run the full prompt above on that file.
+
+Copy everything below this line.
+
+In `JSW_Infra_Ramayapatnam_Backup.xlsx` (already linked to the models), make only these changes. The source models are open as `JSW Infra_2.xlsx` and `Adani Ports & SEZ_1.xlsx`.
+
+1. Replace each of these hard-coded blue inputs with a red external link to the cell shown. Keep each cell's number format.
+
+| Backup cell | Link to |
+|---|---|
+| S02_FrontPage!D41 | `'[JSW Infra_2.xlsx]Valuation'!C2` (CMP) |
+| S13_ValSummary!C8 | `'[JSW Infra_2.xlsx]Valuation'!C2` (CMP) |
+| S13_ValSummary!D8 | `'[JSW Infra_2.xlsx]NewFinSumm'!L75` (shares, FY27E) |
+| S13_ValSummary!H7 | `'[Adani Ports & SEZ_1.xlsx]Put it briefly'!G44` (APSEZ TP; shows 2,180 at #,##0) |
+| S07_KeniEcon!C13 | `'[JSW Infra_2.xlsx]Assumptions'!BD1634` (Keni depreciation rate) |
+| S07_KeniEcon!D13 | `'[JSW Infra_2.xlsx]Assumptions'!BD1641` (Ramayapatnam depreciation rate) |
+| S07_KeniEcon!C14 | `'[JSW Infra_2.xlsx]Ramayapatnam'!N213` (tax rate) |
+| S07_KeniEcon!D14 | `'[JSW Infra_2.xlsx]Ramayapatnam'!N213` (tax rate) |
+| S07_KeniEcon!D15 | `'[JSW Infra_2.xlsx]Ramayapatnam'!N211` (revenue share 10.08%) |
+| S06_Krishnapatnam!C50 | `'[JSW Infra_2.xlsx]Ramayapatnam'!N211` (revenue share 10.08%) |
+| S08_ValueFlow!C22 | `'[JSW Infra_2.xlsx]Ramayapatnam'!N212` (APMB stake 12%) |
+
+2. In the `S12_Valuation` claim table, find the "~13% upside" formula `=ROUND(…,-1)/318.3-1`. Replace `318.3` with `'S02_FrontPage'!D41`.
+
+3. Fill S08_ValueFlow!C14, E14, C20 and E20 yellow (`FFFF00`). They are analyst assumptions, not model values: 18x EV/EBITDA and 80% project debt. Leave them as values.
+
+4. Leave these as hard inputs. They are not model values:
+   - S13_ValSummary!C7 (Adani Ports CMP 1,837.9, market data, 15-Dec);
+   - S04_Story!D89 (Phase II +34 MTPA; the model's Ramayapatnam capacity row stays at 34 through FY32E);
+   - S08_ValueFlow!E13, E18 and E23 (zeros for Keni: no revenue share, no premium, no state stake).
+
+5. In `Link_Map` column E, replace `JSW_Infra_2.xlsx` with `JSW Infra_2.xlsx`, `JSW_Infra_1.xlsx` with `JSW Infra_1.xlsx`, `Adani_Ports__SEZ_1.xlsx` with `Adani Ports & SEZ_1.xlsx`, and `valuation_band_JSW_Infra.xlsx` with `valuation band_JSW Infra.xlsx`. In column F, replace `Ramayapatnam Valuation!` with `'Ramayapatnam Valuation'!` wherever it is not already quoted.
+
+6. Add the 11 links from step 1 to the bottom of `Link_Map` in the same layout. Then recalculate, and confirm each linked value equals the value it replaced:
+   - CMP 318.3;
+   - shares 2,330;
+   - APSEZ TP 2,179.5;
+   - depreciation rate 4.5%;
+   - tax rate 25.17%;
+   - revenue share 10.08%;
+   - APMB stake 12%.
+
+   List any difference. Change nothing else.
