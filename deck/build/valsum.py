@@ -11,7 +11,7 @@ def jr(r): return [JF.cell(r, c).value for c in YJ]
 def ar(r): return [A.cell(r, c).value for c in YA]
 co = {
  'Adani Ports': dict(cmp=1837.9, sh=2303.939, nd=A.cell(34, 25).value, rev=ar(5), ebitda=ar(7), pat=ar(15), eps=ar(16),
-                     mgn=ar(58), roe=ar(63), roic=ar(66), tp=('18x EV/EBITDA', '2,100'), epsd=0),
+                     mgn=ar(58), roe=ar(63), roic=ar(66), tp=('18x EV/EBITDA', '2,180'), epsd=0),
  'JSW Infra':   dict(cmp=318.3, sh=2330, nd=JC.cell(233, 15).value, rev=jr(5), ebitda=jr(7), pat=jr(15), eps=jr(16),
                      mgn=jr(57), roe=jr(62), roic=jr(65), tp=('18x EV/EBITDA', '360'), epsd=1),
 }
@@ -62,7 +62,7 @@ for t in ts:
 for sh in s.shapes:
     if sh.has_text_frame and sh.text_frame.text.startswith('Source:'):
         p = sh.text_frame.paragraphs[0]; p.runs[0].text = ('Source: Company, Avendus Spark Research. Note: CMP as of 15-Dec-26; EV = market cap + FY26 net debt; '
-            'P/E and EV/EBITDA at CMP (JSW Infra as per our valuation table); *RoIC: (EBIT minus Other Income)/(Capital Employed less Cash and CWIP); Adani Ports TP as per our sector update (8-Jun-26)')
+            'P/E and EV/EBITDA at CMP (JSW Infra as per our valuation table); *RoIC: (EBIT minus Other Income)/(Capital Employed less Cash and CWIP); TP on 18x FY28E EV/EBITDA for both')
         for r in p.runs[1:]: r._r.getparent().remove(r._r)
         for x in sh.text_frame.paragraphs[1:]: x._p.getparent().remove(x._p)
 prs.save(sys.argv[1]); print('valsum ok', {k: (round(v['mcap']), round(v['ev'])) for k, v in co.items()})
