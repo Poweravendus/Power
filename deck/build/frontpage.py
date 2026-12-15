@@ -31,7 +31,8 @@ for sh in list(walk0(cov.shapes)):
     if sh.name == 'REPORT_CODE':
         set_shape(sh, DATE)
         from pptx.enum.text import PP_ALIGN
-        sh.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT; sh.text_frame.word_wrap = False
+        sh.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT; sh.text_frame.word_wrap = True
+        sn = [x for x in cov.shapes if x.name == 'SECTOR_NAME'][0]; sh.left = sn.left; sh.width = Emu(1600200)
     elif sh.name == 'Title 2': set_shape(sh, 'JSW INFRASTRUCTURE | COMPANY UPDATE')
     elif sh.name == 'Subtitle 8': set_shape(sh, TITLE)
     elif 'ketan' in t.lower(): analyst2(sh)
