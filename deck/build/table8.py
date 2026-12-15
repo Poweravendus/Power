@@ -24,7 +24,7 @@ ROWS = [  # label, ram, kp, edge, section
  ('Draft; largest vessel', '16 m; 80k DWT (Ph I)', '18.5 m; 200k DWT capesize', 'K', 'tall'),
  ('Rail link', '7.4 km to Tettu; under construction', '26 km double line to Venkatachalam; operational', 'K', 'tall'),
  ('Commercial terms', '', '', '', 'sec'),
- ('Revenue share to the state', '10.08%', '~3%', 'K', ''),
+ ('Revenue share to the state', '10.08%', '~2.7%', 'K', ''),
  ('State equity', '12%', 'Nil', 'K', ''),
  ('Realisation, Rs/t (FY30E)', '550', '485', 'K', ''),
  ('Cargo', '', '', '', 'sec'),
@@ -86,7 +86,7 @@ bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X + widths[0] + 0.02), Inche
 bx.name = 'Ramayapatnam highlight'; bx.fill.background(); bx.shadow.inherit = False
 bx.line.color.rgb = RED; bx.line.width = Pt(1.75); bx.line.dash_style = MSO_LINE.DASH
 # three paired charts
-CH = [('Realisation (Rs/t)', 550, 485, '#,##0'), ('EBITDA per tonne (Rs)', 275, 301, '#,##0'), ('Royalty to state (Rs/t)', 55, 15, '#,##0')]
+CH = [('Realisation (Rs/t)', 550, 485, '#,##0'), ('EBITDA per tonne (Rs)', 275, 301, '#,##0'), ('Royalty to state (Rs/t)', 55, 13, '#,##0')]
 for i, (ttl, k, r, fmt) in enumerate(CH):
     cd = CategoryChartData(); cd.categories = ['Ramayapatnam', 'Krishnapatnam']; cd.add_series(ttl, (k, r), number_format=fmt)
     g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(6.7 + i * 2.02), Inches(1.85), Inches(1.98), Inches(2.45), cd)

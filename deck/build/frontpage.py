@@ -52,7 +52,7 @@ P2 = ("We maintain ADD on JSW Infrastructure with a target price of Rs. 360/shar
       "premium and APMB's stake. In our view JSW is paying up for time and capacity, not returns. With ~Rs. 283bn of capex over "
       "FY27–30E, FCFF stays negative until FY30E and net debt/EBITDA peaks at ~2.5x in FY29E")
 P3 = ("Against Krishnapatnam (Adani), ~90 km south and serving the same hinterland, Ramayapatnam starts at a disadvantage: "
-      "it pays a 10.08% revenue share vs ~3%, and Phase-I takes 80,000 DWT vessels vs capesize. We therefore expect it to win cargo "
+      "it pays a 10.08% revenue share vs ~2.7%, and Phase-I takes 80,000 DWT vessels vs capesize. We therefore expect it to win cargo "
       "mainly through captive volumes and as Krishnapatnam runs near full (~92% utilisation in FY30E), rather than on price. "
       "On valuation, the stock trades at 19.4x 12M forward EV/EBITDA, below its 23.9x average since Jan-24; our 18x multiple is "
       "close to the –2 SD level")

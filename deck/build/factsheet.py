@@ -79,7 +79,7 @@ rows = [
         tc([B('Total outlay:', '75.0, incl. 15.0 premium, 8.0 GST credit, IDC and 5–7% contingency'),
             B('Net gross block:', '67.0 (ex-GST credit, which unwinds over 2–3 yrs)'),
             B('Scope:', 'mechanisation (loaders, stackers, reclaimers, cranes), covered coal sheds, 7.4 km rail link to Tettu')], r='dot'),
-        tc([B('Funding:', '80:20 debt:equity: ~59 debt (incl. ~6 on GST credit), ~13 equity; premium from internal cash'),
+        tc([B('Funding:', '~80:20 debt:equity: ~59 debt (incl. ~6 on GST credit), ~16 equity (incl. premium)'),
             B('Total asset cost:', '~115 (GoAP ~40 + JSW 75)'),
             B('Leverage:', 'consolidated net debt/EBITDA capped at ≤2.5x')])]),
     row(0.2, [label_cell('Cargo & Unit Economics'),
