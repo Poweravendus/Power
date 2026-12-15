@@ -104,7 +104,7 @@ for i, (lab, vals, kind) in enumerate(CF):
         for c in range(1, NC): put(tb, r, c, '')
         continue
     b_ = kind in ('tot', 'b'); top = kind == 'tot' or lab.startswith('Net cash')
-    put(tb, r, 0, lab, True, BLACK, LIGHT, L_, top=top)
+    put(tb, r, 0, lab, b_, BLACK, LIGHT, L_, top=top)
     for j, v in enumerate(vals): put(tb, r, j + 1, fmt(v), b_, al=C_, top=top)
     put(tb, r, NC - 1, fmt(sum(vals[YC.index(c)] for c in FC)), True, al=C_, top=top)
 cf_bottom = Y0 + sum(heights)
@@ -114,36 +114,31 @@ bx.name = 'FY27-30E free cash flow highlight'; bx.fill.background(); bx.shadow.i
 bx.line.color.rgb = RED; bx.line.width = Pt(1.5); bx.line.dash_style = MSO_LINE.DASH
 
 # ---------------- valuation table
-VC = list(range(4, 11))
-VY = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
+VC = list(range(6, 11))
+VY = ['FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
 def vr(r, d=0): return [fmt(V.cell(r, c).value, d) for c in VC]
-VAL = [('P/E methodology', None, None, 'sec'),
-       ('Consolidated EPS', 'Rs./ share', vr(22, 1), ''),
-       ('At CMP of Rs. 318/share', 'implied P/E', vr(23), ''),
-       ('-Target Price @30x P/E', 'Rs./ share', vr(24), ''),
-       ('-Target Price @40x P/E', 'Rs./ share', vr(25), ''),
-       ('-Target Price @50x P/E', 'Rs./ share', vr(26), ''),
-       ('EV/ EBITDA methodology', None, None, 'sec'),
+VAL = [('EV/ EBITDA methodology', None, None, 'sec'),
        ('Consolidated EBITDA', 'Rs. mn', vr(29), ''),
        ('At CMP of Rs. 318/share', 'implied EV/ EBITDA', vr(30), ''),
        ('-Target Price @15x EV/EBITDA', 'Rs./ share', vr(33), ''),
        ('-Target Price @18x EV/EBITDA', 'Rs./ share', vr(34), ''),
        ('-Target Price @20x EV/EBITDA', 'Rs./ share', vr(35), '')]
 vy0 = cf_bottom + 0.12
-vw = (W - LW - 1.6) / 7
-vwidths = [LW, 1.6] + [vw] * 7
+VLW, VUW = 2.15, 1.15
+vw = (6.25 - VLW - VUW) / 5
+vwidths = [VLW, VUW] + [vw] * 5
 vheights = [HH, HH] + [RH] * len(VAL)
 vt = table(X, vy0, vwidths, vheights, 'Valuation table')
-title_row(vt, 9, 'JSW Infra – Valuation')
+title_row(vt, 7, 'JSW Infra – Valuation')
 put(vt, 1, 0, '', fill=LIGHT); put(vt, 1, 1, '')
 for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_)
 for i, (lab, unit, vals, kind) in enumerate(VAL):
     r = i + 2
     if kind == 'sec':
         put(vt, r, 0, lab, True, BLACK, LIGHT, L_)
-        for c in range(1, 9): put(vt, r, c, '')
+        for c in range(1, 7): put(vt, r, c, '')
         continue
-    put(vt, r, 0, lab, True, BLACK, LIGHT, L_); put(vt, r, 1, unit, True, al=L_)
+    put(vt, r, 0, lab, False, BLACK, LIGHT, L_); put(vt, r, 1, unit, False, al=L_)
     for j, v in enumerate(vals):
         hit = lab.startswith('-Target Price @18x') and VY[j] == 'FY28E'
         put(vt, r, j + 2, v, hit, BLACK, ORANGE if hit else None, C_)
