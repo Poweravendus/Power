@@ -56,7 +56,7 @@ def fmt(v, d=0):
 
 
 ORANGE = RGBColor(0xFF, 0xC0, 0x00)
-TOT = RGBColor(0xFF, 0xF2, 0xCC)
+TOT = LIGHT
 C_ = PP_ALIGN.CENTER; L_ = PP_ALIGN.LEFT
 def title_row(tbl, ncol, text, sz=9):
     for c in range(1, ncol): put(tbl, 0, c, '', fill=LIGHT, sz=sz)

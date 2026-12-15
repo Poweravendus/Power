@@ -103,7 +103,7 @@ SHEETS = []   # (slide no, sheet name, slide title, claim count)
 def claims(ws, rows, start, names):
     """rows: (panel, claim, value, unit, basis, src, loc, model, note). value may be '=formula' with {name} placeholders,
     or ('L', key, ref) for a linked model value."""
-    hdr = ['#', 'Panel', 'Claim as on slide', 'Value', 'Unit', 'Basis', 'Source', 'Page / line / cell', 'Model cell (to link)', 'Note / check']
+    hdr = ['#', 'Panel', 'Claim as on slide', 'Value', 'Unit', 'Basis', 'Source', 'Document name → page (where to read)', 'Page / line / cell', 'Model cell (to link)', 'Note / check']
     for j, h in enumerate(hdr, 1):
         c = ws.cell(start, j, h); c.font = font(True, 'FFFFFF'); c.fill = HDR; c.alignment = CEN; c.border = BOX
     r = start
@@ -121,15 +121,19 @@ def claims(ws, rows, start, names):
             vc.value = val; vc.font = font(col=BLACK if basis != 'Model' else BLUE)
         if isinstance(unit, str) and unit.startswith('fmt:'):
             vc.number_format = unit[4:]; unit = ''
-        ws.cell(r, 5, unit); ws.cell(r, 6, basis); ws.cell(r, 7, src); ws.cell(r, 8, loc); ws.cell(r, 9, model); ws.cell(r, 10, note)
-        for j in range(1, 11):
+        ids = [x.strip() for x in str(src or '').replace(',', '/').split('/') if x.strip()]
+        nm = '; '.join(f'{x}: {SRCD[x][1]}' for x in ids if x in SRCD)
+        docpg = (nm + (f'  →  {loc}' if loc else '')) if nm else ''
+        ws.cell(r, 5, unit); ws.cell(r, 6, basis); ws.cell(r, 7, src); ws.cell(r, 8, docpg); ws.cell(r, 9, loc); ws.cell(r, 10, model); ws.cell(r, 11, note)
+        for j in range(1, 12):
             c = ws.cell(r, j); c.border = BOX
-            c.alignment = WR if j in (2, 3, 8, 9, 10) else CEN
+            c.alignment = WR if j in (2, 3, 8, 9, 10, 11) else CEN
             if j != 4: c.font = font()
         ws.cell(r, 6).fill = BASIS_FILL.get(basis, CALC)
         if src in SRCD and SRCD[src][5]:
             loc_ = SRCD[src][5]; ws.cell(r, 7).hyperlink = loc_ if loc_.startswith('http') else '../../' + loc_ if loc_.startswith('ramayapatnam_docs') else None
             if ws.cell(r, 7).hyperlink: ws.cell(r, 7).font = font(col='0563C1', u=True)
+            if ws.cell(r, 7).hyperlink and docpg: ws.cell(r, 8).hyperlink = ws.cell(r, 7).hyperlink; ws.cell(r, 8).font = font(col='0563C1', u=True)
     return r
 
 def block_hdr(ws, r, text):
@@ -176,7 +180,7 @@ def bar(ws, anchor, title_, cats, vals_cols, names=None, stacked=False, w=12, h=
 
 def ref(ws, c1, r1, c2=None, r2=None): return Reference(ws, min_col=c1, min_row=r1, max_col=c2 or c1, max_row=r2 or r1)
 
-def new(slide_no, short, slide_title, headline, widths=(7, 16, 60, 12, 9, 10, 8, 16, 30, 40)):
+def new(slide_no, short, slide_title, headline, widths=(7, 16, 60, 12, 9, 10, 8, 48, 14, 28, 36)):
     ws = wb.create_sheet(f'S{slide_no:02d}_{short}'); title(ws, slide_no, slide_title, headline); setw(ws, widths)
     ws.freeze_panes = 'A5'
     return ws
