@@ -29,6 +29,9 @@ def settext(cell, txt):
         for r in p.runs[1:]: r._r.getparent().remove(r._r)
     else: p.add_run().text = txt
 prs = Presentation(sys.argv[1]); s = prs.slides[12]
+for sh in list(s.shapes):
+    if sh.name in ('Rectangle: Top Corners Rounded 4', 'Rectangle: Top Corners Rounded 6'):
+        sh._element.getparent().remove(sh._element)
 tabs = {sh.name: sh for sh in s.shapes if sh.has_table}
 for name, sh in tabs.items():
     t = sh.table

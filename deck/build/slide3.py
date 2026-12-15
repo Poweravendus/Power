@@ -137,7 +137,7 @@ ROWS = [
     ('Proven coal hinterland: the demand already exists next door', '~57 MT', 'coal a year through Krishnapatnam, same hinterland',
      [('Demand exists:', 'the hinterland Ramayapatnam targets already ships ~57 MT of coal a year by sea through Krishnapatnam'),
       ('Third-party targets:', 'thermal coal for power plants, cement, granite and agri products')]),
-    ('A private port, not a major-port terminal', '138 MTPA', 'master plan, expanded in phases',
+    ('A private port, not a major-port terminal', '138.5 MTPA', 'master plan, expanded in phases',
      [('Own design and scope:', 'JSW designs berths for its cargo mix; no fixed cargo scope as at major-port terminals'),
       ('Adjacencies kept:', 'marine services, storage and blending; clean slate with no legacy workforce or pensions')]),
     ('Built for coal from day one', '1–1.5 months', 'of volume in covered coal storage',

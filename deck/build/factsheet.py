@@ -56,7 +56,7 @@ B = bullet
 rows = [
     row(0.2, [label_cell('Asset Overview'), tc([
         B('Type:', 'greenfield non-major port under APMB on DBFOT, like Mundra and Keni (not a major-port PPP terminal): full tariff freedom, own berth design, adjacencies (marine services, storage, blending)'),
-        B('Location:', 'Prakasam district, AP; ~90 km north of Krishnapatnam (Adani; ~70 MTPA, same hinterland)'),
+        B('Location:', 'Prakasam district, AP; ~90 km north of Krishnapatnam (Adani; ~75 MTPA, same hinterland)'),
         B('Pre-built by GoAP:', '~Rs. 40 bn spent; 60–70% of civil works (breakwater, dredging, jetty) done'),
     ], span=2)]),
     row(0.2, [label_cell('Concession Terms'),
@@ -72,7 +72,7 @@ rows = [
         tc([B('Capacity:', '34 MTPA, largely bulk; 4 berths'),
             B('Vessel / draft:', '80,000 DWT; -16 m CD'),
             B('Land:', '850 acres')], r='dot'),
-        tc([B('Capacity:', '138–139 MTPA, multi-purpose'),
+        tc([B('Capacity:', '138.5 MTPA, multi-purpose'),
             B('Phase II:', '+30–34 MTPA for ~Rs. 25 bn; next phase triggered at ~50% utilisation'),
             B('Vessel / draft:', '2,00,000 DWT; -20.2 m CD')])]),
     row(0.2, [label_cell('JSW Phase I Capex & Funding (Rs. bn)'),
@@ -87,13 +87,13 @@ rows = [
             B('Anchor:', '10–11 MTPA JSW Steel Vijayanagar coking coal now via Krishnapatnam (+5 MTPA with expansion)'),
             B('Third party:', 'thermal coal, cement, granite, agri'),
             B('BPCL refinery (~2031):', '9 MTPA; own berth, zero JSW capex; VRC Rs. 80–100/t')], r='dot'),
-        tc([B('Target realisation:', '~Rs. 600/t'),
-            B('EBITDA margin:', '~50% after revenue share (~Rs. 300/t)'),
+        tc([B('Realisation (FY30E):', '~Rs. 550/t'),
+            B('EBITDA margin:', '~50% after revenue share (~Rs. 275/t)'),
             B('Krishnapatnam:', 'Rs. 400–530/t; 60–61% margin')])]),
     row(0.2, [label_cell('Execution Status'), tc([
         B('Civil:', '60–70% done (Dec-26); 77.9% as of Apr-26 (APMB)'),
         B('Connectivity:', 'road ~90–95% done; rail ~30–35% done'),
-        B('Why now vs Keni:', 'Keni (100% owned, no revenue share) pushed to Dec-31 on environmental clearance; Ramayapatnam brings operations forward to Mar-29'),
+        B('Why now vs Keni:', 'Keni (100% owned, no revenue share) awaits environmental clearance; we assume COD Dec-31E. Ramayapatnam brings operations forward to Mar-29E'),
     ], span=2)]),
 ]
 

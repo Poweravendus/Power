@@ -107,21 +107,24 @@ shape('SPV', BX1, 6.13, BX2 + BW - BX1, 0.22,
       fc='tint', ln='accent1', ins=(0, 0))
 
 # time-to-COD strip
-shape('COD title', BX1, 6.45, 3.3, 0.17, para([('Time to commercial operations (from Dec-26)', 800, True, 'accent1')], 'l'), ins=(0, 0))
-LBL_W, BAR_X, BAR_MAX = 0.82, BX1 + 0.85, 1.95  # from Dec-26: Keni 60 months (Dec-31), Ramayapatnam 27 (Mar-29)
-for i, (name, months, col, tag) in enumerate([('Ramayapatnam', 27, RED, 'Mar-29E'), ('Keni', 60, '7F7F7F', 'Dec-31E')]):
+shape('COD title', BX1, 6.45, 3.3, 0.17, para([('LoA to commissioning (months)', 800, True, 'accent1')], 'l'), ins=(0, 0))
+LBL_W, BAR_X, BAR_MAX = 0.82, BX1 + 0.85, 2.42  # Ramayapatnam LoA Dec-26 -> COD Mar-29E = 27m; Keni LoA Nov-23 -> COD Dec-31E = 97m
+for i, (name, months, col, txt, out) in enumerate([
+        ('Ramayapatnam', 27, RED, '27', 'Dec-26 to Mar-29E'),
+        ('Keni', 97, '7F7F7F', '97 months: LoA Nov-23 to COD Dec-31E', '')]):
     yy = 6.67 + i * 0.22
     shape(f'COD lbl {name}', BX1, yy, LBL_W, 0.17, para([(name, 800, i == 0, '#000000')], 'r'), ins=(0, 0))
-    w = BAR_MAX * months / 60
-    shape(f'COD bar {name}', BAR_X, yy + 0.015, w, 0.14, fc='#' + col, ins=(0, 0))
-    shape(f'COD tag {name}', BAR_X + w + 0.05, yy, 0.45, 0.17, para([(tag, 800, True, '#' + col)], 'l'), ins=(0, 0))
+    w = BAR_MAX * months / 97
+    shape(f'COD bar {name}', BAR_X, yy + 0.005, w, 0.16, para([(txt, 800, True, '#FFFFFF')], 'ctr'), fc='#' + col, ins=(0, 0))
+    if out:
+        shape(f'COD tag {name}', BAR_X + w + 0.05, yy, 1.6, 0.17, para([('months: LoA ' + out, 800, True, '#' + col)], 'l'), ins=(0, 0))
 
 # commentary box
 CX, CY, CW, CH = 3.68, 4.72, 2.66, 2.4
 bul = lambda lead, body: para([(lead + ' ', 900, True), (body, 900)], bullet=True, sb=300)
 shape('BL commentary', CX, CY, CW, CH,
       para([('Why paying 12% makes sense', 1000, True, 'accent1')]) +
-      bul('Land without the risk:', '~2,550 acres come pre-acquired; land is what pushed Keni (100% owned) out to Dec-31') +
+      bul('Land without the risk:', '~2,550 acres pre-acquired with clearances in place; Keni still awaits environmental clearance') +
       bul('Earnings ~3 years earlier:', '60–70% of civil works done; JSW’s scope is mainly equipment') +
       bul('Aligned partner:', 'the state’s stake supports approvals and road/rail delivery') +
       bul('Modest cost at Phase I:', '12% of FY32E EBITDA is ~Rs 0.8 bn; no PAT leakage until the port turns profitable (~FY32E)') +
@@ -179,8 +182,8 @@ shape('TR terms', 6.66, 3.55, 3.26, 0.42,
 shape('TR commentary', 10.0, 1.83, 2.76, 2.14,
       para([('Why JSW could bid higher', 1000, True, 'accent1')]) +
       bul('Captive cargo:', '10–11 MTPA of JSW Steel coking coal now via Krishnapatnam fills ~30% of Phase I from day one') +
-      bul('Pricing freedom:', 'we model Rs 550/t (FY29E) vs Rs 400–530/t at Krishnapatnam') +
-      bul('Need for capacity:', 'Keni slips to Dec-31; JSW already held a 2023 berth allotment here') +
+      bul('Pricing freedom:', 'we model Rs 550/t (FY30E) vs Rs 400–530/t at Krishnapatnam') +
+      bul('Need for capacity:', 'Keni slips to Dec-31E; JSW already held a 2023 berth allotment here') +
       bul('Cost of the gap:', '~Rs 0.6 bn in FY32E (~9% of EBITDA) vs paying the runner-up’s 5.51%'),
       fc='tint', anchor='t', ins=(45720, 45720))
 
@@ -190,8 +193,8 @@ shape('BR subtitle', 6.64, 4.7, 3.3, 0.19, para([('Capex per MTPA (Rs bn): Ramay
 # chart added by build/charts.py at (6.64, 4.9, 3.3, 1.45)
 shape('BR compare', 6.66, 6.5, 3.26, 0.6,
       para([('Ramayapatnam vs Keni', 800, True, 'accent1')]) +
-      para([('Revenue share: ', 800, True), ('10.08% vs nil', 800), ('  |  JSW stake: ', 800, True), ('88% vs 100%', 800)]) +
-      para([('Award to COD: ', 800, True), ('~2.3 yrs vs ~7.7 yrs', 800), ('  |  COD: ', 800, True), ('Mar-29 vs Dec-31', 800)]),
+      para([('Revenue share: ', 800, True), ('10.08% vs royalty only', 800), ('  |  JSW stake: ', 800, True), ('88% vs 100%', 800)]) +
+      para([('LoA to COD: ', 800, True), ('27 vs 97 months', 800), ('  |  COD: ', 800, True), ('Mar-29 vs Dec-31', 800)]),
       fc='tint', ln='accent1', anchor='ctr', ins=(45720, 18288))
 shape('BR commentary', 10.0, 4.72, 2.76, 2.4,
       para([('What the premium buys', 1000, True, 'accent1')]) +

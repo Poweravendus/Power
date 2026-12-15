@@ -19,14 +19,14 @@ C = [  # name, x, y, old FY29, old FY30, ram FY30, unit, fmt
 ]
 for name, x, y, o29, o30, r30, unit in C:
     cd = CategoryChartData()
-    cd.categories = [f'Earlier estimate: {o30:,.1f}', f'New estimate: {o30 + r30:,.1f}']
-    cd.add_series('Earlier estimate', (o30, o30), number_format='#,##0.0')
+    cd.categories = ['FY30E previous estimate', 'FY30E new estimate']
+    cd.add_series('Previous estimate', (o30, o30), number_format='#,##0.0')
     cd.add_series('Ramayapatnam', (0, r30), number_format='#,##0.0')
     cd.add_series('lbl', (0, (o30 + r30) * 0.07), number_format='#,##0.0')
     gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(x), Inches(y), Inches(4.3), Inches(2.3), cd)
     gf.name = f'{name} chart'
     ch = gf.chart; ch.has_title = True
-    ch.chart_title.text_frame.text = f'FY30E {name if name == "EBITDA" else name.lower()} ({unit}): earlier vs new estimate'
+    ch.chart_title.text_frame.text = f'FY30E {name if name == "EBITDA" else name.lower()} ({unit}): previous vs new estimate'
     tf = ch.chart_title.text_frame.paragraphs[0].runs[0].font; tf.size = Pt(9); tf.bold = True; tf.color.rgb = BLUE
     ch.font.size = Pt(8); ch.font.name = 'Calibri'
     ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(8)
@@ -40,7 +40,7 @@ for name, x, y, o29, o30, r30, unit in C:
     f = s2.format.fill; f.patterned(); f.pattern = MSO_PATTERN.WIDE_UPWARD_DIAGONAL
     f.fore_color.rgb = RED; f.back_color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
     s2.format.line.color.rgb = RED; s2.format.line.width = Pt(1)
-    tfp = s3.points[1].data_label; tfp.has_text_frame = True; tfp.text_frame.text = f'+{r30:,.1f}'
+    tfp = s3.points[1].data_label; tfp.has_text_frame = True; tfp.text_frame.text = f'{o30 + r30:,.1f} (+{r30:,.1f})'
     tfp.position = XL_LABEL_POSITION.INSIDE_BASE
     r = tfp.text_frame.paragraphs[0].runs[0].font; r.size = Pt(9); r.bold = True; r.color.rgb = RED
     from lxml import etree

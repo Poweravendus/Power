@@ -11,7 +11,7 @@ for i, g in enumerate(('+44%', '–25%', '–7.7pp')):
 bul = lambda lead, body: para([(lead + ' ', 1000, True), (body, 1000)], bullet=True, sb=500)
 shape("Commentary", RX + 0.12, 4.62, RW - 0.24, 2.15,
       para([('Why returns are lower', 1100, True, 'accent1')]) +
-      bul('Upfront premium:', 'the Rs 15 bn premium adds ~Rs 440/t of capital; the biggest drag, ~3pp of ROCE') +
+      bul('Upfront premium:', 'the Rs 15 bn premium adds ~Rs 440/t of capital; the biggest drag, ~2.4pp of ROCE') +
       bul('Revenue share:', '10.08% to APMB takes ~Rs 60/t off EBITDA, ~1.7pp of ROCE') +
       bul('Lower margin:', '~60% before revenue share vs 65% at Keni') +
       bul('APMB’s 12%:', 'JSW funds all the capital but keeps 88% of profit; post-tax ROCE on JSW’s share is ~4.3%') +
