@@ -14,7 +14,7 @@ NAVY, LIGHT, RED, GREY = RGBColor(0x33, 0x66, 0x99), RGBColor(0xDC, 0xE6, 0xF1),
 WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n]]
+    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1]); s = _sl(prs,7)
 ROWS = [  # label, keni, ram, bold, tall
  ('Structure', '100% owned private port', 'DBFOT concession, 30 yrs', False, True),

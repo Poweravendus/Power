@@ -13,7 +13,7 @@ WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
 MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/c219c839-JSW_Infra_2.xlsx'
 wb = openpyxl.load_workbook(MODEL, data_only=True); C = wb['Consol']; V = wb['Valuation']
 def _sl(prs, n):
-    return prs.slides[{10: 9}[n]]
+    return prs.slides[{10: 9}[n] + 2]
 prs = Presentation(sys.argv[1]); s = _sl(prs, 10)
 
 def table(x, y, widths, heights, name):

@@ -109,7 +109,7 @@ def build(slide, title, section, rows, fmt, headline, source, total_label):
 
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n]]
+    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1])
 cap = block(88, 111); vol = block(3, 27)
 f1 = lambda v: f'{v:,.1f}' if abs(v - round(v)) > 1e-6 else f'{v:,.0f}'

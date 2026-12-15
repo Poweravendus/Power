@@ -7,7 +7,7 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n]]
+    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1])
 s2 = _sl(prs,2)
 cd = CategoryChartData()
