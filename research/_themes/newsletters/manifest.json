@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-15",
+  "id": "daily-2026-12-15",
+  "title": "Daily theme letter, Tuesday 15 December 2026",
+  "headline": "India-US interim deal (17% tariff), EU signs 16-Dec. Kotak to double cyber budget (C2 building). Two-wheeler safety rules logged as a watch call (Endurance, Studds, Bosch). Cyber rally splitting; Kedia sells TAC.",
+  "html": "editions/daily-2026-12-15.html",
+  "pdf": "pdf/Daily_2026-12-15.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-15.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-14",
   "id": "daily-2026-12-14",
   "title": "Daily theme letter, Monday 14 December 2026",

@@ -176,8 +176,8 @@
   "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
   "how": "web search",
   "status": "building",
-  "last_change": "2026-12-14",
-  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec. India-Canada CEPA talks concluded 12-Dec-2026 (signing in 2027; Canada removes tariffs on 97.77% of lines). EU signing still 16-Dec."
+  "last_change": "2026-12-15",
+  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec. India-Canada CEPA talks concluded 12-Dec-2026 (signing in 2027; Canada removes tariffs on 97.77% of lines). EU signing still 16-Dec. 15-Dec: India-US interim deal concluded (17% US tariff on eligible goods; auto-parts quota under Section 232; aircraft parts relief; generics stay zero). EU signing confirmed for 16-Dec, in force Mar-Apr 2027."
  },
  {
   "id": "E2",
@@ -230,8 +230,8 @@
   "trigger": "Car and two-wheeler price increases",
   "how": "getNews",
   "status": "building",
-  "last_change": "2026-12-14",
-  "note": "MoRTH draft (Dec-2026): ABS mandatory for a class of two-wheelers from Apr-2028 plus two helmets per vehicle. Cost increase for entry bikes; Hero -4.5% on 14-Dec."
+  "last_change": "2026-12-15",
+  "note": "ABS draft for all L2 two-wheelers from 1-Apr-2028; Gadkari rejected industry pushback (15-Dec). Nomura and CLSA see 6-7% price rises; Hero most exposed."
  },
  {
   "id": "M1",
@@ -256,9 +256,9 @@
   "theme": "Cybersecurity",
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
-  "status": "not yet",
-  "last_change": "2026-12-13",
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-15",
+  "note": "Kotak Mahindra Bank says it will double its cybersecurity budget as AI-driven attacks rise (Business Standard, 15-Dec-2026). A budget, not yet an order to an Indian vendor."
  },
  {
   "id": "C3",
@@ -284,8 +284,8 @@
   "trigger": "Global cyber stocks hold 3-Dec gains, or a major attack on an Indian bank",
   "how": "daily price and news",
   "status": "building",
-  "last_change": "2026-12-14",
-  "note": "NSA warning 3-Dec-2026: CrowdStrike, Palo Alto, Cloudflare, Zscaler +11-15% intraday. 14-Dec-2026: global Microsoft Azure outage (IndiGo cancelled 287 flights) and a Kotak Mahindra Bank outage of UPI, app and ATMs; cause not disclosed, no attack confirmed. Still building, not hit."
+  "last_change": "2026-12-15",
+  "note": "Microsoft said the 14-Dec Azure outage was a server software fault, not an attack; Kotak gave no cause. Cyber stocks still rising (Quick Heal +9% on 15-Dec). Not hit."
  },
  {
   "id": "D1",
@@ -304,5 +304,14 @@
   "status": "not yet",
   "last_change": "2026-12-14",
   "note": "SETL subsidiary GScale: Telangana MoU Rs. 1,000 crore; Schneider MoU non-binding (management, ET Now 14-Dec-2026)."
+ },
+ {
+  "id": "R1",
+  "theme": "Two-wheeler safety",
+  "trigger": "Final ABS notification (vs draft), cost per bike, and supplier orders/capacity (Endurance, Bosch, Studds)",
+  "how": "MoRTH notifications, getNews, company commentary",
+  "status": "building",
+  "last_change": "2026-12-15",
+  "note": "Draft issued Dec-2026 for 1-Apr-2028; minister says no dilution (15-Dec)."
  }
 ]
