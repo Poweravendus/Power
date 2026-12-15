@@ -70,14 +70,14 @@ def settext(cell, txt, ref=None):
     for extra in tf.paragraphs[1:]: extra._p.getparent().remove(extra._p)
 prs = Presentation(sys.argv[1])
 HDR = 'JSW Infrastructure | Company Update| Rating: ADD | TP: Rs. xx'
-for idx in (12, 13, 14, 15):
+for idx in (13, 14, 15, 16):
     for sh in prs.slides[idx].shapes:
         if sh.name == 'COMPANY_DETAILS':
             settext(sh.text_frame.paragraphs[0] and sh, HDR) if False else None
             p = sh.text_frame.paragraphs[0]; p.runs[0].text = HDR
             for r in p.runs[1:]: r._r.getparent().remove(r._r)
 miss = []
-for idx in (12, 13):
+for idx in (13, 14):
     t = [sh for sh in prs.slides[idx].shapes if getattr(sh, 'has_table', False)][0].table
     sec = None
     for ri, row in enumerate(t.rows):
@@ -87,9 +87,9 @@ for idx in (12, 13):
             continue
         if all(cc.text.strip() in ('', '\xa0') for cc in cells[1:]) and lab and ri > 1:
             # section row unless the label is a data row we know (values may be blank in source)
-            if (idx == 12 and lab not in M) or (idx == 13 and (sec, lab) not in G and lab.endswith(('ratios', 'ratios (%)', 'metrics'))):
+            if (idx == 13 and lab not in M) or (idx == 14 and (sec, lab) not in G and lab.endswith(('ratios', 'ratios (%)', 'metrics'))):
                 sec = lab; continue
-        if idx == 12:
+        if idx == 13:
             if lab not in M: (miss.append(lab) if lab not in ('Financial Statements', 'Profit & Loss', 'Balance Sheet', 'Cash Flow') else None); continue
             vals, d, mul = M[lab]
         else:
@@ -97,6 +97,6 @@ for idx in (12, 13):
             vals, d, mul = G[(sec, lab)]
         for j, v in enumerate(vals):
             blank = v is None or (lab == 'Exceptional items' and not v)
-            if idx == 13 and sec == 'Valuation metrics' and lab != 'Fully Diluted Shares (mn)' and YRS[j] < 'FY26': blank = True
+            if idx == 14 and sec == 'Valuation metrics' and lab != 'Fully Diluted Shares (mn)' and YRS[j] < 'FY26': blank = True
             settext(cells[j + 1], '\xa0' if blank else num(v, d, mul), cells[-1])
 prs.save(sys.argv[1]); print('finsum ok; unmatched:', miss)
