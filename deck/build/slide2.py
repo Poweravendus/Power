@@ -66,7 +66,7 @@ HEAD = {
     'TL': 'Always a landlord port: the state built the marine works, then tendered the whole port',
     'TR': 'Only revenue share was bid: JSW’s 10.08% was 1.8x the next bid, backed by captive cargo',
     'BL': '12% sweat equity buys a land-ready, ~80%-built port and COD ~3 years ahead of Keni',
-    'BR': 'Costlier per tonne than Keni, but ~3 years earlier; Phase II brings cost to parity',
+    'BR': 'JSW pays Rs 75 bn before COD; the revenue share starts only once the port earns',
 }
 DONE = ('BL', 'TR', 'TL', 'BR')
 for k, (x, y, w, h) in Q.items():
@@ -188,20 +188,20 @@ shape('TR commentary', 10.0, 1.83, 2.76, 2.14,
       fc='tint', anchor='t', ins=(45720, 45720))
 
 
-# ---------------- BR: cost per tonne vs Keni ----------------
-shape('BR subtitle', 6.64, 4.7, 3.3, 0.19, para([('Capex per MTPA (Rs bn): Ramayapatnam vs Keni', 900, True, 'accent1')], 'ctr'), ins=(0, 0))
-# chart added by build/charts.py at (6.64, 4.9, 3.3, 1.45)
+# ---------------- BR: what JSW pays and when ----------------
+shape('BR subtitle', 6.64, 4.7, 3.3, 0.19, para([('JSW cash outlay on Ramayapatnam Phase I (Rs bn)', 900, True, 'accent1')], 'ctr'), ins=(0, 0))
+# chart added by build/charts.py at (6.64, 4.9, 3.3, 1.55)
 shape('BR compare', 6.66, 6.5, 3.26, 0.6,
-      para([('Ramayapatnam vs Keni', 800, True, 'accent1')]) +
-      para([('Revenue share: ', 800, True), ('10.08% vs royalty only', 800), ('  |  JSW stake: ', 800, True), ('88% vs 100%', 800)]) +
-      para([('LoA to COD: ', 800, True), ('27 vs 97 months', 800), ('  |  COD: ', 800, True), ('Mar-29 vs Dec-31', 800)]),
+      para([('Funding: ', 800, True), ('Rs 59.2 bn debt + Rs 15.8 bn equity (~80:20)', 800)]) +
+      para([('GST: ', 800, True), ('Rs 8 bn paid in FY28–29E; credit recovered over FY30–32E', 800)]) +
+      para([('Revenue share: ', 800, True), ('10.08% of gross revenue, from COD', 800)]),
       fc='tint', ln='accent1', anchor='ctr', ins=(45720, 18288))
 shape('BR commentary', 10.0, 4.72, 2.76, 2.4,
-      para([('What the premium buys', 1000, True, 'accent1')]) +
-      bul('Dearer entry:', 'the Rs 15 bn premium on only 34 MTPA puts Phase I ~45% above Keni per tonne') +
-      bul('Cheap expansion:', 'marine works and land are paid for; Phase II costs ~Rs 0.7 bn/MTPA') +
-      bul('Time:', 'COD Mar-29 vs Dec-31 at Keni; ~Rs 17 bn of EBITDA in FY30–32E before Keni starts') +
-      bul('Watch:', 'parity needs Phase II (Apr-30 to Mar-32E), and Keni pays no revenue share'),
+      para([('Payment schedule', 1000, True, 'accent1')]) +
+      bul('Premium:', 'Rs 15 bn in two equal parts: Rs 7.5 bn on conditions precedent (FY27E), Rs 7.5 bn at COD (FY29E)') +
+      bul('Capex:', 'Rs 52 bn ex-GST over FY28–29E (45:55), mainly equipment, sheds and the rail siding') +
+      bul('Revenue share:', '~Rs 1.0 bn in FY30E, rising to ~Rs 1.3 bn by FY32E with volumes') +
+      bul('Watch:', 'no cash comes back before FY30E; all Rs 75 bn is spent before the first tonne is billed'),
       fc='tint', anchor='t', ins=(45720, 45720))
 
 # ---------------- headline + source ----------------
@@ -210,6 +210,6 @@ for sp in tree.iter(f'{{{NSP}}}sp'):
         if tn.text == 'xxx':
             tn.text = 'From state project to JSW: how Ramayapatnam was structured and awarded'
         elif tn.text and tn.text.startswith('Source:'):
-            tn.text = 'Source: APMB, media reports, Avendus Spark Research. Note: FY29–32E figures, dates and capex are Avendus Spark estimates; capex ex-GST, Ramayapatnam Phase I incl. Rs 15 bn premium'
+            tn.text = 'Source: APMB, media reports, Avendus Spark Research. Note: FY27–32E figures, dates, capex and funding are Avendus Spark estimates; capex ex-GST'
 t.write(path, xml_declaration=True, encoding='UTF-8', standalone=True)
 print('slide2 ok')
