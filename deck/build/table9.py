@@ -15,7 +15,7 @@ WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
 GREY_D = RGBColor(0x59, 0x59, 0x59)
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
+    return prs.slides[{2: 1, 8: 3, 7: 4, 9: 5, 4: 6, 5: 7, 6: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1]); s = _sl(prs,9)
 ROWS = [  # label, ram, ram %EV, keni, keni %EV, kind
  ('Step 1 – What the port earns in a year', '', '', '', '', 'sec'),
@@ -57,10 +57,10 @@ def put(r, c, txt, bold=False, col=BLACK, fill=None, al=PP_ALIGN.RIGHT, bot=Fals
     cell.margin_left = cell.margin_right = Inches(0.06); cell.margin_top = cell.margin_bottom = Inches(0)
     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf = cell.text_frame; tf.word_wrap = True; tf.text = txt or ' '; p = tf.paragraphs[0]; p.alignment = al
-    f = p.runs[0].font; f.size = Pt(sz); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
+    f = p.runs[0].font; f.size = Pt(sz + 1); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
     ep = p._p.find(qn('a:endParaRPr'))
     if ep is None: ep = etree.SubElement(p._p, qn('a:endParaRPr'))
-    ep.set('lang', 'en-US'); ep.set('sz', str(int(sz * 100)))
+    ep.set('lang', 'en-US'); ep.set('sz', str(int((sz + 1) * 100)))
     tcPr = cell._tc.get_or_add_tcPr()
     for tag in ('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB'):
         ln = etree.SubElement(tcPr, qn(tag), w='9525' if (tag == 'a:lnB' and bot) else '0')
@@ -100,11 +100,11 @@ from pptx.enum.chart import XL_LEGEND_POSITION
 for ttl, cats, base, vis, labs, x, w in WF:
     cd = CategoryChartData(); cd.categories = cats
     cd.add_series('base', base); cd.add_series(ttl, vis)
-    g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(x), Inches(1.85), Inches(w), Inches(2.45), cd)
+    g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_STACKED, Inches(x), Inches(1.85), Inches(w), Inches(4.05), cd)
     g.name = f'Waterfall {ttl}'; ch = g.chart; ch.has_legend = False; ch.has_title = True
     ch.chart_title.text_frame.text = ttl
-    tf = ch.chart_title.text_frame.paragraphs[0].runs[0].font; tf.size = Pt(9); tf.bold = True; tf.color.rgb = NAVY
-    ch.font.size = Pt(8); ch.font.name = 'Calibri'
+    tf = ch.chart_title.text_frame.paragraphs[0].runs[0].font; tf.size = Pt(10); tf.bold = True; tf.color.rgb = NAVY
+    ch.font.size = Pt(9); ch.font.name = 'Calibri'
     pl = ch.plots[0]; pl.gap_width = 40
     b0 = pl.series[0]; b0.format.fill.background(); b0.format.line.fill.background()
     sv = pl.series[1]
@@ -114,12 +114,12 @@ for ttl, cats, base, vis, labs, x, w in WF:
         pt.format.fill.fore_color.rgb = NAVY if j == 0 else (RED if (j == last and 'Ramaya' in ttl) else (GREY_D if j == last else GREY))
         dl = pt.data_label; dl.has_text_frame = True; dl.text_frame.text = labs[j]
         dl.position = XL_LABEL_POSITION.INSIDE_END if vis[j] >= 15 else XL_LABEL_POSITION.CENTER
-        f = dl.text_frame.paragraphs[0].runs[0].font; f.size = Pt(8); f.bold = True
+        f = dl.text_frame.paragraphs[0].runs[0].font; f.size = Pt(9.5); f.bold = True
         f.color.rgb = WHITE if (j == 0 or j == last or vis[j] >= 15) else BLACK
     va = ch.value_axis; va.visible = False; va.has_major_gridlines = False; va.minimum_scale = 0; va.maximum_scale = 108
-    ca = ch.category_axis; ca.tick_labels.font.size = Pt(7.5); ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+    ca = ch.category_axis; ca.tick_labels.font.size = Pt(9); ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
 for txt, x, w in (('Rs 24.6/share to JSW', 6.7, 3.75), ('Rs 50.1/share to JSW', 10.55, 2.15)):
-    tb = s.shapes.add_textbox(Inches(x), Inches(4.32), Inches(w), Inches(0.25)); tb.name = 'Per-share ' + txt
+    tb = s.shapes.add_textbox(Inches(x), Inches(5.95), Inches(w), Inches(0.3)); tb.name = 'Per-share ' + txt
     p = tb.text_frame.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r_ = p.add_run(); r_.text = txt
-    r_.font.size = Pt(10); r_.font.bold = True; r_.font.color.rgb = RED if '24.6' in txt else GREY_D
+    r_.font.size = Pt(11); r_.font.bold = True; r_.font.color.rgb = RED if '24.6' in txt else GREY_D
 prs.save(sys.argv[1]); print('table9 ok')

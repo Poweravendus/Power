@@ -26,7 +26,7 @@ def table(x, y, widths, heights, name):
     fr.name = name + ' frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)
     return tbl
 
-def put(tbl, r, c, txt, bold=False, col=BLACK, fill=None, al=PP_ALIGN.RIGHT, top=False, sz=8):
+def put(tbl, r, c, txt, bold=False, col=BLACK, fill=None, al=PP_ALIGN.RIGHT, top=False, sz=9):
     cell = tbl.cell(r, c)
     cell.margin_left = cell.margin_right = Inches(0.05); cell.margin_top = cell.margin_bottom = Inches(0)
     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -56,8 +56,9 @@ def fmt(v, d=0):
 
 
 ORANGE = RGBColor(0xFF, 0xC0, 0x00)
+TOT = RGBColor(0xFF, 0xF2, 0xCC)
 C_ = PP_ALIGN.CENTER; L_ = PP_ALIGN.LEFT
-def title_row(tbl, ncol, text, sz=8):
+def title_row(tbl, ncol, text, sz=9):
     for c in range(1, ncol): put(tbl, 0, c, '', fill=LIGHT, sz=sz)
     tbl.cell(0, 0).merge(tbl.cell(0, ncol - 1))
     put(tbl, 0, 0, text, True, NAVY, LIGHT, L_, sz=sz)
@@ -90,23 +91,23 @@ X, W, Y0 = 0.17, 12.66, 1.3
 LW, TW = 3.0, 1.0
 yw = (W - LW - TW) / len(YC)
 widths = [LW] + [yw] * len(YC) + [TW]
-NC = len(widths); RH = 0.16; HH = 0.2
+NC = len(widths); RH = 0.175; HH = 0.2
 heights = [HH, HH] + [RH] * len(CF)
 tb = table(X, Y0, widths, heights, 'Cash-flow table')
 title_row(tb, NC, 'JSW Infra – Consolidated cash flows (Rs. mn)')
 put(tb, 1, 0, '', fill=LIGHT)
 for j, yv in enumerate(YRS): put(tb, 1, j + 1, yv, True, NAVY, None, C_)
-put(tb, 1, NC - 1, 'FY27–30E', True, NAVY, None, C_)
+put(tb, 1, NC - 1, 'FY27–30E', True, NAVY, TOT, C_)
 for i, (lab, vals, kind) in enumerate(CF):
     r = i + 2
     if kind == 'sec':
         put(tb, r, 0, lab, True, BLACK, LIGHT, L_)
-        for c in range(1, NC): put(tb, r, c, '')
+        for c in range(1, NC): put(tb, r, c, '', fill=TOT if c == NC - 1 else None)
         continue
     b_ = kind in ('tot', 'b'); top = kind == 'tot' or lab.startswith('Net cash')
     put(tb, r, 0, lab, b_, BLACK, LIGHT, L_, top=top)
     for j, v in enumerate(vals): put(tb, r, j + 1, fmt(v), b_, al=C_, top=top)
-    put(tb, r, NC - 1, fmt(sum(vals[YC.index(c)] for c in FC)), True, al=C_, top=top)
+    put(tb, r, NC - 1, fmt(sum(vals[YC.index(c)] for c in FC)), True, fill=TOT, al=C_, top=top)
 cf_bottom = Y0 + sum(heights)
 xb = X + LW + yw * YC.index(16)
 bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(xb + 0.01), Inches(cf_bottom - RH * 3 + 0.01), Inches(yw * 4 + TW - 0.02), Inches(RH * 3 - 0.02))
@@ -124,13 +125,13 @@ VAL = [('EV/ EBITDA methodology', None, None, 'sec'),
        ('-Target Price @18x EV/EBITDA', 'Rs./ share', vr(34), ''),
        ('-Target Price @20x EV/EBITDA', 'Rs./ share', vr(35), '')]
 vy0 = cf_bottom + 0.12
-VLW, VUW = 2.15, 1.15
+VLW, VUW = 2.05, 1.45
 vw = (6.25 - VLW - VUW) / 5
 vwidths = [VLW, VUW] + [vw] * 5
-VRH = (7.28 - vy0) / (len(VAL) + 2)
+VRH = (7.22 - vy0) / (len(VAL) + 2)
 vheights = [VRH] * (len(VAL) + 2)
 vt = table(X, vy0, vwidths, vheights, 'Valuation table')
-VS = 9
+VS = 9.5
 title_row(vt, 7, 'JSW Infra – Valuation', VS)
 put(vt, 1, 0, '', fill=LIGHT, sz=VS); put(vt, 1, 1, '', sz=VS)
 for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_, sz=VS)
@@ -169,7 +170,7 @@ cd.add_series('-1 SD', [m1] * n)
 cd.add_series(f'±2 SD ({p2:.1f}x / {m2:.1f}x)', [p2] * n)
 cd.add_series('-2 SD', [m2] * n)
 CX, CY, CW = 6.58, vy0, 6.25
-CH = 7.28 - CY
+CH = 7.22 - CY
 # frame + title strip in the same style as the tables
 fr = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(CH))
 fr.name = 'Band frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)

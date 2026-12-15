@@ -14,7 +14,7 @@ NAVY, LIGHT, RED, GREY = RGBColor(0x33, 0x66, 0x99), RGBColor(0xDC, 0xE6, 0xF1),
 WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
+    return prs.slides[{2: 1, 8: 3, 7: 4, 9: 5, 4: 6, 5: 7, 6: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1]); s = _sl(prs,7)
 ROWS = [  # label, keni, ram, bold, tall
  ('Structure', '100% owned private port', 'DBFOT concession, 30 yrs', False, True),
@@ -53,10 +53,10 @@ def put(r, c, txt, bold=False, col=BLACK, fill=None, al=PP_ALIGN.RIGHT, bot=Fals
     cell.margin_left = cell.margin_right = Inches(0.06); cell.margin_top = cell.margin_bottom = Inches(0)
     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf = cell.text_frame; tf.word_wrap = True; tf.text = txt or ' '; p = tf.paragraphs[0]; p.alignment = al
-    f = p.runs[0].font; f.size = Pt(sz); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
+    f = p.runs[0].font; f.size = Pt(sz + 1); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
     ep = p._p.find(qn('a:endParaRPr'))
     if ep is None: ep = etree.SubElement(p._p, qn('a:endParaRPr'))
-    ep.set('lang', 'en-US'); ep.set('sz', str(int(sz * 100)))
+    ep.set('lang', 'en-US'); ep.set('sz', str(int((sz + 1) * 100)))
     tcPr = cell._tc.get_or_add_tcPr()
     for tag in ('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB'):
         ln = etree.SubElement(tcPr, qn(tag), w='9525' if (tag == 'a:lnB' and bot) else '0')

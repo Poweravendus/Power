@@ -7,16 +7,9 @@ RX, RY, RW, RH = 6.58, 1.36, 6.25, 5.58
 shape('Right panel', RX, RY, RW, RH, fc='#FFFFFF', ln='accent1')
 shape('Right header', RX, RY, RW, 0.39, para([('Where each port’s EV goes (% of port EV, steady state)', 1100, True, '#FFFFFF')]), fc='accent1', ins=(72000, 18000))
 bul = lambda lead, body: para([(lead + ' ', 1000, True), (body, 1000)], bullet=True, sb=500)
-TILES = [('~Rs 160 bn', 'EV of each port at 18x: similar-sized businesses', 'accent1'),
-         ('~32% of EV', 'goes to the state at Ramayapatnam (revenue share, premium, 12% equity); nil at Keni', '#' + RED),
-         ('Rs 22 vs Rs 34', 'per share in present value (Mar-28): the earlier start narrows the gap, not closes it', 'accent1'),
-         ('–34% vs –23%', 'fall in value per share at 15x: Ramayapatnam is more exposed to the multiple', '#' + RED)]
-TW, TH, TX, TY = (RW - 0.24 - 0.12) / 2, (2.15 - 0.12) / 2, RX + 0.12, 4.68
-for i, (big, small, col) in enumerate(TILES):
-    x = TX + (i % 2) * (TW + 0.12); y = TY + (i // 2) * (TH + 0.12)
-    shape(f'Value tile {i+1}', x, y, TW, TH,
-          para([(big, 1600, True, col)], 'ctr') + para([(small, 850, False, '#000000')], 'ctr', sb=200),
-          fc='tint', ln='accent1', geom='roundRect', adj=8000, ins=(54864, 27432))
+shape('Value takeaway', RX + 0.12, 6.42, RW - 0.24, 0.42,
+      para([('Rs 24.6 vs Rs 50.1 per share at steady state; ', 1050, True, '#000000'), ('Rs 22 vs Rs 34 in present value (Mar-28), as Ramayapatnam starts ~3 years earlier', 1050, False, '#000000')], 'ctr'),
+      fc='tint', ln='accent1', ins=(54864, 18288))
 for sp in tree.iter(f'{{{NSP}}}sp'):
     for tn in sp.iter(f'{{{NSA}}}t'):
         if tn.text == 'xxx':

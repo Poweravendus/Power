@@ -208,12 +208,12 @@ rows = [
  ('Para 1', '~3 years ahead of Keni (Dec-31E)', ('L', 'JSW', f'{RV}!C109'), 'fmt:mmm-yy', 'Model', 'I01', f'{RV}!C109', '', 'Gap Mar-29 → Dec-31 = 33 months'),
  ('Para 2', 'ADD, TP Rs 360 (Rs 357 rounded) at 18x FY28E EV/EBITDA', '={tp}', 'fmt:#,##0.0', 'Model', 'I01', 'Valuation!H34', '', ''),
  ('Para 2', '~13% upside from CMP (on rounded TP Rs 360)', '={up}', 'fmt:0.0%', 'Calc', 'I07', 'CMP 15-Dec-26', '', 'Within ADD band (5–15%)'),
- ('Para 2', 'Ramayapatnam adds 34 MTPA (+9%) to FY30E capacity', "='S07_ChangeEst'!F6", 'fmt:0.0%', 'Calc', 'I01/I02', 'see S07', '', ''),
+ ('Para 2', 'Ramayapatnam adds 34 MTPA (+9%) to FY30E capacity', "='S09_ChangeEst'!F6", 'fmt:0.0%', 'Calc', 'I01/I02', 'see S09', '', ''),
  ('Para 2', '~Rs 5.1 bn (+7%) to FY30E EBITDA', ('L', 'JSW', f'{RV}!F16'), 'fmt:#,##0', 'Model', 'I01', f'{RV}!F16 / F17', '', ''),
  ('Para 2', '~50% of Phase-I volumes from JSW Group cargo', 0.5, 'fmt:0%', 'Mgmt', 'I06', 'p.1', '', 'Cargo mix 50/50 is management guidance; not a separate model line'),
- ('Para 2', 'Phase I needs ~44% more capital per tonne than Keni', "='S10_KeniEcon'!D11/'S10_KeniEcon'!C11-1", 'fmt:0%', 'Calc', 'I01', f'{RV}!C113:D113', '', ''),
- ('Para 2', '~5% post-tax ROCE vs ~13% at Keni', "='S10_KeniEcon'!D24", 'fmt:0.0%', 'Calc', 'I01', f'{RV}!C124:D124', '', ''),
- ('Para 2', '~36% of Ramayapatnam EV reaches JSW vs ~74% at Keni', "='S11_ValueFlow'!D25", 'fmt:0%', 'Calc', 'Analyst', 'see S11', '', 'Value-flow analysis (analyst worksheet, rebuilt in S11)'),
+ ('Para 2', 'Phase I needs ~44% more capital per tonne than Keni', "='S07_KeniEcon'!D11/'S07_KeniEcon'!C11-1", 'fmt:0%', 'Calc', 'I01', f'{RV}!C113:D113', '', ''),
+ ('Para 2', '~5% post-tax ROCE vs ~13% at Keni', "='S07_KeniEcon'!D24", 'fmt:0.0%', 'Calc', 'I01', f'{RV}!C124:D124', '', ''),
+ ('Para 2', '~36% of Ramayapatnam EV reaches JSW vs ~74% at Keni', "='S08_ValueFlow'!D25", 'fmt:0%', 'Calc', 'Analyst', 'see S08', '', 'Value-flow analysis (analyst worksheet, rebuilt in S08)'),
  ('Para 2', '~Rs 283 bn capex FY27–30E', '={capex}', 'fmt:#,##0', 'Calc', 'I01', 'Consol!P190:S190', '', ''),
  ('Para 2', 'FCFF negative until FY30E', ('L', 'JSW', 'Consol!R200'), 'fmt:#,##0;(#,##0)', 'Model', 'I01', 'Consol!P200:S200', '', 'FY29E shown; FY30E positive'),
  ('Para 2', 'Net debt/EBITDA peaks at ~2.5x in FY29E', ('L', 'JSW', f'{RV}!E40'), 'fmt:0.0"x"', 'Model', 'I01', f'{RV}!E40', '', 'OPEN: depends on Rs 40 bn in Consol!P80/P111; ~3.2x without it'),
@@ -234,7 +234,7 @@ ws = new(3, 'Factsheet', 'Ramayapatnam asset factsheet + JSW port map', 'Ramayap
 rows = [
  ('Map', 'Operational capacity 186 MTPA', 186, 'MTPA', 'Public', 'W20', 'p.6', '', 'Q2 FY27 presentation'),
  ('Map', 'Under development ~180 MTPA = 146.3 signed/awarded + 34.0 Ramayapatnam', '=146.3+34', 'MTPA', 'Public', 'W20', 'p.6', '', 'Ports 120 + terminals 26.3'),
- ('Map', 'Port / terminal capacities shown on map', 'see S08', 'MTPA', 'Model', 'I01', 'Assumptions!M88:P110', '', 'Same as port-wise capacity table'),
+ ('Map', 'Port / terminal capacities shown on map', 'see S10', 'MTPA', 'Model', 'I01', 'Assumptions!M88:P110', '', 'Same as port-wise capacity table'),
  ('Overview', 'Greenfield non-major port under APMB on DBFOT', 'Text', '', 'Public', 'W05', 'p.1', '', ''),
  ('Overview', 'Full tariff freedom, own berth design, adjacencies (marine services, storage, blending)', 'Text', '', 'Mgmt', 'I06', 'p.1', '', 'Management view'),
  ('Overview', 'Prakasam district; ~90 km north of Krishnapatnam', 90, 'km', 'Public', 'D02', 'APMB factsheet', '', ''),
@@ -411,7 +411,7 @@ p = table(ws, r, 2, ['Item', 'Ramayapatnam', 'Krishnapatnam', 'Unit'], [
  ('Third-party coal share of volume FY26', ['', '=D{9}/D{7}', '%']),
  ('Capital per MTPA – book', ['=C{10}/34/1000', '=D{10}/D{8}/1000', 'Rs bn']),
  ('Capital per MTPA – Adani purchase', ['', '=D{11}/D{12}/1000', 'Rs bn']),
- ('EBITDA / capital – book', ["='S10_KeniEcon'!D17/'S10_KeniEcon'!D7", '=D{13}/D{10}', '%']),
+ ('EBITDA / capital – book', ["='S07_KeniEcon'!D17/'S07_KeniEcon'!D7", '=D{13}/D{10}', '%']),
  ('EBITDA / capital – on purchase', ['', '=D{13}/D{11}', '%']),
 ], fmt='#,##0.0;(#,##0.0);-')
 # resolve placeholder row references
@@ -454,7 +454,7 @@ claims(ws, rows, 5, {}); SHEETS.append((6, ws.title, 'Krishnapatnam benchmark', 
 
 # =====================================================================================================
 # S07 – change in estimates
-ws = new(7, 'ChangeEst', 'Change in estimates (FY30E)', 'Change in estimates: Ramayapatnam adds 9% to FY30E capacity and ~7% to FY30E EBITDA')
+ws = new(9, 'ChangeEst', 'Change in estimates (FY30E)', 'Change in estimates: Ramayapatnam adds 9% to FY30E capacity and ~7% to FY30E EBITDA')
 hdr = ['FY30E', 'Previous estimate', 'New estimate', 'Change', 'Change, %']
 t = 5
 p = table(ws, t, 2, hdr, [
@@ -482,7 +482,7 @@ rows = [
  ('Revenue', '+Rs 10.3 bn (+6%) at ~Rs 550/t', f'=F{t+3}', 'fmt:0.0%', 'Calc', 'I01', f'{RV}!F9:F12', '', ''),
  ('EBITDA', '+Rs 5.1 bn (+7%) at 50% margin after revenue share', f'=F{t+4}', 'fmt:0.0%', 'Calc', 'I01', f'{RV}!F14:F17', '', ''),
 ]
-claims(ws, rows, s0 + 18, {}); SHEETS.append((7, ws.title, 'Change in estimates', len(rows)))
+claims(ws, rows, s0 + 18, {}); SHEETS.append((9, ws.title, 'Change in estimates', len(rows)))
 
 # =====================================================================================================
 # S08 / S09 – port-wise capacity and volumes
@@ -514,23 +514,23 @@ def portwise(slide_no, short, ttl, head, r0, r1, extra_first=None):
     ch.x_axis.delete = False; ch.y_axis.delete = False
     ws.add_chart(ch, f'B{tot + 5}')
     return ws, p
-ws, p = portwise(8, 'Capacity', 'Port-wise capacity (MTPA)', 'Capacity more than doubles to ~406 MTPA by FY30E (22% CAGR); Ramayapatnam adds 34 MTPA, ~15% of the FY26–30E addition', 88, 111)
+ws, p = portwise(10, 'Capacity', 'Port-wise capacity (MTPA)', 'Capacity more than doubles to ~406 MTPA by FY30E (22% CAGR); Ramayapatnam adds 34 MTPA, ~15% of the FY26–30E addition', 88, 111)
 tot = p['Total']; cl0 = tot + 28
 rows = [('Headline', 'FY30E capacity ~406 MTPA', f'=L{tot}', 'fmt:0.0', 'Calc', 'I01', 'Assumptions!P88:P110', '', ''),
         ('Headline', '22% CAGR FY26–30E', f'=N{tot}', 'fmt:0%', 'Calc', 'I01', '', '', ''),
         ('Headline', 'Ramayapatnam ~15% of FY26–30E addition', f'=D{tot+2}', 'fmt:0%', 'Calc', 'I01', '', '', ''),
         ('Note', 'Keni 30 MTPA from Dec-31E (beyond period)', ('L', 'JSW', f'{RV}!C110'), 'MTPA', 'Model', 'I01', f'{RV}!C109:C110', '', '')]
-claims(ws, rows, cl0, {}); SHEETS.append((8, ws.title, 'Port-wise capacity', len(rows)))
-ws, p = portwise(9, 'Volumes', 'Port-wise volumes (MT)', 'Volumes double to ~247 MT by FY30E (20% CAGR); Ramayapatnam contributes ~19 MT, ~15% of the FY26–30E increase', 3, 27)
+claims(ws, rows, cl0, {}); SHEETS.append((10, ws.title, 'Port-wise capacity', len(rows)))
+ws, p = portwise(11, 'Volumes', 'Port-wise volumes (MT)', 'Volumes double to ~247 MT by FY30E (20% CAGR); Ramayapatnam contributes ~19 MT, ~15% of the FY26–30E increase', 3, 27)
 tot = p['Total']; cl0 = tot + 28
 rows = [('Headline', 'FY30E volumes ~247 MT', f'=L{tot}', 'fmt:0.0', 'Calc', 'I01', 'Assumptions!P3:P26', '', ''),
         ('Headline', '20% CAGR FY26–30E', f'=N{tot}', 'fmt:0%', 'Calc', 'I01', '', '', ''),
         ('Headline', 'Ramayapatnam ~19 MT, ~15% of increase', f'=D{tot+2}', 'fmt:0%', 'Calc', 'I01', '', '', '')]
-claims(ws, rows, cl0, {}); SHEETS.append((9, ws.title, 'Port-wise volumes', len(rows)))
+claims(ws, rows, cl0, {}); SHEETS.append((11, ws.title, 'Port-wise volumes', len(rows)))
 
 # =====================================================================================================
 # S10 – Keni vs Ramayapatnam economics (rebuilt with formulas)
-ws = new(10, 'KeniEcon', 'Keni vs Ramayapatnam Phase 1 – asset economics', 'The trade-off: Ramayapatnam Phase I earns ~5% post-tax ROCE vs ~13% at Keni, but starts ~3 years earlier',
+ws = new(7, 'KeniEcon', 'Keni vs Ramayapatnam Phase 1 – asset economics', 'The trade-off: Ramayapatnam Phase I earns ~5% post-tax ROCE vs ~13% at Keni, but starts ~3 years earlier',
          widths=(4, 46, 16, 16, 14, 50))
 t = 5
 hdr = ['Steady state, FY32E prices (Rs mn unless stated)', 'Keni', 'Ramayapatnam Ph 1']
@@ -575,7 +575,7 @@ for i, (lab, k, rp, f_) in enumerate(L_):
     for col, v in ((3, k), (4, rp)):
         c = ws.cell(rr, col); c.border = BOX
         if v is None: continue
-        if isinstance(v, tuple): link(ws, c.coordinate, v[1], v[2], f'S10: {lab}', f_)
+        if isinstance(v, tuple): link(ws, c.coordinate, v[1], v[2], f'S07: {lab}', f_)
         else:
             c.value = v; c.number_format = f_ or 'General'
             c.font = font(col=BLUE if isinstance(v, (int, float)) else BLACK)
@@ -598,32 +598,32 @@ rows = [
  ('Box', 'Post-tax ROCE on JSW’s 88% share ~4.3%', '=D35', 'fmt:0.0%', 'Calc', 'I01', '', '', ''),
  ('Table', 'Keni royalty ~Rs 17/t (~3% of revenue)', 17.25, 'Rs/t', 'Internal', 'I09', 'Kotak note', '', 'Competitor source – find a public KMB source before publishing'),
 ]
-claims(ws, rows, cr + 12, {}); SHEETS.append((10, ws.title, 'Keni vs Ramayapatnam economics', len(rows)))
+claims(ws, rows, cr + 12, {}); SHEETS.append((7, ws.title, 'Keni vs Ramayapatnam economics', len(rows)))
 
 # =====================================================================================================
 # S11 – value flow (analyst worksheet rebuilt with formulas)
-ws = new(11, 'ValueFlow', 'Value flow to JSW Infra (steady state)', 'Similar ports, different value capture: ~74% of Keni’s EV reaches JSW shareholders vs ~36% for Ramayapatnam',
+ws = new(8, 'ValueFlow', 'Value flow to JSW Infra (steady state)', 'Similar ports, different value capture: ~74% of Keni’s EV reaches JSW shareholders vs ~36% for Ramayapatnam',
          widths=(4, 48, 14, 10, 14, 10, 50))
 t = 5
 for j, h in enumerate(['Rs mn unless stated', 'Ramayapatnam', '% of EV', 'Keni', '% of EV'], 2):
     c = ws.cell(t, j, h); c.font = font(True, 'FFFFFF'); c.fill = HDR; c.border = BOX; c.alignment = CEN
 VF = [
- ('Capacity, MTPA', "='S10_KeniEcon'!D6", '', "='S10_KeniEcon'!C6", '', '#,##0'),                 # 6
- ('Utilisation, %', "='S10_KeniEcon'!D12", '', "='S10_KeniEcon'!C12", '', '0%'),                  # 7
+ ('Capacity, MTPA', "='S07_KeniEcon'!D6", '', "='S07_KeniEcon'!C6", '', '#,##0'),                 # 6
+ ('Utilisation, %', "='S07_KeniEcon'!D12", '', "='S07_KeniEcon'!C12", '', '0%'),                  # 7
  ('Volume, MT', '=C6*C7', '', '=E6*E7', '', '0.0'),                                                 # 8
- ('Realisation, Rs/t', "='S10_KeniEcon'!D9", '', "='S10_KeniEcon'!C9", '', '#,##0'),              # 9
+ ('Realisation, Rs/t', "='S07_KeniEcon'!D9", '', "='S07_KeniEcon'!C9", '', '#,##0'),              # 9
  ('Revenue', '=C8*C9', '', '=E8*E9', '', '#,##0'),                                                   # 10
- ('EBITDA margin before revenue share, %', "='S10_KeniEcon'!D34", '', "='S10_KeniEcon'!C10", '', '0.0%'),  # 11
+ ('EBITDA margin before revenue share, %', "='S07_KeniEcon'!D34", '', "='S07_KeniEcon'!C10", '', '0.0%'),  # 11
  ('EBITDA before revenue share', '=C10*C11', '', '=E10*E11', '', '#,##0'),                         # 12
- ('Revenue share to the state, %', "='S10_KeniEcon'!D15", '', 0, '', '0.00%'),                     # 13
+ ('Revenue share to the state, %', "='S07_KeniEcon'!D15", '', 0, '', '0.00%'),                     # 13
  ('EV / EBITDA multiple, x', 18, '', 18, '', '0"x"'),                                                # 14
  ('Port EV', '=C14*C12', '=C15/C$15', '=E14*E12', '=E15/E$15', '#,##0'),                             # 15
  ('Less: revenue share to the state (capitalised)', '=-C14*C10*C13', '=C16/C$15', '=-E14*E10*E13', '=E16/E$15', '#,##0;(#,##0);-'),  # 16
- ('Less: project capex', "=-('S10_KeniEcon'!D7-'S10_KeniEcon'!D8)", '=C17/C$15', "=-'S10_KeniEcon'!C7", '=E17/E$15', '#,##0;(#,##0);-'),  # 17
- ('Less: upfront premium to APMB', "=-'S10_KeniEcon'!D8", '=C18/C$15', 0, '=E18/E$15', '#,##0;(#,##0);-'),  # 18
+ ('Less: project capex', "=-('S07_KeniEcon'!D7-'S07_KeniEcon'!D8)", '=C17/C$15', "=-'S07_KeniEcon'!C7", '=E17/E$15', '#,##0;(#,##0);-'),  # 17
+ ('Less: upfront premium to APMB', "=-'S07_KeniEcon'!D8", '=C18/C$15', 0, '=E18/E$15', '#,##0;(#,##0);-'),  # 18
  ('Value created – 100% of SPV', '=SUM(C15:C18)', '=C19/C$15', '=SUM(E15:E18)', '=E19/E$15', '#,##0'),  # 19
  ('Project debt, % of capital', 0.8, '', 0.8, '', '0%'),                                              # 20
- ('SPV equity value (EV after revenue share less project debt)', "=C15+C16-C20*'S10_KeniEcon'!D7", '', '', '', '#,##0'),  # 21
+ ('SPV equity value (EV after revenue share less project debt)', "=C15+C16-C20*'S07_KeniEcon'!D7", '', '', '', '#,##0'),  # 21
  ('APMB stake, %', 0.12, '', 0, '', '0%'),                                                            # 22
  ('Less: APMB 12% of SPV equity', '=-C21*C22', '=C23/C$15', 0, '=E23/E$15', '#,##0;(#,##0);-'),        # 23
  ('Value flowing to JSW Infra', '=C19+C23', '=C24/C$15', '=E19+E23', '=E24/E$15', '#,##0'),             # 24
@@ -641,7 +641,7 @@ ws.cell(25, 4).number_format = '0%'; ws.cell(25, 6).number_format = '0%'
 s = 28
 ws.cell(s, 2, 'Sensitivity at 15x EV/EBITDA').font = font(True, NAVY)
 ws.cell(s + 1, 2, 'Value per share at 15x, Rs'); ws.cell(s + 2, 2, '% of EV to JSW at 15x'); ws.cell(s + 3, 2, 'Fall vs 18x')
-ws['C29'] = '=(15*C12-15*C10*C13+C17+C18-C22*(15*C12-15*C10*C13-C20*\'S10_KeniEcon\'!D7))/2330'
+ws['C29'] = '=(15*C12-15*C10*C13+C17+C18-C22*(15*C12-15*C10*C13-C20*\'S07_KeniEcon\'!D7))/2330'
 ws['E29'] = '=(15*E12+E17)/2330'
 ws['C30'] = '=C29*2330/(15*C12)'; ws['E30'] = '=E29*2330/(15*E12)'
 ws['C31'] = '=C29/C25-1'; ws['E31'] = '=E29/E25-1'
@@ -672,12 +672,10 @@ rows = [
  ('Headline', '~74% of Keni EV reaches JSW', '=F25', 'fmt:0%', 'Calc', 'Analyst', '', '', ''),
  ('Table', 'Value per share Rs 24.6 vs Rs 50.1', '=C25', 'fmt:0.0', 'Calc', 'Analyst', '', '', ''),
  ('Table', 'At 15x: Rs 16.2 / 28% vs Rs 38.8 / 69%', '=C29', 'fmt:0.0', 'Calc', 'Analyst', '', '', ''),
- ('Tiles', '~Rs 160 bn EV of each port at 18x', '=C15', 'fmt:#,##0', 'Calc', 'Analyst', '', '', ''),
- ('Tiles', '~32% of EV goes to the state at Ramayapatnam', '=-(D16+D18+D23)', 'fmt:0%', 'Calc', 'Analyst', '', '', ''),
- ('Tiles', 'Rs 22 vs Rs 34 per share in PV (Mar-28)', f'=C{s+6}', 'fmt:0.0', 'Model', 'I01', f'{RV}!C164:D164', '', ''),
- ('Tiles', '–34% vs –23% fall at 15x', '=C31', 'fmt:0%', 'Calc', 'Analyst', '', '', ''),
+ ('Takeaway', 'Rs 24.6 vs Rs 50.1 per share at steady state', '=C25', 'fmt:0.0', 'Calc', 'Analyst', '', '', 'Ramayapatnam shown; Keni in E25'),
+ ('Takeaway', 'Rs 22 vs Rs 34 per share in PV (Mar-28)', f'=C{s+6}', 'fmt:0.0', 'Model', 'I01', f'{RV}!C164:D164', '', ''),
 ]
-claims(ws, rows, 50, {}); SHEETS.append((11, ws.title, 'Value flow', len(rows)))
+claims(ws, rows, 50, {}); SHEETS.append((8, ws.title, 'Value flow', len(rows)))
 
 # =====================================================================================================
 # S12 – valuation: cash flows, valuation table, band chart
@@ -905,7 +903,7 @@ for i, (k, f_, d) in enumerate(LEG, 5):
 ws.cell(10, 1, 'Font colours: blue = pasted model value (to link) or hard input; black = formula / text.').font = font(i=True, col=GREY)
 for j, h in enumerate(['Slide', 'Sheet', 'Content', 'Claims'], 1):
     c = ws.cell(12, j, h); c.font = font(True, 'FFFFFF'); c.fill = HDR; c.border = BOX
-for i, (no, sh, ttl, n) in enumerate(SHEETS, 13):
+for i, (no, sh, ttl, n) in enumerate(sorted(SHEETS), 13):
     ws.cell(i, 1, no); ws.cell(i, 2, sh).hyperlink = f"#'{sh}'!A1"; ws.cell(i, 2).font = font(col='0563C1', u=True); ws.cell(i, 3, ttl); ws.cell(i, 4, n)
     for j in (1, 3, 4): ws.cell(i, j).font = font()
 r_ = 13 + len(SHEETS) + 1
@@ -913,6 +911,6 @@ for nm in ('Sources', 'Link_Map', 'Open_Issues'):
     ws.cell(r_, 2, nm).hyperlink = f"#'{nm}'!A1"; ws.cell(r_, 2).font = font(col='0563C1', u=True); r_ += 1
 ws.cell(r_ + 1, 1, f'Model-linked cells: {len(LINKS)}').font = font(True)
 setw(ws, (10, 24, 60, 10))
-order = ['Index', 'Sources'] + [n for n in wb.sheetnames if n.startswith('S') and n[1:3].isdigit()] + ['Link_Map', 'Open_Issues']
+order = ['Index', 'Sources'] + sorted([n for n in wb.sheetnames if n.startswith('S') and n[1:3].isdigit()]) + ['Link_Map', 'Open_Issues']
 wb._sheets = [wb[n] for n in order]; wb.active = 0
 wb.save(OUT); print('saved', OUT, 'links', len(LINKS))

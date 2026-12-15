@@ -8,7 +8,7 @@ from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
+    return prs.slides[{2: 1, 8: 3, 7: 4, 9: 5, 4: 6, 5: 7, 6: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1]); s = _sl(prs,4)
 RED, BLUE = RGBColor(0xCD, 0x19, 0x1A), RGBColor(0x33, 0x66, 0x99)
 C = [  # name, x, y, old FY29, old FY30, ram FY30, unit, fmt

@@ -55,7 +55,7 @@ def build(slide, title, section, rows, fmt, headline, source, total_label):
         cell.margin_left = cell.margin_right = Inches(0.05); cell.margin_top = cell.margin_bottom = Inches(0)
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
         tf = cell.text_frame; tf.text = txt if txt else ' '; p = tf.paragraphs[0]; p.alignment = al
-        f = p.runs[0].font; f.size = Pt(8.5); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
+        f = p.runs[0].font; f.size = Pt(9.5); f.bold = bold; f.name = 'Calibri'; f.color.rgb = col
         ep = p._p.find(qn('a:endParaRPr'))
         if ep is None: ep = etree.SubElement(p._p, qn('a:endParaRPr'))
         ep.set('lang', 'en-US'); ep.set('sz', '850')
@@ -109,7 +109,7 @@ def build(slide, title, section, rows, fmt, headline, source, total_label):
 
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 3, 4: 4, 5: 5, 6: 6, 7: 7, 9: 8, 10: 9}[n] + 2]
+    return prs.slides[{2: 1, 8: 3, 7: 4, 9: 5, 4: 6, 5: 7, 6: 8, 10: 9}[n] + 2]
 prs = Presentation(sys.argv[1])
 cap = block(88, 111); vol = block(3, 27)
 f1 = lambda v: f'{v:,.1f}' if abs(v - round(v)) > 1e-6 else f'{v:,.0f}'
