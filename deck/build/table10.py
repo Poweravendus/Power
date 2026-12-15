@@ -57,10 +57,10 @@ def fmt(v, d=0):
 
 ORANGE = RGBColor(0xFF, 0xC0, 0x00)
 C_ = PP_ALIGN.CENTER; L_ = PP_ALIGN.LEFT
-def title_row(tbl, ncol, text):
-    for c in range(1, ncol): put(tbl, 0, c, '', fill=LIGHT)
+def title_row(tbl, ncol, text, sz=8):
+    for c in range(1, ncol): put(tbl, 0, c, '', fill=LIGHT, sz=sz)
     tbl.cell(0, 0).merge(tbl.cell(0, ncol - 1))
-    put(tbl, 0, 0, text, True, NAVY, LIGHT, L_)
+    put(tbl, 0, 0, text, True, NAVY, LIGHT, L_, sz=sz)
 
 # ---------------- cash-flow table (FY20 onwards)
 YC = list(range(9, 20))                      # FY20 .. FY30E
@@ -127,21 +127,23 @@ vy0 = cf_bottom + 0.12
 VLW, VUW = 2.15, 1.15
 vw = (6.25 - VLW - VUW) / 5
 vwidths = [VLW, VUW] + [vw] * 5
-vheights = [HH, HH] + [RH] * len(VAL)
+VRH = (7.28 - vy0) / (len(VAL) + 2)
+vheights = [VRH] * (len(VAL) + 2)
 vt = table(X, vy0, vwidths, vheights, 'Valuation table')
-title_row(vt, 7, 'JSW Infra – Valuation')
-put(vt, 1, 0, '', fill=LIGHT); put(vt, 1, 1, '')
-for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_)
+VS = 9
+title_row(vt, 7, 'JSW Infra – Valuation', VS)
+put(vt, 1, 0, '', fill=LIGHT, sz=VS); put(vt, 1, 1, '', sz=VS)
+for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_, sz=VS)
 for i, (lab, unit, vals, kind) in enumerate(VAL):
     r = i + 2
     if kind == 'sec':
-        put(vt, r, 0, lab, True, BLACK, LIGHT, L_)
-        for c in range(1, 7): put(vt, r, c, '')
+        put(vt, r, 0, lab, True, BLACK, LIGHT, L_, sz=VS)
+        for c in range(1, 7): put(vt, r, c, '', sz=VS)
         continue
-    put(vt, r, 0, lab, False, BLACK, LIGHT, L_); put(vt, r, 1, unit, False, al=L_)
+    put(vt, r, 0, lab, False, BLACK, LIGHT, L_, sz=VS); put(vt, r, 1, unit, False, al=L_, sz=VS)
     for j, v in enumerate(vals):
         hit = lab.startswith('-Target Price @18x') and VY[j] == 'FY28E'
-        put(vt, r, j + 2, v, hit, BLACK, ORANGE if hit else None, C_)
+        put(vt, r, j + 2, v, hit, BLACK, ORANGE if hit else None, C_, sz=VS)
 
 # ---------------- 12M forward EV/EBITDA band (Bloomberg consensus, from user's band workbook)
 import datetime as _dt, statistics as _st
@@ -171,12 +173,12 @@ CH = 7.28 - CY
 # frame + title strip in the same style as the tables
 fr = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(CH))
 fr.name = 'Band frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)
-ts = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(HH))
+ts = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(VRH))
 ts.name = 'Band title'; ts.fill.solid(); ts.fill.fore_color.rgb = LIGHT; ts.line.color.rgb = NAVY; ts.line.width = Pt(0.75); ts.shadow.inherit = False
 tf = ts.text_frame; tf.margin_left = Inches(0.05); tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
 tf.text = 'JSW Infra – 12M forward EV/EBITDA (x)'; r0 = tf.paragraphs[0].runs[0]
-r0.font.size = Pt(8); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
-gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(CX + 0.05), Inches(CY + HH + 0.02), Inches(CW - 0.1), Inches(CH - HH - 0.05), cd)
+r0.font.size = Pt(9); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
+gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(CX + 0.05), Inches(CY + VRH + 0.02), Inches(CW - 0.1), Inches(CH - VRH - 0.05), cd)
 gf.name = 'EV/EBITDA band chart'; ch = gf.chart
 ch.has_title = False; ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
 ch.legend.font.size = Pt(8); ch.legend.font.name = 'Calibri'
@@ -211,26 +213,5 @@ for tag, val in (('c:majorUnit', '6'), ('c:majorTimeUnit', 'months'), ('c:baseTi
     if e is None: e = etree.SubElement(cax, qn(tag))
     e.set('val', val)
 
-# ---------------- takeaway box under the valuation table
-by = vy0 + sum(vheights) + 0.12
-bh = 7.28 - by
-lo = min(v for _, v in pts)
-fy27, fy28 = V.cell(29, 7).value, V.cell(29, 8).value
-bx2 = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X), Inches(by), Inches(6.25), Inches(bh))
-bx2.name = 'Valuation takeaways'; bx2.fill.solid(); bx2.fill.fore_color.rgb = LIGHT; bx2.line.fill.background(); bx2.shadow.inherit = False
-tf = bx2.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-tf.margin_left = tf.margin_right = Inches(0.1); tf.margin_top = tf.margin_bottom = Inches(0.04)
-items = [('Below its own average: ', f'at Rs 318 the stock trades at {cur:.1f}x 12M forward EV/EBITDA vs its {avg:.1f}x average since Jan-24, ~{abs(cur - avg) / (p1 - avg):.1f} SD below'),
-         ('Our 18x is conservative: ', f'it sits near the –2 SD level ({m2:.1f}x) and below the {lo:.1f}x low of the period'),
-         ('Earnings-led, not re-rating-led: ', f'the TP rests on FY28E EBITDA of Rs {fy28 / 1000:.1f} bn, +{(fy28 / fy27 - 1) * 100:.0f}% over FY27E')]
-for k, (b, t_) in enumerate(items):
-    pp = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
-    pPr = pp._p.get_or_add_pPr(); pPr.set('marL', '114300'); pPr.set('indent', '-114300')
-    bu = etree.SubElement(pPr, qn('a:buFont')); bu.set('typeface', 'Wingdings')
-    bc = etree.SubElement(pPr, qn('a:buChar')); bc.set('char', '§')
-    pp.alignment = PP_ALIGN.LEFT
-    if k: pp.space_before = Pt(4)
-    for txt, bold in ((b, True), (t_, False)):
-        rr = pp.add_run(); rr.text = txt; rr.font.size = Pt(9); rr.font.bold = bold; rr.font.name = 'Calibri'; rr.font.color.rgb = BLACK
 
 prs.save(sys.argv[1]); print('table10 ok', round(vy0 + sum(vheights), 2))
