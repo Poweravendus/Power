@@ -142,4 +142,95 @@ for i, (lab, unit, vals, kind) in enumerate(VAL):
     for j, v in enumerate(vals):
         hit = lab.startswith('-Target Price @18x') and VY[j] == 'FY28E'
         put(vt, r, j + 2, v, hit, BLACK, ORANGE if hit else None, C_)
+
+# ---------------- 12M forward EV/EBITDA band (Bloomberg consensus, from user's band workbook)
+import datetime as _dt, statistics as _st
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+BAND = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/a9e0e84c-valuation_band_JSW_Infra.xlsx'
+bw = openpyxl.load_workbook(BAND, data_only=True)['Valuation Band']
+pts = []
+for r in range(4, bw.max_row + 1):
+    d, v = bw.cell(r, 17).value, bw.cell(r, 20).value
+    if isinstance(d, _dt.datetime) and isinstance(v, (int, float)) and d.weekday() < 5:
+        pts.append((d.date(), v))
+avg, p1, m1, p2, m2 = [bw.cell(12, c).value for c in (32, 33, 34, 35, 36)]
+cur = pts[-1][1]
+cd = CategoryChartData(number_format='0.0')
+cd.categories = [d for d, _ in pts]
+n = len(pts)
+cd.add_series('12M fwd EV/EBITDA (x)', [v for _, v in pts])
+cd.add_series(f'Average ({avg:.1f}x)', [avg] * n)
+cd.add_series(f'±1 SD ({p1:.1f}x / {m1:.1f}x)', [p1] * n)
+cd.add_series('-1 SD', [m1] * n)
+cd.add_series(f'±2 SD ({p2:.1f}x / {m2:.1f}x)', [p2] * n)
+cd.add_series('-2 SD', [m2] * n)
+CX, CY, CW = 6.58, vy0, 6.25
+CH = 7.28 - CY
+# frame + title strip in the same style as the tables
+fr = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(CH))
+fr.name = 'Band frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)
+ts = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(HH))
+ts.name = 'Band title'; ts.fill.solid(); ts.fill.fore_color.rgb = LIGHT; ts.line.color.rgb = NAVY; ts.line.width = Pt(0.75); ts.shadow.inherit = False
+tf = ts.text_frame; tf.margin_left = Inches(0.05); tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+tf.text = 'JSW Infra – 12M forward EV/EBITDA (x)'; r0 = tf.paragraphs[0].runs[0]
+r0.font.size = Pt(8); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
+gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(CX + 0.05), Inches(CY + HH + 0.02), Inches(CW - 0.1), Inches(CH - HH - 0.05), cd)
+gf.name = 'EV/EBITDA band chart'; ch = gf.chart
+ch.has_title = False; ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
+ch.legend.font.size = Pt(8); ch.legend.font.name = 'Calibri'
+GREY = RGBColor(0x7F, 0x7F, 0x7F)
+style = [(NAVY, 1.5, None), (GREY, 1.0, MSO_LINE_DASH_STYLE.DASH), (RGBColor(0x8E, 0xB4, 0xE3), 1.0, MSO_LINE_DASH_STYLE.DASH),
+         (RGBColor(0x8E, 0xB4, 0xE3), 1.0, MSO_LINE_DASH_STYLE.DASH), (RED, 1.0, MSO_LINE_DASH_STYLE.SQUARE_DOT), (RED, 1.0, MSO_LINE_DASH_STYLE.SQUARE_DOT)]
+for ser, (col, w, dash) in zip(ch.plots[0].series, style):
+    ser.smooth = False; ser.marker.style = None
+    from pptx.enum.chart import XL_MARKER_STYLE
+    ser.marker.style = XL_MARKER_STYLE.NONE
+    ser.format.line.color.rgb = col; ser.format.line.width = Pt(w)
+    if dash: ser.format.line.dash_style = dash
+# hide duplicate legend entries for -1 SD and -2 SD
+leg = ch.legend._element
+for idx in (3, 5):
+    le = etree.SubElement(leg, qn('c:legendEntry'))
+    etree.SubElement(le, qn('c:idx'), val=str(idx)); etree.SubElement(le, qn('c:delete'), val='1')
+    leg.remove(le); leg.insert(1, le)
+# label the latest point
+lp = ch.plots[0].series[0].points[n - 1]
+lp.data_label.has_text_frame = True; lp.data_label.text_frame.text = f'{cur:.1f}x'
+lp.data_label.position = XL_LABEL_POSITION.RIGHT
+lr = lp.data_label.text_frame.paragraphs[0].runs[0]; lr.font.size = Pt(8); lr.font.bold = True; lr.font.color.rgb = NAVY
+va = ch.value_axis; va.minimum_scale = 15; va.maximum_scale = 33; va.major_unit = 3
+va.has_major_gridlines = False; va.tick_labels.font.size = Pt(8); va.tick_labels.number_format = '0"x"'; va.tick_labels.number_format_is_linked = False
+va.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+ca = ch.category_axis; ca.tick_labels.font.size = Pt(8); ca.tick_labels.number_format = 'mmm-yy'; ca.tick_labels.number_format_is_linked = False
+ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+cax = ca._element
+for tag, val in (('c:majorUnit', '6'), ('c:majorTimeUnit', 'months'), ('c:baseTimeUnit', 'days')):
+    e = cax.find(qn(tag))
+    if e is None: e = etree.SubElement(cax, qn(tag))
+    e.set('val', val)
+
+# ---------------- takeaway box under the valuation table
+by = vy0 + sum(vheights) + 0.12
+bh = 7.28 - by
+lo = min(v for _, v in pts)
+fy27, fy28 = V.cell(29, 7).value, V.cell(29, 8).value
+bx2 = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X), Inches(by), Inches(6.25), Inches(bh))
+bx2.name = 'Valuation takeaways'; bx2.fill.solid(); bx2.fill.fore_color.rgb = LIGHT; bx2.line.fill.background(); bx2.shadow.inherit = False
+tf = bx2.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+tf.margin_left = tf.margin_right = Inches(0.1); tf.margin_top = tf.margin_bottom = Inches(0.04)
+items = [('Below its own average: ', f'at Rs 318 the stock trades at {cur:.1f}x 12M forward EV/EBITDA vs its {avg:.1f}x average since Jan-24, ~{abs(cur - avg) / (p1 - avg):.1f} SD below'),
+         ('Our 18x is conservative: ', f'it sits near the –2 SD level ({m2:.1f}x) and below the {lo:.1f}x low of the period'),
+         ('Earnings-led, not re-rating-led: ', f'the TP rests on FY28E EBITDA of Rs {fy28 / 1000:.1f} bn, +{(fy28 / fy27 - 1) * 100:.0f}% over FY27E')]
+for k, (b, t_) in enumerate(items):
+    pp = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+    pPr = pp._p.get_or_add_pPr(); pPr.set('marL', '114300'); pPr.set('indent', '-114300')
+    bu = etree.SubElement(pPr, qn('a:buFont')); bu.set('typeface', 'Wingdings')
+    bc = etree.SubElement(pPr, qn('a:buChar')); bc.set('char', '§')
+    pp.alignment = PP_ALIGN.LEFT
+    if k: pp.space_before = Pt(4)
+    for txt, bold in ((b, True), (t_, False)):
+        rr = pp.add_run(); rr.text = txt; rr.font.size = Pt(9); rr.font.bold = bold; rr.font.name = 'Calibri'; rr.font.color.rgb = BLACK
+
 prs.save(sys.argv[1]); print('table10 ok', round(vy0 + sum(vheights), 2))
