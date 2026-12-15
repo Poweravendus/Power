@@ -57,14 +57,14 @@ rows = [
     row(0.2, [label_cell('Asset Overview'), tc([
         B('Type:', 'greenfield non-major port under APMB on DBFOT, like Mundra and Keni (not a major-port PPP terminal): full tariff freedom, own berth design, adjacencies (marine services, storage, blending)'),
         B('Location:', 'Prakasam district, AP; ~90 km north of Krishnapatnam (Adani; ~75 MTPA, same hinterland)'),
-        B('Pre-built by GoAP:', '~Rs. 40 bn spent; 60–70% of civil works (breakwater, dredging, jetty) done'),
+        B('Pre-built by GoAP:', '~Rs. 40 bn of Rs. 49 bn revised cost spent; ~81% done'),
     ], span=2)]),
     row(0.2, [label_cell('Concession Terms'),
         tc([B('LoA:', '8-Dec-26 (APMB)'),
-            B('Tenure:', '30 yrs + 20 yrs if minimum guaranteed tonnage is met'),
+            B('Tenure:', '30 yrs, extendable by 20 yrs'),
             B('Revenue share:', '10.08% of gross revenue'),
             B('APMB stake:', '12% sweat equity (no cash)')], r='dot'),
-        tc([B('Upfront premium:', 'Rs. 15.0 bn: 7.5 on signing (by Mar-27), 7.5 at COD'),
+        tc([B('Upfront premium:', 'Rs. 15.0 bn: 50% on conditions precedent, 50% at COD'),
             B('Bids*:', 'JSW 10.08% | Bothra–KSPL 5.51% | Vishwa Samudra 4.50%'),
             B('COD:', 'FY29E (~27 months); interim operations possible pre-COD')])]),
     row(0.18, [label_cell(''), tc([plain('Phase I')], fill='tint', r='dot'), tc([plain('Master plan')], fill='tint')]),
@@ -78,7 +78,7 @@ rows = [
     row(0.2, [label_cell('JSW Phase I Capex & Funding (Rs. bn)'),
         tc([B('Total outlay:', '75.0, incl. 15.0 premium, 8.0 GST credit, IDC and 5–7% contingency'),
             B('Net gross block:', '67.0 (ex-GST credit, which unwinds over 2–3 yrs)'),
-            B('Scope:', 'mechanisation (loaders, stackers, reclaimers, cranes), covered coal sheds, 7 km rail siding to Tettu')], r='dot'),
+            B('Scope:', 'mechanisation (loaders, stackers, reclaimers, cranes), covered coal sheds, 7.4 km rail link to Tettu')], r='dot'),
         tc([B('Funding:', '80:20 debt:equity: ~59 debt (incl. ~6 on GST credit), ~13 equity; premium from internal cash'),
             B('Total asset cost:', '~115 (GoAP ~40 + JSW 75)'),
             B('Leverage:', 'consolidated net debt/EBITDA capped at ≤2.5x')])]),
@@ -86,14 +86,14 @@ rows = [
         tc([B('Mix:', '50% group / 50% third party'),
             B('Anchor:', '10–11 MTPA JSW Steel Vijayanagar coking coal now via Krishnapatnam (+5 MTPA with expansion)'),
             B('Third party:', 'thermal coal, cement, granite, agri'),
-            B('BPCL refinery (~2031):', '9 MTPA; own berth, zero JSW capex; VRC Rs. 80–100/t')], r='dot'),
+            B('BPCL refinery (COD Jul-32 target):', '9 MTPA; earmarked berth; VRC Rs. 80–100/t')], r='dot'),
         tc([B('Realisation (FY30E):', '~Rs. 550/t'),
             B('EBITDA margin:', '~50% after revenue share (~Rs. 275/t)'),
             B('Krishnapatnam:', 'Rs. 400–530/t; 60–61% margin')])]),
     row(0.2, [label_cell('Execution Status'), tc([
-        B('Civil:', '60–70% done (Dec-26); 77.9% as of Apr-26 (APMB)'),
+        B('Civil:', '80.6% done (Jul-26, Rajya Sabha); deadline extended twice, to Dec-26'),
         B('Connectivity:', 'road ~90–95% done; rail ~30–35% done'),
-        B('Why now vs Keni:', 'Keni (100% owned, no revenue share) awaits environmental clearance; we assume COD Dec-31E. Ramayapatnam brings operations forward to Mar-29E'),
+        B('Why now vs Keni:', 'Keni (100% owned) awaits environmental clearance; we assume COD Dec-31E vs Mar-29E here'),
     ], span=2)]),
 ]
 
@@ -115,9 +115,9 @@ tree.append(title)
 for sp in tree.iter(f'{{{NSP}}}sp'):
     for tnode in sp.iter(f'{{{NSA}}}t'):
         if tnode.text == 'xxx':
-            tnode.text = "Ramayapatnam: 60–70% pre-built by the state; JSW's Rs. 75 bn Phase-I outlay targets a 34 MTPA, coal-led port by FY29"
+            tnode.text = "Ramayapatnam: ~80% pre-built by the state; JSW's Rs. 75 bn Phase-I outlay targets a 34 MTPA, coal-led port by FY29"
         elif tnode.text and tnode.text.startswith('Source:'):
-            tnode.text = ("Source: Company (exchange filing, 9-Dec-26; investor presentation, Nov-26), APMB, Avendus Spark Research. "
+            tnode.text = ("Source: Company (exchange filing, 9-Dec-26; investor presentation, Oct-26), APMB, Rajya Sabha (Jul-26), Avendus Spark Research. "
                           "*As per media reports")
 
 t.write(path, xml_declaration=True, encoding='UTF-8', standalone=True)

@@ -42,7 +42,7 @@ fp = prs.slides[1]
 P1 = ("JSW Infra has won the 30-year (extendable by 20 years) concession to operate Ramayapatnam port in Andhra Pradesh, "
       "a state-built deep-water port with 34 MTPA of Phase-I capacity, scalable to 138.5 MTPA. It pays a Rs. 15bn upfront premium "
       "and a 10.08% revenue share (~1.8x the next-highest bid), while APMB keeps a 12% non-dilutable stake in return for the land. "
-      "With 60–70% of the civil works already built by the state, we expect operations from Mar-29E, ~3 years ahead of Keni (Dec-31E)")
+      "With ~80% of the state's marine works already built, we expect operations from Mar-29E, ~3 years ahead of Keni (Dec-31E)")
 P2 = ("We maintain ADD on JSW Infrastructure with a target price of Rs. 360/share, valuing the company at 18x FY28E EV/EBITDA "
       "(~13% upside from CMP). Ramayapatnam adds 34 MTPA (+9%) to FY30E capacity and ~Rs. 5.1bn (+7%) to FY30E EBITDA; FY29E estimates "
       "are unchanged as the port starts in Mar-29E. The asset is strategically sound: ~50% of Phase-I volumes come from JSW Group "

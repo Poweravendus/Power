@@ -65,7 +65,7 @@ Q = {'TL': (0.17, 1.36, 6.25, 2.72), 'TR': (6.58, 1.36, 6.25, 2.72),
 HEAD = {
     'TL': 'Always a landlord port: the state built the marine works, then tendered the whole port',
     'TR': 'Only revenue share was bid: JSW’s 10.08% was 1.8x the next bid, backed by captive cargo',
-    'BL': '12% sweat equity buys a land-ready, 60–70%-built port and COD ~3 years ahead of Keni',
+    'BL': '12% sweat equity buys a land-ready, ~80%-built port and COD ~3 years ahead of Keni',
     'BR': 'Costlier per tonne than Keni, but ~3 years earlier; Phase II brings cost to parity',
 }
 DONE = ('BL', 'TR', 'TL', 'BR')
@@ -125,7 +125,7 @@ bul = lambda lead, body: para([(lead + ' ', 900, True), (body, 900)], bullet=Tru
 shape('BL commentary', CX, CY, CW, CH,
       para([('Why paying 12% makes sense', 1000, True, 'accent1')]) +
       bul('Land without the risk:', '~2,550 acres pre-acquired with clearances in place; Keni still awaits environmental clearance') +
-      bul('Earnings ~3 years earlier:', '60–70% of civil works done; JSW’s scope is mainly equipment') +
+      bul('Earnings ~3 years earlier:', '~80% of the state’s works done (Jul-26); JSW’s scope is mainly equipment') +
       bul('Aligned partner:', 'the state’s stake supports approvals and road/rail delivery') +
       bul('Modest cost at Phase I:', '12% of FY32E EBITDA is ~Rs 0.8 bn; no PAT leakage until the port turns profitable (~FY32E)') +
       bul('Watch:', 'non-dilutable: APMB keeps 12% through all phases with no new capital'),
@@ -142,7 +142,7 @@ EV = [  # (date, text, jsw?)
     ('Mar-23', 'Previous govt nominates 2 captive berths to JSW; not implemented', True),
     ('Feb–Jun-24', 'Cost revised to Rs 49 bn; new govt takes office (~50% built)', False),
     ('Oct-24', 'APMB invites expressions of interest from port operators', False),
-    ('Jun-26', 'RFP approved: whole port on DBFOT, bid on revenue share', False),
+    ('Jul-26', 'RFP issued: whole port on DBFOT, bid on revenue share', False),
     ('Dec-26', 'LoA to JSW (8-Dec); 2023 berth nomination cancelled', True),
     ('FY29E', 'Target start of operations', True),
 ]
