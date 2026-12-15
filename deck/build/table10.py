@@ -37,10 +37,10 @@ def put(tbl, r, c, txt, bold=False, col=BLACK, fill=None, al=PP_ALIGN.RIGHT, top
     ep.set('lang', 'en-US'); ep.set('sz', str(int(sz * 100)))
     tcPr = cell._tc.get_or_add_tcPr()
     for tag in ('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB'):
-        on = tag == 'a:lnT' and top
-        ln = etree.SubElement(tcPr, qn(tag), w='9525' if on else '0')
+        on = tag == 'a:lnB' or (tag == 'a:lnT' and top)
+        ln = etree.SubElement(tcPr, qn(tag), w='6350' if on else '0')
         if on:
-            sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr'), val='336699')
+            sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr'), val='336699' if (tag == 'a:lnT' and top) else 'D9D9D9')
         else:
             etree.SubElement(ln, qn('a:noFill'))
     if fill is None: cell.fill.background()
@@ -54,12 +54,20 @@ def fmt(v, d=0):
     s_ = f'{abs(v):,.{d}f}'
     return f'({s_})' if v < 0 else s_
 
-# ---------------- cash-flow table
-YC = list(range(7, 20))                      # FY18 .. FY30E
+
+ORANGE = RGBColor(0xFF, 0xC0, 0x00)
+C_ = PP_ALIGN.CENTER; L_ = PP_ALIGN.LEFT
+def title_row(tbl, ncol, text):
+    for c in range(1, ncol): put(tbl, 0, c, '', fill=LIGHT)
+    tbl.cell(0, 0).merge(tbl.cell(0, ncol - 1))
+    put(tbl, 0, 0, text, True, NAVY, LIGHT, L_)
+
+# ---------------- cash-flow table (FY20 onwards)
+YC = list(range(9, 20))                      # FY20 .. FY30E
 YRS = [C.cell(2, c).value for c in YC]
-FC = [16, 17, 18, 19]                        # FY27E-FY30E
+FC = [16, 17, 18, 19]
 def row(r): return [C.cell(r, c).value or 0 for c in YC]
-def add(*rs): return [sum((x if isinstance(x, (int, float)) else 0) for x in t) for t in zip(*[row(r) for r in rs])]
+def add(*rs): return [sum(t) for t in zip(*[row(r) for r in rs])]
 CF = [('Sources of funds', None, 'sec'),
       ('Operating cash flows before WC', row(179), ''),
       ('Other inflows (interest, dividends, asset sales)', add(180, 181), ''),
@@ -78,69 +86,65 @@ CF = [('Sources of funds', None, 'sec'),
       ('Net cash generated', row(198), 'b'),
       ('Free cash flow to firm (FCFF)', row(200), 'b'),
       ('Free cash flow to equity (FCFE)', row(201), 'b')]
-X, W = 0.17, 12.66
-yw = (W - 2.75 - 0.95) / 13
-widths = [2.75] + [yw] * 13 + [0.95]
-RH = 0.178
-heights = [0.22] + [RH] * len(CF)
-tb = table(X, 1.3, widths, heights, 'Cash-flow table')
-put(tb, 0, 0, 'Consolidated cash flows (Rs. mn)', True, WHITE, NAVY, PP_ALIGN.LEFT)
-for j, yv in enumerate(YRS): put(tb, 0, j + 1, yv, True, WHITE, NAVY, PP_ALIGN.RIGHT)
-put(tb, 0, 14, 'FY27–30E', True, WHITE, NAVY, PP_ALIGN.RIGHT)
+X, W, Y0 = 0.17, 12.66, 1.3
+LW, TW = 3.0, 1.0
+yw = (W - LW - TW) / len(YC)
+widths = [LW] + [yw] * len(YC) + [TW]
+NC = len(widths); RH = 0.16; HH = 0.2
+heights = [HH, HH] + [RH] * len(CF)
+tb = table(X, Y0, widths, heights, 'Cash-flow table')
+title_row(tb, NC, 'JSW Infra – Consolidated cash flows (Rs. mn)')
+put(tb, 1, 0, '', fill=LIGHT)
+for j, yv in enumerate(YRS): put(tb, 1, j + 1, yv, True, NAVY, None, C_)
+put(tb, 1, NC - 1, 'FY27–30E', True, NAVY, None, C_)
 for i, (lab, vals, kind) in enumerate(CF):
-    r = i + 1
+    r = i + 2
     if kind == 'sec':
-        for c in range(15): put(tb, r, c, lab if c == 0 else '', True, NAVY, LIGHT, PP_ALIGN.LEFT)
+        put(tb, r, 0, lab, True, BLACK, LIGHT, L_)
+        for c in range(1, NC): put(tb, r, c, '')
         continue
     b_ = kind in ('tot', 'b'); top = kind == 'tot' or lab.startswith('Net cash')
-    put(tb, r, 0, lab, b_, al=PP_ALIGN.LEFT, top=top)
-    for j, v in enumerate(vals): put(tb, r, j + 1, fmt(v), b_, top=top)
-    tot = sum(vals[YC.index(c)] for c in FC)
-    put(tb, r, 14, fmt(tot), True, fill=LIGHT, top=top)
-cf_bottom = 1.3 + sum(heights)
-# red dashed box around FY27E-FY30E FCFF/FCFE block (the funding gap)
-xb = X + 2.75 + yw * 9
-bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(xb + 0.01), Inches(1.3 + 0.22 + RH * (len(CF) - 3) + 0.01), Inches(yw * 4 + 0.95 - 0.02), Inches(RH * 3 - 0.02))
+    put(tb, r, 0, lab, True, BLACK, LIGHT, L_, top=top)
+    for j, v in enumerate(vals): put(tb, r, j + 1, fmt(v), b_, al=C_, top=top)
+    put(tb, r, NC - 1, fmt(sum(vals[YC.index(c)] for c in FC)), True, al=C_, top=top)
+cf_bottom = Y0 + sum(heights)
+xb = X + LW + yw * YC.index(16)
+bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(xb + 0.01), Inches(cf_bottom - RH * 3 + 0.01), Inches(yw * 4 + TW - 0.02), Inches(RH * 3 - 0.02))
 bx.name = 'FY27-30E free cash flow highlight'; bx.fill.background(); bx.shadow.inherit = False
 bx.line.color.rgb = RED; bx.line.width = Pt(1.5); bx.line.dash_style = MSO_LINE.DASH
 
 # ---------------- valuation table
-VC = list(range(4, 11))                      # FY24 .. FY30E
+VC = list(range(4, 11))
 VY = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
 def vr(r, d=0): return [fmt(V.cell(r, c).value, d) for c in VC]
 VAL = [('P/E methodology', None, None, 'sec'),
-       ('Consolidated EPS', 'Rs/share', vr(22, 1), 'b'),
-       ('Implied P/E at CMP of Rs 318', 'x', vr(23), ''),
-       ('Target price @30x P/E', 'Rs/share', vr(24), ''),
-       ('Target price @40x P/E', 'Rs/share', vr(25), ''),
-       ('Target price @50x P/E', 'Rs/share', vr(26), ''),
-       ('EV/EBITDA methodology', None, None, 'sec'),
-       ('Consolidated EBITDA', 'Rs. mn', vr(29), 'b'),
-       ('Implied EV/EBITDA at CMP of Rs 318', 'x', vr(30), ''),
-       ('Target price @15x EV/EBITDA', 'Rs/share', vr(33), ''),
-       ('Target price @18x EV/EBITDA', 'Rs/share', vr(34), 'b'),
-       ('Target price @20x EV/EBITDA', 'Rs/share', vr(35), '')]
-vy0 = cf_bottom + 0.16
-vw = (W - 3.4 - 1.0) / 7
-vwidths = [3.4, 1.0] + [vw] * 7
-vheights = [0.22] + [RH] * len(VAL)
+       ('Consolidated EPS', 'Rs./ share', vr(22, 1), ''),
+       ('At CMP of Rs. 318/share', 'implied P/E', vr(23), ''),
+       ('-Target Price @30x P/E', 'Rs./ share', vr(24), ''),
+       ('-Target Price @40x P/E', 'Rs./ share', vr(25), ''),
+       ('-Target Price @50x P/E', 'Rs./ share', vr(26), ''),
+       ('EV/ EBITDA methodology', None, None, 'sec'),
+       ('Consolidated EBITDA', 'Rs. mn', vr(29), ''),
+       ('At CMP of Rs. 318/share', 'implied EV/ EBITDA', vr(30), ''),
+       ('-Target Price @15x EV/EBITDA', 'Rs./ share', vr(33), ''),
+       ('-Target Price @18x EV/EBITDA', 'Rs./ share', vr(34), ''),
+       ('-Target Price @20x EV/EBITDA', 'Rs./ share', vr(35), '')]
+vy0 = cf_bottom + 0.12
+vw = (W - LW - 1.6) / 7
+vwidths = [LW, 1.6] + [vw] * 7
+vheights = [HH, HH] + [RH] * len(VAL)
 vt = table(X, vy0, vwidths, vheights, 'Valuation table')
-put(vt, 0, 0, 'JSW Infra – valuation', True, WHITE, NAVY, PP_ALIGN.LEFT); put(vt, 0, 1, '', True, WHITE, NAVY)
-for j, yv in enumerate(VY): put(vt, 0, j + 2, yv, True, WHITE, NAVY)
+title_row(vt, 9, 'JSW Infra – Valuation')
+put(vt, 1, 0, '', fill=LIGHT); put(vt, 1, 1, '')
+for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_)
 for i, (lab, unit, vals, kind) in enumerate(VAL):
-    r = i + 1
+    r = i + 2
     if kind == 'sec':
-        for c in range(9): put(vt, r, c, lab if c == 0 else '', True, NAVY, LIGHT, PP_ALIGN.LEFT)
+        put(vt, r, 0, lab, True, BLACK, LIGHT, L_)
+        for c in range(1, 9): put(vt, r, c, '')
         continue
-    b_ = kind == 'b'
-    put(vt, r, 0, lab, b_, al=PP_ALIGN.LEFT); put(vt, r, 1, unit, False, al=PP_ALIGN.LEFT)
+    put(vt, r, 0, lab, True, BLACK, LIGHT, L_); put(vt, r, 1, unit, True, al=L_)
     for j, v in enumerate(vals):
-        hit = lab.startswith('Target price @18x') and VY[j] == 'FY28E'
-        put(vt, r, j + 2, v, b_ or hit, RED if hit else BLACK)
-# red dashed box on the chosen TP: 18x on FY28E
-ri = [i for i, v in enumerate(VAL) if v[0].startswith('Target price @18x')][0] + 1
-xc = X + 3.4 + 1.0 + vw * 4
-hb = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(xc + 0.02), Inches(vy0 + 0.22 + RH * (ri - 1) + 0.005), Inches(vw - 0.04), Inches(RH - 0.01))
-hb.name = 'TP highlight'; hb.fill.background(); hb.shadow.inherit = False
-hb.line.color.rgb = RED; hb.line.width = Pt(1.5); hb.line.dash_style = MSO_LINE.DASH
+        hit = lab.startswith('-Target Price @18x') and VY[j] == 'FY28E'
+        put(vt, r, j + 2, v, hit, BLACK, ORANGE if hit else None, C_)
 prs.save(sys.argv[1]); print('table10 ok', round(vy0 + sum(vheights), 2))
