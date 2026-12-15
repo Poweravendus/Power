@@ -2,7 +2,7 @@
 Statements and most ratios from NewFinSumm; net debt, ND/E, ND/EBITDA, cash conversion and WC days from Consol."""
 import sys, openpyxl
 from pptx import Presentation
-MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/c219c839-JSW_Infra_2.xlsx'
+MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/f61ec202-JSW_Infra_2.xlsx'
 wb = openpyxl.load_workbook(MODEL, data_only=True); F = wb['NewFinSumm']; C = wb['Consol']
 YRS = ['FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
 FCOL = {y: 7 + i for i, y in enumerate(YRS)}          # NewFinSumm: FY22 = col 7 ... FY30E = col 15

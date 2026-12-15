@@ -3,7 +3,7 @@ import sys, openpyxl
 from pptx import Presentation
 from pptx.util import Emu
 U = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/'
-J = openpyxl.load_workbook(U + 'c219c839-JSW_Infra_2.xlsx', data_only=True)
+J = openpyxl.load_workbook(U + 'f61ec202-JSW_Infra_2.xlsx', data_only=True)
 A = openpyxl.load_workbook(U + '56c61a15-Adani_Ports__SEZ_1.xlsx', data_only=True)['New FinSumm']
 JF, JC = J['NewFinSumm'], J['Consol']
 YJ, YA = range(9, 14), range(23, 28)                     # FY24..FY28E
