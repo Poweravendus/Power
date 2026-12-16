@@ -44,7 +44,7 @@ P1 = ("JSW Infra has won the 30-year (extendable by 20 years) concession to oper
       "and a 10.08% revenue share (~1.8x the next-highest bid), while APMB keeps a 12% non-dilutable stake in return for the land. "
       "With ~80% of the state's marine works already built, we expect operations from Mar-29E, ~3 years ahead of Keni (Dec-31E)")
 P2 = ("We maintain ADD on JSW Infrastructure with a target price of Rs. 360/share, valuing the company at 18x FY28E EV/EBITDA "
-      "(~11% upside from CMP). Ramayapatnam adds 34 MTPA (+9%) to FY30E capacity and ~Rs. 5.1bn (+7%) to FY30E EBITDA; FY29E estimates "
+      "(~12% upside from CMP). Ramayapatnam adds 34 MTPA (+9%) to FY30E capacity and ~Rs. 5.1bn (+7%) to FY30E EBITDA; FY29E estimates "
       "are unchanged as the port starts in Mar-29E. The asset is strategically sound: ~50% of Phase-I volumes come from JSW Group "
       "cargo (Vijayanagar coal now routed through Krishnapatnam), the state has pre-built the breakwaters, channel and land, and "
       "Phase-II can be added at low cost. But it comes at a price: Phase-I needs ~44% more capital per tonne than Keni and earns "
@@ -98,7 +98,7 @@ for sh in fp.shapes:
     tbl = sh.table; trs = tbl._tbl.findall('{http://schemas.openxmlformats.org/drawingml/2006/main}tr')
     if sh.name == 'Table 6':
         keep = [0, 2]  # header + JSW INFRA
-        vals = ['JSW INFRA', '326', '360', 'ADD']
+        vals = ['JSW INFRA', '321', '360', 'ADD']
     else:  # StockPerformanceTable: title, header, NIFTY, ADANI, JSW, GPPL
         keep = [0, 1, 2, 4]
         vals = None

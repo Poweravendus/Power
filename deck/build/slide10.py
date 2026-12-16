@@ -4,11 +4,11 @@ SRC = open(sys.path[0] + '/slide2.py').read().split('# ---------------- 2x2 fram
 TEXT = {
     'slide10.xml': ('Balance sheet: ~Rs 283 bn of FY27–30E capex takes total debt to ~Rs 216 bn by FY30E; net debt/EBITDA peaks at ~2.5x in FY29E',
                     'Source: Company, Avendus Spark Research. Note: total debt = long- and short-term borrowings; FY27–30E capex and investments combined; totals include other minor items'),
-    'slide18.xml': ('Valuation: 18x FY28E EV/EBITDA gives a TP of Rs 360 (~11% upside); the stock trades at 19.4x 12M forward, below its 23.9x average',
+    'slide18.xml': ('Valuation: 18x FY28E EV/EBITDA gives a TP of Rs 360 (~12% upside); the stock trades at 19.4x 12M forward, below its 23.9x average',
                     'Source: Bloomberg, Company, Avendus Spark Research. Note: TP of Rs 357 rounded to Rs 360; 12M forward EV/EBITDA on Bloomberg consensus, Jan-24 to Dec-26; target price = (multiple × EBITDA – prior-year net debt) / 2,330 mn shares'),
 }
-TEXT['slide19.xml'] = ('SOTP cross-check: Rs 385/share, ~7% above our Rs 360 TP; operating ports are ~74% of EV, growth projects add Rs 49/share',
-    'Source: Company, Avendus Spark Research. Note: values at Mar-28; EBITDA discounted to FY28E at 11% cost of equity; growth projects net of capex after FY28E (undiscounted); CMP as of 15-Dec-26')
+TEXT['slide19.xml'] = ('SOTP cross-check: Rs 372/share, ~3% above our Rs 360 TP; operating ports are ~75% of EV, growth projects add Rs 40/share after capex',
+    'Source: Company, Avendus Spark Research. Note: EV discounted to FY28E at 11% cost of equity; growth projects net of capex after FY28E; ROCE pre-tax, steady state; UC: under construction. *Tuticorin, JNPT Liquid, Mangalore Container, Kolkata CT, Ennore Bulk')
 for fname, (head, src) in TEXT.items():
     g = {'__name__': 'slide10'}
     exec(SRC.replace("slide2.xml", fname), g)

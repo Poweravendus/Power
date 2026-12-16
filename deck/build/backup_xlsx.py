@@ -11,7 +11,7 @@ from openpyxl.worksheet.hyperlink import Hyperlink
 
 OUT = sys.argv[1]
 U = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/'
-MF = {'JSW': U + '6e3664f3-JSW_Infra_2.xlsx', 'OLD': U + '23690ef9-JSW_Infra_1.xlsx',
+MF = {'JSW': U + '0888876d-JSW_Infra_2.xlsx', 'OLD': U + '23690ef9-JSW_Infra_1.xlsx',
       'APSEZ': U + '56c61a15-Adani_Ports__SEZ_1.xlsx', 'BAND': U + 'a9e0e84c-valuation_band_JSW_Infra.xlsx'}
 MNAME = {'JSW': 'JSW Infra_2.xlsx', 'OLD': 'JSW Infra_1.xlsx', 'APSEZ': 'Adani Ports & SEZ_1.xlsx', 'BAND': 'valuation band_JSW Infra.xlsx'}
 _wb = {}
