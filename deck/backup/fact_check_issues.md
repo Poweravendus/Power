@@ -32,3 +32,5 @@
 23. Cargo row management-only items: 50/50 mix, 10–11 MTPA Vijayanagar anchor (+5), third-party cargo list, VRC Rs 80–100/t.
 24. Master-plan land, three numbers: EIA 2021 1,390.95 ha = 3,437 acres (EAC p.43); APMB website 3,775 acres; W03 2,538 acres. Two of the three are ~3,400–3,800, so the slide's "~2,540" looks like the outlier. Decide which to show.
 25. EC coal limit: the 2021 EIA was designed for coal throughput of 10 MTPA in Phase I (EAC p.44), out of 24.91 MTPA. Phase I is now 34 MTPA, and the deck calls the port "coal-led". If the final EC caps coal near 10 MTPA, more coal needs an EC amendment. The final EC letter has not been found yet.
+26. Ship size: Phase I takes 80,000 DWT (Panamax) only; Phase II takes 1,20,000 DWT. If Vijayanagar coking coal now reaches Krishnapatnam on Capesize ships, moving to Ramayapatnam raises ocean freight per tonne and offsets part of the inland saving (slide 5). Krishnapatnam's draft and vessel size are unverified in our documents. Check.
+27. IDC: estimated ~Rs 3.9 bn (FY28E ~1.1 + FY29E ~2.8 at 6.5%, row 262) is missing from the model. Pre-COD interest is neither expensed nor capitalised.
