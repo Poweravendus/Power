@@ -33,7 +33,8 @@ LEAD = ("JSW Infra has won a 30-year (extendable by 20) concession for Ramayapat
         "de-risked asset that earns from FY30E, about three years before Keni, anchored by its own Vijayanagar coking coal. It spends Rs. 75bn to start operations in Mar-29E "
         "and plans to double capacity to 68 MTPA by FY33E for another Rs. 25bn. The deal lifts FY30E EBITDA by Rs. 5bn (+7%) and our FY30E value by Rs. 29/share (+6%) at 18x. "
         "Our FY28E estimates, the basis of our valuation, are virtually unchanged, so we retain our TP of Rs. 360 (18x FY28E EV/EBITDA) and, with 12% upside, maintain ADD. "
-        "Once the slurry pipeline adds to EBITDA from FY28E, the market could move to valuing the stock on FY29E; the same 18x then gives about Rs. 400, or 24% upside.")
+        "Over a three-year period, we see the stock potentially valued at Rs. 533/share at 18x FY30E EV/EBITDA (Rs. 504 before the deal), "
+        "a return of about 67% from the CMP including a cumulative dividend of Rs. 3/share.")
 HEAD = 'A state-built port that brings earnings forward, at the cost of lower returns'
 PARAS = [
  ('Ramayapatnam at a glance', "The state has completed 81% of the port (breakwater 98%, berths 95%, dredging 69%, rail link 30%) on a Rs. 49bn budget and has acquired the land. "
