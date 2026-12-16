@@ -10,12 +10,12 @@
 5. "Non-major port under APMB": no document says this in words. It is our inference from APMB being the awarding authority.
 6. District: D01 and D02 say Prakasam; D05 p.8 and W05 say Nellore (district boundaries were redrawn). Keep Prakasam, per the company filing.
 7. "Civil 80.6% (Jul-26, Rajya Sabha)": W09 p.1 is a Rajya Sabha member quoted in a news article. Reword to "per Rajya Sabha MP (media)".
-8. "Earmarked berth" for BPCL: not found in any document. Drop it or treat it as management-only.
+8. RESOLVED: "Earmarked berth" for BPCL. W03 p.3: "19 berths at full build-out, including one captive BPCL liquid berth".
 9. Capex row says outlay "incl. IDC and 5–7% contingency", but the model has no IDC: Ramayapatnam row 237 interest is 0 before COD. Either drop it or model it.
 10. Management-only items under our name (parked): ~Rs 40 bn spent; tariff freedom/adjacencies; interim ops pre-COD; 50% utilisation trigger; scope (mechanisation/sheds); ≤2.5x leverage; 50/50 mix; 10–11 MTPA anchor (+5); third-party cargo types; VRC Rs 80–100/t; rail 30–35%; Krishnapatnam Rs 400–530/t; total asset cost ~115 (relies on ~40).
 11. Keni "awaits environmental clearance": W20 p.23 says the KSCZMA recommendation was sent to MoEFCC. Cite W20 p.23 instead of the Outlook Review. Note W20 p.23 says Keni COD "FY2030"; our model assumes Dec-31 (FY32).
 12. Backup Excel: correct D02 line refs (34.04 = line 13); margin cell = Ramayapatnam!S213; capacity = S207.
 
 ## Other slides (spotted in passing)
-13. Front page Positives says "~2,550 acres" for land. D02 line 22 gives master-plan land of 3,775.24 acres (Phase I 850.79). Reconcile.
+13. RESOLVED: "~2,550 acres". W03 p.3: "spread across 2,538.42 acres" (D02 line 22 gives 3,775.24 acres of total master-plan land; cite W03).
 14. Model row 239 heading "Phase 2 (34→68 MTPA)" but capacity row 207 stays at 34 (already parked).
