@@ -38,3 +38,7 @@
 ## Slide 4, timeline quadrant
 28. "2014: AP Reorganisation Act: Centre to build a major port in AP" is not in our documents, and the Act's schedule named Dugarajapatnam, not Ramayapatnam. The closest source is the 2014 Lok Sabha zero hour, which says it was "selected in 2012 for development as a major seaport by the Central Government". Reword or add a source.
 29. "Feb–Jun-24: ... (~50% built)": no source for ~50% at that date. Drop it, or use APMB's 77.92% at 16-Apr-26 instead.
+
+## SOTP vs slide 7 (ROCE)
+30. Ramayapatnam ROCE: slide 7 says ~4.9% post-tax; SOTP says 3.8%. Both use post-tax EBIT/capital on Rs 67 bn with 4.5% depreciation. The only difference is utilisation: slide 7 uses a normalised 75% (EBITDA Rs 7.4 bn, 'Ramayapatnam Valuation' rows 105-124); SOTP uses the FY32E model volume of 65% (EBITDA Rs 6.4 bn, Ramayapatnam!U326). Keni: 12.6% at 75% (slide 7) vs 8.6% at the SOTP's 55% FY33E first-year utilisation (Keni!V326).
+31. FIXED: the SOTP slide labelled ROCE "pre-tax", but every source row in the model (row 222 / U326) is post-tax EBIT x (1 - tax) / CE. Relabelled post-tax.

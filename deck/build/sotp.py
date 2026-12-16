@@ -7,7 +7,7 @@ P = wb['SOTP']
 v = lambda c: P[c].value
 TOT_EV = v('M44')
 COLS = ['Asset', 'Capacity (MTPA)', 'EBITDA year', 'EBITDA (Rs bn)', 'EV/EBITDA (x)', 'Discounted (yrs)', 'JSW stake',
-        'EV, net of capex (Rs bn)', 'Value (Rs/share)', '% of EV', 'ROCE (pre-tax)']
+        'EV, net of capex (Rs bn)', 'Value (Rs/share)', '% of EV', 'ROCE (post-tax)']
 WID = [2.71, 1.0, 0.95, 1.0, 1.0, 1.0, 0.85, 1.2, 1.05, 0.9, 1.0]
 def asset(lab, r):
     return ('a', lab, v(f'C{r}'), v(f'D{r}'), v(f'E{r}'), v(f'F{r}'), v(f'H{r}'), v(f'L{r}'), v(f'M{r}'), v(f'N{r}'), v(f'P{r}'), v(f'Q{r}'))

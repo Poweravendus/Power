@@ -8,7 +8,7 @@ TEXT = {
                     'Source: Bloomberg, Company, Avendus Spark Research. Note: TP of Rs 357 rounded to Rs 360; 12M forward EV/EBITDA on Bloomberg consensus, Jan-24 to Dec-26; target price = (multiple × EBITDA – prior-year net debt) / 2,330 mn shares'),
 }
 TEXT['slide19.xml'] = ('SOTP cross-check: Rs 372/share, ~3% above our Rs 360 TP; operating ports are ~75% of EV, growth projects add Rs 40/share after capex',
-    'Source: Company, Avendus Spark Research. Note: EV discounted to FY28E at 11% cost of equity; growth projects net of capex after FY28E; ROCE pre-tax, steady state. *Tuticorin, JNPT Liquid, Mangalore Container, Kolkata CT, Ennore Bulk')
+    'Source: Company, Avendus Spark Research. Note: EV discounted to FY28E at 11% CoE; growth projects net of capex after FY28E; ROCE post-tax (operating: latest year; projects: first full year). *Tuticorin, JNPT, Mangalore Cont., Kolkata CT, Ennore Bulk')
 for fname, (head, src) in TEXT.items():
     g = {'__name__': 'slide10'}
     exec(SRC.replace("slide2.xml", fname), g)
