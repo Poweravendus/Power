@@ -18,7 +18,7 @@ ty = y + 3.72
 text(x, ty, w, h - 3.4, [
     [('Primary: ', 9, True, DARK), ('Nellore, Prakasam, Guntur, Kurnool (AP); Nalgonda, Mahbubnagar, Ranga Reddy, Hyderabad (Telangana)', 9, False, TXT)],
     [('Secondary: ', 8.5, True, NAVY), ('Chittoor, Kadapa, Anantapur, Krishna (AP); border districts of Telangana, Maharashtra and Karnataka', 8.5, False, TXT)],
-    [('Ports: ', 8.5, True, NAVY), ('Ramayapatnam sits ~90 km north of Adani\u2019s Krishnapatnam, which serves the same belt', 8.5, False, TXT)]], 'H text')
+    [('Ports: ', 8.5, True, NAVY), ('Krishnapatnam (Adani) lies ~90 km south and serves the same belt', 8.5, False, TXT)]], 'H text')
 
 # ---------------- right: 2 x 2 grid
 GX = 0.17 + MW + 0.15; GW = 12.83 - GX
