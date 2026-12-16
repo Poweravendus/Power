@@ -24,28 +24,28 @@ def para(runs, kind):
         etree.SubElement(r, f'{{{A}}}t').text = text
 LEAD = ("JSW Infra has won a 30-year (extendable by 20) concession for Ramayapatnam, a state-built deep-water port in Andhra Pradesh that is ~81% complete, "
         "with 34 MTPA of Phase-I capacity scalable to 138.5 MTPA. For a Rs. 15bn premium, a 10.08% revenue share and a 12% stake for APMB (paid in land), JSW gets a "
-        "de-risked asset that earns from FY30E, ~3 years before Keni, anchored by its own Vijayanagar coking coal. It spends Rs. 75bn to start operations in Mar-29E "
-        "and plans to double capacity to 68 MTPA by FY33E for a further Rs. 25bn. The deal lifts FY30E EBITDA by ~Rs. 5bn (+7%) and our FY30E value by ~Rs. 29/share (+6%) at 18x, "
-        "and value builds as Phase II fills. Our FY28E estimates, the basis of our valuation, are virtually unchanged (18x FY28E EV/EBITDA gives Rs. 357 vs Rs. 360 before the deal), "
-        "so we retain our TP of Rs. 360. With ~12% upside from the CMP, below our 15% threshold for BUY, we maintain ADD.")
+        "de-risked asset that earns from FY30E, about three years before Keni, anchored by its own Vijayanagar coking coal. It spends Rs. 75bn to start operations in Mar-29E "
+        "and plans to double capacity to 68 MTPA by FY33E for another Rs. 25bn. The deal lifts FY30E EBITDA by Rs. 5bn (+7%) and our FY30E value by Rs. 29/share (+6%) at 18x. "
+        "Our FY28E estimates, the basis of our valuation, are virtually unchanged (18x FY28E EV/EBITDA gives Rs. 357 vs Rs. 360 before the deal), so we retain our TP of Rs. 360 "
+        "and, with 12% upside, maintain ADD. Once the slurry pipeline adds to EBITDA from FY28E, the market can move to valuing the stock on FY29E: the same 18x then gives "
+        "about Rs. 400, or 24% upside.")
 SECTIONS = [
  ('Ramayapatnam at a glance: a state-built port with captive cargo', [
-   ('Built by the state: ', '~81% physical progress (breakwater 98%, berths 95%, dredging 69%, rail link 30%) on a Rs. 49bn state budget; land acquired and resettlement done by the state'),
+   ('Built by the state: ', '~81% complete (breakwater 98%, berths 95%, dredging 69%, rail link 30%) on a Rs. 49bn budget; land and resettlement handled by the state'),
    ('Deal terms: ', 'JSW 88% / APMB 12%; 10.08% of gross revenue to APMB (1.8x the next bid); Rs. 15bn premium, half on conditions precedent and half at COD'),
    ('JSW’s plan: ', 'Rs. 75bn (premium, Rs. 52bn equipment capex, Rs. 8bn GST) for 34 MTPA by Mar-29E; Phase II adds ~34 MTPA for ~Rs. 25bn in FY31–32E'),
    ('Cargo: ', '~50% captive (10–11 MTPA of Vijayanagar coking coal, +5 MTPA with expansion); third party from hinterland power plants (~5.4 MT of coal imports), cement, granite and agri; marine fees of ~Rs. 80–100/t from BPCL’s planned refinery'),
-   ('Concerns: ', '(i) lower profitability than Keni: ~5% post-tax ROCE at maturity vs ~13%, after the 10.08% revenue share; (ii) competition from Adani\u2019s Krishnapatnam, ~90 km south in the same hinterland, '
-                  'with a ~2.7% royalty and room to undercut on price; (iii) high Phase-I capex of ~Rs. 2.0bn/MTPA vs ~Rs. 1.4bn at Keni; (iv) Phase I takes only 80,000 DWT vessels (no Capesize), '
-                  'the rail link is ~30% built, and leverage peaks at 2.5x net debt/EBITDA in FY29E')]),
+   ('Concerns: ', '(i) lower profitability than Keni: ~5% post-tax ROCE at maturity vs ~13%, after the 10.08% revenue share; (ii) competition from Adani\u2019s Krishnapatnam, 90 km south in the same hinterland, '
+                  'with a ~2.7% royalty and room to cut prices; (iii) high Phase-I capex of Rs. 2.0bn/MTPA vs Rs. 1.4bn at Keni')]),
  ('Why the deal works for both sides', [
-   ('The state: ', 'monetises a half-built port without more capital: Rs. 15bn upfront, 10.08% of revenue for 30–50 years (~4x Krishnapatnam’s ~2.7%) and a 12% stake through every phase'),
-   ('JSW: ', 'earnings ~3 years earlier than Keni, de-risked execution, land at Rs. 1/acre, cheaper debt with the state as a partner, and Phase II at ~Rs. 0.7bn/MTPA vs Rs. 2.0bn for Phase I'),
+   ('The state: ', 'Rs. 15bn upfront, 10.08% of revenue for 30–50 years (~4x Krishnapatnam\u2019s ~2.7%) and a 12% stake, with no further capital'),
+   ('JSW: ', 'earnings ~3 years before Keni, de-risked execution, land at Rs. 1/acre, cheaper debt, Phase II at Rs. 0.7bn/MTPA vs Rs. 2.0bn'),
    ('The trade-off: ', 'Phase I earns ~5% post-tax ROCE at maturity vs ~13% at Keni; JSW is paying for time and certainty')]),
  ('Projections and balance sheet: Rs. 75bn out before the first tonne', [
    ('FY30E: ', '18.7 MT at Rs. 550/t gives Rs. 10.3bn revenue and Rs. 5.1bn EBITDA after the 10.08% revenue share (50% margin, ~Rs. 55/t to the state)'),
    ('Returns: ', 'pre-tax ROCE of 3–5% in FY30–32E on the Rs. 67bn project cost, rising with volumes and Phase II'),
    ('Funding: ', '~80% project debt (Rs. 59bn at COD, Rs. 72bn by FY32E with Phase II); Keni capex moves out to FY30E'),
-   ('Leverage: ', 'group debt rises to Rs. 216bn by FY30E (vs Rs. 162bn before the deal); net debt/EBITDA peaks at 2.5x in FY29E, a year earlier than before')]),
+   ('Leverage: ', 'debt rises to Rs. 216bn by FY30E (Rs. 162bn before), but higher EBITDA cuts FY30E net debt/EBITDA to 1.8x from 2.1x; peak 2.5x in FY29E')]),
  ('Earnings and value: accretive from FY30E', [
    ('More earnings sooner: ', '+34 MTPA, +18.7 MT and +Rs. 5.1bn EBITDA in FY30E vs our pre-deal estimates'),
    ('Higher value: ', 'FY30E value per share rises from Rs. 504 to Rs. 533 at 18x (+Rs. 29, +6%); +Rs. 11 at 10x to +Rs. 33 at 20x, and accretive at any multiple above ~5x'),
