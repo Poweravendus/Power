@@ -15,8 +15,8 @@ TEXT['slide21.xml'] = ('Why the deal works for both sides: the state monetises a
     'Source: APMB (EoI, Oct-24), MoEFCC EAC minutes (Oct-21), media reports, Avendus Spark Research. Note: FY30E revenue share and per-MTPA capex are Avendus Spark estimates; map from APMB, not to scale')
 TEXT['slide22.xml'] = ('Ramayapatnam projections: Rs 75 bn spent before COD, ~Rs 5 bn EBITDA in FY30E after the 10.08% revenue share; ROCE low until Phase II',
     'Source: Company, APMB, Avendus Spark Research. Note: all FY27E–FY32E figures are Avendus Spark estimates; capital employed = Phase I project cost of Rs 67 bn (ex-GST, excl. cash and Phase II work in progress)')
-TEXT['slide23.xml'] = ('Before vs after the deal: Ramayapatnam brings 34 MTPA forward to FY30E and pushes Keni capex out to FY30–32E; leverage peaks a year earlier at 2.5x',
-    'Source: Company, Avendus Spark Research. Note: "before" = our model prior to the Ramayapatnam award; "after" = current model; all FY27E–FY32E figures are Avendus Spark estimates')
+TEXT['slide23.xml'] = ('Before vs after the deal: +34 MTPA and +Rs 5 bn EBITDA in FY30E, Keni capex deferred; debt rises earlier (peak 2.5x EBITDA)',
+    'Source: Company, Avendus Spark Research. Note: "before" = our model prior to the Ramayapatnam award; "after" = current model; FY27E–FY30E figures are Avendus Spark estimates; total debt = long- and short-term borrowings')
 for fname, (head, src) in TEXT.items():
     g = {'__name__': 'slide10'}
     exec(SRC.replace("slide2.xml", fname), g)
