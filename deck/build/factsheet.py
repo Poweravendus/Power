@@ -79,7 +79,7 @@ rows = [
     row(0.2, [label_cell('JSW Phase I Capex & Funding (Rs. bn)'),
         tc([B('Total outlay:', '75.0, incl. 15.0 premium, 8.0 GST credit, IDC and 5–7% contingency'),
             B('Net gross block:', '67.0 (ex-GST credit, which unwinds over 2–3 yrs)')], r='dot'),
-        tc([B('Scope:', 'mechanisation, covered coal sheds, 7.4 km rail link to Tettu'),
+        tc([B('Scope:', 'mechanisation (loaders, stackers, reclaimers, cranes), covered coal sheds'),
             B('Funding:', '~80:20 debt:equity: ~59 debt (incl. ~6 on GST credit), ~16 equity (incl. premium)'),
             B('Total asset cost:', '~115 (GoAP ~40 + JSW 75)'),
             B('Leverage:', 'consolidated net debt/EBITDA capped at ≤2.5x')])]),
@@ -93,7 +93,7 @@ rows = [
             B('Krishnapatnam:', 'Rs. 400–530/t; 60–61% margin')])]),
     row(0.2, [label_cell('Execution Status'), tc([
         B('Civil:', '80.6% done (Jul-26, Rajya Sabha); deadline extended twice, to Dec-26'),
-        B('Connectivity:', 'road ~90–95% done; rail ~30–35% done'),
+        B('Connectivity:', 'road to NH-16 (5.5 km) ~95% done; rail link to Tettu (7.4 km) ~30% done (Jul-26)'),
         B('vs Keni:', 'Keni (100% owned) awaits environmental clearance; we assume COD Dec-31E vs Mar-29E'),
     ], span=2)]),
 ]

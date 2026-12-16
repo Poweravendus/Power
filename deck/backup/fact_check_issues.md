@@ -28,3 +28,5 @@
 19. Capex row: "7.4 km rail link to Tettu" mixes two sources. The 7.4 km and 30% come from W09 p.1, which reports the line as part of the state's connectivity works. The meeting notes say JSW builds a "~7 km private line" and that the Rs 67 bn covers track and rail connection, but also that the state "promised road and rail". Who builds which part (state formation vs JSW track and siding) is unresolved. Safer wording: "rail link to Tettu (7.4 km; 30% done, Jul-26)" on the Execution row, with JSW's track and siding cost left inside the capex without itemising it.
 20. Capex row: "unwinds over 2–3 yrs" should be "3 yrs" (model N226).
 21. RESOLVED (partly): "rail ~30–35% done" on the Execution row is now sourced. W09 p.1 says "30 per cent completion" (Jul-26), target Dec-26. Reword to "~30% (Jul-26)".
+22. Cargo row: "Krishnapatnam: Rs 400–530/t; 60–61% margin". Realisation is fine (APSEZ model U10 avg 411, U19 coal 528, FY26E). The margin is wrong vs our own APSEZ model: 62% FY26–27E (U75/V75), 64% FY25A, 68% FY24A. Change to "~62%".
+23. Cargo row management-only items: 50/50 mix, 10–11 MTPA Vijayanagar anchor (+5), third-party cargo list, VRC Rs 80–100/t.
