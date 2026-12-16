@@ -9,6 +9,8 @@ TEXT = {
 }
 TEXT['slide19.xml'] = ('SOTP cross-check: Rs 372/share, ~3% above our Rs 360 TP; operating ports are ~75% of EV, growth projects add Rs 40/share after capex',
     'Source: Company, Avendus Spark Research. Note: EV discounted to FY28E at 11% CoE; growth projects net of capex after FY28E; ROCE post-tax (operating: latest year; projects: first full year). *Tuticorin, JNPT, Mangalore Cont., Kolkata CT, Ennore Bulk')
+TEXT['slide20.xml'] = ('Ramayapatnam at a glance: ~81% built by the state; JSW spends Rs 75 bn to start operations in FY29E and plans to double capacity to 68 MTPA by FY33E',
+    'Source: APMB, MoEFCC EAC minutes (Oct-21), Rajya Sabha via media (Jul-26), Company, media reports, Avendus Spark Research. *As per media reports. Note: FY27E onwards spend, capacity and volumes are Avendus Spark estimates')
 for fname, (head, src) in TEXT.items():
     g = {'__name__': 'slide10'}
     exec(SRC.replace("slide2.xml", fname), g)

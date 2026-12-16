@@ -19,6 +19,7 @@ python3 build/table8.py v.pptx
 python3 build/table9.py v.pptx
 python3 build/table10.py v.pptx
 python3 build/sotp.py v.pptx
+python3 build/asset.py v.pptx
 python3 build/valsum.py v.pptx
 python3 build/finsum.py v.pptx
 python3 build/recohist.py v.pptx
