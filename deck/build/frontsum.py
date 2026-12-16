@@ -33,7 +33,10 @@ SECTIONS = [
    ('Built by the state: ', '~81% physical progress (breakwater 98%, berths 95%, dredging 69%, rail link 30%) on a Rs. 49bn state budget; land acquired and resettlement done by the state'),
    ('Deal terms: ', 'JSW 88% / APMB 12%; 10.08% of gross revenue to APMB (1.8x the next bid); Rs. 15bn premium, half on conditions precedent and half at COD'),
    ('JSW’s plan: ', 'Rs. 75bn (premium, Rs. 52bn equipment capex, Rs. 8bn GST) for 34 MTPA by Mar-29E; Phase II adds ~34 MTPA for ~Rs. 25bn in FY31–32E'),
-   ('Cargo: ', '~50% captive (10–11 MTPA of Vijayanagar coking coal, +5 MTPA with expansion); third party from hinterland power plants (~5.4 MT of coal imports), cement, granite and agri; marine fees of ~Rs. 80–100/t from BPCL’s planned refinery')]),
+   ('Cargo: ', '~50% captive (10–11 MTPA of Vijayanagar coking coal, +5 MTPA with expansion); third party from hinterland power plants (~5.4 MT of coal imports), cement, granite and agri; marine fees of ~Rs. 80–100/t from BPCL’s planned refinery'),
+   ('Concerns: ', '(i) lower profitability than Keni: ~5% post-tax ROCE at maturity vs ~13%, after the 10.08% revenue share; (ii) competition from Adani\u2019s Krishnapatnam, ~90 km south in the same hinterland, '
+                  'with a ~2.7% royalty and room to undercut on price; (iii) high Phase-I capex of ~Rs. 2.0bn/MTPA vs ~Rs. 1.4bn at Keni; (iv) Phase I takes only 80,000 DWT vessels (no Capesize), '
+                  'the rail link is ~30% built, and leverage peaks at 2.5x net debt/EBITDA in FY29E')]),
  ('Why the deal works for both sides', [
    ('The state: ', 'monetises a half-built port without more capital: Rs. 15bn upfront, 10.08% of revenue for 30–50 years (~4x Krishnapatnam’s ~2.7%) and a 12% stake through every phase'),
    ('JSW: ', 'earnings ~3 years earlier than Keni, de-risked execution, land at Rs. 1/acre, cheaper debt with the state as a partner, and Phase II at ~Rs. 0.7bn/MTPA vs Rs. 2.0bn for Phase I'),
