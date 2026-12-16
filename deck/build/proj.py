@@ -23,6 +23,9 @@ bn = lambda v: [x / 1000 for x in v]
 pct = lambda v: [f'{x:.0%}' if x else '–' for x in v]
 f1 = lambda v, d=1: [fmt(x, d) if x else '–' for x in v]
 per_t = lambda v: [fmt(x / y, 0) if y else '–' for x, y in zip(v, vol)]
+gb = g(228)                                                   # Phase I gross block (Rs 67 bn from COD)
+roce_pre = [e / k if k and e > 0 else 0 for e, k in zip(ebit, gb)]
+roce_post = [x * (1 - TAX) for x in roce_pre]
 ROWS = [
  ('h', 'Operations'),
  ('r', 'Capacity, MTPA (Phase II adds ~34 MTPA from FY33E)', f1(cap, 0)),
@@ -36,7 +39,7 @@ ROWS = [
  ('i', '  margin before revenue share, %', pct([e / r if r else 0 for e, r in zip(ebitda_pre, rev)])),
  ('b', 'EBITDA after revenue share', f1(bn(ebitda))),
  ('i', '  margin after revenue share, %', pct([e / r if r else 0 for e, r in zip(ebitda, rev)])),
- ('i', '  EBITDA, Rs/t (revenue share, Rs/t)', [f'{e / v:.0f} ({s / v:.0f})' if v else '–' for e, s, v in zip(ebitda, rshare, vol)]),
+ ('i', '  EBITDA, Rs/t (revenue share, Rs/t)', [f'{e / v:.0f} ({s_ / v:.0f})' if v else '–' for e, s_, v in zip(ebitda, rshare, vol)]),
  ('r', 'Less: depreciation (4.5% of Rs 67 bn)', [f'({x:.1f})' if x else '–' for x in bn(dep)]),
  ('b', 'EBIT', f1(bn(ebit))),
  ('h', 'Capex, Rs bn'),
@@ -45,53 +48,56 @@ ROWS = [
  ('r', 'GST on equipment (recovered FY30–32E)', f1(bn(gst))),
  ('r', 'Phase II capex (34 → 68 MTPA)', f1(bn(cap2))),
  ('b', 'Total capex and premium', f1(bn(capex_tot))),
- ('h', 'Returns and cash flow, Rs bn'),
- ('r', 'Capital employed', f1(bn(ce))),
- ('b', 'ROCE, pre-tax (EBIT / capital employed), %', [f'{x:.1%}' if x else '–' for x in roce]),
- ('r', 'ROCE, post-tax at 25.17% tax, %', [f'{x:.1%}' if x else '–' for x in roce_post]),
- ('r', 'FCFF = EBITDA – tax on EBIT – capex + GST credit', [fmt(x, 1) for x in bn(fcff)]),
- ('b', 'Cumulative FCFF', [fmt(x, 1) for x in bn(cum)]),
+ ('h', 'Returns'),
+ ('r', 'Capital employed: Phase I project cost (ex-GST)', f1(bn(gb))),
+ ('b', 'ROCE, pre-tax (EBIT / capital employed), %', [f'{x:.1%}' if x else '–' for x in roce_pre]),
+ ('b', 'ROCE, post-tax (25.17% tax), %', [f'{x:.1%}' if x else '–' for x in roce_post]),
 ]
 X0, Y0 = 0.17, 1.33
-WID = [3.55] + [0.86] * 6
+WID = [3.3] + [0.74] * 6
 H = [0.24, 0.24] + [round((6.75 - Y0 - 0.48) / len(ROWS), 3)] * len(ROWS)
 tbl = table(X0, Y0, WID, H, 'Proj table')
 title_row(tbl, len(WID), 'Ramayapatnam Phase I and II: our projections, FY27E–FY32E (COD Mar-29E)', sz=10)
-for c, h in enumerate(['Rs mn unless stated'.replace('Rs mn unless stated', 'Year ending March')] + YRS):
-    put(tbl, 1, c, h, True, WHITE, NAVY, L_ if c == 0 else C_, sz=9)
+for c, h_ in enumerate(['Year ending March'] + YRS):
+    put(tbl, 1, c, h_, True, WHITE, NAVY, L_ if c == 0 else C_, sz=9)
+ROWY = {}
 for i, row in enumerate(ROWS):
     r = i + 2; k = row[0]
+    ROWY[row[1]] = Y0 + sum(H[:r]) + H[r] / 2
     if k == 'h':
         for c in range(len(WID)): put(tbl, r, c, row[1] if c == 0 else '', True, NAVY, LIGHT, L_, sz=9)
         continue
     bold = k == 'b'; col = RGBColor(0x59, 0x59, 0x59) if k == 'i' else BLACK
     put(tbl, r, 0, row[1], bold, col, None, L_, sz=9)
     for c, t_ in enumerate(row[2]):
-        put(tbl, r, c + 1, t_, bold, RED if (t_.startswith('(') and 'FCFF' in row[1]) else col, None, PP_ALIGN.RIGHT, sz=9)
-# ---------------- right panel: what the numbers say
-RX = X0 + sum(WID) + 0.15; RW = 12.83 - RX
-x, y, w, h = panel(RX, Y0, RW, 5.42, 'What the numbers say', 'PJ')
-yr30 = 3
-paras = [
-  ('bullet', [('Cash goes out first: ', 9.5, True, NAVY), (f'Rs {sum(capex_tot[:3]) / 1000:.0f} bn spent over FY27–29E before the first tonne; FCFF turns positive only in FY30E (Rs {fcff[3] / 1000:.1f} bn, helped by GST refunds)', 9.5, False, TXT)]),
-  ('bullet', [('Revenue share is the big cost: ', 9.5, True, NAVY), (f'~Rs {rshare[3] / vol[3]:.0f}/t ({RS:.2%} of revenue), taking EBITDA margin from ~{ebitda_pre[3] / rev[3]:.0%} to {ebitda[3] / rev[3]:.0%}', 9.5, False, TXT)]),
-  ('bullet', [('Low returns in Phase I: ', 9.5, True, NAVY), (f'pre-tax ROCE of {roce[3]:.1%}–{roce[5]:.1%} in FY30–32E on ~Rs {ce[3] / 1000:.0f}–{ce[5] / 1000:.0f} bn of capital; at PAT level the project only breaks even in FY32E', 9.5, False, TXT)]),
-  ('bullet', [('Phase II is the lever: ', 9.5, True, NAVY), (f'Rs {sum(cap2) / 1000:.0f} bn in FY31–32E (~Rs {A_["L1642"].value / 1000:.1f} bn/MTPA vs Rs {A_["L1641"].value / 1000:.1f} bn for Phase I) doubles capacity to 68 MTPA from FY33E, which is when returns should lift', 9.5, False, TXT)]),
-  ('bullet', [('Not in our numbers: ', 9.5, True, RED), ('interim cargo before COD, BPCL marine fees (~Rs 80–100/t) and interest during construction', 9.5, False, TXT)]),
+        put(tbl, r, c + 1, t_, bold, col, None, PP_ALIGN.RIGHT, sz=9)
+TX1 = X0 + sum(WID)
+# ---------------- call-outs tied to rows
+CX0 = TX1 + 0.45; CW_ = 12.83 - CX0
+def callout(row_label, col_idx, title, body, box_y, col=NAVY, hh=0.62):
+    ry_ = ROWY[row_label]
+    ax = TX1 + 0.03
+    dot = box(ax - 0.05, ry_ - 0.05, 0.1, 0.1, col, None, f'CO dot {title}', MSO_SHAPE.OVAL)
+    ln = s.shapes.add_connector(1, Inches(ax), Inches(ry_), Inches(CX0), Inches(box_y + hh / 2))
+    ln.line.color.rgb = col; ln.line.width = Pt(1); ln.name = f'CO line {title}'
+    b = box(CX0, box_y, CW_, hh, WHITE, col, f'CO box {title}', MSO_SHAPE.ROUNDED_RECTANGLE, lw=1)
+    b.adjustments[0] = 0.12
+    text(CX0 + 0.06, box_y + 0.02, CW_ - 0.12, hh - 0.04, [[(title, 9.5, True, col)], [(body, 9, False, TXT)]], f'CO text {title}', anchor=MSO_ANCHOR.MIDDLE)
+CO = [
+ ('Volume, MT', 4, 'Utilisation ramps 55% → 65%', f'{vol[3]:.1f} MT in FY30E to {vol[5]:.1f} MT in FY32E; ~half is captive Vijayanagar coal', NAVY),
+ ('Realisation, Rs/t (+3% a year from FY31E)', 4, 'Rs 550/t at start', 'above Krishnapatnam’s ~Rs 410/t average; +3% a year thereafter', NAVY),
+ (f'Less: revenue share to APMB ({RS:.2%} of gross)', 4, 'The state takes ~Rs 55/t', f'{RS:.2%} of gross revenue cuts EBITDA margin from ~60% to 50%', RED),
+ ('EBITDA after revenue share', 4, f'~Rs {ebitda[3] / 1000:.1f} bn EBITDA in FY30E', 'not included: interim cargo before COD, BPCL marine fees (~Rs 80–100/t), interest during construction', NAVY),
+ ('Phase II capex (34 → 68 MTPA)', 6, f'Phase II: Rs {sum(cap2) / 1000:.0f} bn for ~34 MTPA', f'~Rs {A_["L1642"].value / 1000:.1f} bn/MTPA vs Rs {A_["L1641"].value / 1000:.1f} bn in Phase I; capacity doubles from FY33E', NAVY),
+ ('Total capex and premium', 3, 'Rs 75 bn out before the first tonne', 'premium Rs 15 bn + capex Rs 52 bn + GST Rs 8 bn over FY27–29E, ~80% debt-funded', RED),
+ ('ROCE, post-tax (25.17% tax), %', 6, f'ROCE rises with volume: {roce_post[3]:.1%} → {roce_post[5]:.1%} post-tax', 'reaches ~4.9% at 75% utilisation (our steady state, slide 10); Phase II lifts it further', NAVY),
 ]
-text(x + 0.03, y + 0.08, w - 0.06, 3.05, paras, 'PJ text')
-cy_ = y + 3.2
-text(x, cy_, w, 0.22, [[('FCFF by year, Rs bn', 9, True, NAVY)]], 'PJ chart title')
-cd = CategoryChartData(); cd.categories = [y_[2:] for y_ in YRS]; cd.add_series('FCFF', [round(v_ / 1000, 1) for v_ in fcff])
-gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(cy_ + 0.2), Inches(w), Inches(y + h - cy_ - 0.25), cd); gf.name = 'PJ FCFF chart'
-ch_ = gf.chart; ch_.has_legend = False; ch_.has_title = False; ch_.font.size = Pt(8.5); ch_.font.name = 'Calibri'
-pl_ = ch_.plots[0]; pl_.gap_width = 60
-for i_, v_ in enumerate(fcff):
-    pt = pl_.series[0].points[i_]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = NAVY if v_ > 0 else RED
-    dl = pt.data_label; dl.has_text_frame = True; dl.text_frame.text = f'{v_ / 1000:.1f}'; dl.position = XL_LABEL_POSITION.OUTSIDE_END
-    f_ = dl.text_frame.paragraphs[0].runs[0].font; f_.size = Pt(8.5); f_.bold = True; f_.color.rgb = TXT
-va = ch_.value_axis; va.visible = False; va.has_major_gridlines = False; va.minimum_scale = -48; va.maximum_scale = 14
-ca = ch_.category_axis; ca.tick_labels.font.size = Pt(8.5); ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
-from pptx.enum.chart import XL_TICK_LABEL_POSITION
-ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
-prs.save(sys.argv[1]); print('proj ok', [round(x) for x in fcff])
+HH = 0.62; ys = []; nxt = 1.36
+for k_, c_ in enumerate(CO):
+    want = ROWY[c_[0]] - HH / 2
+    left = len(CO) - k_ - 1
+    y_ = min(max(want, nxt), 6.75 - HH - left * (HH + 0.08))
+    ys.append(y_); nxt = y_ + HH + 0.08
+for (lab_, ci, t1, t2, col), by_ in zip(CO, ys):
+    callout(lab_, ci, t1, t2, by_, col, hh=HH)
+prs.save(sys.argv[1]); print('proj ok', [round(x, 3) for x in roce_pre])

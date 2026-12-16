@@ -34,4 +34,6 @@ List each of the following with the cells involved and the value impact if fixed
 3. **Ramayapatnam premium timing.** The first Rs 7,500 mn (Ramayapatnam!P220) is in FY27E, which assumes all conditions precedent are met by 31-Mar-27. Show the impact on FY27E–FY28E net debt and on the TP if it moves to FY28E.
 4. **Ramayapatnam capacity.** It stays at 34 MTPA in the main sheet (row 207) to FY32E, while the DCF block (row 306) jumps to 68 MTPA in FY33E with Phase II. Confirm that the Phase II capex (rows 239–242, N242 = 25,000) and capacity are treated consistently in both blocks.
 
+5. **Ramayapatnam ROCE definition.** Ramayapatnam!S280:U280 (and S277:U277) divide EBIT by total assets (row 117). Total assets include the growing cash balance (row 105), the GST input credit (row 107) and Phase II work in progress from FY31E, so ROCE shows only 3.0–3.8%. Add a row for ROCE on the Phase I project cost (EBIT / Ramayapatnam!S228, the Rs 67 bn gross block), pre-tax and post-tax at N213. That gives 3.2% / 4.1% / 5.1% pre-tax for FY30–32E, matching the deck.
+
 Do not change the CMP (Valuation!C2 = 320.5) or the TP multiple. Summarise all changes at the end in a table with cell, old value, new value and reason.

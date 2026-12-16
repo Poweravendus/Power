@@ -14,7 +14,7 @@ TEXT['slide20.xml'] = ('Ramayapatnam at a glance: ~81% built by the state; JSW s
 TEXT['slide21.xml'] = ('Why the deal works for both sides: the state monetises a half-built port without more capital; JSW buys time, certainty and cheap room to grow',
     'Source: APMB (EoI, Oct-24), MoEFCC EAC minutes (Oct-21), media reports, Avendus Spark Research. Note: FY30E revenue share and per-MTPA capex are Avendus Spark estimates; map from APMB, not to scale')
 TEXT['slide22.xml'] = ('Ramayapatnam projections: Rs 75 bn spent before COD, ~Rs 5 bn EBITDA in FY30E after the 10.08% revenue share; ROCE low until Phase II',
-    'Source: Company, APMB, Avendus Spark Research. Note: all FY27E–FY32E figures are Avendus Spark estimates; FCFF uses notional tax on EBIT; capital employed = project total assets')
+    'Source: Company, APMB, Avendus Spark Research. Note: all FY27E–FY32E figures are Avendus Spark estimates; capital employed = Phase I project cost of Rs 67 bn (ex-GST, excl. cash and Phase II work in progress)')
 for fname, (head, src) in TEXT.items():
     g = {'__name__': 'slide10'}
     exec(SRC.replace("slide2.xml", fname), g)
