@@ -1,12 +1,21 @@
-"""Slide 10: consolidated cash flows and valuation – headline/source only (tables in table10.py)."""
+"""Slides 12-13: debt + cash flows (slide10.xml) and valuation (slide18.xml) – headline/source only (charts and tables in table10.py)."""
 import sys
-src = open(sys.path[0] + '/slide2.py').read().split('# ---------------- 2x2 frames')[0]
-exec(src.replace("slide2.xml", "slide10.xml"))
-for sp in tree.iter(f'{{{NSP}}}sp'):
-    for tn in sp.iter(f'{{{NSA}}}t'):
-        if tn.text == 'xxx':
-            tn.text = 'Valuation: 18x FY28E EV/EBITDA gives a TP of Rs 360 (~13% upside); ~Rs 283 bn of FY27–30E capex keeps FCFF negative until FY30E'
-        elif tn.text and tn.text.startswith('Source:'):
-            tn.text = 'Source: Bloomberg, Company, Avendus Spark Research. Note: TP of Rs 357 rounded to Rs 360; 12M forward EV/EBITDA on Bloomberg consensus, Jan-24 to Dec-26; EV/EBITDA-based target price = (multiple × EBITDA – prior-year net debt) / 2,330 mn shares'
-t.write(path, xml_declaration=True, encoding='UTF-8', standalone=True)
+SRC = open(sys.path[0] + '/slide2.py').read().split('# ---------------- 2x2 frames')[0]
+TEXT = {
+    'slide10.xml': ('Balance sheet: ~Rs 283 bn of FY27–30E capex takes total debt to ~Rs 216 bn by FY30E; net debt/EBITDA peaks at ~2.5x in FY29E',
+                    'Source: Company, Avendus Spark Research. Note: total debt = long- and short-term borrowings; FY27–30E capex and investments combined; totals include other minor items'),
+    'slide18.xml': ('Valuation: 18x FY28E EV/EBITDA gives a TP of Rs 360 (~13% upside); the stock trades at 19.4x 12M forward, below its 23.9x average',
+                    'Source: Bloomberg, Company, Avendus Spark Research. Note: TP of Rs 357 rounded to Rs 360; 12M forward EV/EBITDA on Bloomberg consensus, Jan-24 to Dec-26; target price = (multiple × EBITDA – prior-year net debt) / 2,330 mn shares'),
+}
+for fname, (head, src) in TEXT.items():
+    g = {'__name__': 'slide10'}
+    exec(SRC.replace("slide2.xml", fname), g)
+    tree, NSP, NSA, t, path = g['tree'], g['NSP'], g['NSA'], g['t'], g['path']
+    for sp in tree.iter(f'{{{NSP}}}sp'):
+        for tn in sp.iter(f'{{{NSA}}}t'):
+            if tn.text == 'xxx' or (tn.text or '').startswith(('Valuation:', 'Balance sheet:')):
+                tn.text = head
+            elif tn.text and tn.text.startswith('Source:'):
+                tn.text = src
+    t.write(path, xml_declaration=True, encoding='UTF-8', standalone=True)
 print('slide10 ok')

@@ -127,9 +127,9 @@ for i, (col, d, txt) in enumerate([('7F7F7F', True, 'Current route'), (RED, Fals
 
 
 # ---- callout under legend
-shape('Group callout', 4.25, 6.25, 2.0, 0.78,
+shape('Group callout', 4.25, 6.25, 2.0, 0.89,
       para([('~50%', 1600, True, 'accent1')], 'ctr') +
-      para([('of volumes from group cargo in our estimates (FY30E: ~9.4 MT of 18.7 MT)', 750, False, '#000000')], 'ctr'),
+      para([('of volumes from group cargo in our estimates (FY30E: ~9.4 MT of 18.7 MT); rising in Phase II as Vijayanagar adds ~5 MTPA in 2–2.5 yrs', 750, False, '#000000')], 'ctr'),
       fc='#FFFFFF', ln='accent1', geom='roundRect', adj=10000, ins=(36000, 18000))
 
 # ---- right half: five numbered advantage rows (NEIT investment-thesis style)

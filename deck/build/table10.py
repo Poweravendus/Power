@@ -14,7 +14,7 @@ MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/f61ec202-JSW
 wb = openpyxl.load_workbook(MODEL, data_only=True); C = wb['Consol']; V = wb['Valuation']
 def _sl(prs, n):
     return prs.slides[{10: 9}[n] + 2]
-prs = Presentation(sys.argv[1]); s = _sl(prs, 10)
+prs = Presentation(sys.argv[1]); s = _sl(prs, 10); SA = s; SB = prs.slides[12]
 
 def table(x, y, widths, heights, name):
     gf = s.shapes.add_table(len(heights), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(sum(heights)))
@@ -63,12 +63,57 @@ def title_row(tbl, ncol, text, sz=9):
     tbl.cell(0, 0).merge(tbl.cell(0, ncol - 1))
     put(tbl, 0, 0, text, True, NAVY, LIGHT, L_, sz=sz)
 
-# ---------------- cash-flow table (FY20 onwards)
-YC = list(range(9, 20))                      # FY20 .. FY30E
+
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE
+X, W = 0.17, 12.66
+def panel(x, y, w, h, title, name):
+    fr = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    fr.name = name + ' frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)
+    ts = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(0.24))
+    ts.name = name + ' title'; ts.fill.solid(); ts.fill.fore_color.rgb = LIGHT; ts.line.color.rgb = NAVY; ts.line.width = Pt(0.75); ts.shadow.inherit = False
+    tf = ts.text_frame; tf.margin_left = Inches(0.05); tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.text = title; r0 = tf.paragraphs[0].runs[0]; r0.font.size = Pt(9.5); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
+    return x + 0.05, y + 0.26, w - 0.1, h - 0.3
+
+# ================= SLIDE A: debt charts (top) + condensed cash flow (bottom)
+s = SA
+YC = list(range(9, 20))                      # Consol cols: FY20 .. FY30E
 YRS = [C.cell(2, c).value for c in YC]
 FC = [16, 17, 18, 19]
 def row(r): return [C.cell(r, c).value or 0 for c in YC]
 def add(*rs): return [sum(t) for t in zip(*[row(r) for r in rs])]
+CT, CH_ = 1.3, 2.55
+debt = [v / 1000 for v in row(78)]; nde = row(231)
+for k, (x, title) in enumerate(((X, 'JSW Infra – Total debt (Rs. bn)'), (6.58, 'JSW Infra – Net debt / EBITDA (x)'))):
+    cx, cy, cw, chh = panel(x, CT, 6.25, CH_, title, ['Debt chart', 'ND-EBITDA chart'][k])
+    cd = CategoryChartData(); cd.categories = YRS
+    if k == 0:
+        cd.add_series('Total debt', debt, number_format='#,##0')
+        gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(cx), Inches(cy), Inches(cw), Inches(chh), cd)
+        ch = gf.chart; pl = ch.plots[0]; pl.gap_width = 45; ser = pl.series[0]
+        for i, yv in enumerate(YRS):
+            pt = ser.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = NAVY if not yv.endswith('E') else RGBColor(0x8E, 0xB4, 0xE3)
+        ch.value_axis.maximum_scale = max(debt) * 1.18
+    else:
+        cd.add_series('Net debt / EBITDA', nde, number_format='0.0"x"')
+        gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(cx), Inches(cy), Inches(cw), Inches(chh), cd)
+        ch = gf.chart; pl = ch.plots[0]; ser = pl.series[0]; ser.smooth = False
+        ser.format.line.color.rgb = NAVY; ser.format.line.width = Pt(2)
+        ser.marker.style = XL_MARKER_STYLE.CIRCLE; ser.marker.size = 6
+        ser.marker.format.fill.solid(); ser.marker.format.fill.fore_color.rgb = NAVY; ser.marker.format.line.color.rgb = NAVY
+        ch.value_axis.maximum_scale = 5.5; ch.value_axis.minimum_scale = 0
+    gf.name = ['Total debt chart', 'Net debt to EBITDA chart'][k]
+    ch.has_title = False; ch.has_legend = False; ch.font.size = Pt(9); ch.font.name = 'Calibri'
+    pl.has_data_labels = True; dl = pl.data_labels; dl.font.size = Pt(9); dl.font.bold = True
+    dl.number_format = '#,##0' if k == 0 else '0.0"x"'; dl.number_format_is_linked = False
+    dl.position = XL_LABEL_POSITION.OUTSIDE_END if k == 0 else XL_LABEL_POSITION.ABOVE
+    va = ch.value_axis; va.visible = False; va.has_major_gridlines = False
+    ca = ch.category_axis; ca.tick_labels.font.size = Pt(9); ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+# shade the FY29E peak point on the ND/EBITDA line
+pk = YRS.index('FY29E')
+mp = ser.points[pk]; mp.marker.format.fill.solid(); mp.marker.format.fill.fore_color.rgb = RED; mp.marker.format.line.color.rgb = RED; mp.marker.size = 8
+
 CF = [('Sources of funds', None, 'sec'),
       ('Operating cash flows before WC', row(179), ''),
       ('Other inflows (interest, dividends, asset sales)', add(180, 181), ''),
@@ -78,20 +123,19 @@ CF = [('Sources of funds', None, 'sec'),
       ('Application of funds', None, 'sec'),
       ('Working capital', row(188), ''),
       ('Taxes paid', row(189), ''),
-      ('Capex', row(190), ''),
-      ('Investments (incl. JVs/subsidiaries)', add(191, 192), ''),
+      ('Capex and investments (incl. JVs/subsidiaries)', add(190, 191, 192), ''),
       ('Interest paid', row(193), ''),
       ('Dividend paid', row(194), ''),
-      ('Others', row(195), ''),
       ('Total application', row(196), 'tot'),
       ('Net cash generated', row(198), 'b'),
       ('Free cash flow to firm (FCFF)', row(200), 'b'),
       ('Free cash flow to equity (FCFE)', row(201), 'b')]
-X, W, Y0 = 0.17, 12.66, 1.3
+Y0 = CT + CH_ + 0.13
 LW, TW = 3.0, 1.0
 yw = (W - LW - TW) / len(YC)
 widths = [LW] + [yw] * len(YC) + [TW]
-NC = len(widths); RH = 0.175; HH = 0.2
+NC = len(widths); HH = 0.2
+RH = (7.22 - Y0 - 2 * HH) / len(CF)
 heights = [HH, HH] + [RH] * len(CF)
 tb = table(X, Y0, widths, heights, 'Cash-flow table')
 title_row(tb, NC, 'JSW Infra – Consolidated cash flows (Rs. mn)')
@@ -114,32 +158,42 @@ bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(xb + 0.01), Inches(cf_bottom
 bx.name = 'FY27-30E free cash flow highlight'; bx.fill.background(); bx.shadow.inherit = False
 bx.line.color.rgb = RED; bx.line.width = Pt(1.5); bx.line.dash_style = MSO_LINE.DASH
 
-# ---------------- valuation table
-VC = list(range(6, 11))
-VY = ['FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
+# ================= SLIDE B: band chart (top) + valuation matrix (bottom)
+s = SB
+VC = list(range(4, 11))                        # Valuation cols D..J = FY24..FY30E
+VY = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
+SH = 2330
 def vr(r, d=0): return [fmt(V.cell(r, c).value, d) for c in VC]
+ebitda = [V.cell(29, c).value for c in VC]
+ndprev = [C.cell(233, c + 8).value for c in VC]          # Consol col for prior year net debt (FY23 = col 12)
+def tp(m): return [(m * e - n) / SH for e, n in zip(ebitda, ndprev)]
+for m, r_ in ((15, 33), (18, 34), (20, 35)):           # check the formula reproduces the model rows
+    assert all(abs(a - V.cell(r_, c).value) < 0.6 for a, c in zip(tp(m), VC)), m
 VAL = [('EV/ EBITDA methodology', None, None, 'sec'),
        ('Consolidated EBITDA', 'Rs. mn', vr(29), ''),
        ('At CMP of Rs. 318/share', 'implied EV/ EBITDA', vr(30), ''),
+       ('-Target Price @12x EV/EBITDA', 'Rs./ share', [fmt(v) for v in tp(12)], ''),
        ('-Target Price @15x EV/EBITDA', 'Rs./ share', vr(33), ''),
        ('-Target Price @18x EV/EBITDA', 'Rs./ share', vr(34), ''),
        ('-Target Price @20x EV/EBITDA', 'Rs./ share', vr(35), '')]
-vy0 = cf_bottom + 0.12
-VLW, VUW = 2.05, 1.45
-vw = (6.25 - VLW - VUW) / 5
-vwidths = [VLW, VUW] + [vw] * 5
+BY, BH = 1.3, 3.0
+vy0 = BY + BH + 0.15
+VLW, VUW = 3.3, 1.9
+vw = (W - VLW - VUW) / len(VY)
+vwidths = [VLW, VUW] + [vw] * len(VY)
 VRH = (7.22 - vy0) / (len(VAL) + 2)
 vheights = [VRH] * (len(VAL) + 2)
 vt = table(X, vy0, vwidths, vheights, 'Valuation table')
-VS = 9.5
-title_row(vt, 7, 'JSW Infra – Valuation', VS)
+VS = 10
+NV = len(vwidths)
+title_row(vt, NV, 'JSW Infra – Valuation', VS)
 put(vt, 1, 0, '', fill=LIGHT, sz=VS); put(vt, 1, 1, '', sz=VS)
 for j, yv in enumerate(VY): put(vt, 1, j + 2, yv, True, NAVY, None, C_, sz=VS)
 for i, (lab, unit, vals, kind) in enumerate(VAL):
     r = i + 2
     if kind == 'sec':
         put(vt, r, 0, lab, True, BLACK, LIGHT, L_, sz=VS)
-        for c in range(1, 7): put(vt, r, c, '', sz=VS)
+        for c in range(1, NV): put(vt, r, c, '', sz=VS)
         continue
     put(vt, r, 0, lab, False, BLACK, LIGHT, L_, sz=VS); put(vt, r, 1, unit, False, al=L_, sz=VS)
     for j, v in enumerate(vals):
@@ -169,8 +223,9 @@ cd.add_series(f'±1 SD ({p1:.1f}x / {m1:.1f}x)', [p1] * n)
 cd.add_series('-1 SD', [m1] * n)
 cd.add_series(f'±2 SD ({p2:.1f}x / {m2:.1f}x)', [p2] * n)
 cd.add_series('-2 SD', [m2] * n)
-CX, CY, CW = 6.58, vy0, 6.25
-CH = 7.22 - CY
+CX, CY, CW = X, BY, W
+CH = BH
+VRH = 0.24
 # frame + title strip in the same style as the tables
 fr = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW), Inches(CH))
 fr.name = 'Band frame'; fr.fill.background(); fr.shadow.inherit = False; fr.line.color.rgb = NAVY; fr.line.width = Pt(0.75)
@@ -178,7 +233,7 @@ ts = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(CX), Inches(CY), Inches(CW),
 ts.name = 'Band title'; ts.fill.solid(); ts.fill.fore_color.rgb = LIGHT; ts.line.color.rgb = NAVY; ts.line.width = Pt(0.75); ts.shadow.inherit = False
 tf = ts.text_frame; tf.margin_left = Inches(0.05); tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
 tf.text = 'JSW Infra – 12M forward EV/EBITDA (x)'; r0 = tf.paragraphs[0].runs[0]
-r0.font.size = Pt(9); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
+r0.font.size = Pt(9.5); r0.font.bold = True; r0.font.color.rgb = NAVY; r0.font.name = 'Calibri'
 gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(CX + 0.05), Inches(CY + VRH + 0.02), Inches(CW - 0.1), Inches(CH - VRH - 0.05), cd)
 gf.name = 'EV/EBITDA band chart'; ch = gf.chart
 ch.has_title = False; ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
@@ -215,4 +270,4 @@ for tag, val in (('c:majorUnit', '6'), ('c:majorTimeUnit', 'months'), ('c:baseTi
     e.set('val', val)
 
 
-prs.save(sys.argv[1]); print('table10 ok', round(vy0 + sum(vheights), 2))
+prs.save(sys.argv[1]); print('table10 ok')

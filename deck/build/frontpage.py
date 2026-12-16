@@ -59,6 +59,13 @@ P3 = ("Against Krishnapatnam (Adani), ~90 km south and serving the same hinterla
 DR = ('Downside risks to our thesis: ', "Delays in the state's completion of the marine works and the Tettu rail link, "
       "Krishnapatnam's exclusivity claim and price competition from Adani, slower ramp-up of third-party cargo, higher-than-modelled "
       "Phase-II capex, further slippage at Keni and leverage above the 2.5x comfort level")
+POS = ('Positives: ', "The market is weighing the costs and missing the benefits. APMB contributes land in lieu of cash: ~2,550 acres at "
+       "Rs. 1/acre (850 acres for Phase-I, the rest released as the port expands), which is hard to assemble in bulk today. The breakwater, "
+       "channel and common facilities built in Phase-I serve the whole 138.5 MTPA masterplan, so each later +30–34 MTPA phase should need "
+       "only ~Rs. 25bn or less. Anchor cargo is in hand: the 10–11 MTPA of Vijayanagar coking coal now moving through Krishnapatnam, plus "
+       "~5 MTPA more from the plant's expansion in 2–2.5 years, which could lift the group share above 50% in Phase-II. The state as a "
+       "shareholder should mean faster approvals and 10–20 bps cheaper debt, and Ramayapatnam replaces Keni capex in the near term, "
+       "keeping net debt/EBITDA within 2.5x")
 UR = ('Upside risks to our thesis: ', "Cargo handling before formal COD, a faster shift of JSW Group volumes, marine-services income "
       "from BPCL's proposed refinery and an earlier Phase-II expansion")
 def walk(shapes):
@@ -82,6 +89,10 @@ for sh in list(walk(fp.shapes)):
         new = copy.deepcopy(ps[1]._p); ps[1]._p.addnext(new)
         ps = sh.text_frame.paragraphs; set_runs(ps[2], P3)
         ps[3]._p.getparent().remove(ps[3]._p)
+        ps = sh.text_frame.paragraphs
+        dr = [q for q in ps if q.text.startswith('Downside')][0]
+        newp = copy.deepcopy(dr._p); ps[1]._p.addnext(newp)
+        ps = sh.text_frame.paragraphs; rs = ps[2].runs; rs[0].text = POS[0]; rs[1].text = POS[1]
 for sh in fp.shapes:
     if not sh.has_table: continue
     tbl = sh.table; trs = tbl._tbl.findall('{http://schemas.openxmlformats.org/drawingml/2006/main}tr')
