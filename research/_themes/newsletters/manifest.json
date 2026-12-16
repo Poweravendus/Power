@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-16",
+  "id": "daily-2026-12-16",
+  "title": "Daily theme letter, Wednesday 16 December 2026",
+  "headline": "Global AI sell-off hits India (Nifty -0.9%, IT -2.7%); new warning trigger D3 for data centres. NEW: rare-earth magnets (Midwest Energy plant). EU signing not yet confirmed. Svatantra IPO slow, Veritas lists at a discount.",
+  "html": "editions/daily-2026-12-16.html",
+  "pdf": "pdf/Daily_2026-12-16.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-16.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-15",
   "id": "daily-2026-12-15",
   "title": "Daily theme letter, Tuesday 15 December 2026",

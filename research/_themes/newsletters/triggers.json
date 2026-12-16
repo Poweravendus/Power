@@ -176,8 +176,8 @@
   "trigger": "India-EU FTA signing 16-Dec-2026; Parliament vote; entry into force",
   "how": "web search",
   "status": "building",
-  "last_change": "2026-12-15",
-  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec. India-Canada CEPA talks concluded 12-Dec-2026 (signing in 2027; Canada removes tariffs on 97.77% of lines). EU signing still 16-Dec. 15-Dec: India-US interim deal concluded (17% US tariff on eligible goods; auto-parts quota under Section 232; aircraft parts relief; generics stay zero). EU signing confirmed for 16-Dec, in force Mar-Apr 2027."
+  "last_change": "2026-12-16",
+  "note": "MEA announced the PM visit on 7-Dec-2026; signing in Brussels on 16-Dec-2026 reported by Business Standard. Entry into force date not yet given. Nelcast at all-time high on 9-Dec. India-Canada CEPA talks concluded 12-Dec-2026 (signing in 2027; Canada removes tariffs on 97.77% of lines). EU signing still 16-Dec. 15-Dec: India-US interim deal concluded (17% US tariff on eligible goods; auto-parts quota under Section 232; aircraft parts relief; generics stay zero). EU signing confirmed for 16-Dec, in force Mar-Apr 2027. 16-Dec: PM Modi arrived in Brussels (CNBC-TV18, 13:48 IST); signing scheduled for the visit, not yet confirmed signed at 7 PM IST run. Still needs European Parliament consent; provisional application possible."
  },
  {
   "id": "E2",
@@ -293,8 +293,8 @@
   "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
   "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
   "status": "building",
-  "last_change": "2026-12-14",
-  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec)."
+  "last_change": "2026-12-16",
+  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec). 16-Dec: Nitin Fire Protection filed a purchase order for fire protection at an unnamed data-centre project (no value given)."
  },
  {
   "id": "D2",
@@ -313,5 +313,14 @@
   "status": "building",
   "last_change": "2026-12-15",
   "note": "Draft issued Dec-2026 for 1-Apr-2028; minister says no dilution (15-Dec)."
+ },
+ {
+  "id": "D3",
+  "theme": "Data centres",
+  "trigger": "Global AI-spending pullback (negative): Nvidia slide, data-centre builds paused for funding, hyperscaler capex cuts",
+  "how": "getNews 'Nvidia', 'data centre funding', hyperscaler results",
+  "status": "building",
+  "last_change": "2026-12-16",
+  "note": "16-Dec: Nvidia about 50% below peak; US indices gave up 2026 gains; Nscale paused a West Virginia data-centre build last week for lack of funding (Financial Express citing Reuters). Hit if a hyperscaler cuts its capex guidance."
  }
 ]
