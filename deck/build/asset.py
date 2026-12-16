@@ -1,7 +1,7 @@
 """Slide 4: Ramayapatnam at a glance – state-built status, the deal, JSW's plan, cargo. Pictorial, 4 panels."""
 import sys
 hdr = open(sys.path[0] + '/table10.py').read().split('# ================= SLIDE A')[0]
-hdr = hdr.replace("s = _sl(prs, 10); SA = s; SB = prs.slides[13]", "s = prs.slides[3]")
+hdr = hdr.replace("s = _sl(prs, 10); SA = s; SB = prs.slides[14]", "s = prs.slides[3]")
 exec(hdr)
 from pptx.enum.chart import XL_LEGEND_POSITION
 R_ = wb['Ramayapatnam']

@@ -43,3 +43,7 @@
 30. Ramayapatnam ROCE: slide 7 says ~4.9% post-tax; SOTP says 3.8%. Both use post-tax EBIT/capital on Rs 67 bn with 4.5% depreciation. The only difference is utilisation: slide 7 uses a normalised 75% (EBITDA Rs 7.4 bn, 'Ramayapatnam Valuation' rows 105-124); SOTP uses the FY32E model volume of 65% (EBITDA Rs 6.4 bn, Ramayapatnam!U326). Keni: 12.6% at 75% (slide 7) vs 8.6% at the SOTP's 55% FY33E first-year utilisation (Keni!V326).
 31. FIXED: the SOTP slide labelled ROCE "pre-tax", but every source row in the model (row 222 / U326) is post-tax EBIT x (1 - tax) / CE. Relabelled post-tax.
 32. Keni ramp inconsistency: SOTP!E38 uses 55% utilisation in FY33E (EBITDA Rs 6.6 bn); the Keni DCF block (V304/V312) gives 22% (Rs 2.6 bn). Model fix prompt written (Claude_Excel_model_fix_prompt.md).
+
+## New slide 7 (deal rationale)
+33. Hinterland: slide 7 uses the APMB EoI (Oct-24, p.7–8): primary includes Nalgonda, Mahbubnagar, Ranga Reddy and Hyderabad (Telangana); secondary is Chittoor, Kadapa, Anantapur, Krishna plus border districts. Slide 3 uses the APMB website list (secondary: central AP, Telangana, S. Odisha, E. MP, Chhattisgarh). Align slide 3 to the EoI.
+34. Slide 7 meeting-only items (unattributed): 10–11 MTPA captive, 10–20 bps cheaper debt, interim cargo before COD, +5 MTPA Vijayanagar, Rs 80–100/t pilotage, ~2,550 acres (see 24).
