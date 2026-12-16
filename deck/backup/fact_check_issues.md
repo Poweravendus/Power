@@ -19,3 +19,8 @@
 ## Other slides (spotted in passing)
 13. RESOLVED: "~2,550 acres". W03 p.3: "spread across 2,538.42 acres" (D02 line 22 gives 3,775.24 acres of total master-plan land; cite W03).
 14. Model row 239 heading "Phase 2 (34→68 MTPA)" but capacity row 207 stays at 34 (already parked).
+
+## Added during review
+15. Master-plan land: slide now says "~2,540 acres" (W03 p.3: 2,538.42 acres). APMB's website (D02 line 22) gives 3,775.24 acres of master-plan land. The sources differ; we follow the newer government release (W03). Confirm.
+16. Model puts the first Rs 7.5 bn premium instalment (on CP fulfilment) in FY27E (Ramayapatnam!P220). That needs the concession agreement signed and all CPs met by 31-Mar-27, under 4 months after the LoA. A typical 120–180 day CP window would push it to FY28E.
+17. New factsheet items and their sources: hinterland (D02 lines 45-46); NH-16 and rail within 5 km (D02 line 7-8); 19 berths, ~2,540 acres (W03 p.3); Phase II 1,20,000 DWT (D05 p.8).
