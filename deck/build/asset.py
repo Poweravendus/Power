@@ -159,22 +159,22 @@ for i, (col, lab, val) in enumerate(LEG):
     text(x + 1.62, yy, w - 1.62, 0.36, [[(lab, 8, False, TXT)], [(val, 8, True, TXT)]], f'P4 key text {i}')
 # captive box
 cy = y + 1.52
-box(x, cy, w, 0.66, LIGHT, None, 'P4 captive box')
-text(x + 0.03, cy + 0.02, w - 0.06, 0.62, [
-    [('Captive: JSW Steel Vijayanagar (19.5 MTPA)', 8.5, True, NAVY)],
-    [(f'Coking-coal need of ~{vij_cc:.0f} MTPA by FY30E, now imported via Krishnapatnam (~90 km south); fills ~30% of Phase I on its own', 8, False, TXT)]], 'P4 captive text')
+box(x, cy, w, 0.86, LIGHT, None, 'P4 captive box')
+text(x + 0.03, cy + 0.02, w - 0.06, 0.82, [
+    [('Captive: JSW Steel Vijayanagar coking coal', 8.5, True, NAVY)],
+    ('bullet', [('10–11 MTPA ', 8, True, TXT), ('now imported via Krishnapatnam (~90 km south); earlier earmarked for Keni', 8, False, TXT)]),
+    ('bullet', [('+5 MTPA ', 8, True, TXT), ('as Vijayanagar expands in 2–2.5 yrs; group share rises above 50% in Phase II', 8, False, TXT)])], 'P4 captive text')
 # third-party potential
-ty = cy + 0.74
-text(x, ty, w, 0.2, [[('Third-party potential in the hinterland', 8.5, True, NAVY)]], 'P4 tp title')
-TP = [('Imported thermal coal', 'SEIL (2,640 MW), Simhapuri (600 MW), Meenakshi (1,000 MW), APGENCO SDSTPS (2,400 MW)', '~5.4 MT imports (FY26)'),
-      ('Cement', 'Shree (3.0), UltraTech Petnikota (3.6), Ramco Kurnool (3.2), Chettinad (2.1) MTPA', 'coal/petcoke in, cement out'),
-      ('Granite', 'Chimakurthy Black Galaxy cluster, Prakasam (~170 quarries); ~1 MT via Krishnapatnam in FY13', 'local export cargo'),
-      ('Barytes', 'APMDC Mangampet, Kadapa', '~2.3 MT exports (2023)'),
-      ('Refinery (liquid)', 'BPCL 9 MMTPA crude, own captive berth (Jul-32)', 'marine-services fees')]
+ty = cy + 0.92
+text(x, ty, w, 0.2, [[('Third party: hinterland bulk + refinery', 8.5, True, NAVY)]], 'P4 tp title')
+TP = [('Thermal coal for gencos', 'SEIL (2,640 MW), Simhapuri (600 MW), Meenakshi (1,000 MW), APGENCO SDSTPS (2,400 MW)', '~5.4 MT imports (FY26)'),
+      ('Krishnapatnam pool', 'same hinterland; its coal customers are the first target', '59 MT handled (FY26)'),
+      ('Cement, granite, agri', 'Guntur/Kurnool cement (Shree, UltraTech, Ramco, Chettinad); Chimakurthy granite; agri products', 'bulk exports'),
+      ('BPCL refinery (liquid)', '9 MMTPA crude from ~FY32; BPCL builds its own berth, JSW earns pilotage and towage', 'Rs 80–100/t, zero capex')]
 ry = ty + 0.22; RH = (y + h - ry - 0.05) / len(TP)
 for i, (seg, who, vol) in enumerate(TP):
     yy = ry + i * RH
     if i: 
         ln = s.shapes.add_connector(1, Inches(x), Inches(yy - 0.01), Inches(x + w), Inches(yy - 0.01)); ln.line.color.rgb = GREY; ln.line.width = Pt(0.5)
-    text(x, yy, w, RH, [[(seg + ': ', 8, True, RED if i == 4 else NAVY), (vol, 8, True, TXT)], [(who, 7.5, False, TXT)]], f'P4 tp {i}')
+    text(x, yy, w, RH, [[(seg + ': ', 8, True, RED if i == 3 else NAVY), (vol, 8, True, TXT)], [(who, 7.5, False, TXT)]], f'P4 tp {i}')
 prs.save(sys.argv[1]); print('asset ok')

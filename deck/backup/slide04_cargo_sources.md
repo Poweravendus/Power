@@ -12,3 +12,15 @@
 | BPCL refinery | 9 MMTPA, COD Jul-32, captive liquid berth | W18 p.1; W03 p.3 |
 
 Caveat: the Nellore power plants sit next to Krishnapatnam (~90–100 km south), so their cargo is contestable, not assured.
+
+## Updated panel (uses the Dec-26 meeting notes; internal source, not cited on the slide)
+| Item on slide | Source |
+|---|---|
+| 10–11 MTPA Vijayanagar coking coal via Krishnapatnam, earlier earmarked for Keni | Meeting notes p.2 (summary) and transcript section 04 |
+| +5 MTPA Vijayanagar expansion in 2–2.5 yrs; group share above 50% in Phase II | Meeting notes p.2; transcript section 04 |
+| Third-party targets: thermal coal for gencos, cement, granite, agri | Meeting notes p.2; transcript section 04 |
+| Krishnapatnam customers as the first target | Transcript section 04 (customers asking for quotations) |
+| BPCL: own berth, JSW earns vessel-related charges of Rs 80–100/t, zero capex | Meeting notes p.2; transcript section 04 |
+| Krishnapatnam 59 MT handled in FY26 | Hellenic Shipping News, 14-Apr-26 (public) |
+| Gencos ~5.4 MT imports in FY26 | CEA (public) |
+Management-only (no public source): 10–11 MTPA, +5 MTPA, the third-party segments and the Rs 80–100/t charges.
