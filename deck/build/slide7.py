@@ -22,6 +22,6 @@ for sp in tree.iter(f'{{{NSP}}}sp'):
         if tn.text == 'xxx':
             tn.text = 'The trade-off: Ramayapatnam Phase I earns ~5% post-tax ROCE vs ~13% at Keni, but starts ~3 years earlier'
         elif tn.text and tn.text.startswith('Source:'):
-            tn.text = 'Source: Avendus Spark Research. Note: steady state at 75% utilisation, FY32E prices; capital employed ex-GST'
+            tn.text = 'Source: Avendus Spark Research. Note: normalised steady state for both ports at 75% utilisation and FY32E prices (illustrative, not a model year); the SOTP uses first full-year volumes, so its ROCE is lower; capital employed ex-GST'
 t.write(path, xml_declaration=True, encoding='UTF-8', standalone=True)
 print('slide7 ok')
