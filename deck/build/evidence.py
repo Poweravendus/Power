@@ -8,7 +8,13 @@ out = pymupdf.open()
 YEL = (1, 0.92, 0.2)
 for s in spec:
     f = root + s['file']
-    if f.endswith('.txt'):
+    if s.get('model'):
+        page = out.new_page(width=842, height=595)
+        y = 86
+        page.insert_text((24, y), f"{'Cell':<7}{'Line item':<44}{'Formula / input':<62}{'Value':>10}", fontname='cobo', fontsize=7.5); y += 14
+        for c, lab, fml, val in s['model']:
+            page.insert_text((24, y), f"{c:<7}{lab[:43]:<44}{str(fml)[:61]:<62}{val:>10}", fontname='cour', fontsize=7.5); y += 13
+    elif f.endswith('.txt'):
         page = out.new_page(width=595, height=842)
         txt = open(f, encoding='utf-8', errors='ignore').read()
         lines = txt.splitlines()[:60]
@@ -26,7 +32,7 @@ for s in spec:
     # header banner
     r = pymupdf.Rect(0, 0, page.rect.width, 62)
     page.draw_rect(r, color=None, fill=(0.06, 0.2, 0.4), overlay=True)
-    src_lbl = s['file'].split('/')[-1] + ('' if f.endswith('.txt') else f"  |  page {s['page']}")
+    src_lbl = s['file'] if s.get('model') else s['file'].split('/')[-1] + ('' if f.endswith('.txt') else f"  |  page {s['page']}")
     page.insert_textbox(pymupdf.Rect(12, 5, page.rect.width - 12, 40), s['claim'], fontsize=10, fontname='hebo', color=(1, 1, 1), overlay=True)
     page.insert_textbox(pymupdf.Rect(12, 38, page.rect.width - 12, 60), f"Source: {src_lbl}   ->   {s['verdict']}", fontsize=8, fontname='helv', color=(1, 0.85, 0.4), overlay=True)
     print(f"{s['claim'][:50]:52s} highlights={hits}")

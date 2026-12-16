@@ -24,3 +24,7 @@
 15. Master-plan land: slide now says "~2,540 acres" (W03 p.3: 2,538.42 acres). APMB's website (D02 line 22) gives 3,775.24 acres of master-plan land. The sources differ; we follow the newer government release (W03). Confirm.
 16. Model puts the first Rs 7.5 bn premium instalment (on CP fulfilment) in FY27E (Ramayapatnam!P220). That needs the concession agreement signed and all CPs met by 31-Mar-27, under 4 months after the LoA. A typical 120–180 day CP window would push it to FY28E.
 17. New factsheet items and their sources: hinterland (D02 lines 45-46); NH-16 and rail within 5 km (D02 line 7-8); 19 berths, ~2,540 acres (W03 p.3); Phase II 1,20,000 DWT (D05 p.8).
+18. Capex row: "Total asset cost ~115 (GoAP ~40 + JSW 75)" double-counts the Rs 15 bn premium, which is paid to APMB. A clean figure is ~Rs 100 bn physical (GoAP Rs 49 bn sanctioned, W08 p.2, + JSW capex 52). Restate or drop.
+19. Capex row: "7.4 km rail link to Tettu" is listed under JSW scope, but W09 p.1 reports it as a state connectivity project (30% done, target Dec-26). Move it to Execution or drop it.
+20. Capex row: "unwinds over 2–3 yrs" should be "3 yrs" (model N226).
+21. RESOLVED (partly): "rail ~30–35% done" on the Execution row is now sourced. W09 p.1 says "30 per cent completion" (Jul-26), target Dec-26. Reword to "~30% (Jul-26)".
