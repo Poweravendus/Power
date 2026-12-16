@@ -7,8 +7,8 @@ P = wb['SOTP']
 v = lambda c: P[c].value
 TOT_EV = v('M44')
 COLS = ['Asset', 'Capacity (MTPA)', 'EBITDA year', 'EBITDA (Rs bn)', 'EV/EBITDA (x)', 'Discounted (yrs)', 'JSW stake',
-        'EV, net of capex (Rs bn)', 'Value (Rs/share)', '% of EV', 'ROCE (pre-tax)', 'ROCE basis']
-WID = [2.36, 0.95, 0.9, 0.95, 0.95, 0.95, 0.8, 1.2, 1.0, 0.75, 0.9, 0.95]
+        'EV, net of capex (Rs bn)', 'Value (Rs/share)', '% of EV', 'ROCE (pre-tax)']
+WID = [2.71, 1.0, 0.95, 1.0, 1.0, 1.0, 0.85, 1.2, 1.05, 0.9, 1.0]
 def asset(lab, r):
     return ('a', lab, v(f'C{r}'), v(f'D{r}'), v(f'E{r}'), v(f'F{r}'), v(f'H{r}'), v(f'L{r}'), v(f'M{r}'), v(f'N{r}'), v(f'P{r}'), v(f'Q{r}'))
 def tot(k, lab, r, cap=True):
@@ -51,9 +51,9 @@ for i, row in enumerate(R):
             str(yrs) if yrs else '', f'{stake:.0%}' if stake else '',
             fmt(ev / 1000, 1) if ev is not None else '',
             f'{ps:.0%}' if k == 'u' else (fmt(ps, 1) if ps is not None else ''),
-            pct, f'{roce:.0%}' if roce is not None else '', rb or '']
+            pct, f'{roce:.0%}' if roce is not None else '']
     for c, t_ in enumerate(vals):
-        put(tbl, r, c, t_, bold, BLACK, fill, L_ if c == 0 else (C_ if c in (2, 4, 5, 6, 11) else PP_ALIGN.RIGHT), sz=8.5)
+        put(tbl, r, c, t_, bold, BLACK, fill, L_ if c == 0 else (C_ if c in (2, 4, 5, 6) else PP_ALIGN.RIGHT), sz=8.5)
 ri = [i + 2 for i, x in enumerate(R) if x[0] == 'a' and x[1] in ('Ramayapatnam Phase I', 'Keni')]
 top = Y0 + sum(H[:ri[0]]); hh = sum(H[ri[0]:ri[-1] + 1])
 bx = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X0 - 0.02), Inches(top), Inches(sum(WID) + 0.04), Inches(hh))
