@@ -48,6 +48,11 @@ ROWS = [
  ('r', 'GST on equipment (recovered FY30–32E)', f1(bn(gst))),
  ('r', 'Phase II capex (34 → 68 MTPA)', f1(bn(cap2))),
  ('b', 'Total capex and premium', f1(bn(capex_tot))),
+ ('h', 'Funding, Rs bn (80% debt, 20% equity; 70:30 on GST)'),
+ ('r', 'Debt drawn (Phase I + Phase II)', f1(bn(g(260)))),
+ ('r', 'Equity infused, incl. premium (Phase I + Phase II)', f1(bn(g(261)))),
+ ('i', '  debt share of spend, %', pct([d / (d + e) if (d + e) else 0 for d, e in zip(g(260), g(261))])),
+ ('b', 'Project debt, closing (after repayments)', f1(bn(g(77)))),
  ('h', 'Returns'),
  ('r', 'Capital employed: Phase I project cost (ex-GST)', f1(bn(gb))),
  ('b', 'ROCE, pre-tax (EBIT / capital employed), %', [f'{x:.1%}' if x else '–' for x in roce_pre]),
@@ -65,12 +70,12 @@ for i, row in enumerate(ROWS):
     r = i + 2; k = row[0]
     ROWY[row[1]] = Y0 + sum(H[:r]) + H[r] / 2
     if k == 'h':
-        for c in range(len(WID)): put(tbl, r, c, row[1] if c == 0 else '', True, NAVY, LIGHT, L_, sz=9)
+        for c in range(len(WID)): put(tbl, r, c, row[1] if c == 0 else '', True, NAVY, LIGHT, L_, sz=8.5)
         continue
     bold = k == 'b'; col = RGBColor(0x59, 0x59, 0x59) if k == 'i' else BLACK
-    put(tbl, r, 0, row[1], bold, col, None, L_, sz=9)
+    put(tbl, r, 0, row[1], bold, col, None, L_, sz=8.5)
     for c, t_ in enumerate(row[2]):
-        put(tbl, r, c + 1, t_, bold, col, None, PP_ALIGN.RIGHT, sz=9)
+        put(tbl, r, c + 1, t_, bold, col, None, PP_ALIGN.RIGHT, sz=8.5)
 TX1 = X0 + sum(WID)
 # ---------------- call-outs tied to rows
 CX0 = TX1 + 0.45; CW_ = 12.83 - CX0
@@ -93,9 +98,10 @@ CO = [
  ('EBITDA after revenue share', 4, f'~Rs {ebitda[3] / 1000:.1f} bn EBITDA in FY30E', 'not included: interim cargo before COD, BPCL marine fees (~Rs 80–100/t), interest during construction', NAVY),
  ('Phase II capex (34 → 68 MTPA)', 6, f'Phase II: Rs {sum(cap2) / 1000:.0f} bn for ~34 MTPA', f'~Rs {A_["L1642"].value / 1000:.1f} bn/MTPA vs Rs {A_["L1641"].value / 1000:.1f} bn in Phase I; capacity doubles from FY33E', NAVY),
  ('Total capex and premium', 3, 'Rs 75 bn out before the first tonne', 'premium Rs 15 bn + capex Rs 52 bn + GST Rs 8 bn over FY27–29E, ~80% debt-funded', RED),
+ ('Project debt, closing (after repayments)', 3, 'Funded ~80% by project debt', f'Phase I: Rs {sum(g(260)[:3]) / 1000:.1f} bn debt + Rs {sum(g(261)[:3]) / 1000:.1f} bn equity; Phase II adds Rs {sum(g(250)) / 1000:.0f} bn of debt, taking project debt to Rs {g(77)[5] / 1000:.0f} bn by FY32E', NAVY),
  ('ROCE, post-tax (25.17% tax), %', 6, f'ROCE rises with volume: {roce_post[3]:.1%} → {roce_post[5]:.1%} post-tax', 'reaches ~4.9% at 75% utilisation (our steady state, slide 10); Phase II lifts it further', NAVY),
 ]
-HH = 0.62; ys = []; nxt = 1.36
+HH = 0.56; ys = []; nxt = 1.36
 for k_, c_ in enumerate(CO):
     want = ROWY[c_[0]] - HH / 2
     left = len(CO) - k_ - 1
