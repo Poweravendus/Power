@@ -9,7 +9,7 @@
 ## Slide 3, right (factsheet)
 5. RESOLVED: "Non-major port". EAC 278th minutes (dpr/ folder, PDF p.42): "Greenfield Non-Major Port at Ramayapatnam".
 6. District: D01 and D02 say Prakasam; D05 p.8 and W05 say Nellore (district boundaries were redrawn). Keep Prakasam, per the company filing.
-7. "Civil 80.6% (Jul-26, Rajya Sabha)": W09 p.1 is a Rajya Sabha member quoted in a news article. Reword to "per Rajya Sabha MP (media)".
+7. MOSTLY OK: "Civil 80.6% (Jul-26, Rajya Sabha)". W09 p.1 reports the Union Minister's written reply in the Rajya Sabha, as quoted by an MP. The Rajya Sabha label is fair; add "(media)" in the source line if you want to be precise.
 8. RESOLVED: "Earmarked berth" for BPCL. W03 p.3: "19 berths at full build-out, including one captive BPCL liquid berth".
 9. Capex row says outlay "incl. IDC and 5–7% contingency", but the model has no IDC: Ramayapatnam row 237 interest is 0 before COD. Either drop it or model it.
 10. Management-only items under our name (parked): ~Rs 40 bn spent; tariff freedom/adjacencies; interim ops pre-COD; 50% utilisation trigger; scope (mechanisation/sheds); ≤2.5x leverage; 50/50 mix; 10–11 MTPA anchor (+5); third-party cargo types; VRC Rs 80–100/t; rail 30–35%; Krishnapatnam Rs 400–530/t; total asset cost ~115 (relies on ~40).
