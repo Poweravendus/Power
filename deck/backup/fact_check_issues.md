@@ -7,7 +7,7 @@
 4. Ramayapatnam 34.0 on the map is our addition; its source is D02 line 13.
 
 ## Slide 3, right (factsheet)
-5. "Non-major port under APMB": no document says this in words. It is our inference from APMB being the awarding authority.
+5. RESOLVED: "Non-major port". EAC 278th minutes (dpr/ folder, PDF p.42): "Greenfield Non-Major Port at Ramayapatnam".
 6. District: D01 and D02 say Prakasam; D05 p.8 and W05 say Nellore (district boundaries were redrawn). Keep Prakasam, per the company filing.
 7. "Civil 80.6% (Jul-26, Rajya Sabha)": W09 p.1 is a Rajya Sabha member quoted in a news article. Reword to "per Rajya Sabha MP (media)".
 8. RESOLVED: "Earmarked berth" for BPCL. W03 p.3: "19 berths at full build-out, including one captive BPCL liquid berth".
@@ -30,3 +30,5 @@
 21. RESOLVED (partly): "rail ~30–35% done" on the Execution row is now sourced. W09 p.1 says "30 per cent completion" (Jul-26), target Dec-26. Reword to "~30% (Jul-26)".
 22. Cargo row: "Krishnapatnam: Rs 400–530/t; 60–61% margin". Realisation is fine (APSEZ model U10 avg 411, U19 coal 528, FY26E). The margin is wrong vs our own APSEZ model: 62% FY26–27E (U75/V75), 64% FY25A, 68% FY24A. Change to "~62%".
 23. Cargo row management-only items: 50/50 mix, 10–11 MTPA Vijayanagar anchor (+5), third-party cargo list, VRC Rs 80–100/t.
+24. Master-plan land, three numbers: EIA 2021 1,390.95 ha = 3,437 acres (EAC p.43); APMB website 3,775 acres; W03 2,538 acres. Two of the three are ~3,400–3,800, so the slide's "~2,540" looks like the outlier. Decide which to show.
+25. EC coal limit: the 2021 EIA was designed for coal throughput of 10 MTPA in Phase I (EAC p.44), out of 24.91 MTPA. Phase I is now 34 MTPA, and the deck calls the port "coal-led". If the final EC caps coal near 10 MTPA, more coal needs an EC amendment. The final EC letter has not been found yet.
