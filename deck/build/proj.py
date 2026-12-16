@@ -77,10 +77,13 @@ CX0 = TX1 + 0.45; CW_ = 12.83 - CX0
 def callout(row_label, col_idx, title, body, box_y, col=NAVY, hh=0.62):
     ry_ = ROWY[row_label]
     ax = TX1 + 0.03
-    dot = box(ax - 0.05, ry_ - 0.05, 0.1, 0.1, col, None, f'CO dot {title}', MSO_SHAPE.OVAL)
-    ln = s.shapes.add_connector(1, Inches(ax), Inches(ry_), Inches(CX0), Inches(box_y + hh / 2))
-    ln.line.color.rgb = col; ln.line.width = Pt(1); ln.name = f'CO line {title}'
-    b = box(CX0, box_y, CW_, hh, WHITE, col, f'CO box {title}', MSO_SHAPE.ROUNDED_RECTANGLE, lw=1)
+    ln = s.shapes.add_connector(1, Inches(ax + 0.04), Inches(ry_), Inches(CX0), Inches(box_y + hh / 2))
+    ln.line.color.rgb = col; ln.line.width = Pt(0.5); ln.name = f'CO line {title}'
+    sf = ln.line._get_or_add_ln().find(qn('a:solidFill'))
+    etree.SubElement(sf[0], qn('a:alpha'), val='45000')
+    b = box(CX0, box_y, CW_, hh, WHITE, col, f'CO box {title}', MSO_SHAPE.ROUNDED_RECTANGLE, lw=0.5)
+    bsf = b.line._get_or_add_ln().find(qn('a:solidFill'))
+    etree.SubElement(bsf[0], qn('a:alpha'), val='55000')
     b.adjustments[0] = 0.12
     text(CX0 + 0.06, box_y + 0.02, CW_ - 0.12, hh - 0.04, [[(title, 9.5, True, col)], [(body, 9, False, TXT)]], f'CO text {title}', anchor=MSO_ANCHOR.MIDDLE)
 CO = [
