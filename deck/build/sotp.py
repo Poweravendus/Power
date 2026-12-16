@@ -1,7 +1,7 @@
 """Slide 14: SOTP cross-check, full-slide table from the model's SOTP sheet."""
 import sys
 hdr = open(sys.path[0] + '/table10.py').read().split('# ================= SLIDE A')[0]
-hdr = hdr.replace("s = _sl(prs, 10); SA = s; SB = prs.slides[14]", "s = prs.slides[15]")
+hdr = hdr.replace("s = _sl(prs, 10); SA = s; SB = prs.slides[15]", "s = prs.slides[16]")
 exec(hdr)
 P = wb['SOTP']
 v = lambda c: P[c].value

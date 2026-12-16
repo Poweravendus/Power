@@ -15,7 +15,7 @@ WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
 GREY_D = RGBColor(0x59, 0x59, 0x59)
 def _sl(prs, n):
     # source slide file -> position in deck (python-pptx renames parts on save)
-    return prs.slides[{2: 1, 8: 4, 7: 5, 9: 6, 4: 7, 5: 8, 6: 9, 10: 10}[n] + 3]
+    return prs.slides[{2: 1, 8: 4, 7: 6, 9: 7, 4: 8, 5: 9, 6: 10, 10: 11}[n] + 3]
 prs = Presentation(sys.argv[1]); s = _sl(prs,8)
 ROWS = [  # label, ram, kp, edge, section
  ('Scale and capability', '', '', '', 'sec'),
