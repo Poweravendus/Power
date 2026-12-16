@@ -133,19 +133,48 @@ text(x, cy, w, 0.22, [[('Capacity path (MTPA)', 9, True, NAVY)]], 'P3 cap title'
 column(x - 0.05, cy + 0.18, w + 0.1, y + h - cy - 0.2, ['FY29E\nPhase I', 'FY33E\nPhase II', 'Master\nplan'], [34, 68, 138.5],
        'P3 capacity', [NAVY, MID, GREY], ['34', '68', '138.5'], 165)
 
-# ===================== Panel 4: cargo
-x, y, w, h = panel(PX[3], Y0, PW, H0, TITLES[3], 'P4')
-vol = [R_.cell(209, c).value for c in (19, 20, 21)]; ut = [R_.cell(208, c).value for c in (19, 20, 21)]
-text(x, y + 0.02, w, 0.22, [[('Our volume estimates (MT; utilisation)', 9, True, NAVY)]], 'P4 vol title')
-column(x - 0.05, y + 0.2, w + 0.1, 1.55, ['FY30E', 'FY31E', 'FY32E'], vol, 'P4 volumes', [NAVY, NAVY, NAVY],
-       [f'{v:.1f} ({u:.0%})' for v, u in zip(vol, ut)], 30)
-CARGO = [('Captive coal', 'JSW Steel Vijayanagar coking coal, now imported via Krishnapatnam (~90 km south): ~10 MTPA est.'),
-         ('Coal by design', 'Phase I EIA plans 10 MTPA of coal throughput; containers only from Phase II'),
-         ('Refinery', 'BPCL 9 MMTPA refinery next to the port (COD target Jul-32), with a captive liquid berth'),
-         ('Hinterland', 'primary: Nellore, Prakasam, Guntur, Kurnool; secondary: central AP, Telangana, S. Odisha, E. MP, Chhattisgarh')]
-cy = y + 1.85
-for i, (lab, body) in enumerate(CARGO):
-    yy = cy + i * 0.78
-    box(x, yy, 0.06, 0.66, NAVY if i != 2 else RED, None, f'P4 mark {i}')
-    text(x + 0.1, yy - 0.02, w - 0.1, 0.72, [[(lab, 9, True, NAVY if i != 2 else RED)], [(body, 8.5, False, TXT)]], f'P4 item {i}')
+# ===================== Panel 4: cargo split, captive and third-party potential
+TITLES3 = '4. Cargo: ~50% captive, ~50% third party'
+x, y, w, h = panel(PX[3], Y0, PW, H0, TITLES3, 'P4')
+A_ = wb['Assumptions']
+vol32 = R_['U209'].value                                   # FY32E volume, MT
+coke, therm, oth, tp = (R_[c].value for c in ('N207', 'N208', 'N209', 'N210'))
+cap_share = 1 - tp
+vij_cc = A_['G1683'].value                                 # Vijayanagar coking coal need, FY30E (MT)
+cd = CategoryChartData(); cd.categories = ['Captive', 'Thermal', 'Other']
+cd.add_series('mix', [cap_share, therm, oth])
+gf = s.shapes.add_chart(XL_CHART_TYPE.PIE, Inches(x - 0.05), Inches(y + 0.02), Inches(1.45), Inches(1.45), cd); gf.name = 'P4 pie'
+c = gf.chart; c.has_legend = False; c.has_title = False
+for i, col in enumerate([NAVY, MID, GREY]):
+    pt = c.plots[0].series[0].points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = col; pt.format.line.color.rgb = WHITE
+    dl = pt.data_label; dl.has_text_frame = True; dl.text_frame.text = f'{[cap_share, therm, oth][i]:.0%}'; dl.position = XL_LABEL_POSITION.CENTER
+    f = dl.text_frame.paragraphs[0].runs[0].font; f.size = Pt(9); f.bold = True; f.color.rgb = WHITE if i == 0 else TXT
+LEG = [(NAVY, 'Captive: coking coal', f'~{vol32 * cap_share:.0f} MT'),
+       (MID, '3rd party: thermal coal', f'~{vol32 * therm:.1f} MT'),
+       (GREY, '3rd party: other bulk', f'~{vol32 * oth:.1f} MT')]
+text(x + 1.42, y + 0.02, w - 1.42, 0.3, [[(f'FY32E est.: {vol32:.1f} MT', 9, True, NAVY)]], 'P4 pie title')
+for i, (col, lab, val) in enumerate(LEG):
+    yy = y + 0.36 + i * 0.36
+    box(x + 1.45, yy + 0.05, 0.13, 0.13, col, None, f'P4 key {i}')
+    text(x + 1.62, yy, w - 1.62, 0.36, [[(lab, 8, False, TXT)], [(val, 8, True, TXT)]], f'P4 key text {i}')
+# captive box
+cy = y + 1.52
+box(x, cy, w, 0.66, LIGHT, None, 'P4 captive box')
+text(x + 0.03, cy + 0.02, w - 0.06, 0.62, [
+    [('Captive: JSW Steel Vijayanagar (19.5 MTPA)', 8.5, True, NAVY)],
+    [(f'Coking-coal need of ~{vij_cc:.0f} MTPA by FY30E, now imported via Krishnapatnam (~90 km south); fills ~30% of Phase I on its own', 8, False, TXT)]], 'P4 captive text')
+# third-party potential
+ty = cy + 0.74
+text(x, ty, w, 0.2, [[('Third-party potential in the hinterland', 8.5, True, NAVY)]], 'P4 tp title')
+TP = [('Imported thermal coal', 'SEIL (2,640 MW), Simhapuri (600 MW), Meenakshi (1,000 MW), APGENCO SDSTPS (2,400 MW)', '~5.4 MT imports (FY26)'),
+      ('Cement', 'Shree (3.0), UltraTech Petnikota (3.6), Ramco Kurnool (3.2), Chettinad (2.1) MTPA', 'coal/petcoke in, cement out'),
+      ('Granite', 'Chimakurthy Black Galaxy cluster, Prakasam (~170 quarries); ~1 MT via Krishnapatnam in FY13', 'local export cargo'),
+      ('Barytes', 'APMDC Mangampet, Kadapa', '~2.3 MT exports (2023)'),
+      ('Refinery (liquid)', 'BPCL 9 MMTPA crude, own captive berth (Jul-32)', 'marine-services fees')]
+ry = ty + 0.22; RH = (y + h - ry - 0.05) / len(TP)
+for i, (seg, who, vol) in enumerate(TP):
+    yy = ry + i * RH
+    if i: 
+        ln = s.shapes.add_connector(1, Inches(x), Inches(yy - 0.01), Inches(x + w), Inches(yy - 0.01)); ln.line.color.rgb = GREY; ln.line.width = Pt(0.5)
+    text(x, yy, w, RH, [[(seg + ': ', 8, True, RED if i == 4 else NAVY), (vol, 8, True, TXT)], [(who, 7.5, False, TXT)]], f'P4 tp {i}')
 prs.save(sys.argv[1]); print('asset ok')
