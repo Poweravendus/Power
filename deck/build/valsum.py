@@ -3,7 +3,7 @@ import sys, openpyxl
 from pptx import Presentation
 from pptx.util import Emu
 U = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/'
-J = openpyxl.load_workbook(U + 'f61ec202-JSW_Infra_2.xlsx', data_only=True)
+J = openpyxl.load_workbook(U + '6e3664f3-JSW_Infra_2.xlsx', data_only=True)
 A = openpyxl.load_workbook(U + '56c61a15-Adani_Ports__SEZ_1.xlsx', data_only=True)['New FinSumm']
 JF, JC = J['NewFinSumm'], J['Consol']
 YJ, YA = range(9, 14), range(23, 28)                     # FY24..FY28E
@@ -12,7 +12,7 @@ def ar(r): return [A.cell(r, c).value for c in YA]
 co = {
  'Adani Ports': dict(cmp=1837.9, sh=2303.939, nd=A.cell(34, 25).value, rev=ar(5), ebitda=ar(7), pat=ar(15), eps=ar(16),
                      mgn=ar(58), roe=ar(63), roic=ar(66), tp=('18x EV/EBITDA', '2,180'), epsd=0),
- 'JSW Infra':   dict(cmp=318.3, sh=2330, nd=JC.cell(233, 15).value, rev=jr(5), ebitda=jr(7), pat=jr(15), eps=jr(16),
+ 'JSW Infra':   dict(cmp=325.65, sh=2330, nd=JC.cell(233, 15).value, rev=jr(5), ebitda=jr(7), pat=jr(15), eps=jr(16),
                      mgn=jr(57), roe=jr(62), roic=jr(65), tp=('18x EV/EBITDA', '360'), epsd=1),
 }
 JV = J['Valuation']   # JSW multiples taken from our valuation table (FY24..FY28E = cols 4..8)
@@ -28,7 +28,7 @@ def settext(cell, txt):
         p.runs[0].text = txt
         for r in p.runs[1:]: r._r.getparent().remove(r._r)
     else: p.add_run().text = txt
-prs = Presentation(sys.argv[1]); s = prs.slides[13]
+prs = Presentation(sys.argv[1]); s = prs.slides[14]
 for sh in list(s.shapes):
     if sh.name in ('Rectangle: Top Corners Rounded 4', 'Rectangle: Top Corners Rounded 6'):
         sh._element.getparent().remove(sh._element)

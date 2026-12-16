@@ -1,6 +1,6 @@
 import sys
 from pptx import Presentation
-prs = Presentation(sys.argv[1]); s = prs.slides[16]
+prs = Presentation(sys.argv[1]); s = prs.slides[17]
 for sh in s.shapes:
     if sh.has_table and sh.table.cell(0, 0).text.strip() == 'Report Date':
         t = sh.table

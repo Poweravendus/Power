@@ -32,7 +32,7 @@ prs.save(sys.argv[1]); print('charts ok')
 
 # ---- BR: what JSW pays and when (from model) ----
 import openpyxl
-_m = openpyxl.load_workbook('/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/f61ec202-JSW_Infra_2.xlsx', data_only=True, read_only=True)['Ramayapatnam']
+_m = openpyxl.load_workbook('/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/6e3664f3-JSW_Infra_2.xlsx', data_only=True, read_only=True)['Ramayapatnam']
 _r = lambda row: [(_m.cell(row, c).value or 0) / 1000 for c in range(16, 20)]   # P..S = FY27E..FY30E, Rs bn
 prem, capex, gst = _r(220), _r(218), _r(222)
 rshare = [x * 0.1008 for x in _r(16)]

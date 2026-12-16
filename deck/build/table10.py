@@ -10,7 +10,7 @@ from pptx.oxml.ns import qn
 from lxml import etree
 NAVY, LIGHT, RED = RGBColor(0x33, 0x66, 0x99), RGBColor(0xDC, 0xE6, 0xF1), RGBColor(0xCD, 0x19, 0x1A)
 WHITE, BLACK = RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0, 0, 0)
-MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/f61ec202-JSW_Infra_2.xlsx'
+MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/6e3664f3-JSW_Infra_2.xlsx'
 wb = openpyxl.load_workbook(MODEL, data_only=True); C = wb['Consol']; V = wb['Valuation']
 def _sl(prs, n):
     return prs.slides[{10: 9}[n] + 2]
@@ -171,7 +171,7 @@ for m, r_ in ((15, 33), (18, 34), (20, 35)):           # check the formula repro
     assert all(abs(a - V.cell(r_, c).value) < 0.6 for a, c in zip(tp(m), VC)), m
 VAL = [('EV/ EBITDA methodology', None, None, 'sec'),
        ('Consolidated EBITDA', 'Rs. mn', vr(29), ''),
-       ('At CMP of Rs. 318/share', 'implied EV/ EBITDA', vr(30), ''),
+       ('At CMP of Rs. 326/share', 'implied EV/ EBITDA', vr(30), ''),
        ('-Target Price @12x EV/EBITDA', 'Rs./ share', [fmt(v) for v in tp(12)], ''),
        ('-Target Price @15x EV/EBITDA', 'Rs./ share', vr(33), ''),
        ('-Target Price @18x EV/EBITDA', 'Rs./ share', vr(34), ''),

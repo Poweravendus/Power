@@ -2,12 +2,12 @@
 Statements and most ratios from NewFinSumm; net debt, ND/E, ND/EBITDA, cash conversion and WC days from Consol."""
 import sys, openpyxl
 from pptx import Presentation
-MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/f61ec202-JSW_Infra_2.xlsx'
+MODEL = '/root/.claude/uploads/2c0b58ce-5fd3-51e5-88c1-06a103f7e73a/6e3664f3-JSW_Infra_2.xlsx'
 wb = openpyxl.load_workbook(MODEL, data_only=True); F = wb['NewFinSumm']; C = wb['Consol']
 YRS = ['FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
 FCOL = {y: 7 + i for i, y in enumerate(YRS)}          # NewFinSumm: FY22 = col 7 ... FY30E = col 15
 CCOL = {y: 11 + i for i, y in enumerate(YRS)}         # Consol:     FY22 = col 11 ... FY30E = col 19
-CMP, SH = 318.3, 2330
+CMP, SH = 325.65, 2330
 def f(r): return [F.cell(r, FCOL[y]).value for y in YRS]
 def c(r): return [C.cell(r, CCOL[y]).value for y in YRS]
 def num(v, d=0, mult=1, neg_paren=False):
@@ -70,14 +70,14 @@ def settext(cell, txt, ref=None):
     for extra in tf.paragraphs[1:]: extra._p.getparent().remove(extra._p)
 prs = Presentation(sys.argv[1])
 HDR = 'JSW Infrastructure | Company Update| Rating: ADD | TP: Rs. xx'
-for idx in (14, 15, 16, 17):
+for idx in (15, 16, 17, 18):
     for sh in prs.slides[idx].shapes:
         if sh.name == 'COMPANY_DETAILS':
             settext(sh.text_frame.paragraphs[0] and sh, HDR) if False else None
             p = sh.text_frame.paragraphs[0]; p.runs[0].text = HDR
             for r in p.runs[1:]: r._r.getparent().remove(r._r)
 miss = []
-for idx in (14, 15):
+for idx in (15, 16):
     t = [sh for sh in prs.slides[idx].shapes if getattr(sh, 'has_table', False)][0].table
     sec = None
     for ri, row in enumerate(t.rows):
@@ -87,9 +87,9 @@ for idx in (14, 15):
             continue
         if all(cc.text.strip() in ('', '\xa0') for cc in cells[1:]) and lab and ri > 1:
             # section row unless the label is a data row we know (values may be blank in source)
-            if (idx == 14 and lab not in M) or (idx == 15 and (sec, lab) not in G and lab.endswith(('ratios', 'ratios (%)', 'metrics'))):
+            if (idx == 15 and lab not in M) or (idx == 16 and (sec, lab) not in G and lab.endswith(('ratios', 'ratios (%)', 'metrics'))):
                 sec = lab; continue
-        if idx == 14:
+        if idx == 15:
             if lab not in M: (miss.append(lab) if lab not in ('Financial Statements', 'Profit & Loss', 'Balance Sheet', 'Cash Flow') else None); continue
             vals, d, mul = M[lab]
         else:
@@ -97,6 +97,6 @@ for idx in (14, 15):
             vals, d, mul = G[(sec, lab)]
         for j, v in enumerate(vals):
             blank = v is None or (lab == 'Exceptional items' and not v)
-            if idx == 15 and sec == 'Valuation metrics' and lab != 'Fully Diluted Shares (mn)' and YRS[j] < 'FY26': blank = True
+            if idx == 16 and sec == 'Valuation metrics' and lab != 'Fully Diluted Shares (mn)' and YRS[j] < 'FY26': blank = True
             settext(cells[j + 1], '\xa0' if blank else num(v, d, mul), cells[-1])
 prs.save(sys.argv[1]); print('finsum ok; unmatched:', miss)
