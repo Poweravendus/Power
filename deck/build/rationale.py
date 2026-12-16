@@ -11,12 +11,14 @@ Y0, H0 = 1.33, 5.42
 # ---------------- left: hinterland map
 MW = 3.3
 x, y, w, h = panel(0.17, Y0, MW, H0, 'Hinterland (as per APMB)', 'H')
-pic = s.shapes.add_picture(sys.path[0] + '/hinterland_map.png', Inches(x + 0.2), Inches(y + 0.05), height=Inches(3.55)); pic.name = 'Hinterland map'
-ty = y + 3.68
+# panel frame/title must sit behind the XML-drawn map: move them to the back of the tree
+for nm_ in ('H frame', 'H title'):
+    sh_ = [q for q in s.shapes if q.name == nm_][0]; el = sh_._element; sp = el.getparent(); sp.remove(el); sp.insert(2, el)
+ty = y + 3.72
 text(x, ty, w, h - 3.4, [
-    [('Primary: ', 9, True, RGBColor(0x0B, 0x6E, 0x3A)), ('Nellore, Prakasam, Guntur, Kurnool (AP); Nalgonda, Mahbubnagar, Ranga Reddy, Hyderabad (Telangana)', 9, False, TXT)],
-    [('Secondary: ', 8.5, True, RGBColor(0x6A, 0xA8, 0x46)), ('Chittoor, Kadapa, Anantapur, Krishna (AP); border districts of Telangana, Maharashtra and Karnataka', 8.5, False, TXT)],
-    [('Captive link: ', 8.5, True, NAVY), ('JSW Steel Vijayanagar (Ballari, Karnataka) sits on the western edge of this belt', 8.5, False, TXT)]], 'H text')
+    [('Primary: ', 9, True, DARK), ('Nellore, Prakasam, Guntur, Kurnool (AP); Nalgonda, Mahbubnagar, Ranga Reddy, Hyderabad (Telangana)', 9, False, TXT)],
+    [('Secondary: ', 8.5, True, NAVY), ('Chittoor, Kadapa, Anantapur, Krishna (AP); border districts of Telangana, Maharashtra and Karnataka', 8.5, False, TXT)],
+    [('Ports: ', 8.5, True, NAVY), ('Ramayapatnam sits ~90 km north of Adani\u2019s Krishnapatnam, which serves the same belt', 8.5, False, TXT)]], 'H text')
 
 # ---------------- right: 2 x 2 grid
 GX = 0.17 + MW + 0.15; GW = 12.83 - GX

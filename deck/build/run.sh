@@ -5,6 +5,7 @@ python3 build/map.py out
 python3 build/swap.py out
 python3 build/slide2.py out
 python3 build/slide3.py out
+python3 build/slide21map.py out
 python3 build/slide4.py out
 python3 build/slide7.py out
 python3 build/slide8.py out
