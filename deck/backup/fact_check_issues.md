@@ -34,3 +34,7 @@
 25. EC coal limit: the 2021 EIA was designed for coal throughput of 10 MTPA in Phase I (EAC p.44), out of 24.91 MTPA. Phase I is now 34 MTPA, and the deck calls the port "coal-led". If the final EC caps coal near 10 MTPA, more coal needs an EC amendment. The final EC letter has not been found yet.
 26. Ship size: Phase I takes 80,000 DWT (Panamax) only; Phase II takes 1,20,000 DWT. If Vijayanagar coking coal now reaches Krishnapatnam on Capesize ships, moving to Ramayapatnam raises ocean freight per tonne and offsets part of the inland saving (slide 5). Krishnapatnam's draft and vessel size are unverified in our documents. Check.
 27. IDC: estimated ~Rs 3.9 bn (FY28E ~1.1 + FY29E ~2.8 at 6.5%, row 262) is missing from the model. Pre-COD interest is neither expensed nor capitalised.
+
+## Slide 4, timeline quadrant
+28. "2014: AP Reorganisation Act: Centre to build a major port in AP" is not in our documents, and the Act's schedule named Dugarajapatnam, not Ramayapatnam. The closest source is the 2014 Lok Sabha zero hour, which says it was "selected in 2012 for development as a major seaport by the Central Government". Reword or add a source.
+29. "Feb–Jun-24: ... (~50% built)": no source for ~50% at that date. Drop it, or use APMB's 77.92% at 16-Apr-26 instead.
