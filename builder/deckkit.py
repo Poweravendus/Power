@@ -1,0 +1,361 @@
+"""Slide builder that reproduces the Avendus Spark Dec-25 power deck format.
+
+Every content slide = layout '3_2x2 layout' + chrome copied from Dec-25 slide 32
+(left section strip with label + icon, 'Data' panel, 'Comments' panel, source line,
+page number), headline in the text placeholder, and native (editable) charts.
+"""
+import copy
+from lxml import etree
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
+from pptx.util import Emu, Pt
+from pptx.dml.color import RGBColor
+from pptx.oxml.ns import qn
+from pptx.enum.shapes import MSO_SHAPE_TYPE
+
+PALETTE = ['336699', 'FFC000', '0EAFE2', '92D050', 'A5A5A5', 'ED7D31', '75A3D1', '0A83A9', '7030A0', 'C00000']
+NAVY, LIGHT = '336699', '0EAFE2'
+PROTO = 31                       # slide 32 (0-based)
+ICON_SRC = {'Demand': 13, 'Capacity': 17, 'Renewables': 20, 'Auctions': 25,
+            'Transmission': 35, 'Distribution': 38}
+
+
+class Deck:
+    def __init__(self, template, report_title=None):
+        self.prs = Presentation(template)
+        self.W, self.H = self.prs.slide_width, self.prs.slide_height
+        self.n_orig = len(self.prs.slides)
+        self.comment_size = 11
+        self.proto = self.prs.slides[PROTO]
+        self.layout = self.proto.slide_layout
+        if report_title:
+            for sh in self.layout.shapes:
+                if sh.has_text_frame and 'Power Sector Update' in sh.text_frame.text:
+                    r = sh.text_frame.paragraphs[0].runs
+                    r[0].text = report_title
+                    for x in r[1:]:
+                        x.text = ''
+
+    # ---------- geometry helpers (fractions of slide) ----------
+    def E(self, fx, fy, fw, fh):
+        return Emu(int(fx * self.W)), Emu(int(fy * self.H)), Emu(int(fw * self.W)), Emu(int(fh * self.H))
+
+    # ---------- copy shapes with image relationships ----------
+    def _copy_shape(self, src_slide, shape, dst_slide):
+        el = copy.deepcopy(shape._element)
+        for node in el.iter():
+            rid = node.get(qn('r:embed'))
+            if rid:
+                part = src_slide.part.related_part(rid)
+                node.set(qn('r:embed'), dst_slide.part.relate_to(part, src_slide.part.rels[rid].reltype))
+        dst_slide.shapes._spTree.insert_element_before(el, 'p:extLst')
+        return el
+
+    def _chrome(self, slide, section, icon):
+        for sh in self.proto.shapes:
+            if sh.has_chart or sh.shape_type == MSO_SHAPE_TYPE.LINE:
+                continue
+            if sh.is_placeholder:
+                continue
+            fx, fy = sh.left / self.W, sh.top / self.H
+            if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:       # icon group: taken from section slide
+                continue
+            el = self._copy_shape(self.proto, sh, slide)
+            if sh.shape_type == MSO_SHAPE_TYPE.GROUP and fx < 0.05:   # section label
+                for t in el.iter(qn('a:t')):
+                    t.text = ''
+                ts = list(el.iter(qn('a:t')))
+                if ts:
+                    ts[0].text = section
+        src = self.prs.slides[ICON_SRC.get(icon, 31)]
+        for sh in src.shapes:
+            fx, fy = sh.left / self.W, sh.top / self.H
+            if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
+                self._copy_shape(src, sh, slide)
+
+    def _named(self, slide, name_start, fx=None):
+        for sh in slide.shapes:
+            if sh.name.startswith(name_start) and (fx is None or abs(sh.left / self.W - fx) < 0.02):
+                return sh
+
+    @staticmethod
+    def _set_text(shape, lines, size=None, bold=None, bullets=False):
+        tf = shape.text_frame
+        p0 = tf.paragraphs[0]
+        ppr = copy.deepcopy(p0._p.pPr) if p0._p.pPr is not None else None
+        rpr0 = p0.runs[0]._r.rPr if p0.runs else None
+        rpr = copy.deepcopy(rpr0) if rpr0 is not None else None
+        for p in list(tf.paragraphs)[1:]:
+            p._p.getparent().remove(p._p)
+        for r in list(p0.runs):
+            r._r.getparent().remove(r._r)
+        for i, line in enumerate(lines):
+            p = p0 if i == 0 else tf.add_paragraph()
+            if i and ppr is not None:
+                p._p.insert(0, copy.deepcopy(ppr))
+            r = p.add_run()
+            if rpr is not None:
+                r._r.insert(0, copy.deepcopy(rpr))
+            r.text = line
+            if size: r.font.size = Pt(size)
+            if bold is not None: r.font.bold = bold
+
+    # ---------- public: add a content slide ----------
+    def add(self, section, icon, headline, charts, comments, source, layout='2stack'):
+        s = self.prs.slides.add_slide(self.layout)
+        for ph in list(s.placeholders):
+            ph._element.getparent().remove(ph._element)
+        self._chrome(s, section, icon)
+        for sh in self.proto.shapes:                     # headline + page number placeholders
+            if sh.is_placeholder:
+                el = self._copy_shape(self.proto, sh, s)
+        head = [sh for sh in s.shapes if sh.name.startswith('Text Placeholder')][0]
+        self._set_text(head, [headline])
+        src = [sh for sh in s.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9][0]
+        self._set_text(src, [source])
+        com = [sh for sh in s.shapes if sh.name.startswith('Rectangle') and abs(sh.left / self.W - 0.78) < 0.02][0]
+        if comments:
+            self._set_text(com, comments, size=self.comment_size)
+            gap = []
+            # blank paragraph between bullets, as in the reference deck
+            tf = com.text_frame
+            for p in list(tf.paragraphs)[:-1]:
+                blank = copy.deepcopy(p._p)
+                for r in blank.findall(qn('a:r')):
+                    blank.remove(r)
+                for x in blank.findall(qn('a:pPr')):
+                    x.set('marL', '0'); x.set('indent', '0')
+                    for b in list(x): 
+                        if b.tag.endswith('}buFont') or b.tag.endswith('}buChar') or b.tag.endswith('}buAutoNum'): x.remove(b)
+                    etree.SubElement(x, qn('a:buNone'))
+                epr = etree.SubElement(blank, qn('a:endParaRPr')); epr.set('sz', '600')
+                p._p.addnext(blank)
+        else:
+            self._set_text(com, [''])
+        boxes = {'2stack': [(0.17, 0.225, 0.59, 0.35), (0.17, 0.59, 0.59, 0.355)],
+                 '1': [(0.17, 0.235, 0.59, 0.70)],
+                 '2side': [(0.165, 0.235, 0.295, 0.70), (0.465, 0.235, 0.295, 0.70)],
+                 '4grid': [(0.165, 0.225, 0.295, 0.35), (0.465, 0.225, 0.295, 0.35),
+                           (0.165, 0.59, 0.295, 0.355), (0.465, 0.59, 0.295, 0.355)]}[layout]
+        for spec, box in zip(charts, boxes):
+            if spec is None:
+                continue
+            if spec.get('kind') == 'table':
+                self.table(s, spec, box)
+            else:
+                self.chart(s, spec, box)
+        return s
+
+    # ---------- charts ----------
+    def chart(self, slide, spec, box):
+        """spec: kind in {'bar','stacked','stacked100','line','barline','hbar','hstacked'}
+        cats, series=[(name, values, 'bar'|'line')], title, fmt (number format),
+        line_fmt, labels (bool), legend (bool), colors (list)."""
+        kind = spec['kind']
+        cd = CategoryChartData()
+        cd.categories = spec['cats']
+        bar_series = [s for s in spec['series'] if len(s) < 3 or s[2] != 'line']
+        line_series = [s for s in spec['series'] if len(s) == 3 and s[2] == 'line']
+        base = {'bar': XL_CHART_TYPE.COLUMN_CLUSTERED, 'barline': XL_CHART_TYPE.COLUMN_CLUSTERED,
+                'stacked': XL_CHART_TYPE.COLUMN_STACKED, 'stacked100': XL_CHART_TYPE.COLUMN_STACKED_100,
+                'line': XL_CHART_TYPE.LINE_MARKERS, 'hbar': XL_CHART_TYPE.BAR_CLUSTERED,
+                'hstacked': XL_CHART_TYPE.BAR_STACKED}[kind]
+        first = spec['series'] if kind == 'line' else bar_series
+        for s in first:
+            cd.add_series(s[0], s[1], number_format=spec.get('fmt', '#,##0'))
+        x, y, w, h = self.E(*box)
+        gf = slide.shapes.add_chart(base, x, y, w, h, cd)
+        ch = gf.chart
+        colors = spec.get('colors', PALETTE)
+        ch.font.size = Pt(8); ch.font.name = 'Calibri'
+        ch.has_title = bool(spec.get('title'))
+        if ch.has_title:
+            ch.chart_title.text_frame.text = spec['title']
+            r = ch.chart_title.text_frame.paragraphs[0].runs[0]
+            r.font.size = Pt(9); r.font.bold = True
+        plot = ch.plots[0]
+        if kind not in ('line',):
+            plot.gap_width = spec.get('gap', 50)
+            if kind in ('stacked', 'stacked100', 'hstacked'):
+                plot.overlap = 100
+        for i, ser in enumerate(plot.series):
+            col = RGBColor.from_string(colors[i % len(colors)])
+            if kind == 'line':
+                ser.format.line.color.rgb = col; ser.format.line.width = Pt(2)
+                ser.marker.format.fill.solid(); ser.marker.format.fill.fore_color.rgb = col
+                ser.smooth = False
+            else:
+                ser.format.fill.solid(); ser.format.fill.fore_color.rgb = col
+        if spec.get('label_series'):
+            for i, ser in enumerate(plot.series):
+                if ser.name not in spec['label_series']: continue
+                dl = ser.data_labels
+                dl.show_value = True
+                dl.number_format = spec.get('fmt', '#,##0'); dl.number_format_is_linked = False
+                dl.font.size = Pt(7)
+                if kind != 'line' and colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000'):
+                    dl.font.color.rgb = RGBColor(255, 255, 255)
+                dl.position = XL_LABEL_POSITION.CENTER if kind in ('stacked', 'stacked100', 'hstacked') else (XL_LABEL_POSITION.ABOVE if kind == 'line' else XL_LABEL_POSITION.OUTSIDE_END)
+        elif spec.get('labels', True):
+            plot.has_data_labels = True
+            dl = plot.data_labels
+            dl.number_format = spec.get('fmt', '#,##0'); dl.number_format_is_linked = False
+            dl.font.size = Pt(7)
+            if kind in ('stacked', 'stacked100', 'hstacked'):
+                dl.position = XL_LABEL_POSITION.CENTER
+                for i, ser in enumerate(plot.series):
+                    if colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000', '4D4D4D'):
+                        ser.data_labels.font.color.rgb = RGBColor(255, 255, 255)
+                        ser.data_labels.font.size = Pt(7)
+                        ser.data_labels.number_format = spec.get('fmt', '#,##0')
+                        ser.data_labels.number_format_is_linked = False
+                        ser.data_labels.position = XL_LABEL_POSITION.CENTER
+                        ser.data_labels.show_value = True
+            elif kind == 'line':
+                dl.position = XL_LABEL_POSITION.ABOVE
+            else:
+                dl.position = XL_LABEL_POSITION.OUTSIDE_END if kind != 'hbar' else XL_LABEL_POSITION.OUTSIDE_END
+        va = ch.value_axis
+        va.visible = spec.get('show_vaxis', False)
+        va.has_major_gridlines = False
+        if spec.get('vmax') is not None: va.maximum_scale = spec['vmax']
+        if spec.get('vmin') is not None: va.minimum_scale = spec['vmin']
+        va.tick_labels.font.size = Pt(7)
+        ca = ch.category_axis
+        ca.tick_labels.font.size = Pt(7)
+        from pptx.enum.chart import XL_TICK_LABEL_POSITION
+        ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+        ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+        ca.has_major_gridlines = False
+        nser = len(spec['series'])
+        ch.has_legend = spec.get('legend', nser > 1)
+        if ch.has_legend:
+            ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+            ch.legend.include_in_layout = False
+            ch.legend.font.size = Pt(7)
+        if kind == 'barline' and line_series:
+            self._add_line_overlay(ch, line_series, spec, len(bar_series))
+        return ch
+
+    def _add_line_overlay(self, ch, line_series, spec, n_bar):
+        """Add line series on a secondary (hidden) axis to an existing bar chart (combo)."""
+        cs = ch._chartSpace
+        plotArea = cs.find('.//' + qn('c:plotArea'))
+        bar = plotArea.find(qn('c:barChart'))
+        cats = spec['cats']
+        C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
+        A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+        nsmap = {'c': C, 'a': A}
+        lc = etree.SubElement(plotArea, qn('c:lineChart'))
+        plotArea.remove(lc); bar.addnext(lc)
+        etree.SubElement(lc, qn('c:grouping')).set('val', 'standard')
+        etree.SubElement(lc, qn('c:varyColors')).set('val', '0')
+        lfmt = spec.get('line_fmt', '0%').replace('"', '&quot;')
+        lcolors = spec.get('line_colors', [LIGHT, 'FFC000', 'ED7D31'])
+        wb_cols = 'BCDEFGHIJKLMNOPQRSTUVWXYZ'
+        for k, (name, vals, _) in enumerate(line_series):
+            idx = n_bar + k
+            ser = etree.SubElement(lc, qn('c:ser'))
+            etree.SubElement(ser, qn('c:idx')).set('val', str(idx))
+            etree.SubElement(ser, qn('c:order')).set('val', str(idx))
+            tx = etree.SubElement(ser, qn('c:tx')); sv = etree.SubElement(tx, qn('c:v')); sv.text = name
+            sppr = etree.fromstring(
+                f'<c:spPr xmlns:c="{C}" xmlns:a="{A}"><a:ln w="28575" cap="rnd"><a:solidFill><a:srgbClr val="{lcolors[k % len(lcolors)]}"/></a:solidFill><a:round/></a:ln></c:spPr>')
+            ser.append(sppr)
+            mk = etree.fromstring(
+                f'<c:marker xmlns:c="{C}" xmlns:a="{A}"><c:symbol val="circle"/><c:size val="4"/><c:spPr><a:solidFill><a:srgbClr val="{lcolors[k % len(lcolors)]}"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:marker>')
+            ser.append(mk)
+            if spec.get('line_labels', True):
+                dl = etree.fromstring(
+                    f'<c:dLbls xmlns:c="{C}" xmlns:a="{A}"><c:numFmt formatCode="{lfmt}" sourceLinked="0"/><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:solidFill><a:srgbClr val="{lcolors[k % len(lcolors)]}"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="700"/></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="ctr"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
+                ser.append(dl)
+            cat = etree.SubElement(ser, qn('c:cat'))
+            sr = etree.SubElement(cat, qn('c:strRef')); etree.SubElement(sr, qn('c:f')).text = f"Sheet1!$A$2:$A${len(cats)+1}"
+            sc = etree.SubElement(sr, qn('c:strCache')); etree.SubElement(sc, qn('c:ptCount')).set('val', str(len(cats)))
+            for i, c in enumerate(cats):
+                pt = etree.SubElement(sc, qn('c:pt')); pt.set('idx', str(i)); etree.SubElement(pt, qn('c:v')).text = str(c)
+            val = etree.SubElement(ser, qn('c:val'))
+            nr = etree.SubElement(val, qn('c:numRef')); etree.SubElement(nr, qn('c:f')).text = f"Sheet1!${wb_cols[idx]}$2:${wb_cols[idx]}${len(cats)+1}"
+            nc = etree.SubElement(nr, qn('c:numCache')); etree.SubElement(nc, qn('c:formatCode')).text = 'General'
+            etree.SubElement(nc, qn('c:ptCount')).set('val', str(len(cats)))
+            for i, v in enumerate(vals):
+                if v is None: continue
+                pt = etree.SubElement(nc, qn('c:pt')); pt.set('idx', str(i)); etree.SubElement(pt, qn('c:v')).text = repr(float(v))
+            etree.SubElement(ser, qn('c:smooth')).set('val', '0')
+        etree.SubElement(lc, qn('c:marker')).set('val', '1')
+        etree.SubElement(lc, qn('c:axId')).set('val', '50001')
+        etree.SubElement(lc, qn('c:axId')).set('val', '50002')
+        # secondary axes (hidden)
+        last_ax = plotArea.findall(qn('c:valAx'))[-1]
+        cat_ax = etree.fromstring(f'<c:catAx xmlns:c="{C}"><c:axId val="50001"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="50002"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>')
+        lo = spec.get('line_min'); hi = spec.get('line_max')
+        scal = '<c:scaling><c:orientation val="minMax"/>' + (f'<c:max val="{hi}"/>' if hi is not None else '') + (f'<c:min val="{lo}"/>' if lo is not None else '') + '</c:scaling>'
+        val_ax = etree.fromstring(f'<c:valAx xmlns:c="{C}"><c:axId val="50002"/>{scal}<c:delete val="0"/><c:axPos val="r"/><c:numFmt formatCode="0%" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="none"/><c:spPr><a:ln xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:noFill/></a:ln></c:spPr><c:crossAx val="50001"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx>')
+        last_ax.addnext(cat_ax); cat_ax.addnext(val_ax)
+        # embed the line data in the chart's workbook so 'Edit Data' shows it
+        try:
+            import openpyxl, io
+            wbpart = ch.part.chart_workbook.xlsx_part
+            wb = openpyxl.load_workbook(io.BytesIO(wbpart.blob))
+            ws = wb.active
+            for k, (name, vals, _) in enumerate(line_series):
+                col = n_bar + k + 2
+                ws.cell(1, col, name)
+                for i, v in enumerate(vals):
+                    ws.cell(i + 2, col, v)
+            bio = io.BytesIO(); wb.save(bio); wbpart._blob = bio.getvalue()
+        except Exception as e:  # chart still renders from cache
+            print('warn: workbook embed failed', e)
+
+    # ---------- tables ----------
+    def table(self, slide, spec, box):
+        rows = spec['rows']; header = spec['header']
+        x, y, w, h = self.E(*box)
+        if spec.get('title'):
+            tb = slide.shapes.add_textbox(x, y, w, Emu(int(0.03 * self.H)))
+            tb.text_frame.text = spec['title']
+            r = tb.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(9); r.font.bold = True
+            tb.text_frame.paragraphs[0].alignment = 2
+            y = Emu(y + int(0.035 * self.H)); h = Emu(h - int(0.035 * self.H))
+        nr, nc = len(rows) + 1, len(header)
+        rh = min(int(h / nr), int(0.032 * self.H))
+        gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(rh * nr))
+        t = gt.table
+        tblPr = t._tbl.tblPr
+        sid = tblPr.find(qn('a:tableStyleId'))
+        if sid is not None: sid.text = '{5940675A-B579-460E-94D1-54222C63F5DA}'   # No style, table grid
+        widths = spec.get('widths')
+        if widths:
+            tot = sum(widths)
+            for i, wd in enumerate(widths): t.columns[i].width = Emu(int(w * wd / tot))
+        fs = spec.get('font', 7)
+        for r in range(nr):
+            t.rows[r].height = Emu(rh)
+            for c in range(nc):
+                cell = t.cell(r, c)
+                v = header[c] if r == 0 else rows[r - 1][c]
+                cell.text = '' if v is None else str(v)
+                cell.margin_left = cell.margin_right = Emu(36000); cell.margin_top = cell.margin_bottom = Emu(9000)
+                p = cell.text_frame.paragraphs[0]
+                p.alignment = 1 if c == 0 else 2
+                for run in p.runs:
+                    run.font.size = Pt(fs)
+                    run.font.bold = (r == 0) or (spec.get('bold_last') and r == nr - 1)
+                    if r == 0: run.font.color.rgb = RGBColor(255, 255, 255)
+                cell.fill.solid()
+                if r == 0:
+                    cell.fill.fore_color.rgb = RGBColor.from_string(NAVY)
+                elif spec.get('bold_last') and r == nr - 1:
+                    cell.fill.fore_color.rgb = RGBColor.from_string('D9E2F3')
+                else:
+                    cell.fill.fore_color.rgb = RGBColor(255, 255, 255) if r % 2 else RGBColor.from_string('F2F2F2')
+        return gt
+
+    def save(self, path):
+        # drop the original 78 slides
+        sldIdLst = self.prs.slides._sldIdLst
+        for sldId in list(sldIdLst)[:self.n_orig]:
+            self.prs.part.drop_rel(sldId.rId)
+            sldIdLst.remove(sldId)
+        self.prs.save(path)

@@ -1,0 +1,47 @@
+# Industry Section – Database Issues Found While Building the Slides
+
+The databases were read only; nothing in them was changed. The workarounds used in the draft deck are listed so you can fix them at source.
+
+## Must confirm before the deck goes out
+| # | Workbook / sheet | Issue | What the deck does now |
+|---|---|---|---|
+| 1 | IEX_Buy_and_Sell_Bids_DAM / DAM | Sep-26 and Oct-26 look abnormal: buy bids 25–27bn units a month (~2x normal), night-hour sell bids <1,000 MWh, 421 / 350 hours at the Rs10 cap. Could be real or a paste error. | Shown as-is and called out as an outlier on the IEX bids slide. It also lifts 8MFY27 average prices (Rs5.4/kWh). Please verify against IEX. |
+| 2 | Renewable_All_Bids_Master / ALL Schemes-Final | Probable duplicate: rows 3–7 (SECI ISTS XVII 2GW + 4GWh, Dec-24) and rows 11–15 (SECI Solar 2GW with 4GWh, Oct-24) have the same winners and tariffs. | Kept as-is (FY25 total 43.3GW). If it is a duplicate, FY25 falls to ~41.3GW and Solar+ESS to ~4.4GW. |
+| 3 | Bids master col U | BESS tariffs are mixed text; bare numbers (2.38, 3.9, 6.45…) are assumed to be Rs lakh/MW/month. UPPCL 6.45 and NVVN 6.64–6.65 look high. | Used as Rs lakh/MW/month on the BESS tariff slide. Please confirm the units. |
+
+## Fixed in the deck (fix at source)
+| # | Workbook / sheet | Issue | Fix used in the deck |
+|---|---|---|---|
+| 4 | Power DB / India - Installed Capacity | The FY25 annual column holds Apr-25 values (gas 20.1GW instead of 25.2GW, total 467.9 instead of 475.9GW). | Mar-25 monthly column used for FY25. |
+| 5 | Power DB / India - Installed Capacity | In Apr-25, CEA dropped ~5.1GW of gas and ~2.5GW of coal from its list. This makes FY26 net additions look low. | FY26 coal and gas additions exclude this reclassification (footnoted). |
+| 6 | Power DB / PLFs | FY26 annual PLF cells don't match the sheet's own monthly data (All-India 59.7% vs 65.2% monthly average; Central 63.4% vs 69.5%). | FY PLF = average of monthly PLFs. |
+| 7 | Power DB / India - Installed Capacity | FY26 renewables ownership (Central/State/Private) is blank, so FY26 Private total shows 88.9GW. | Ownership slide uses FY25. |
+| 8 | Power DB / Generation | Private thermal generation switches between the "Pvt. Utilities" and "IPP" rows around FY20–21. | IPP and Pvt. Utilities combined as "Private". |
+| 9 | Transmission_Master / Monthly | The YTDFY27 block (H42:H81) covers only Apr–Jun-26. | Recomputed Apr–Oct-26 from the monthly block. |
+| 10 | Transmission_Master / Bids, Summary | "Power Grid" and "Adani Energy Solutions" (rows 196–197) don't match the Summary labels PGCIL / Adani Transmission, so Rs61bn lands in Others. The total columns also leave out FY25–27. | Names normalised and recomputed from all 195 rows. |
+| 11 | Transmission_Master | The FY26 MVA target is 126,007 in one block and 152,002 (sum of monthly targets) in another. | Annual block (126,007) used. |
+| 12 | IEX / DAM | 575 May-26 rows are tagged Month = Apr-26, and the Oct-26 rows are tagged FY26. The pivots (DAM_Hourly Price / Volumes) are therefore wrong for Apr–May-26. | All IEX series recomputed by actual date. |
+| 13 | Bids master / Charts, Player Wise | The "JSW" lookups return 0 because the data says "JSW Energy". There are also 12 hardcoded award-FY cells (1.2GW solar Feb-22 booked in FY23; 1.2GW wind Jun-19 booked in FY19). | Developer shares computed from the raw list. Award-FY kept as in the DB. |
+| 14 | Power DB / Solar Module Sold vs DCR | FY26 DCR module sales are 17,348MW in one sheet and 16,190MW in the other; cells are 5,745 vs 5,687MW. | "Solar Module/Cell Sold" sheets used (latest, to Oct-26). |
+| 15 | Power DB / Renewables rows 62–78 (Mercom split) | FY26 utility additions are a round 15,000MW (likely a plug), and off-grid is 13.1GW vs MNRE 5.8GW. | Only MNRE categories used (ground-mounted, rooftop, hybrid, off-grid). |
+
+## Not in the databases (slides not built)
+- Solar vs non-solar hour demand and deficit (needs Grid-India hourly data).
+- Weather / monsoon rainfall and demand drivers (data centres, EVs, green hydrogen).
+- Category-wise consumption (industrial, domestic, agri).
+- Thermal and hydro project-wise under-construction pipeline (CEA Broad Status Report).
+- Nuclear pipeline.
+- Pumped storage (PSP) pipeline.
+- Unsigned PPA/PSA backlog: the bids master has no PPA-signed flag after FY22.
+- IEX buyer/seller split by customer type; RTM, GDAM and TAM monthly series (RTM raw stops Jul-25); market coupling.
+- Wind turbine (WTG) manufacturing and OEM shares; BESS cell manufacturing; Chinese tech curbs.
+- Developer-wise thermal PLFs: the private plant sheet's capacity totals leave out PPGCL, AEML and Utkal from Nov-25, which overstates PLFs.
+
+## Context claims in the commentary to fact-check
+These are not from the databases:
+- FY26 weak demand due to an early monsoon and mild summer.
+- The FY26 solar rush ahead of ALMM List-II (cells from Jun-26).
+- The 2025 law opening nuclear to private players.
+- The ~80GW coal plan by FY32.
+- PM Surya Ghar driving rooftop growth.
+- VGF support for state BESS tenders.
