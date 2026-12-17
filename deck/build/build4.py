@@ -10,6 +10,8 @@ import openpyxl
 
 D = sys.argv[1]
 VALS = openpyxl.load_workbook(sys.argv[2], data_only=True)
+AFORM = openpyxl.load_workbook(sys.argv[2])['Assumptions']
+REALROW = {4: 455, 5: 538, 6: 587, 7: 636, 8: 685, 9: 734, 10: 783, 11: 832, 12: 881, 13: 978, 15: 1077, 16: 1126, 17: 1175, 18: 1224, 19: 1273, 21: 1371, 22: 1420, 23: 1468, 24: 1517, 25: 1566}
 X = lambda *p: os.path.join(D, *p)
 rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
@@ -304,6 +306,9 @@ def build_section(a, R0, fv):
     for key, l, u, v, nf in [('cend', 'Concession end, current term', 'FY', sd['end'], 'int'),
                              ('ren', 'Licence renewal assumed', 'years', a['ren'], 'int'),
                              ('mend', 'Model end (concession end + renewal)', 'FY', None, 'int'),
+                             ('lg', 'Volume growth after FY32', '%', 0.05, 'p1'),
+                             ('peak', 'Peak utilisation (volumes stop growing)', '%', round(max(0.9, sd['maxu']), 3), 'p0'),
+                             ('lrg', 'Realisation growth after FY32', '%', 0.03, 'p1'),
                              ('mt', 'Maintenance capex', '% of revenue', sd['mt'], 'p1'),
                              ('tax', 'Tax rate', '%', TAXR[a['lab']][1], 'p1'),
                              ('dpct', 'Debt share of funding need', '%', a['dpct'], 'p0'),
@@ -378,32 +383,47 @@ def build_section(a, R0, fv):
                 put(R['capx'], cF(f'{C}{R["capx"]}', f'({cc}147+{cc}143){fxm}', Sx('n1')))
         elif fore:
             in_m = y <= sd['end']
-            cap = S_['cap'].get(y) if in_m and S_['cap'].get(y) else last_cap
-            last_cap = cap
-            put(R['cap'], cN(f'{C}{R["cap"]}', round(cap, 2), Sx('n1', color=BLUE)))
+            vr = a['avr']; ac = {2027: 'M', 2028: 'N', 2029: 'O', 2030: 'P', 2031: 'Q', 2032: 'R'}.get(y)
+            AS = VALS['Assumptions']
+            num = lambda ref: (AS[ref].value if isinstance(AS[ref].value, (int, float)) else 0)
             pv = sv.get(y - 1, 0)
-            cv = S_['vol'].get(y, 0) if in_m else min(pv * (1 + sd['g']), cap * sd['maxu'])
-            if pv == 0:
-                put(R['vol'], cN(f'{C}{R["vol"]}', round(cv, 3), Sx('n1', color=BLUE)))
-                sv[y] = round(cv, 3)
+            if ac:
+                put(R['cap'], cF(f'{C}{R["cap"]}', f'N(Assumptions!{ac}{vr + 84})', Sx('n1', color=GREEN)))
+                last_cap = num(f'{ac}{vr + 84}')
+                cv = num(f'{ac}{vr}')
+                if pv == 0:
+                    put(R['vol'], cF(f'{C}{R["vol"]}', f'N(Assumptions!{ac}{vr})', Sx('n1', color=GREEN)))
+                else:
+                    put(R['vg'], cF(f'{C}{R["vg"]}', f'N(Assumptions!{ac}{vr + 31})', Sx('p1', color=GREEN)))
+                    put(R['vol'], cF(f'{C}{R["vol"]}', f'{Pc}{R["vol"]}*(1+{C}{R["vg"]})', Sx('n1')))
+                sv[y] = cv
+                rrw = REALROW.get(vr)
+                fml = str(AFORM[f'{ac}{rrw}'].value) if rrw else ''
+                growth_driven = rrw and pv != 0 and sr.get(y - 1, 0) and re.fullmatch(rf'=[A-Z]+{rrw}\*\(1\+{ac}{rrw + 1}\)', fml.replace(' ', ''))
+                if growth_driven:
+                    put(R['rg'], cF(f'{C}{R["rg"]}', f'N(Assumptions!{ac}{rrw + 1})', Sx('p1', color=GREEN)))
+                    put(R['real'], cF(f'{C}{R["real"]}', f'{Pc}{R["real"]}*(1+{C}{R["rg"]})', Sx('n0')))
+                else:
+                    put(R['real'], cF(f'{C}{R["real"]}', f'IFERROR(N(Assumptions!{ac}{vr + 204})/N(Assumptions!{ac}{vr}),0)', Sx('n0', color=GREEN)))
+                    if c > V: put(R['rg'], cFS(f'{C}{R["rg"]}', f'IFERROR({C}{R["real"]}/{Pc}{R["real"]}-1,"")', Sx('p1')))
+                av, avv = num(f'{ac}{vr + 204}'), num(f'{ac}{vr}')
+                sr[y] = (av / avv) if avv else 0
+                put(R['marg'], cF(f'{C}{R["marg"]}', f'N(Assumptions!{ac}{vr + 316})', Sx('p1', color=GREEN)))
             else:
-                gr = round(cv / pv - 1, 4)
-                put(R['vg'], cN(f'{C}{R["vg"]}', gr, Sx('p1', color=BLUE)))
-                put(R['vol'], cF(f'{C}{R["vol"]}', f'{Pc}{R["vol"]}*(1+{C}{R["vg"]})', Sx('n1')))
-                sv[y] = pv * (1 + gr)
-            pr = sr.get(y - 1, 0)
-            crv = S_['real'].get(y, 0) if in_m else pr * (1 + sd['rg'])
-            if pr == 0 or pv == 0:
-                put(R['real'], cN(f'{C}{R["real"]}', round(crv, 2), Sx('n0', color=BLUE)))
-                sr[y] = round(crv, 2)
-            else:
-                rgv = round((crv / pr - 1) if in_m else sd['rg'], 4)
-                put(R['rg'], cN(f'{C}{R["rg"]}', rgv, Sx('p1', color=BLUE)))
+                mcap = S_['cap'].get(y, 0) if in_m else 0
+                if in_m and mcap and abs(mcap - last_cap) > 1e-6:
+                    put(R['cap'], cN(f'{C}{R["cap"]}', round(mcap, 2), Sx('n1', color=BLUE))); last_cap = mcap
+                else:
+                    put(R['cap'], cF(f'{C}{R["cap"]}', f'{Pc}{R["cap"]}', Sx('n1')))
+                put(R['vg'], cF(f'{C}{R["vg"]}', A_('lg'), Sx('p1')))
+                mv, pm = S_['vol'].get(y, 0), S_['vol'].get(y - 1, 0)
+                if y == 2033 and in_m and pm and mv / pm - 1 > 0.5:
+                    put(R['vol'], cN(f'{C}{R["vol"]}', round(mv, 3), Sx('n1', color=BLUE)))
+                else:
+                    put(R['vol'], cF(f'{C}{R["vol"]}', f'MIN({Pc}{R["vol"]}*(1+{C}{R["vg"]}),MAX({Pc}{R["vol"]},{C}{R["cap"]}*{A_("peak")}))', Sx('n1')))
+                put(R['rg'], cF(f'{C}{R["rg"]}', A_('lrg'), Sx('p1')))
                 put(R['real'], cF(f'{C}{R["real"]}', f'{Pc}{R["real"]}*(1+{C}{R["rg"]})', Sx('n0')))
-                sr[y] = pr * (1 + rgv)
-            mg = S_['marg'].get(y) if in_m and S_['marg'].get(y) else last_m
-            last_m = mg
-            put(R['marg'], cN(f'{C}{R["marg"]}', round(mg, 4), Sx('p1', color=BLUE)))
+                put(R['marg'], cF(f'{C}{R["marg"]}', f'{Pc}{R["marg"]}', Sx('p1')))
             put(R['rev'], cF(f'{C}{R["rev"]}', f'{C}{R["vol"]}*{C}{R["real"]}', Sx('n1', b=True)))
             put(R['ebitda'], cF(f'{C}{R["ebitda"]}', f'{C}{R["rev"]}*{C}{R["marg"]}', Sx('n1', b=True)))
             put(R['tax_'], cF(f'{C}{R["tax_"]}', f'-MAX(0,{C}{R["ebitda"]}-{C}{R["tbd"]})*{A_("tax")}', Sx('n1')))
@@ -457,9 +477,6 @@ def build_section(a, R0, fv):
     if a.get('capnote'):
         fc = next((cl(c) for c in cols if (Y0 + c - V) in gcap), VC)
         comments.append((f'{fc}{R["capx"]}', a['capnote']))
-    fc27 = next((cl(c) for c in cols if Y0 + c - V == 2027), None)
-    if fc27:
-        comments.append((f'{fc27}{R["vg"]}', 'Blue year-wise inputs (capacity, volume growth %, realisation growth %, EBITDA margin %, project capex) are seeded from the model forecast as at 16-Dec-2026; a first operating year takes a starting volume/realisation instead of a growth rate. Change the % to change volumes, realisation and revenue.'))
     maxc = max(cols[-1], fv + 2)
     grey = g()
     for hr_ in (R['title'], R['ret'], R['ass']):
