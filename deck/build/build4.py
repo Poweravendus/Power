@@ -293,7 +293,7 @@ def build_section(a, R0, fv):
     g = lambda **k: xf(**k)
     lab = lambda row, t, **k: put(row, cT(f'B{row}', t, g(**k)))
     unit = lambda row, t, **k: put(row, cT(f'{UC}{row}', t, g(**k)))
-    t = nxt('title'); lab(t, f'{a["lab"]} – project and equity IRR, inception to concession end (Rs. mn)', b=True, border='bot')
+    t = nxt('title'); lab(t, f'{a["lab"]} – project and equity IRR (Rs. mn)', b=True, border='bot')
     nxt()
     h = nxt('ret'); lab(h, 'Returns', b=True, border='bot'); unit(h, 'Unit', b=True, border='bot')
     for key, l, u in [('pirr', 'Project IRR (post-tax, unlevered)', '%'), ('eirr', 'Equity IRR (post-tax)', '%'), ('pnpv', 'Project NPV @ WACC', 'Rs. mn'),
@@ -305,7 +305,7 @@ def build_section(a, R0, fv):
     h = nxt('ass'); lab(h, 'Assumptions', b=True, border='bot'); unit(h, 'Unit', b=True, border='bot')
     for key, l, u, v, nf in [('cend', 'Concession end', 'FY', sd['end'] + a['ren'], 'int'),
                              ('lg', 'Volume growth after FY32', '%', 0.05, 'p1'),
-                             ('peak', 'Peak utilisation (volumes stop growing)', '%', round(max(0.9, sd['maxu']), 3), 'p0'),
+                             ('peak', 'Peak utilisation', '%', round(max(0.9, sd['maxu']), 3), 'p0'),
                              ('lrg', 'Realisation growth after FY32', '%', 0.03, 'p1'),
                              ('mt', 'Maintenance capex', '% of revenue', sd['mt'], 'p1'),
                              ('tax', 'Tax rate', '%', TAXR[a['lab']][1], 'p1'),
@@ -320,13 +320,13 @@ def build_section(a, R0, fv):
     hy = nxt('yr'); lab(hy, 'Cash flow, Rs. mn', b=True, border='bot'); unit(hy, 'Year', b=True, border='bot')
     hf = nxt('fy'); lab(hf, 'Fiscal year ending March')
     keys = []
-    if fx: keys.append(('fx', 'FX, Rs per USD (history filed in USD mn)'))
+    if fx: keys.append(('fx', 'FX, Rs/USD'))
     keys += [('cap', 'Capacity, MTPA'), ('vg', 'Volume growth, %'), ('vol', 'Volumes, MT'), ('util', 'utilisation, %'),
              ('rg', 'Realisation growth, %'), ('real', 'Realisation, Rs/t'), ('rev', 'Revenue'), ('marg', 'EBITDA margin, %'), ('ebitda', 'EBITDA'),
-             ('tax_', 'Taxes (actual paid; forecast corporate tax on EBITDA)'), ('wc', 'Working capital and other (actual years)'),
-             ('ocf', 'Operating cash flow'), ('inv', 'Original investment / acquisition'), ('capx', 'Capex – project (actual years: total capex)'),
-             ('gap', 'Capex gap to company-stated project cost'), ('mcap', 'Capex – maintenance'), ('fcff', 'Project cash flow (FCFF)'), ('cum', 'cumulative'), (None, None),
-             ('dh', 'Debt'), ('dop', 'Opening'), ('ddd', 'Drawdown (debt share x funding need)'), ('drp', 'Repayment (opening debt / years left to concession end)'), ('dcl', 'Closing'), ('dint', 'Interest'), (None, None),
+             ('tax_', 'Taxes'), ('wc', 'Working capital and other'),
+             ('ocf', 'Operating cash flow'), ('inv', 'Original investment / acquisition'), ('capx', 'Capex – project'),
+             ('gap', 'Capex – balance to stated project cost'), ('mcap', 'Capex – maintenance'), ('fcff', 'Project cash flow (FCFF)'), ('cum', 'cumulative'), (None, None),
+             ('dh', 'Debt'), ('dop', 'Opening'), ('ddd', 'Drawdown'), ('drp', 'Repayment'), ('dcl', 'Closing'), ('dint', 'Interest'), (None, None),
              ('eh', 'Equity'), ('efc', 'Project cash flow (FCFF)'), ('edd', 'Debt drawdown'), ('erp', 'Debt repayment'), ('ein', 'Interest'),
              ('ecf', 'Equity cash flow'), ('ecum', 'cumulative'), ('dscr', 'DSCR, x'), (None, None), ('chk', 'Check: debt fully repaid')]
     for key, l in keys:
