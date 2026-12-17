@@ -327,11 +327,9 @@ def build_section(a, R0, fv):
     if fx: keys.append(('fx', 'FX, Rs per USD (history filed in USD mn)'))
     keys += [('cap', 'Capacity, MTPA'), ('vg', 'Volume growth, %'), ('vol', 'Volumes, MT'), ('util', 'utilisation, %'),
              ('rg', 'Realisation growth, %'), ('real', 'Realisation, Rs/t'), ('rev', 'Revenue'), ('marg', 'EBITDA margin, %'), ('ebitda', 'EBITDA'),
-             ('tax_', 'Taxes (actual paid; forecast on EBITDA less tax depreciation)'), ('wc', 'Working capital and other (actual years)'),
+             ('tax_', 'Taxes (actual paid; forecast corporate tax on EBITDA)'), ('wc', 'Working capital and other (actual years)'),
              ('ocf', 'Operating cash flow'), ('inv', 'Original investment / acquisition'), ('capx', 'Capex – project (actual years: total capex)'),
              ('gap', 'Capex gap to company-stated project cost'), ('mcap', 'Capex – maintenance'), ('fcff', 'Project cash flow (FCFF)'), ('cum', 'cumulative'), (None, None),
-             ('tbh', 'Tax depreciation'), ('life', 'Remaining life to model end, years'), ('tbo', 'Tax block, opening'), ('tba', 'Additions (forecast capex)'),
-             ('tbd', 'Depreciation (straight line to model end)'), ('tbc', 'Tax block, closing'), (None, None),
              ('dh', 'Debt'), ('dop', 'Opening'), ('ddd', 'Drawdown (debt share x funding need)'), ('drp', 'Repayment'), ('dcl', 'Closing'), ('dint', 'Interest'), (None, None),
              ('eh', 'Equity'), ('efc', 'Project cash flow (FCFF)'), ('edd', 'Debt drawdown'), ('erp', 'Debt repayment'), ('ein', 'Interest'), ('esh', 'Tax shield on interest'),
              ('ecf', 'Equity cash flow'), ('ecum', 'cumulative'), ('dscr', 'DSCR, x'), (None, None), ('chk', 'Check: debt fully repaid')]
@@ -339,7 +337,7 @@ def build_section(a, R0, fv):
         rr = nxt(key)
         if not key: continue
         st = {}
-        if key in ('rev', 'ebitda', 'ocf', 'tbc', 'dcl', 'tbh', 'dh', 'eh'): st = dict(b=True)
+        if key in ('rev', 'ebitda', 'ocf', 'dcl', 'dh', 'eh'): st = dict(b=True)
         if key in ('fcff', 'ecf'): st = dict(b=True, border='top')
         if key in ('util', 'cum', 'ecum', 'dscr'): st = dict(i=True, color=RED)
         if key == 'chk': st = dict(b=True, color=RED)
@@ -426,19 +424,9 @@ def build_section(a, R0, fv):
                 put(R['marg'], cF(f'{C}{R["marg"]}', f'{Pc}{R["marg"]}', Sx('p1')))
             put(R['rev'], cF(f'{C}{R["rev"]}', f'{C}{R["vol"]}*{C}{R["real"]}', Sx('n1', b=True)))
             put(R['ebitda'], cF(f'{C}{R["ebitda"]}', f'{C}{R["rev"]}*{C}{R["marg"]}', Sx('n1', b=True)))
-            put(R['tax_'], cF(f'{C}{R["tax_"]}', f'-MAX(0,{C}{R["ebitda"]}-{C}{R["tbd"]})*{A_("tax")}', Sx('n1')))
+            put(R['tax_'], cF(f'{C}{R["tax_"]}', f'-MAX(0,{C}{R["ebitda"]})*{A_("tax")}', Sx('n1')))
             put(R['mcap'], cF(f'{C}{R["mcap"]}', f'-{C}{R["rev"]}*{A_("mt")}', Sx('n1')))
             if y in gcap: put(R['capx'], cN(f'{C}{R["capx"]}', -round(gcap[y], 1), Sx('n1', color=BLUE)))
-            # tax block
-            put(R['life'], cF(f'{C}{R["life"]}', f'{A_("mend")}-2000-{C}{hf}+1', Sx('n0')))
-            if y == 2027:
-                bn = f'{m2[2026]}89+{m2[2026]}90+{m2[2026]}92+{m2[2026]}93+{m2[2026]}94' if hist and 2026 in m2 else '0'
-                put(R['tbo'], cF(f'{C}{R["tbo"]}', bn, Sx('n1')) if bn != '0' else cN(f'{C}{R["tbo"]}', 0, Sx('n1')))
-            else:
-                put(R['tbo'], cF(f'{C}{R["tbo"]}', f'{Pc}{R["tbc"]}', Sx('n1')))
-            put(R['tba'], cF(f'{C}{R["tba"]}', f'-({C}{R["inv"]}+{C}{R["capx"]}+{C}{R["gap"]}+{C}{R["mcap"]})', Sx('n1')))
-            put(R['tbd'], cF(f'{C}{R["tbd"]}', f'({C}{R["tbo"]}+{C}{R["tba"]})/{C}{R["life"]}', Sx('n1')))
-            put(R['tbc'], cF(f'{C}{R["tbc"]}', f'{C}{R["tbo"]}+{C}{R["tba"]}-{C}{R["tbd"]}', Sx('n1', b=True)))
         put(R['util'], cFS(f'{C}{R["util"]}', f'IFERROR({C}{R["vol"]}/{C}{R["cap"]},"")', Sx('p0', i=True, color=RED)))
         put(R['ocf'], cF(f'{C}{R["ocf"]}', f'{C}{R["ebitda"]}+{C}{R["tax_"]}+{C}{R["wc"]}', Sx('n1', b=True)))
         if y in inv:
