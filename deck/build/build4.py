@@ -249,7 +249,7 @@ ASSETS = [
  dict(sh='Kolkata', lay='K2', k=None, lab='Kolkata Container Terminal 2 (outer terminal + berths 1-5)', first=2027, avr=24, dpct=0.70, ren=0, hist=False),
  dict(sh='Fujairah', skip=True),
  dict(sh='Slurry Pipeline', lay='C', k=3, lab='Slurry Pipeline Phase I', first=2027, avr=19, dpct=0.70, ren=0, hist=False,
-      inv={2025: (16170, 'Acquired as an under-construction project from JSW Utkal Steel by slump sale, BTA 25-Mar-2025, for Rs 1,617 cr (JSWIL Integrated Report FY25; related-party payment Rs 1,660.98 cr in AR FY26). Total project cost Rs 4,000 cr. 20-year take-or-pay with JSW Steel.')}),
+      inv={2025: (16170, 'Acquired as an under-construction project from JSW Utkal Steel by slump sale, BTA 25-Mar-2025, for Rs 1,617 cr (JSWIL Integrated Report FY25; related-party payment Rs 1,660.98 cr in AR FY26). Total project cost Rs 4,000 cr. 20-year take-or-pay with JSW Steel.')}, gap={2028: (-2170, 'Ties total to company-stated Rs 4,000 cr: acquisition Rs 1,617 cr + model capex Rs 2,600 cr = Rs 4,217 cr.')}),
  dict(sh='Oman', lay='C', k=3, lab='Oman Port (Ash Shiwaymiyyah)', first=2027, avr=22, dpct=0.70, ren=0, hist=False,
       gap={2028: (4260, 'Gap to stated project capex USD 419 mn (100% SPV; JSW 51%) at Rs 88/USD = Rs 36.9 bn vs Rs 28.35 bn in the model (NSE filing 17-Nov-2025, p.2-4).'), 2029: (4260, 'See FY28.')}),
  dict(sh='Ramayapatnam', lay='T', k=300, lab='Ramayapatnam Port', first=2027, avr=25, dpct=0.79, ren=0, hist=False,
@@ -298,14 +298,12 @@ def build_section(a, R0, fv):
     h = nxt('ret'); lab(h, 'Returns', b=True, border='bot'); unit(h, 'Unit', b=True, border='bot')
     for key, l, u in [('pirr', 'Project IRR (post-tax, unlevered)', '%'), ('eirr', 'Equity IRR (post-tax)', '%'), ('pnpv', 'Project NPV @ WACC', 'Rs. mn'),
                       ('enpv', 'Equity NPV @ cost of equity', 'Rs. mn'), ('wacc', 'WACC', '%'), ('pay', 'Equity payback', 'years'),
-                      ('mind', 'Minimum DSCR', 'x'), ('avgd', 'Average DSCR', 'x'), ('cumf', 'Cumulative FCFF to model end', 'Rs. mn')]:
+                      ('mind', 'Minimum DSCR', 'x'), ('avgd', 'Average DSCR', 'x'), ('cumf', 'Cumulative FCFF to concession end', 'Rs. mn')]:
         rr = nxt(key); hi = key in ('pirr', 'eirr')
         lab(rr, l, b=hi, fill='high' if hi else 'grey'); unit(rr, u, b=hi, fill='high' if hi else 'grey')
     nxt()
     h = nxt('ass'); lab(h, 'Assumptions', b=True, border='bot'); unit(h, 'Unit', b=True, border='bot')
-    for key, l, u, v, nf in [('cend', 'Concession end, current term', 'FY', sd['end'], 'int'),
-                             ('ren', 'Licence renewal assumed', 'years', a['ren'], 'int'),
-                             ('mend', 'Model end (concession end + renewal)', 'FY', None, 'int'),
+    for key, l, u, v, nf in [('cend', 'Concession end', 'FY', sd['end'] + a['ren'], 'int'),
                              ('lg', 'Volume growth after FY32', '%', 0.05, 'p1'),
                              ('peak', 'Peak utilisation (volumes stop growing)', '%', round(max(0.9, sd['maxu']), 3), 'p0'),
                              ('lrg', 'Realisation growth after FY32', '%', 0.03, 'p1'),
@@ -313,11 +311,9 @@ def build_section(a, R0, fv):
                              ('tax', 'Tax rate', '%', TAXR[a['lab']][1], 'p1'),
                              ('dpct', 'Debt share of funding need', '%', a['dpct'], 'p0'),
                              ('rate', 'Interest rate', '%', 0.085, 'p1'),
-                             ('ten', 'Loan tenor (equal principal)', 'years', 12, 'n0'),
                              ('coe', 'Cost of equity', '%', None, 'p1')]:
         rr = nxt(key); lab(rr, l); unit(rr, u)
-        if key == 'mend': put(rr, cF(f'{VC}{rr}', f'{VC}{R["cend"]}+{VC}{R["ren"]}', g(nf='int')))
-        elif key == 'coe': put(rr, cF(f'{VC}{rr}', 'SOTP!$C$8', g(nf='p1', color=GREEN)))
+        if key == 'coe': put(rr, cF(f'{VC}{rr}', 'SOTP!$C$8', g(nf='p1', color=GREEN)))
         else: put(rr, cN(f'{VC}{rr}', v, g(nf=nf, color=BLUE)))
     nxt()
     A_ = lambda k: f'${VC}${R[k]}'
@@ -330,8 +326,8 @@ def build_section(a, R0, fv):
              ('tax_', 'Taxes (actual paid; forecast corporate tax on EBITDA)'), ('wc', 'Working capital and other (actual years)'),
              ('ocf', 'Operating cash flow'), ('inv', 'Original investment / acquisition'), ('capx', 'Capex – project (actual years: total capex)'),
              ('gap', 'Capex gap to company-stated project cost'), ('mcap', 'Capex – maintenance'), ('fcff', 'Project cash flow (FCFF)'), ('cum', 'cumulative'), (None, None),
-             ('dh', 'Debt'), ('dop', 'Opening'), ('ddd', 'Drawdown (debt share x funding need)'), ('drp', 'Repayment'), ('dcl', 'Closing'), ('dint', 'Interest'), (None, None),
-             ('eh', 'Equity'), ('efc', 'Project cash flow (FCFF)'), ('edd', 'Debt drawdown'), ('erp', 'Debt repayment'), ('ein', 'Interest'), ('esh', 'Tax shield on interest'),
+             ('dh', 'Debt'), ('dop', 'Opening'), ('ddd', 'Drawdown (debt share x funding need)'), ('drp', 'Repayment (opening debt / years left to concession end)'), ('dcl', 'Closing'), ('dint', 'Interest'), (None, None),
+             ('eh', 'Equity'), ('efc', 'Project cash flow (FCFF)'), ('edd', 'Debt drawdown'), ('erp', 'Debt repayment'), ('ein', 'Interest'),
              ('ecf', 'Equity cash flow'), ('ecum', 'cumulative'), ('dscr', 'DSCR, x'), (None, None), ('chk', 'Check: debt fully repaid')]
     for key, l in keys:
         rr = nxt(key)
@@ -440,22 +436,21 @@ def build_section(a, R0, fv):
         put(R['cum'], cF(f'{C}{R["cum"]}', (f'{Pc}{R["cum"]}+' if c > V else '') + f'{C}{R["fcff"]}', Sx('n1', i=True, color=RED)))
         put(R['dop'], cF(f'{C}{R["dop"]}', f'{Pc}{R["dcl"]}', Sx('n1')) if c > V else cN(f'{C}{R["dop"]}', 0, Sx('n1')))
         put(R['ddd'], cF(f'{C}{R["ddd"]}', f'IF({C}{R["fcff"]}<0,-{C}{R["fcff"]}*{A_("dpct")},0)', Sx('n1')))
-        put(R['drp'], cF(f'{C}{R["drp"]}', f'-IF({C}{R["fcff"]}>=0,MIN({C}{R["dop"]},SUM(${VC}{R["ddd"]}:{C}{R["ddd"]})/{A_("ten")}),0)', Sx('n1')))
+        put(R['drp'], cF(f'{C}{R["drp"]}', f'-IF({C}{R["fcff"]}>=0,{C}{R["dop"]}/({A_("cend")}-2000-{C}{hf}+1),0)', Sx('n1')))
         put(R['dcl'], cF(f'{C}{R["dcl"]}', f'{C}{R["dop"]}+{C}{R["ddd"]}+{C}{R["drp"]}', Sx('n1', b=True)))
         put(R['dint'], cF(f'{C}{R["dint"]}', f'-{C}{R["dop"]}*{A_("rate")}', Sx('n1')))
         put(R['efc'], cF(f'{C}{R["efc"]}', f'{C}{R["fcff"]}', Sx('n1')))
         put(R['edd'], cF(f'{C}{R["edd"]}', f'{C}{R["ddd"]}', Sx('n1')))
         put(R['erp'], cF(f'{C}{R["erp"]}', f'{C}{R["drp"]}', Sx('n1')))
         put(R['ein'], cF(f'{C}{R["ein"]}', f'{C}{R["dint"]}', Sx('n1')))
-        put(R['esh'], cF(f'{C}{R["esh"]}', f'-{C}{R["ein"]}*{A_("tax")}', Sx('n1')))
-        put(R['ecf'], cF(f'{C}{R["ecf"]}', f'SUM({C}{R["efc"]}:{C}{R["esh"]})', Sx('n1', b=True, border='top')))
+        put(R['ecf'], cF(f'{C}{R["ecf"]}', f'SUM({C}{R["efc"]}:{C}{R["ein"]})', Sx('n1', b=True, border='top')))
         put(R['ecum'], cF(f'{C}{R["ecum"]}', (f'{Pc}{R["ecum"]}+' if c > V else '') + f'{C}{R["ecf"]}', Sx('n1', i=True, color=RED)))
         put(R['dscr'], cFS(f'{C}{R["dscr"]}', f'IF({C}{R["erp"]}=0,"",{C}{R["ocf"]}/-({C}{R["erp"]}+{C}{R["ein"]}))', Sx('x2', i=True, color=RED)))
     put(R['chk'], cF(f'{VC}{R["chk"]}', f'ROUND({LAST}{R["dcl"]},6)', g(nf='n1', b=True, color=RED)))
     rng = lambda k: f'{VC}{R[k]}:{LAST}{R[k]}'
     put(R['pirr'], cFS(f'{VC}{R["pirr"]}', f'IFERROR(IRR({rng("fcff")}),"n.m.")', g(nf='p1', b=True, fill='high')))
     put(R['eirr'], cFS(f'{VC}{R["eirr"]}', f'IFERROR(IRR({rng("ecf")}),"n.m.")', g(nf='p1', b=True, fill='high')))
-    put(R['wacc'], cF(f'{VC}{R["wacc"]}', f'{A_("coe")}*(1-{A_("dpct")})+{A_("rate")}*(1-{A_("tax")})*{A_("dpct")}', g(nf='p1')))
+    put(R['wacc'], cF(f'{VC}{R["wacc"]}', f'{A_("coe")}*(1-{A_("dpct")})+{A_("rate")}*{A_("dpct")}', g(nf='p1')))
     put(R['pnpv'], cF(f'{VC}{R["pnpv"]}', f'NPV({VC}{R["wacc"]},{W}{R["fcff"]}:{LAST}{R["fcff"]})+{VC}{R["fcff"]}', g(nf='n1')))
     put(R['enpv'], cF(f'{VC}{R["enpv"]}', f'NPV({A_("coe")},{W}{R["ecf"]}:{LAST}{R["ecf"]})+{VC}{R["ecf"]}', g(nf='n1')))
     put(R['pay'], cF(f'{VC}{R["pay"]}', f'COUNTIF({rng("ecum")},"<0")', g(nf='yrs')))
@@ -563,8 +558,7 @@ for sh, items in by_sheet.items():
             m = mm; break
     x = x[:m.start()] + allrows + x[m.start():] if m else x.replace('</sheetData>', allrows + '</sheetData>', 1)
     wr(path, x)
-    for a, sec, n, R, VC, LAST, coms, r0 in built:
-        add_comments(sh, coms)
+    pass  # no cell comments in the IRR sections (sources kept in deck/backup/JSW_Infra_Port_IRR_sources.md)
     print(f'{sh}: inserted {Ntot} rows at {k}; sections at', [b[7] for b in built])
 
 
