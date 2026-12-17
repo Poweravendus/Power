@@ -294,10 +294,44 @@ ch.y_axis.numFmt = '0%'; ch.y_axis.majorGridlines = None
 ch.legend = None; ch.roundedCorners = False
 ch.x_axis.delete = False; ch.y_axis.delete = False
 ch.title.overlay = False
-ch.height = 10; ch.width = 18
+ch.height = 12; ch.width = 22
 from openpyxl.chart.label import DataLabelList
-ch.dataLabels = DataLabelList(); ch.dataLabels.showVal = True; ch.dataLabels.numFmt = '0.0%'
+ch.dataLabels = DataLabelList(); ch.dataLabels.showVal = True; ch.dataLabels.showSerName = False; ch.dataLabels.showCatName = False; ch.dataLabels.showLegendKey = False; ch.dataLabels.showPercent = False; ch.dataLabels.numFmt = '0.0%'
 sm.add_chart(ch, f"B{last + 3}")
 
+
+# ------------------------------------------------------------------ house format (std-format)
+from copy import copy
+STD_NUM = '#,##0_);(#,##0)'
+TEXT_COLS = {'README': {'B': 150}, 'Summary': {'B': 30, 'C': 18, 'D': 20, 'I': 45, 'P': 90}, 'Costs_Inputs': {'B': 30, 'D': 60, 'H': 40, 'J': 50, 'K': 60},
+             'CF': {'B': 44}, 'Model_Map': {'B': 30, 'C': 40, 'D': 18, 'F': 16, 'G': 14}}
+for ws in wb.worksheets:
+    ws.sheet_view.showGridLines = False
+    maxc = max(ws.max_column, 30)
+    for c in range(1, maxc + 1):
+        ws.column_dimensions[L(c)].width = 8
+    ws.column_dimensions['A'].width = 2
+    for k, w in TEXT_COLS.get(ws.title, {}).items():
+        ws.column_dimensions[k].width = w
+    for r in range(1, ws.max_row + 1):
+        ws.row_dimensions[r].height = 12
+        for c in range(1, ws.max_column + 1):
+            cell = ws.cell(r, c)
+            f = copy(cell.font); f.name = 'Arial'; f.size = 9; cell.font = f
+            al = copy(cell.alignment); al.wrap_text = False; cell.alignment = al
+            nf = cell.number_format
+            if (ws.title == 'Summary' and r == 4) or (ws.title in ('Costs_Inputs', 'Model_Map') and r == 3):
+                al = copy(cell.alignment); al.wrap_text = True; al.vertical = 'center'; cell.alignment = al
+            if '%' in nf or nf in ('0.0',):
+                continue
+            if isinstance(cell.value, (int, float)) or (isinstance(cell.value, str) and cell.value.startswith('=')):
+                if not (isinstance(cell.value, int) and 1990 < cell.value < 2100):   # keep FY years as plain
+                    cell.number_format = STD_NUM
+                else:
+                    cell.number_format = '0'
+
+wb['Summary'].row_dimensions[4].height = 36
+wb['Costs_Inputs'].row_dimensions[3].height = 24
+wb['Model_Map'].row_dimensions[3].height = 24
 wb.save(OUT)
 print('saved', OUT)
