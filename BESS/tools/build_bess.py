@@ -78,7 +78,7 @@ def _base(x):
     if x['fill'] and x['fill'][0] in ('disc', 'zero'): return x['fill'][2] if x['fill'][0] == 'disc' else 0
     if x['est'] == 'h_est': return round(x['smw']) * 4
     return x['smwh'] or 0
-ACME_MERCHANT = 1243.884   # Suryodaya merchant MWh in Operational (not tender-linked)
+ACME_MERCHANT = 1354.224   # Suryodaya merchant MWh in Operational (not tender-linked)
 _fixed = sum(_base(x) for x in _acme if x['src_row'] not in ACME_SCALE); _scal = sum(_base(x) for x in _acme if x['src_row'] in ACME_SCALE)
 ACME_K = round((ACME_PORTFOLIO - ACME_MERCHANT - _fixed) / _scal, 2)
 print('ACME fixed', round(_fixed), 'scaled base', round(_scal), 'factor', ACME_K)

@@ -5,6 +5,7 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
  ('Acme','ACME Solar','Suryodaya – Ph II-IV','Rajasthan','Standalone','Standalone BESS','Merchant','N',152,None,323.14,D_(2026,3,23),1,'High','ACME Reg.30 03/11/23-Mar-26'),
  ('Acme','ACME Solar','Suryodaya – Ph V-VI','Rajasthan','Standalone','Standalone BESS','Merchant','N',114,None,240.76,D_(2026,4,13),1,'High','ACME Reg.30 06/13-Apr-26'),
  ('Acme','ACME Solar','Suryodaya – energy add-on','Rajasthan','Standalone','Standalone BESS','Merchant','N',0,None,240.72,D_(2026,6,30),1,'High','ACME Reg.30 01-Jul-26'),
+ ('Acme','ACME Solar','Suryodaya – energy add-on','Rajasthan','Standalone','Standalone BESS','Merchant','N',0,None,110.336,D_(2026,7,15),1,'High','ACME Reg.30 15-Jul-26'),
  ('Acme','ACME Solar','Suryodaya – energy add-on','Rajasthan','Standalone','Standalone BESS','Merchant','N',0,None,160.512,D_(2026,7,20),1,'High','ACME Reg.30 20-Jul-26'),
  ('Acme','ACME Solar','Suryodaya – add-on (300 MW / 1,354 MWh complete)','Rajasthan','Standalone','Standalone BESS','Merchant','N',15,None,240.752,D_(2026,8,27),1,'High','ACME Reg.30 27-Aug-26'),
  ('Acme','ACME Solar','Sun Power, Badi Sid – Ph I-III','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',100,None,481.50,D_(2026,3,31),1,'High','ACME Reg.30 06/31-Mar-26'),
@@ -13,22 +14,24 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
  ('Acme','ACME Solar','Sun Power – final (300 MW / 1,404 MWh)','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',66.66,None,280.90,D_(2026,6,12),1,'High','ACME Reg.30 01/12-Jun-26'),
  ('Acme','ACME Solar','Surya Power, Jaimalsar – Ph I-III','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',107.14,None,481.44,D_(2026,3,29),1,'High','ACME Reg.30 23/24/29-Mar-26'),
  ('Acme','ACME Solar','Surya Power – Ph IV-V','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',68.08,None,305.95,D_(2026,4,29),1,'High','ACME Reg.30 13/29-Apr-26'),
- ('Acme','ACME Solar','Surya Power – final (245.5 MW / 1,103 MWh)','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',70.31,None,316.01,D_(2026,5,28),1,'High','ACME Reg.30 11-May-26; SolarQuarter 28-May-26'),
+ ('Acme','ACME Solar','Surya Power – final (250 MW / 1,103 MWh)','Rajasthan','FDRE-linked','RE + storage','Tender-linked','Y',74.78,None,316.01,D_(2026,5,28),1,'High','ACME Reg.30 11-May-26; full 250 MW / 1,103.392 MWh per Reg.30 23-Mar-26 and ACME release 23-Jul-26'),
  ('Acme','ACME Solar','Greentech Seventh, Kelan – Ph I-III (SJVN FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',159.58,None,638.32,D_(2026,9,30),1,'High','ACME Reg.30 14/17/30-Sep-26 (discharge MWh)'),
  ('Acme','ACME Solar','Greentech Seventh, Kelan','Rajasthan','FDRE','RE + storage','Tender-linked','Y',35.77,None,143.08,D_(2026,10,29),1,'High','ACME Reg.30 27-Oct-26 (COD 29-Oct)'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – Ph I (FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',53.73,None,222.969,D_(2026,9,30),1,'High','ACME Reg.30 30-Sep-26'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.91,None,74.323,D_(2026,10,23),1,'High','ACME Reg.30 23-Oct-26'),
  ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',88.02,None,366.969,D_(2026,11,1),1,'High','ACME Reg.30 31-Oct-26 (COD 1-Nov)'),
- ('Acme','ACME Solar','Greentech Seventh, Kelan – block (cum. 247.67 / 990.68)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',52.32,None,209.28,D_(2026,11,19),1,'Med','Renewable Watch 20-Nov-26; PowerPeakDigest 18-Nov-26'),
- ('Acme','ACME Solar','Greentech Seventh, Kelan – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.23,None,68.92,D_(2026,11,29),1,'Med','SAHI 28-Nov-26 (ACME Reg.30)'),
- ('Acme','ACME Solar','Greentech Seventh, Sanawara (Pokhran) – Ph 1 of 150 / 600 (SJVN FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',52.96,None,211.84,D_(2026,11,29),1,'Med','SAHI 28-Nov-26; vyqon.in'),
- ('Acme','ACME Solar','Sigma Urja, Kharnai (Chittorgarh) – Ph 1 of 250 MW (NHPC FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',57.69,None,265.38,D_(2026,11,21),1,'Med','SolarQuarter 20-Nov-26'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 1','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',35.81,None,148.645,D_(2026,11,22),1,'Med','SolarQuarter 21-Nov-26 (TPDDL FDRE tender award, ACME Q2FY27 PPT: Sigma Urja 50 MW Tata Power-D)'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 2 (50 / 209 complete)','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',14.55,None,60.387,D_(2026,11,26),1,'Med','SolarQuarter 26-Nov-26'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',16.06,None,69.678,D_(2026,11,22),1,'Med','SolarQuarter 21-Nov-26'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.91,None,74.323,D_(2026,11,26),1,'Med','SolarQuarter 26-Nov-26'),
- ('Acme','ACME Solar','Sigma Urja, Neemri – tranche (cum. 211.03 / 882.6)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.40,None,74.323,D_(2026,12,2),1,'Med','ACME announcement 30-Nov-26 (COD 2-Dec-26)'),
- ('Acme','ACME Solar','Hybrid Urja, Mehar Nagar (Pokaran) – Ph 1 of 280 / 1,120 (NHPC FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',63.78,None,255.12,D_(2026,11,27),1,'Med','BusinessToday 26-Nov-26'),
+ ('Acme','ACME Solar','Greentech Seventh, Kelan – block (cum. 247.67 / 990.68)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',52.32,None,209.28,D_(2026,11,19),1,'High','ACME Reg.30 17-Nov-26 (COD 19-Nov)'),
+ ('Acme','ACME Solar','Greentech Seventh, Kelan – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.23,None,68.92,D_(2026,11,29),1,'High','ACME Reg.30 27-Nov-26'),
+ ('Acme','ACME Solar','Greentech Seventh, Sanawara (Pokhran) – Ph 1 of 150 / 600 (SJVN FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',52.96,None,211.84,D_(2026,11,29),1,'High','ACME Reg.30 27-Nov-26'),
+ ('Acme','ACME Solar','Sigma Urja, Kharnai (Chittorgarh) – Ph 1 of 250 MW (NHPC FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',57.69,None,265.38,D_(2026,11,21),0,'Med','ACME Reg.30 19-Nov-26 – excluded: FDRE capacity declaration using the Neemri BESS already counted'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 1','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',35.81,None,148.645,D_(2026,11,22),1,'High','ACME Reg.30 20-Nov-26 (TPDDL FDRE tender award, ACME Q2FY27 PPT: Sigma Urja 50 MW Tata Power-D)'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – Tata Power FDRE tranche 2 (50 / 209 complete)','Rajasthan','FDRE (TPDDL tender)','RE + storage','Tender-linked','Y',14.55,None,60.387,D_(2026,11,26),1,'High','ACME Reg.30 25-Nov-26'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',16.06,None,69.678,D_(2026,11,22),1,'High','ACME Reg.30 20-Nov-26'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – tranche','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.91,None,74.323,D_(2026,11,26),1,'High','ACME Reg.30 25-Nov-26'),
+ ('Acme','ACME Solar','Sigma Urja, Neemri – tranche (cum. 211.03 / 882.6)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.40,None,74.323,D_(2026,12,2),1,'High','ACME Reg.30 30-Nov-26 (COD 2-Dec-26)'),
+ ('Acme','ACME Solar','Hybrid Urja, Mehar Nagar (Pokaran) – Ph 1 of 280 / 1,120 (NHPC FDRE)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',63.78,None,255.12,D_(2026,11,27),1,'High','ACME Reg.30 26-Nov-26 (COD 27-Nov)'),
+ ('Acme','ACME Solar','Greentech Seventh, Kelan – tranche (cum. 282.12 / 1,128.48)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',17.22,None,68.88,D_(2026,12,6),1,'High','ACME Reg.30 4-Dec-26 (COD 6-Dec)'),
+ ('Acme','ACME Solar','Hybrid Urja, Mehar Nagar – tranche (cum. 89.37 / 357.48)','Rajasthan','FDRE','RE + storage','Tender-linked','Y',25.59,None,102.36,D_(2026,12,16),1,'High','ACME Reg.30 14-Dec-26 (COD 16-Dec)'),
  ('ReNew','ReNew','Not disclosed (FY26 addition)','Not stated','RE + storage','RE + storage','Tender-linked','Y',25,None,100,D_(2026,3,31),1,'High','ReNew 6-K 15-Apr-26'),
  ('ReNew','ReNew','Balance to 100 MW / 250 MWh at 30-Sep-26','Karnataka','RE + storage','RE + storage','Tender-linked','Y',75,None,150,D_(2026,9,30),1,'Med','ReNew 6-K 2-Nov-26 (date of balance not disclosed)'),
  ('Serentica','Serentica','Bikaner – Ph 1','Rajasthan','FDRE / C&I RTC','RE + storage','Tender-linked','Y',50,None,200,D_(2026,8,5),1,'Med','Saur Energy 5-Aug-26; Energy-Storage.news 10-Aug-26'),
@@ -55,6 +58,7 @@ OPS = [  # player (as first researched), owner, project, state, type, model grou
  ('Others','Pace Digitek','MSEDCL BOO sites – balance to ~975 MWh per company','Maharashtra','Standalone (distributed)','Standalone BESS','Discom contract','N',None,2,535,D_(2026,9,30),1,'Med','Pace Q1FY27 filing (~975 MWh own BOO sites); Q2FY27 call 6-Nov-26 (>1 GWh)'),
  ('Others','BSPGCL (L&T EPC)','Kajra Ph-I, Lakhisarai','Bihar','Solar + ESS','RE + storage','Utility-owned','N',None,4,254,D_(2026,1,7),1,'High','pv magazine India 7-Jan-26'),
  ('Others','Not disclosed (GEON EPC)','Phalodi C&I open access','Rajasthan','C&I','Standalone BESS','C&I','N',10,None,20,D_(2026,9,30),1,'Med','JMK/IEEFA Oct-26'),
+ ('Adani Green','Adani Green','Khavda – four step-down SPVs','Gujarat','Co-located merchant','Standalone BESS','Merchant','N',None,3,3510,D_(2026,12,8),1,'High','AGEL filing 8-Dec-26 (total 10,142 MWh); Power Line / HDFC Sky 8-Dec-26. Hours and merchant route assumed as earlier Khavda tranches'),
  ('Others','TPREL (EPC for third parties)','Unnamed customers – excluded (owner unknown / double count risk)','Not stated','C&I','Standalone BESS','C&I','N',None,2,60,D_(2026,9,30),0,'Low','Tata Power Q2FY27 release'),
 ]
 # owner -> database group, so a player moves in/out of the named list with the Projects top 10
@@ -68,8 +72,8 @@ LINKS = [('Sun Power', 'ACME', 90001), ('Sigma Urja, Neemri – Tata Power', 'AC
 JUDGEMENT = {
              46: 'Link is a judgement call: no source ties Serentica Bikaner to a specific award; linked to its earliest award'}
 wo = wb.create_sheet('Operational'); std(wo, {'B': 12, 'C': 22, 'D': 46, 'E': 13, 'F': 16, 'G': 14, 'H': 13, 'I': 9, 'M': 10, 'O': 60})
-title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – as of 01-Dec-26')
-put(wo, 3, 2, 'CEA operational figure is NOT used. MWh and hours entered, MW = MWh / hours (hours from filed MW, 2 dp). Blue = judgement (hours where MW not disclosed). MWh on discharge basis. Excluded: TPREL ~60 MWh C&I for unnamed customers (owner unknown, double-count risk).', FI)
+title(wo, 2, 'Commissioned BESS in India – project / phase-wise from open sources (company filings, releases, trade press) – ACME as of 16-Dec-26, others as of 8-Dec-26')
+put(wo, 3, 2, 'CEA operational figure is NOT used. MWh and hours entered, MW = MWh / hours (hours from filed MW, 2 dp). Blue = judgement (hours where MW not disclosed). MWh on discharge basis. Excluded: TPREL ~60 MWh C&I for unnamed customers (owner unknown, double-count risk); ACME Sigma Urja Kharnai 265 MWh (19-Nov-26 FDRE declaration uses the Neemri BESS already counted – ACME 6,982 MWh installed total at 1-Dec-26 ties without it).', FI)
 OC = ['Player', 'Owner / group', 'Project / phase', 'State', 'Type', 'Model group', 'Route', 'Award (master row #)', 'MWh', 'Hours', 'MW', 'COD', 'COD FY', 'Source']
 header(wo, 4, 2, OC); OCc = {n: 2 + i for i, n in enumerate(OC)}
 o0 = 5

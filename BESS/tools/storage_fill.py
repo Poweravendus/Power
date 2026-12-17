@@ -91,7 +91,7 @@ ADD_ROWS = [  # awards in ACME's Q2FY27 portfolio table but missing from the mas
 FILL[('NHPC FDRE (ACME Urja One 250 MW, not in master)', 'ACME Urja One (not in master)')] = ('ratio', 'FDRE', 'Storage not disclosed – FDRE ratio, then scaled to ACME portfolio total')
 SIZE_FIX.update({
  90001: (320, 300, 1404.32, 'ACME Sun Power built 300 MW / 1,404 MWh (ACME Reg.30 filings Mar-Jun-26)'),
- 1210: (250, 245.54, 1103.39, 'ACME Surya Power built 245.5 MW / 1,103 MWh (ACME Reg.30 filings Mar-May-26); master had 500 MWh'),
+ 1210: (250, 250, 1103.39, 'ACME Surya Power built 250 MW / 1,103 MWh (ACME Reg.30 23-Mar-26 full size; release 23-Jul-26); master had 500 MWh'),
  1016: (250, 250, 1069, 'ACME Sigma Urja Neemri 250 MW / 1,069 MWh (ACME Reg.30); master had 500 MWh'),
  904: (50, 50.36, 209.03, 'ACME Sigma Urja Neemri – Tata Power-D FDRE built 50 MW / 209 MWh (Nov-26 filings)'),
  896: (220, 161.33, 322.67, 'ACME Q2FY27 PPT: Greentech Sixteen 220 MW (master 300 MW); storage pro-rata 600 MW + 440 MW / 880 MWh tender'),
@@ -103,4 +103,4 @@ ACME_SCALE = {1160: 'NHPC 680 MW (Venus + Hybrid Urja)', 1023: 'NTPC 400 MW (Mar
 ACME_PORTFOLIO = 20000   # MWh, ACME Q2FY27 PPT: ~14 GWp + ~20 GWh (17 GWh PPA-signed UC + 2.3 GWh LoA, incl. merchant Suryodaya)
 COD_FIX.update({883: (2027, 'ACME Greentech Seventh (Kelan + Sanawara) commissioning in tranches – Nov-26 filings; balance expected in FY27 (ACME plan 8+ GWh Q3, 12+ GWh Q4FY27)'),
                 1016: (2027, 'ACME Sigma Urja Neemri: 883 of 1,069 MWh commissioned by 2-Dec-26; balance in FY27'),
-                1160: (2027, 'ACME Kharnai + Mehar Nagar (NHPC FDRE) commissioning from Nov-26; ACME plans 12+ GWh by Mar-27')})
+                1160: (2027, 'ACME Hybrid Urja Mehar Nagar (NHPC FDRE): 357 of 1,120 MWh commissioned by 16-Dec-26; ACME plans 12+ GWh by Mar-27')})
