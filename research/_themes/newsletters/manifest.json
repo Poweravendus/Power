@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-17",
+  "id": "daily-2026-12-17",
+  "title": "Daily theme letter, Thursday 17 December 2026",
+  "headline": "EU trade deal signed 16-Dec (E1 hit). Glass-lined equipment rally seen twice, reason unknown, not logged. Welspun Rs. 2,200 crore US order. RBI pushes banks on cyber (C2 building). IT -2.1%, cyber names fading except Quick Heal.",
+  "html": "editions/daily-2026-12-17.html",
+  "pdf": "pdf/Daily_2026-12-17.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-17.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-16",
   "id": "daily-2026-12-16",
   "title": "Daily theme letter, Wednesday 16 December 2026",
