@@ -109,7 +109,7 @@ mmr = 4
 for j, w in enumerate([2, 22, 40, 18, 10, 22, 14]):
     mm.column_dimensions[L(1 + j)].width = w
 
-irr_cell = {}; irr2_cell = {}; conc_end = {}
+irr_cell = {}; irr2_cell = {}; irr0_cell = {}; conc_end = {}
 r = 5
 NUM = '#,##0;(#,##0);-'
 GAP = {}
@@ -138,6 +138,20 @@ for a in C['assets']:
         ci.cell(gr, 2, a['name']).font = f_n; ci.cell(gr, 4, f'FY{fy[2:]} average'); ci.cell(gr, 5, int(fy)).font = f_in
         c = ci.cell(gr, 6, fx); c.font = f_in; c.fill = YEL; c.number_format = '0.0'
         FXC[(a['name'], int(fy))] = f"Costs_Inputs!$F${gr}"; gr += 1
+
+gr += 1
+ci.cell(gr, 2, 'Licence renewal – base case (downside = no renewal)').font = f_b; gr += 1
+REN = {}
+for a in C['assets']:
+    rn = a.get('renewal')
+    if not rn: continue
+    ci.cell(gr, 2, a['name']).font = f_n; ci.cell(gr, 4, 'Renewal period, years').font = f_n
+    c = ci.cell(gr, 6, rn['years']); c.font = f_in; c.fill = YEL
+    ci.cell(gr, 11, rn['why']).font = f_n; ci.cell(gr, 11).alignment = Alignment(wrap_text=True, vertical='top')
+    yref = f"Costs_Inputs!$F${gr}"; gr += 1
+    ci.cell(gr, 2, a['name']).font = f_n; ci.cell(gr, 4, 'FCFF growth after last licence year').font = f_n
+    c = ci.cell(gr, 6, rn['g']); c.font = f_in; c.fill = YEL; c.number_format = '0.0%'
+    REN[a['name']] = (yref, f"Costs_Inputs!$F${gr}"); gr += 1
 
 for a in C['assets']:
     name = a['name']
@@ -206,11 +220,20 @@ for a in C['assets']:
         c = cf.cell(r, FC + fy - Y0); prev = c.value
         c.value = (prev + f"-{ref}") if prev else f"=-{ref}"; c.font = f_gr; c.number_format = NUM
     r += 1
+    rows['ext'] = r
+    cf.cell(r, 2, 'Licence renewal FCFF – base case (Costs_Inputs)').font = f_n
+    if name in REN:
+        yref, gref = REN[name]; ce = conc_end[name]; lastref = f"${col(ce)}${rows['fcff']}"
+        for y in YEARS:
+            if y > ce:
+                n = y - ce
+                c = cf.cell(r, FC + y - Y0, f"=IF({n}<={yref},{lastref}*(1+{gref})^{n},0)"); c.font = f_gr; c.number_format = NUM
+    r += 1
     rows['net1'] = r
     cf.cell(r, 2, 'Net cash flow – model capex').font = f_b
     for y in YEARS:
         cl = col(y)
-        c = cf.cell(r, FC + y - Y0, f"=SUM({cl}{rows['inv']}:{cl}{rows['fcff']})"); c.font = f_b; c.number_format = NUM; c.border = Border(top=thin)
+        c = cf.cell(r, FC + y - Y0, f"=SUM({cl}{rows['inv']}:{cl}{rows['fcff']})+{cl}{rows['ext']}"); c.font = f_b; c.number_format = NUM; c.border = Border(top=thin)
     r += 1
     rows['net2'] = r
     cf.cell(r, 2, 'Net cash flow – stated cost (incl. gap)').font = f_b
@@ -218,8 +241,14 @@ for a in C['assets']:
         cl = col(y)
         c = cf.cell(r, FC + y - Y0, f"={cl}{rows['net1']}+{cl}{rows['gap']}"); c.font = f_b; c.number_format = NUM
     r += 1
+    rows['net0'] = r
+    cf.cell(r, 2, 'Net cash flow – stated cost, no renewal (downside)').font = f_b
+    for y in YEARS:
+        cl = col(y)
+        c = cf.cell(r, FC + y - Y0, f"={cl}{rows['net2']}-{cl}{rows['ext']}"); c.font = f_b; c.number_format = NUM
+    r += 1
     first = a['irr_from_fy']; endc = col(Y1)
-    for key, lab, store in [('net1', 'Project IRR – model capex', irr_cell), ('net2', 'Project IRR – stated cost', irr2_cell)]:
+    for key, lab, store in [('net1', 'Project IRR – model capex', irr_cell), ('net2', 'Project IRR – stated cost', irr2_cell), ('net0', 'Project IRR – no renewal (downside)', irr0_cell)]:
         cf.cell(r, 2, lab).font = f_b
         c = cf.cell(r, 3, f"=IRR({col(first)}{rows[key]}:{endc}{rows[key]},0.1)"); c.font = f_b; c.number_format = '0.0%'; c.fill = LB
         store[name] = f"CF!$C${r}"
@@ -229,36 +258,37 @@ for a in C['assets']:
 
 # ------------------------------------------------------------------ Summary
 sm = wb.create_sheet('Summary', 1)
-sm.cell(1, 2, 'JSW Infrastructure – project IRR by asset, inception to concession end').font = f_t
+sm.cell(1, 2, 'JSW Infrastructure – project IRR by asset, inception to concession end (PNP and SWP: base case assumes 20-year licence renewal)').font = f_t
 sm.cell(2, 2, 'Unlevered, post-tax, nominal. Model: JSW_Infra_2.xlsx (16-Dec-26). Costs: see Costs_Inputs.').font = f_it
-hdr = ['Asset', 'Segment', 'Route', 'First cash flow FY', 'Concession end FY', 'Original investment (Rs mn)', 'Investment basis',
-       'IRR – model capex', 'IRR – stated cost', 'WACC', 'Spread vs WACC (stated cost)', 'Confidence', 'Caveat']
+hdr = ['Asset', 'Segment', 'Route', 'First cash flow FY', 'Concession end FY', 'Renewal, years (base case)', 'Original investment (Rs mn)', 'Investment basis',
+       'IRR – model capex', 'IRR – stated cost', 'IRR – no renewal (downside)', 'WACC', 'Spread vs WACC (stated cost)', 'Confidence', 'Caveat']
 for j, h in enumerate(hdr):
     c = sm.cell(4, 2 + j, h); c.font = f_h; c.fill = NAVY; c.alignment = Alignment(wrap_text=True, vertical='center', horizontal='center')
-sm.cell(3, 10, 'WACC').font = f_b
-sm.cell(3, 11, 0.099).font = f_in; sm.cell(3, 11).number_format = '0.0%'; sm.cell(3, 11).fill = YEL
-sm.cell(3, 11).comment = Comment('Implied by model discount factors (Paradip Coal Q321/R321 = 1.099).', 'Avendus Spark')
+sm.cell(3, 12, 'WACC').font = f_b
+sm.cell(3, 13, 0.099).font = f_in; sm.cell(3, 13).number_format = '0.0%'; sm.cell(3, 13).fill = YEL
+sm.cell(3, 13).comment = Comment('Implied by model discount factors (Paradip Coal Q321/R321 = 1.099).', 'Avendus Spark')
 r = 5
 for a in C['assets']:
     name = a['name']
     refs = [ref for _, ref in cost_cells.get(name, [])]
-    vals = [name, a['segment'], a['route'], a['irr_from_fy'], conc_end[name],
+    renv = (f"={REN[name][0]}" if name in REN else '–')
+    vals = [name, a['segment'], a['route'], a['irr_from_fy'], conc_end[name], renv,
             ('=' + '+'.join(refs)) if refs else 'In model cash flows',
-            a['basis'], f"={irr_cell[name]}", f"={irr2_cell[name]}", '=$K$3', f"=J{r}-K{r}", a['confidence'], a['caveat']]
+            a['basis'], f"={irr_cell[name]}", f"={irr2_cell[name]}", (f"={irr0_cell[name]}" if name in REN else '–'), '=$M$3', f"=K{r}-M{r}", a['confidence'], a['caveat']]
     for j, x in enumerate(vals):
         c = sm.cell(r, 2 + j, x)
-        c.font = f_gr if j in (5, 7, 8) and isinstance(x, str) and x.startswith('=') else f_n
-        c.alignment = Alignment(wrap_text=j in (0, 2, 6, 12), vertical='top'); c.border = BOT
-    sm.cell(r, 7).number_format = NUM
-    for cc in (9, 10, 11, 12): sm.cell(r, cc).number_format = '0.0%'
+        c.font = f_gr if j in (5, 6, 8, 9, 10) and isinstance(x, str) and x.startswith('=') else f_n
+        c.alignment = Alignment(wrap_text=j in (0, 2, 7, 14), vertical='top', horizontal='center' if j in (5, 10) else None); c.border = BOT
+    sm.cell(r, 8).number_format = NUM
+    for cc in (10, 11, 12, 13, 14): sm.cell(r, cc).number_format = '0.0%'
     r += 1
 last = r - 1
-for j, w in enumerate([2, 24, 16, 16, 9, 10, 13, 30, 10, 10, 7, 10, 10, 60]):
+for j, w in enumerate([2, 24, 16, 16, 9, 10, 10, 13, 30, 10, 10, 10, 7, 10, 10, 60]):
     sm.column_dimensions[L(1 + j)].width = w
 sm.freeze_panes = 'C5'
 ch = BarChart(); ch.type = 'bar'; ch.style = 10
 ch.title = 'Project IRR by asset (stated cost)'; ch.y_axis.title = None; ch.x_axis.title = None
-ch.add_data(Reference(sm, min_col=10, min_row=4, max_row=last), titles_from_data=True)
+ch.add_data(Reference(sm, min_col=11, min_row=4, max_row=last), titles_from_data=True)
 ch.set_categories(Reference(sm, min_col=2, min_row=5, max_row=last))
 ch.y_axis.numFmt = '0%'; ch.y_axis.majorGridlines = None
 ch.legend = None; ch.roundedCorners = False
