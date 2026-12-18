@@ -128,74 +128,8 @@ def part12(B):
     # Part A: what is happening -> Part B: what is driving it
     for s_ in (energy, peak, solarnon, shortage, consumption, weather, industry, cooling, newloads):
         B.slide(*s_)
-    # ---------- 5. Installed capacity ----------
-    c = o['cap']; cats = c['cats']
-    B.slide('Capacity', 'Capacity',
-        f"India Installed Capacity – {c['Total'][-1]:.0f}GW (Oct'26); solar is now {pct(c['Solar'][-1]/c['Total'][-1],0)} of capacity and non-fossil share is {pct(o['nonfossil'][-1],0)}",
-        [{'kind': 'stacked', 'title': 'India Installed Capacity by Source, GW', 'cats': cats,
-          'series': [('Coal & Lignite', c['Coal & Lignite']), ('Gas & Diesel', c['Gas & Diesel']), ('Hydro', c['Hydro']), ('Nuclear', c['Nuclear']),
-                     ('Solar', c['Solar']), ('Wind', c['Wind']), ('Other RE', c['Other RE'])],
-          'colors': ['336699', 'A5A5A5', '0A83A9', '7030A0', 'FFC000', '0EAFE2', '92D050'], 'label_series': ['Coal & Lignite', 'Solar', 'Wind']},
-         {'kind': 'bar', 'title': 'Non-fossil Share in Installed Capacity (Hydro + Nuclear + RE), %', 'cats': cats,
-          'series': [('Non-fossil share, %', o['nonfossil'])], 'fmt': '0%'}],
-        [f"India's installed capacity has grown from {c['Total'][0]:.0f}GW in FY16 to {c['Total'][-1]:.0f}GW in Oct'26",
-         f"Solar capacity is up {c['Solar'][-1]/c['Solar'][0]:.0f}x to {c['Solar'][-1]:.0f}GW, and is now {c['Solar'][-1]/c['Total'][-1]*100:.0f}% of capacity; coal is {c['Coal & Lignite'][-1]:.0f}GW ({c['Coal & Lignite'][-1]/c['Total'][-1]*100:.0f}%)",
-         f"Non-fossil capacity share has risen to {pct(o['nonfossil'][-1],0)} (from {pct(o['nonfossil'][0],0)} in FY16) – the 50% target for 2030 was met early in FY26",
-         f"Gas capacity fell to ~20GW in Apr'25 as ~5GW was taken off CEA's list"],
-        SRC_CEA_MNRE, note='FY-end = March. FY25 uses Mar-25 column (DB FY25 annual column holds Apr-25 values). Other RE = small hydro, biomass, waste-to-energy.')
-    # ---------- 6. Additions ----------
-    ad = o['add']; yt = o['ytd_add']
-    cats = ad['cats'] + ['7MFY27']
-    keys = [('Coal & Lignite', '336699'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
-    B.slide('Capacity', 'Capacity',
-        f"Capacity Additions – a record {sum(ad[k][-1] for k,_ in keys):.0f}GW added in FY26; 7MFY27 additions of ~{sum(yt[k][0] for k,_ in keys):.0f}GW broadly in line with last year",
-        [{'kind': 'stacked', 'title': 'Net Capacity Additions by Source, GW', 'cats': cats,
-          'series': [(k, ad[k] + [yt[k][0]]) for k, _ in keys], 'colors': [c for _, c in keys], 'fmt': '0', 'label_series': ['Coal & Lignite', 'Solar'], 'totals': True},
-         {'kind': 'bar', 'title': "Capacity Additions: 7MFY26 vs 7MFY27 (Apr–Oct), GW", 'cats': [k for k, _ in keys],
-          'series': [('7MFY26', [yt[k][1] for k, _ in keys]), ('7MFY27', [yt[k][0] for k, _ in keys])], 'fmt': '0.0', 'colors': ['A5A5A5', '336699']}],
-        [f"FY26 saw record net additions of ~{sum(ad[k][-1] for k,_ in keys):.0f}GW, led by solar ({ad['Solar'][-1]:.0f}GW), coal ({ad['Coal & Lignite'][-1]:.1f}GW), wind ({ad['Wind'][-1]:.1f}GW) and hydro ({ad['Hydro'][-1]:.1f}GW)",
-         f"In 7MFY27, solar additions ({yt['Solar'][0]:.1f}GW) matched last year; coal ({yt['Coal & Lignite'][0]:.1f}GW vs {yt['Coal & Lignite'][1]:.1f}GW) and hydro ({yt['Hydro'][0]:.1f}GW vs {yt['Hydro'][1]:.1f}GW) slowed",
-         "Coal additions remain far below the ~10GW/yr run-rate needed to deliver the government's ~80GW by FY32 plan",
-         "Wind additions continue at a modest 3–6GW/yr"],
-        SRC_CEA_MNRE, note=f"Net of retirements. FY26 coal/gas exclude the Apr-25 CEA list revision (coal {o['recl']['Coal & Lignite']:.1f}GW, gas {o['recl']['Gas']:.1f}GW). 7MFY27 = Apr-Oct 2026.")
-    # ---------- 8. Generation mix ----------
-    g = o['gen']; gy = o['gen_ytd']
-    keys = [('Coal & Lignite', '336699'), ('Gas', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
-    growth = [(k, gy[k][0] / gy[k][1] - 1) for k in ['Coal & Lignite', 'Gas', 'Hydro', 'Nuclear', 'RE', 'Total']]
-    B.slide('Capacity', 'Capacity',
-        f"Generation Mix – RE share of generation rises to {pct(o['re_share_gen'][-1],0)} in FY26; coal generation up {pct(growth[0][1],0)} in 8MFY27 as demand rebounds",
-        [{'kind': 'stacked', 'title': 'Power Generation by Source, bn units', 'cats': g['cats'],
-          'series': [(k, g[k]) for k, _ in keys], 'colors': [c for _, c in keys], 'fmt': '#,##0', 'label_series': ['Coal & Lignite'], 'totals': True},
-         {'kind': 'bar', 'title': 'Generation Growth by Source – 8MFY27 YoY', 'cats': [k.replace('Coal & Lignite', 'Coal') for k, _ in growth],
-          'series': [('8MFY27 YoY growth', [v for _, v in growth])], 'fmt': '0%'}],
-        [f"Coal still produces {g['Coal & Lignite'][-1]/g['Total'][-1]*100:.0f}% of India's power (FY26) despite being {o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2]*100:.0f}% of capacity",
-         f"RE share of generation rose from {pct(o['re_share_gen'][0],0)} (FY16) to {pct(o['re_share_gen'][-1],0)} (FY26); with hydro and nuclear, non-fossil is {pct(o['nf_share_gen'][-1],0)}",
-         f"8MFY27: RE +{pct(growth[4][1],0)}, nuclear +{pct(growth[3][1],0)} and coal +{pct(growth[0][1],0)} met the demand rebound; hydro fell {pct(-growth[2][1],0)} on a weaker monsoon vs FY26",
-         "Gas generation stays marginal (~1–2%) – used mainly in peak months"],
-        SRC_CEA_MNRE, note='Solar/wind from CEA RE generation (Renewables sheet rows 37,41). 8MFY27 = Apr-Nov 2026.')
-    # ---------- 9. PLF / CUF ----------
-    p = o['plf']; cats = p['cats'][1:]
-    coal = p['Coal & Lignite'][1:]
-    # FY26 coal PLF: DB annual cell is inconsistent with its own monthly data -> use average of Apr-25..Mar-26
-    from mdb import row
-    mm = row('PLFs', 9)[2]; ks = list(mm)
-    coal[-1] = sum(mm[k] for k in ks[ks.index('Apr-25'):ks.index('Mar-26') + 1]) / 12
-    cap = o['cap']
-    re_cap = [r / t for r, t in zip(cap['RE'][:-1], cap['Total'][:-1])]
-    B.slide('Capacity', 'Capacity',
-        f"PLF / CUF by Source – coal PLF fell to {pct(coal[-1],0)} in FY26; RE is {pct(re_cap[-1],0)} of capacity but only {pct(o['re_share_gen'][-1],0)} of generation",
-        [{'kind': 'line', 'title': 'PLF / CUF by Source, %', 'cats': cats,
-          'series': [('Coal & Lignite', coal), ('Nuclear', p['Nuclear'][1:]), ('Hydro', p['Hydro'][1:]), ('Wind', p['Wind'][1:]), ('Solar', p['Solar'][1:]), ('Gas', p['Gas'][1:])],
-          'fmt': '0%', 'colors': ['336699', '7030A0', '0A83A9', '0EAFE2', 'FFC000', 'A5A5A5'], 'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 0.9},
-         {'kind': 'bar', 'title': 'Renewables: Share in Capacity vs Share in Generation, %', 'cats': o['gen']['cats'],
-          'series': [('Share in capacity', re_cap), ('Share in generation', o['re_share_gen'])], 'fmt': '0%', 'colors': ['FFC000', '336699']}],
-        [f"Coal PLF fell to {pct(coal[-1],0)} in FY26 from {pct(coal[-2],0)} in FY25 on weak demand and strong RE/hydro output",
-         f"Nuclear runs at {pct(p['Nuclear'][-1],0)}+ and hydro at ~{pct(p['Hydro'][-1],0)}; wind CUF improved to {pct(p['Wind'][-1],0)} in FY26 on a strong wind season",
-         f"Solar CUF on CEA data is ~{pct(p['Solar'][-1],0)}; this is understated, as rooftop/off-grid capacity is counted in capacity but not fully in generation",
-         f"The gap between RE's capacity share ({pct(re_cap[-1],0)}) and generation share ({pct(o['re_share_gen'][-1],0)}) explains why coal is still needed for the evening peak"],
-        SRC_CEA_MNRE, note='CUF = generation / (average of opening and closing capacity x 8,760h). Coal PLF from CEA (PLFs row 9); FY26 coal PLF = average of monthly PLFs because the DB FY26 cell (59.7%) does not match its own monthly data.')
-
-
+    from supply import part_supply
+    part_supply(B, o)
 
 
 SRC_IEX = 'Source: IEX, Avendus Spark Research'
