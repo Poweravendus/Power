@@ -51,7 +51,7 @@ def part_auctions(B):
         [f"State agencies awarded {AG['States'].get(2027,0)/1000:.1f}GW in 8MFY27 – more than SECI and the central PSUs together – led by RTC and BESS tenders",
          f"Solar tariffs fell to Rs{RB.tariff('Solar',2026):.2f}/kWh in FY26; 8MFY27 awards average Rs{RB.tariff('Solar',2027):.2f}/kWh as ALMM-II (domestic cells) raises costs",
          f"Wind tariffs have risen steadily, from Rs{RB.tariff('Wind',2024):.2f} in FY24 to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
-         f"Solar+ESS tariffs: Rs{RB.tariff('Solar + ESS',2025):.2f} (FY25) → Rs{RB.tariff('Solar + ESS',2027):.2f}/kWh (8MFY27); RTC awards at Rs{RB.tariff('RTC',2027):.2f}/kWh"],
+         f"Solar+ESS tariffs: Rs{RB.tariff('Solar + ESS',2025):.2f}/kWh in FY25 and Rs{RB.tariff('Solar + ESS',2027):.2f}/kWh in 8MFY27; RTC awards at Rs{RB.tariff('RTC',2027):.2f}/kWh"],
         SRC_BIDS, note='Tariff = capacity-weighted average of awards with a numeric Rs/kWh tariff (1-12). Years without awards left blank. RTC 8MFY27 covers 3.8GW of 5.55GW priced.')
     # developers
     def top(yrs, n=10, filt=lambda r: True):
@@ -91,7 +91,7 @@ def part_bess(B):
           'series': [('Standalone BESS', sa), ('Storage in RE+ESS / FDRE projects', [stor_cx[y] / 1000 for y in Y])], 'colors': ['336699', 'FFC000'], 'fmt': '0.0'},
          {'kind': 'stacked', 'title': 'Standalone BESS Awarded by Agency, GW', 'cats': cats,
           'series': [(a, [AGs.get(a, {}).get(y, 0) / 1000 for y in Y]) for a in ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']], 'colors': ['336699', 'FFC000', '0EAFE2'], 'fmt': '0.0'}],
-        [f"Standalone BESS awards: {sa[2]:.1f}GW (FY25) → {sa[3]:.1f}GW (FY26) → {sa[4]:.1f}GW in 8MFY27; mostly 2-hour systems, with more 4-hour tenders in FY27",
+        [f"Standalone BESS awards: {sa[2]:.1f}GW in FY25, {sa[3]:.1f}GW in FY26 and {sa[4]:.1f}GW in 8MFY27; mostly 2-hour systems, with more 4-hour tenders in FY27",
          f"Storage bundled into RE projects (solar+ESS, FDRE, peak) adds another {stor_cx[2026]/1000:.1f}GW (FY26) and {stor_cx[2027]/1000:.1f}GW (8MFY27)",
          "State agencies (GUVNL, MSEDCL, PSPCL, WBSEDCL, TGGENCO, UPPCL etc.) now account for most standalone BESS awards, using VGF support",
          "Cumulative tender-linked storage awarded is ~133GWh (incl. RE+storage), of which only ~7GWh is built so far"],

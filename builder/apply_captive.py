@@ -198,7 +198,7 @@ LOG = [
      'Consumption by category / captive data now lives in this database (user request).'),
     ('Captive', 'AD17:AI26, AB46:AC47', f'{len(frozen)} cells converted from formulas to values',
      "They linked to another workbook ('Model with Storage', FY27P+ additions) and to the C&I sheet 'Solar & Wind Capacity'; neither exists here."),
-    ('Captive', 'AM166:AN173', 'New FY25 actual input block: total 1,623,000 MU; BEE residential 375 → 409 TWh', 'CEA provisional FY25 actuals (BEE/CLASP report, May 2026)'),
+    ('Captive', 'AM166:AN173', 'New FY25 actual input block: total 1,623,000 MU; BEE residential 375 to 409 TWh', 'CEA provisional FY25 actuals (BEE/CLASP report, May 2026)'),
     ('Captive', 'AB148, AB164, AB168:AB173', 'FY25 now actual-anchored: total = 1,623,000 MU; domestic = FY24 × BEE residential growth; others at FY24 non-domestic mix',
      'Was estimate: FY25 generation × FY24 loss ratio, FY24 mix (1,615,738 MU). CEA FY25 category split not yet published.'),
     ('Captive', 'AC148, AC164, AC168:AC173', 'FY26E now rolls forward from FY25 (FY25 eliminated ratio and mix) instead of FY24',

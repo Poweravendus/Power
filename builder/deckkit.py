@@ -331,7 +331,74 @@ class Deck:
             tots = [sum((s_[1][i] or 0) for s_ in bar_series) for i in range(n)]
             self._add_totals(ch, spec, tots, len(bar_series))
         self._normalise_axes(ch)
+        if spec.get('date_major'):
+            dax = ch._chartSpace.find('.//' + qn('c:dateAx'))
+            if dax is not None:
+                for tag in ('c:baseTimeUnit', 'c:majorUnit', 'c:majorTimeUnit'):
+                    old_ = dax.find(qn(tag))
+                    if old_ is not None: dax.remove(old_)
+                anchor = dax.find(qn('c:lblOffset'))
+                els = []
+                for tag, val in (('c:baseTimeUnit', 'months'), ('c:majorUnit', str(spec['date_major'])), ('c:majorTimeUnit', 'months')):
+                    e_ = etree.Element(qn(tag)); e_.set('val', val); els.append(e_)
+                for e_ in reversed(els): anchor.addnext(e_)
+                ca.tick_labels.number_format = spec.get('date_fmt', 'mmm-yy'); ca.tick_labels.number_format_is_linked = False
+        if spec.get('no_rotate'):
+            cax = ch._chartSpace.find('.//' + qn('c:catAx'))
+            if cax is None: cax = ch._chartSpace.find('.//' + qn('c:dateAx'))
+            bp = cax.find('.//' + qn('a:bodyPr'))
+            if bp is not None: bp.set('rot', '0'); bp.set('vert', 'horz')
+        if spec.get('tick_skip'):
+            cax = ch._chartSpace.find('.//' + qn('c:catAx'))
+            nm = cax.find(qn('c:noMultiLvlLbl'))
+            for tag in ('c:tickLblSkip', 'c:tickMarkSkip'):
+                el = etree.Element(qn(tag)); el.set('val', str(spec['tick_skip']))
+                (nm.addprevious(el) if nm is not None else cax.append(el))
+        if spec.get('highlight'):
+            self._highlight(slide, ch, spec, (x, y, w, h))
         return ch
+
+    def _highlight(self, slide, ch, spec, frame):
+        """Dashed box around a run of categories with a label tab on top (analyst 'movement' callout).
+        Fixes the plot area with a manual layout so category positions are known."""
+        from pptx.enum.shapes import MSO_SHAPE
+        from pptx.enum.dml import MSO_LINE
+        from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+        C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
+        legend = ch.has_legend
+        px, py, pw = 0.035, 0.25, 0.93
+        ph = 0.50 if legend else 0.62
+        pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
+        old = pa.find(qn('c:layout'))
+        if old is not None: pa.remove(old)
+        pa.insert(0, etree.fromstring(
+            f'<c:layout xmlns:c="{C}"><c:manualLayout><c:layoutTarget val="inner"/><c:xMode val="edge"/><c:yMode val="edge"/>'
+            f'<c:x val="{px}"/><c:y val="{py}"/><c:w val="{pw}"/><c:h val="{ph}"/></c:manualLayout></c:layout>'))
+        x, y, w, h = frame
+        cats = [str(c) for c in spec['cats']]; n = len(cats)
+        hls = spec['highlight'] if isinstance(spec['highlight'], list) else [spec['highlight']]
+        for hl in hls:
+            i0, i1 = cats.index(str(hl['from'])), cats.index(str(hl['to']))
+            cw = pw * w / n
+            bx0 = x + px * w + i0 * cw + cw * 0.06
+            bx1 = x + px * w + (i1 + 1) * cw - cw * 0.06
+            by0 = y + (py - 0.06) * h
+            by1 = y + (py + ph + (0.20 if spec.get('tall_labels') else 0.105)) * h
+            box = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, int(bx0), int(by0), int(bx1 - bx0), int(by1 - by0))
+            box.fill.background()
+            box.line.color.rgb = RGBColor.from_string('1F3864'); box.line.width = Pt(1.25); box.line.dash_style = MSO_LINE.DASH
+            box.shadow.inherit = False
+            lab = hl.get('label')
+            if lab:
+                tw = min(max(len(lab) * Pt(4.6), Pt(60)), int(w * 0.9))
+                th = Pt(15)
+                tx = int(min(max((bx0 + bx1) / 2 - tw / 2, x + w * 0.01), x + w * 0.99 - tw))
+                t = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, tx, int(by0 - th / 2), int(tw), int(th))
+                t.fill.solid(); t.fill.fore_color.rgb = RGBColor.from_string('1F3864'); t.line.fill.background(); t.shadow.inherit = False
+                tf = t.text_frame; tf.margin_left = tf.margin_right = Pt(3); tf.margin_top = tf.margin_bottom = 0
+                tf.vertical_anchor = MSO_ANCHOR.MIDDLE; tf.word_wrap = True
+                p_ = tf.paragraphs[0]; p_.alignment = PP_ALIGN.CENTER
+                r = p_.add_run(); r.text = lab; r.font.size = Pt(8); r.font.bold = True; r.font.color.rgb = RGBColor(255, 255, 255)
 
     @staticmethod
     def _normalise_axes(ch):

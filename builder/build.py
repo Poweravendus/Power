@@ -77,7 +77,7 @@ def part12(B):
     a, m = o['base_annual'], o['base_monthly']
     B.slide('Demand', 'Demand',
         f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand has rebounded to +{pct(a['g'][-1],0)} YoY in 8MFY27",
-        [{'kind': 'barline', 'title': 'Base Demand, bn units', 'cats': a['cats'],
+        [{'kind': 'barline', 'highlight': {'from': 'FY26', 'to': '8MFY27', 'label': f"FY26 +{pct(a['g'][-2],1)}, then +{pct(a['g'][-1],0)} in 8MFY27"}, 'title': 'Base Demand, bn units', 'cats': a['cats'],
           'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'barline', 'title': 'Monthly Base Demand, bn units', 'cats': m['cats'],
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
@@ -90,7 +90,7 @@ def part12(B):
     a, m = o['peak_annual'], o['peak_monthly']
     B.slide('Demand', 'Demand',
         f"India Peak Demand – new record of {a['vals'][-1]:.0f}GW in FY27 (May'26), {pct(a['g'][-1],0)} above the FY26 peak",
-        [{'kind': 'barline', 'title': 'Peak Demand, GW', 'cats': a['cats'],
+        [{'kind': 'barline', 'highlight': {'from': '8MFY27', 'to': '8MFY27', 'label': f"Record {a['vals'][-1]:.0f}GW"}, 'title': 'Peak Demand, GW', 'cats': a['cats'],
           'series': [('Peak demand, GW', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'barline', 'title': 'Monthly Peak Demand, GW', 'cats': m['cats'],
           'series': [('Peak demand, GW', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],

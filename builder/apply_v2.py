@@ -137,10 +137,10 @@ r = table(sh, 3, 'Consumption by category (bn units)', ['Category'] + yrs, rows,
 shares = [[k] + [f'={gl(c)}{5+i}/{gl(c)}$11' for c in range(2, 12)] for i, k in enumerate(list(ci_db) + ['Others'])]
 r = table(sh, r, 'Share of total', ['Category'] + yrs, shares, [[S['txt']] + [S['fp']] * 10] * len(shares))
 incr = [[k, f'=H{5+i}-C{5+i}', f'=(H{5+i}-C{5+i})/(H$11-C$11)'] for i, k in enumerate(list(ci_db) + ['Others'])] + [['Total', '=H11-C11', '=1']]
-r = table(sh, r, 'Increase FY19 → FY24 (latest CEA actual)', ['Category', 'Increase (bn units)', 'Share of increase'], incr, [[S['txt'], S['f1'], S['fp']]] * len(incr),
+r = table(sh, r, 'Increase FY19 to FY24 (latest CEA actual)', ['Category', 'Increase (bn units)', 'Share of increase'], incr, [[S['txt'], S['f1'], S['fp']]] * len(incr),
           notes=['FY25 CEA provisional: total 1,623 TWh and domestic 409 TWh are as published; other categories = published rounded shares (industry 42%, agriculture 17%, commercial 8%, railways 2%) x total, so ±1pp.',
-                 'Note: the C&I DB FY25E (1,616 total, 388 domestic) understated FY25 – actual domestic grew ~11% vs FY24 (369 → 409). FY26E is still an estimate; replace when CEA publishes.'])
-LOG.append((sh, 'new sheet', 'Consumption by category FY18–FY26 + shares + FY19→24 increase', 'Previously only in the C&I Database / CleanMax deck; FY25 provisional actual added'))
+                 'Note: the C&I DB FY25E (1,616 total, 388 domestic) understated FY25 – actual domestic grew ~11% vs FY24 (369 to 409). FY26E is still an estimate; replace when CEA publishes.'])
+LOG.append((sh, 'new sheet', 'Consumption by category FY18–FY26 + shares + FY19–24 increase', 'Previously only in the C&I Database / CleanMax deck; FY25 provisional actual added'))
 
 # ---- 4b. Industrial consumption by source (captive)
 sh = sheet('S1_Industrial_Captive', 40)

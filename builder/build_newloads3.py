@@ -19,8 +19,8 @@ def c(r, col, v, font=BLK, fmt=None, fill=None, wrap=False):
     return x
 def isf(v): return isinstance(v, str) and v.startswith('=')
 
-M['A1'] = "Emerging Loads – share of India's FY20 → FY26 increase in power demand, and the pipeline ahead"; M['A1'].font = TITLE
-M['A2'] = 'Read across each row: level FY20 → level FY26 → change → energy per unit → added demand → share of India\'s increase → pipeline. Blue = input (yellow = key assumption), black = formula.'; M['A2'].font = NOTE
+M['A1'] = "Emerging Loads – share of India's FY20 to FY26 increase in power demand, and the pipeline ahead"; M['A1'].font = TITLE
+M['A2'] = 'Read across each row: level FY20 to level FY26 to change to energy per unit to added demand to share of India\'s increase to pipeline. Blue = input (yellow = key assumption), black = formula.'; M['A2'].font = NOTE
 
 # ---------------- Assumptions (one horizontal row) ----------------
 c(4, 1, 'Assumptions', BOLD)
@@ -33,8 +33,8 @@ PUE, UTIL, KWH, H2U, H2G, HRS = '$B$6', '$C$6', '$D$6', '$E$6', '$F$6', '$G$6'
 
 # ---------------- Main table ----------------
 H = 9
-heads = ['Driver', 'Level FY20', 'Level FY26', 'Change FY20→FY26', 'Unit', 'Energy per unit (bn units / yr)', 'Added demand FY20→FY26 (bn units)',
-         "Share of India's FY20→FY26 increase", 'Announced pipeline (if built)', 'Pipeline demand (bn units / yr)', 'Pipeline vs FY20→FY26 addition', 'Source / basis']
+heads = ['Driver', 'Level FY20', 'Level FY26', 'Change FY20–FY26', 'Unit', 'Energy per unit (bn units / yr)', 'Added demand FY20–FY26 (bn units)',
+         "Share of India's FY20–FY26 increase", 'Announced pipeline (if built)', 'Pipeline demand (bn units / yr)', 'Pipeline vs FY20–FY26 addition', 'Source / basis']
 for j, h in enumerate(heads):
     c(H, 1 + j, h, HDR, fill=NAVY, wrap=True)
 M.row_dimensions[H].height = 42
@@ -98,7 +98,7 @@ for j, v in enumerate([s_[6] for s_ in sales.values()]): c(EVB + 7, 2 + j, v, BL
 c(EVB + 7, 7, f'=SUM(B{EVB+7}:F{EVB+7})', BOLD, '#,##0'); c(EVB + 7, 8, 'units', NOTE); c(EVB + 7, 9, 'Also included in FY21–FY26 row above', NOTE)
 c(EVB + 9, 1, 'Note: added demand = vehicles sold FY21–FY26 x kWh per vehicle (full-year consumption at FY26).', NOTE)
 # growth block
-c(17, 1, 'Growth FY20 → FY26 (CAGR, 6 years)', BOLD)
+c(17, 1, 'Growth FY20 to FY26 (CAGR, 6 years)', BOLD)
 c(18, 1, 'India power demand'); c(18, 2, f'=(C{r_ind}/B{r_ind})^(1/6)-1', BLK, '0.0%')
 c(19, 1, 'Data centre IT capacity'); c(19, 2, f'=(C{r_dc}/B{r_dc})^(1/6)-1', BLK, '0.0%')
 c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', BLK, '0.0%'); c(20, 3, 'FY20 e3W, e-CV, e-bus sales approximate – base-sensitive', NOTE)
@@ -106,7 +106,7 @@ c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', B
 # ---------------- Cooling (room ACs) – core driver, same method ----------------
 CB = 34
 c(CB, 1, 'Cooling – room ACs in use (core driver, not an emerging load)', BOLD)
-for j, h in enumerate(['Item', 'FY20', 'FY26', 'Change FY20→FY26', 'Unit', 'Basis / source']):
+for j, h in enumerate(['Item', 'FY20', 'FY26', 'Change FY20–FY26', 'Unit', 'Basis / source']):
     c(CB + 1, 1 + j, h, HDR, fill=NAVY, wrap=True)
 M.row_dimensions[CB + 1].height = 30
 c(CB + 2, 1, 'AC stock in use (10-year life)'); c(CB + 2, 2, '=SUM(AC_sales!B3:B12)', BLK, '0.0'); c(CB + 2, 3, '=SUM(AC_sales!B9:B18)', BLK, '0.0')
@@ -116,7 +116,7 @@ c(CB + 4, 1, 'Running hours per year'); c(CB + 4, 2, 850, BLUE, '#,##0', YEL); c
 c(CB + 5, 1, 'kWh per AC per year'); c(CB + 5, 2, f'=B{CB+3}*B{CB+4}', BLK, '#,##0'); c(CB + 5, 5, 'kWh')
 c(CB + 6, 1, 'Energy (bn units)', BOLD); c(CB + 6, 2, f'=B{CB+2}*$B${CB+5}/1000', BOLD, '0.0'); c(CB + 6, 3, f'=C{CB+2}*$B${CB+5}/1000', BOLD, '0.0'); c(CB + 6, 4, f'=C{CB+6}-B{CB+6}', BOLD, '0.0'); c(CB + 6, 5, 'bn units')
 c(CB + 7, 1, '% of India demand'); c(CB + 7, 2, f'=B{CB+6}/B{r_ind}', BLK, '0.0%'); c(CB + 7, 3, f'=C{CB+6}/C{r_ind}', BLK, '0.0%')
-c(CB + 8, 1, "Share of India's FY20→FY26 increase", BOLD); c(CB + 8, 4, f'=D{CB+6}/G{r_ind}', BOLD, '0.0%')
+c(CB + 8, 1, "Share of India's FY20–FY26 increase", BOLD); c(CB + 8, 4, f'=D{CB+6}/G{r_ind}', BOLD, '0.0%')
 c(CB + 9, 1, 'Share of ACs running at the evening peak'); c(CB + 9, 2, 0.30, BLUE, '0%', YEL); c(CB + 9, 6, 'Assumption', NOTE)
 c(CB + 10, 1, 'Evening-peak load (GW)', BOLD); c(CB + 10, 3, f'=C{CB+2}*B{CB+3}*B{CB+9}', BOLD, '0.0'); c(CB + 10, 5, 'GW'); c(CB + 10, 6, 'mn units x kW x share = GW', NOTE)
 c(CB + 11, 1, '% of evening peak (256GW)'); c(CB + 11, 3, f'=C{CB+10}/256', BLK, '0.0%')
@@ -142,7 +142,7 @@ R = wb.create_sheet('DC_reference')
 R['A1'] = 'Data centre reference data'; R['A1'].font = TITLE
 for j, h in enumerate(['Point in time', 'Operational IT capacity (MW)', 'Source']):
     x = R.cell(3, 1 + j, h); x.font = HDR; x.fill = NAVY
-tl = [('2020', 375, 'PIB (Aug-26 release: ~375MW in 2020 → 1.57GW Aug-26)'), ('End-2024', '=B6-161', 'C&W H1 2025: 1,280MW less 161MW added in H1 2025'),
+tl = [('2020', 375, 'PIB (Aug-26 release: ~375MW in 2020 to 1.57GW Aug-26)'), ('End-2024', '=B6-161', 'C&W H1 2025: 1,280MW less 161MW added in H1 2025'),
       ('H1 2025', 1280, 'Cushman & Wakefield India Data Centre Update H1 2025'), ('End-2025', '=B8-178', 'C&W H1 2026: 1,789MW less 178MW added in H1 2026'),
       ('H1 2026', 1789, 'Cushman & Wakefield India Data Centre H1 2026 Update (23-Sep-26)'), ('2030 if pipeline built', '=B8+3860', 'C&W: 509MW under construction + 3,351MW planned')]
 for i, (p, v, s) in enumerate(tl):
