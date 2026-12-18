@@ -299,7 +299,7 @@ class Deck:
             ch.legend.position = XL_LEGEND_POSITION.BOTTOM
             ch.legend.include_in_layout = False
             ch.legend.font.size = Pt(8)
-        if kind in ('bar', 'hbar', 'barline') and spec.get('neg_red', True):
+        if kind in ('bar', 'hbar', 'barline') and spec.get('neg_red', len(bar_series) == 1):
             # de-growth / negative bars in red
             for i, ser in enumerate(plot.series):
                 for j, v in enumerate(bar_series[i][1] if i < len(bar_series) else []):
