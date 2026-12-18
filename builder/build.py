@@ -64,7 +64,7 @@ def part12(B):
     B.slide('Demand', 'Demand',
         f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand has rebounded to +{pct(a['g'][-1],0)} YoY in 8MFY27",
         [{'kind': 'barline', 'title': 'Base Demand, bn units', 'cats': a['cats'],
-          'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.35},
+          'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.45, 'line_max': 0.35},
          {'kind': 'barline', 'title': 'Monthly Base Demand, bn units', 'cats': m['cats'],
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.5, 'line_max': 0.5}],
         [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – as an early monsoon and a mild summer cut cooling and agri load",
@@ -77,13 +77,13 @@ def part12(B):
     B.slide('Demand', 'Demand',
         f"India Peak Demand – new record of {a['vals'][-1]:.0f}GW in FY27 (May'26), {pct(a['g'][-1],0)} above the FY26 peak",
         [{'kind': 'barline', 'title': 'Peak Demand, GW', 'cats': a['cats'],
-          'series': [('Peak demand, GW', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.3, 'line_max': 0.4},
+          'series': [('Peak demand, GW', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.5, 'line_max': 0.4},
          {'kind': 'barline', 'title': 'Monthly Peak Demand, GW', 'cats': m['cats'],
           'series': [('Peak demand, GW', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.5, 'line_max': 0.5}],
         [f"Peak demand touched a record {a['vals'][-1]:.1f}GW in May'26 vs {a['vals'][-2]:.1f}GW peak in FY26 and {a['vals'][-3]:.1f}GW in FY25",
          f"FY26 was the first year in over a decade when peak demand fell ({pct(a['g'][-2],1)}) – a weather-driven pause rather than a trend break",
          f"Monthly peaks stayed above 255GW for all of Apr–Oct'26; Jul'26 and Sep'26 peaks were up {pct(m['g'][-5],0)} and {pct(m['g'][-3],0)} YoY",
-         "Peak demand growing faster than energy demand points to a peakier load curve – a key driver for storage and flexible capacity"],
+         f"Over FY15–FY26, peak demand ({pct((a['vals'][-2]/a['vals'][0])**(1/11)-1,1)} CAGR) and energy demand ({pct((o['base_annual']['vals'][-2]/o['base_annual']['vals'][0])**(1/11)-1,1)}) grew at similar rates – the real change is in the timing of the peak (next slides)"],
         SRC_CEA, note='FY27 figure is the highest monthly peak in Apr-Nov 2026.')
     # ---------- 3. Deficits ----------
     a, m = o['deficit_annual'], o['deficit_monthly']
