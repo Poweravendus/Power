@@ -150,11 +150,50 @@ class Deck:
                 continue
             if spec.get('kind') == 'table':
                 self.table(s, spec, box)
+            elif spec.get('kind') == 'scatter':
+                self.scatter(s, spec, box)
             else:
                 self.chart(s, spec, box)
         return s
 
     # ---------- charts ----------
+    def scatter(self, slide, spec, box):
+        """XY scatter with a text label (e.g. state name) next to each point."""
+        from pptx.chart.data import XyChartData
+        from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP
+        cd = XyChartData(); ser = cd.add_series(spec.get('series_name', 'Points'))
+        for x, y, _ in spec['points']: ser.add_data_point(x, y)
+        x0, y0, w, h = self.E(*box)
+        ch = slide.shapes.add_chart(XL_CHART_TYPE.XY_SCATTER, x0, y0, w, h, cd).chart
+        ch.font.size = Pt(8); ch.font.name = 'Calibri'; ch.has_legend = False
+        ch.has_title = True; ch.chart_title.text_frame.text = spec['title']
+        r = ch.chart_title.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(9); r.font.bold = True
+        pl = ch.plots[0]; s0 = pl.series[0]
+        s0.format.line.fill.background()
+        from pptx.enum.chart import XL_MARKER_STYLE
+        s0.marker.style = XL_MARKER_STYLE.CIRCLE; s0.marker.size = 8
+        s0.marker.format.fill.solid(); s0.marker.format.fill.fore_color.rgb = RGBColor.from_string(NAVY)
+        s0.marker.format.line.fill.background()
+        for i, (_, _, lab) in enumerate(spec['points']):
+            dl = s0.points[i].data_label
+            dl.has_text_frame = True; dl.text_frame.text = lab
+            dl.text_frame.paragraphs[0].runs[0].font.size = Pt(7)
+            dl.position = XL_LABEL_POSITION.RIGHT
+        for ax, t, f in ((ch.value_axis, spec['ytitle'], spec.get('yfmt', '0%')), (ch.category_axis, spec['xtitle'], spec.get('xfmt', '0%'))):
+            ax.has_major_gridlines = True
+            ax.major_gridlines.format.line.color.rgb = RGBColor(0xD9, 0xD9, 0xD9); ax.major_gridlines.format.line.width = Pt(0.5)
+            ax.tick_labels.font.size = Pt(8); ax.tick_labels.number_format = f; ax.tick_labels.number_format_is_linked = False
+            ax.tick_label_position = _TLP.LOW
+            ax.has_title = True; ax.axis_title.text_frame.text = t
+            ax.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(8)
+            ax.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+        if spec.get('xmin') is not None: ch.category_axis.minimum_scale = spec['xmin']
+        if spec.get('xmax') is not None: ch.category_axis.maximum_scale = spec['xmax']
+        if spec.get('ymin') is not None: ch.value_axis.minimum_scale = spec['ymin']
+        if spec.get('ymax') is not None: ch.value_axis.maximum_scale = spec['ymax']
+        self._normalise_axes(ch)
+        return ch
+
     def chart(self, slide, spec, box):
         """spec: kind in {'bar','stacked','stacked100','line','barline','hbar','hstacked'}
         cats, series=[(name, values, 'bar'|'line')], title, fmt (number format),

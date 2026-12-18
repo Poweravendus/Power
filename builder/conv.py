@@ -82,8 +82,8 @@ def part_conv(B):
         [f"Hydro output is driven by the monsoon: FY24 (weak monsoon) fell {pct(-hg[-4],0)}, while FY26 hit a record {hv[-2]:.0f}bn units (+{pct(hg[-2],0)})",
          f"8MFY27 hydro generation is {pct(-hg[-1],0)} lower YoY – every monsoon month from Jun'26 was below FY26 levels",
          f"Hydro capacity has grown slowly – {OUT['cap']['Hydro'][-1]:.0f}GW in Oct'26 vs {OUT['cap']['Hydro'][0]:.0f}GW in FY16 – so year-to-year swings are mostly rainfall",
-         "Weak hydro years push up coal PLFs and evening exchange prices"],
-        SRC_CEA, note='Large hydro (>25MW) as reported by CEA. Monsoon rainfall data not in DB - to be added for the drought link.')
+         "With southern reservoirs at just 51% of the 10-year normal (all-India 79%, Dec'26), hydro output should stay weak through the rest of FY27 – supportive for coal PLFs and evening prices"],
+        'Source: Central Electricity Authority, Central Water Commission, Avendus Spark Research', note='Large hydro (>25MW) as reported by CEA. Reservoir levels from Avendus Spark Strategy (Dec-26).')
     # nuclear
     ny = F('Generation', 18); nm = M('Generation', 18); npl = M('PLFs', 13)
     nf = [f"FY{y}" for y in range(16, 27)]

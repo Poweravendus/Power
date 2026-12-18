@@ -48,3 +48,7 @@ These are not from the databases:
 ## Day-wise peak demand file
 - Daily data covers 1-Sep-23 to 13-Dec-26; 1–14 Feb 2024 is missing.
 - The 'Solar-Non-solar' sheet (Jan-19 to Oct-26) matches my calculation from the daily rows for 36 of 38 overlapping months. Nov-24 and Jun-25 show small differences in the shortage figures (under 1GW). Nov-26 was computed from the daily data.
+
+## Inputs taken from Avendus Spark Strategy (Dec-26)
+- State-wise rainfall deviation (last 6 months to Dec-26) and reservoir levels (South 51% / All-India 79% of the 10-year normal) feed the monsoon-vs-demand slide and the hydro commentary.
+- The state rainfall figures were read off the report's map labels. Check them against IMD before publishing.
