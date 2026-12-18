@@ -62,6 +62,10 @@ class Builder:
 def pct(x, d=0): return f"{x*100:.{d}f}%"
 
 
+STATE_NAME = {'U.P.': 'Uttar Pradesh', 'Madhya P.': 'Madhya Pradesh', 'Andhra P.': 'Andhra Pradesh', 'Orissa': 'Odisha', 'Himachal P.': 'Himachal Pradesh'}
+sn = lambda k: STATE_NAME.get(k, k)
+
+
 def part12(B):
     from data12 import OUT, M, MON
     o = OUT
@@ -102,7 +106,7 @@ def part12(B):
         [f"Peak deficit has come down from {pct(a['peak'][2],0)} in FY10 to ~0% in FY25–26; energy deficit is below 0.1%",
          f"At the time of the daily peak, the shortage in FY27 was at most ~{max(m['peak_gw'][-8:]):.1f}GW, even as peak demand hit {o['peak_annual']['vals'][-1]:.0f}GW",
          "But this all-day view hides the evening problem: in non-solar hours, shortages reached up to ~7.7GW in FY27 (see next slides)",
-         "Capacity additions, imported-coal plants (Sec. 11) and exchange purchases have kept the grid balanced so far"],
+         "At the all-day level, capacity additions, imported-coal plants (Sec. 11) and exchange purchases have kept the grid balanced – the stress is concentrated in the evening"],
         SRC_CEA, note='Peak shortage = peak demand - peak demand met (Supply Demand rows 5,6).')
     from daily_slides import part_daily
     part_daily(B)
@@ -112,9 +116,9 @@ def part12(B):
     reg = [(k, v) for k, v in o['states'].items() if 'Region' in k]
     B.slide('Demand', 'Demand',
         "State-wise Demand – southern states lead the FY27 rebound; Karnataka and Telangana up >20% YoY in 8MFY27",
-        [{'kind': 'bar', 'title': 'Base Demand by State – Top 15, FY26 (bn units)', 'cats': [k for k, _ in top],
+        [{'kind': 'bar', 'title': 'Base Demand by State – Top 15, FY26 (bn units)', 'cats': [sn(k) for k, _ in top],
           'series': [('FY26 base demand, bn units', [v['fy26'] / 1000 for _, v in top])], 'fmt': '#,##0'},
-         {'kind': 'bar', 'title': 'Base Demand Growth by State – FY26 vs 8MFY27 YoY', 'cats': [k for k, _ in top],
+         {'kind': 'bar', 'title': 'Base Demand Growth by State – FY26 vs 8MFY27 YoY', 'cats': [sn(k) for k, _ in top],
           'series': [('FY26', [v['fy26'] / v['fy25'] - 1 for _, v in top]), ('8MFY27', [v['ytd'] / v['ytdp'] - 1 for _, v in top])],
           'fmt': '0%', 'colors': ['A5A5A5', '336699']}],
         ["Top-5 states (Maharashtra, UP, Gujarat, Tamil Nadu, Rajasthan) account for ~45% of India's demand"] +
@@ -126,7 +130,7 @@ def part12(B):
     rain = {'Karnataka': -30, 'Andhra P.': -25, 'Telangana': -18, 'Maharashtra': -19, 'Tamil Nadu': -20, 'Rajasthan': -22, 'Punjab': -40,
             'Haryana': -23, 'Gujarat': -10, 'Madhya P.': -4, 'U.P.': 8, 'Bihar': -32, 'West Bengal': 1, 'Orissa': 29, 'Chhattisgarh': 5,
             'Kerala': -28, 'Delhi': 4, 'Jharkhand': -4, 'Uttarakhand': 9}
-    pts = [(rain[k] / 100, o['states'][k]['ytd'] / o['states'][k]['ytdp'] - 1, k) for k in rain]
+    pts = [(rain[k] / 100, o['states'][k]['ytd'] / o['states'][k]['ytdp'] - 1, sn(k)) for k in rain]
     dry = [p_ for p_ in pts if p_[0] <= -0.15]; wet = [p_ for p_ in pts if p_[0] >= 0]
     avg = lambda L: sum(x[1] for x in L) / len(L)
     B.slide('Demand', 'Demand',

@@ -31,7 +31,7 @@ def part_daily(B):
     f26_8 = fy_max(2026, 8)
     s27, n27 = F['8MFY27']; s26, n26 = F['FY26']
     B.slide('Demand', 'Demand',
-        f"Solar vs Non-solar Peak – non-solar (evening/night) peak demand rose {pct(n27/n26-1,0)} to {n27:.0f}GW in 8MFY27, outpacing the solar-hour peak (+{pct(s27/s26-1,0)})",
+        f"Solar vs Non-solar Peak – the non-solar (evening/night) peak hit a record {n27:.0f}GW in 8MFY27 (+{pct(n27/n26-1,0)}); with solar-hour peak at {s27:.0f}GW, the gap is ~{s27-n27:.0f}GW",
         [{'kind': 'line', 'title': 'Monthly Peak Demand – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks],
           'series': [('Solar hours', [P[k][0] for k in ks]), ('Non-solar hours', [P[k][1] for k in ks])],
           'fmt': '0', 'colors': ['FFC000', '336699'], 'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280},
@@ -39,7 +39,7 @@ def part_daily(B):
           'series': [('Solar hours', [v[0] for v in F.values()]), ('Non-solar hours', [v[1] for v in F.values()])],
           'fmt': '0', 'colors': ['FFC000', '336699']}],
         [f"Since FY21, India's daily peak has occurred during solar hours (FY26: {s26:.0f}GW solar vs {n26:.0f}GW non-solar), as daytime AC and agri load have grown",
-         f"In 8MFY27 the non-solar peak jumped to {n27:.0f}GW (+{pct(n27/n26-1,0)} over FY26), faster than the solar-hour peak ({s27:.0f}GW, +{pct(s27/s26-1,0)})",
+         f"In 8MFY27 the non-solar peak rose to a record {n27:.0f}GW (+{pct(n27/n26-1,0)} over FY26), while the solar-hour peak rose to {s27:.0f}GW (+{pct(s27/s26-1,0)})",
          f"On {MAGG[(2026,4)]['non_higher_days']} days in Apr'26 and {MAGG[(2026,7)]['non_higher_days']} days in Jul'26 the evening peak exceeded the daytime peak",
          "Solar can meet the daytime peak; the non-solar peak has to be met by coal, hydro, gas and storage – this is the real capacity constraint"],
         SRC, note='Peak demand = maximum demand met in the period + shortage on that day. Jan-19 to Oct-26 from DB Solar-Non-solar sheet; Nov-26 computed from daily data (same definition). FY27 = Apr-Nov 2026.')
