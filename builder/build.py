@@ -115,7 +115,7 @@ def part12(B):
         f"Driver 1: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; the South led the rebound",
         [{'kind': 'scatter', 'title': '2026 Monsoon Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
           'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30}],
-        ["Weather explains much of the FY26 → FY27 swing: La Niña gave a mild FY26 summer and good monsoon; El Niño brought FY27 heat and a failed monsoon",
+        [f"Weather moved demand ~4–6pp either side of the ~5.5% trend: FY26 +{pct(o['base_annual']['g'][-2],1)} (mild La Niña year) and 8MFY27 +{pct(o['base_annual']['g'][-1],0)} (El Niño heat and a failed monsoon)",
          f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for normal/surplus-rain states – farm pump-sets ran longer",
          "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; UP, West Bengal, Odisha and Delhi grew below the 12% India average",
          "Southern reservoirs are at 51% of the 10-year normal (Dec'26) – agri load should stay high into the rabi season, but this is cyclical, not structural"],

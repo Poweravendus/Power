@@ -12,17 +12,19 @@ def part_drivers(B, o):
     tot = [sum(v[i] for v in seg.values()) for i in range(len(yrs))]
     cg = {k: cagr(v[0], v[5], 5) for k, v in seg.items()}; cg['Total'] = cagr(tot[0], tot[5], 5)
     sh = {k: v[5] / tot[5] for k, v in seg.items()}
+    incr = {k: v[5] - v[0] for k, v in seg.items()}; itot = tot[5] - tot[0]
+    ish = {k: v / itot for k, v in incr.items()}
     B.slide('Demand Drivers', 'Demand',
-        f"Demand Mix: Who Consumes – industry is {pct(sh['Industrial'],0)} of consumption, but homes and farms ({pct(sh['Domestic']+sh['Agriculture'],0)}) are the weather-sensitive swing",
+        f"Demand Mix: Who Consumes – industry ({pct(ish['Industrial'],0)}) and homes ({pct(ish['Domestic'],0)}) drove most of the {itot:.0f}bn-unit rise in consumption over FY19–24; agriculture added another {pct(ish['Agriculture'],0)}",
         [{'kind': 'stacked', 'title': 'Electricity Consumption by Segment, bn units', 'cats': yrs,
           'series': list(seg.items()), 'colors': ['336699', '0EAFE2', 'FFC000', '92D050', 'A5A5A5'], 'fmt': '#,##0',
           'label_series': ['Industrial', 'Domestic', 'Agriculture'], 'totals': True},
-         {'kind': 'bar', 'title': 'Consumption CAGR by Segment, FY19–FY24 (latest actual CEA data)', 'cats': list(cg),
-          'series': [('CAGR FY19–24', list(cg.values()))], 'fmt': '0.0%'}],
+         {'kind': 'bar', 'title': f'Increase in Consumption by Segment, FY19→FY24 (bn units; total +{itot:.0f})', 'cats': sorted(incr, key=lambda k: -incr[k]),
+          'series': [('Increase FY19–24, bn units', [incr[k] for k in sorted(incr, key=lambda k: -incr[k])])], 'fmt': '#,##0'}],
         [f"Industry is the largest consumer at {pct(sh['Industrial'],0)} (FY24), followed by domestic ({pct(sh['Domestic'],0)}) and agriculture ({pct(sh['Agriculture'],0)}); commercial is {pct(sh['Commercial'],0)}",
-         f"Over FY19–FY24, total consumption grew {pct(cg['Total'],1)} a year; traction ({pct(cg['Traction & others'],1)}), commercial ({pct(cg['Commercial'],1)}) and agriculture ({pct(cg['Agriculture'],1)}) grew fastest, industry slowest ({pct(cg['Industrial'],1)})",
-         "Domestic and agri demand (~42% combined) move with heat and rainfall – the main reason demand swings year to year",
-         "Industrial demand moves with the economy and is the steady base; the drivers that follow explain each segment"],
+         f"Of the {itot:.0f}bn-unit rise over FY19–24: industry +{incr['Industrial']:.0f} ({pct(ish['Industrial'],0)}), homes +{incr['Domestic']:.0f} ({pct(ish['Domestic'],0)}), agriculture +{incr['Agriculture']:.0f} ({pct(ish['Agriculture'],0)}), traction +{incr['Traction & others']:.0f} ({pct(ish['Traction & others'],0)}), commercial +{incr['Commercial']:.0f} ({pct(ish['Commercial'],0)})",
+         "Homes and farms (~42% of use) swing with heat and rainfall – the main reason demand moves year to year; industry is the steady base",
+         "The next slides take each driver in turn: weather (cyclical), industry, cooling (structural) and emerging loads"],
         'Source: Central Electricity Authority (General Review), Avendus Spark Research',
         note='Consumption basis (ex-losses), utilities + captive; differs from energy-requirement totals. FY25E-FY26E are estimates (CEA category data lags 1-2 years). Data as used in Avendus Spark CleanMax initiation (Sep-26).')
     # ---------- Driver 3: industry and economy ----------
@@ -48,6 +50,11 @@ def part_drivers(B, o):
         'Source: MoSPI, Central Electricity Authority, Avendus Spark Research',
         note='IIP general index, old base 2011-12=100, compounded from published YoY growth. Industrial consumption by source: CEA data as used in Avendus Spark CleanMax initiation; FY25E-FY26E estimates.')
     # ---------- Driver 4: households and cooling ----------
+    import openpyxl as _ox
+    _M = _ox.load_workbook('/home/user/Power/New_Demand_Drivers_Model.xlsx', data_only=True)['Model']
+    cm = dict(stock=_M['C36'].value, add=_M['D36'].value, en=_M['C40'].value, pct=_M['C41'].value, en_add=_M['D40'].value,
+              sh=_M['D42'].value, pk=_M['C44'].value, pkp=_M['C45'].value)
+
     ry = ['FY12', 'FY13', 'FY14', 'FY15', 'FY16', 'FY17', 'FY18', 'FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
     rac = [3.2, 3.4, 4.0, 4.4, 5.0, 5.5, 6.2, 6.5, 7.0, 5.2, 6.4, 8.4, 9.5, 12.8, 11.3]
     rg = [0.02] + [rac[i] / rac[i - 1] - 1 for i in range(1, len(rac))]
@@ -59,10 +66,10 @@ def part_drivers(B, o):
           'series': [('AC penetration', [0.90, 0.80, 0.10])], 'fmt': '0%', 'gap': 150}],
         [f"Room-AC sales grew {pct(cagr(5.0,11.3,10),0)} a year over FY16–FY26 and {pct(cagr(5.2,11.3,5),0)} over FY21–FY26; weak-summer years (FY19, FY24, FY26) show up as slowdowns or dips",
          f"FY26 volumes fell {pct(-rg[-1],0)} on unseasonal rains – the same mild summer that flattened power demand, showing how closely the two move",
-         "FY26 sales represent up to ~13–14GW of connected cooling load (11.3mn units × ~1.2kW); part replaces old units, and not all runs at once – but AC load runs through the afternoon and late into the night",
+         f"~{cm['stock']:.0f}mn ACs in use consume ~{cm['en']:.0f}bn units ({pct(cm['pct'],0)} of demand); the ~{cm['add']:.0f}mn added since FY20 account for ~{cm['en_add']:.0f}bn units ({pct(cm['sh'],0)} of India's FY20–26 increase) and ~{cm['pk']:.0f}GW (~{pct(cm['pkp'],0)}) of the evening peak",
          "AC penetration is ~10% in India vs 80–90% in China and the US – a long runway that will keep pushing up the non-solar peak"],
         'Source: Industry, News articles, Avendus Spark Research',
-        note='RAC volumes and penetration as per Avendus Spark consumer durables data. Connected load = units x ~1.2kW average rated input (illustrative); coincident peak impact is lower.')
+        note='RAC volumes and penetration as per Avendus Spark consumer durables data. Cooling demand from New_Demand_Drivers_Model.xlsx: ACs in use = last 10 years of sales; 1.2kW x 850h a year; 30% running at the evening peak. Room ACs only.')
 
     # ---------- Emerging loads: share of FY20 -> FY26 demand increase (New_Demand_Drivers_Model.xlsx, recalculated) ----------
     import openpyxl

@@ -103,11 +103,41 @@ c(18, 1, 'India power demand'); c(18, 2, f'=(C{r_ind}/B{r_ind})^(1/6)-1', BLK, '
 c(19, 1, 'Data centre IT capacity'); c(19, 2, f'=(C{r_dc}/B{r_dc})^(1/6)-1', BLK, '0.0%')
 c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', BLK, '0.0%'); c(20, 3, 'FY20 non-2W sales approximate – base-sensitive', NOTE)
 
+# ---------------- Cooling (room ACs) – core driver, same method ----------------
+CB = 34
+c(CB, 1, 'Cooling – room ACs in use (core driver, not an emerging load)', BOLD)
+for j, h in enumerate(['Item', 'FY20', 'FY26', 'Change FY20→FY26', 'Unit', 'Basis / source']):
+    c(CB + 1, 1 + j, h, HDR, fill=NAVY, wrap=True)
+M.row_dimensions[CB + 1].height = 30
+c(CB + 2, 1, 'AC stock in use (10-year life)'); c(CB + 2, 2, '=SUM(AC_sales!B3:B12)', BLK, '0.0'); c(CB + 2, 3, '=SUM(AC_sales!B9:B18)', BLK, '0.0')
+c(CB + 2, 4, f'=C{CB+2}-B{CB+2}', BLK, '0.0'); c(CB + 2, 5, 'mn units'); c(CB + 2, 6, 'FY20 = FY11–FY20 sales; FY26 = FY17–FY26 sales (AC_sales tab)', NOTE)
+c(CB + 3, 1, 'Average power draw when running'); c(CB + 3, 2, 1.2, BLUE, '0.0', YEL); c(CB + 3, 5, 'kW'); c(CB + 3, 6, 'Assumption: 1.5-ton split ~1.2-1.5kW; inverter units draw less', NOTE)
+c(CB + 4, 1, 'Running hours per year'); c(CB + 4, 2, 850, BLUE, '#,##0', YEL); c(CB + 4, 5, 'hours'); c(CB + 4, 6, 'Assumption: ~6–8h a day over ~120–150 hot days', NOTE)
+c(CB + 5, 1, 'kWh per AC per year'); c(CB + 5, 2, f'=B{CB+3}*B{CB+4}', BLK, '#,##0'); c(CB + 5, 5, 'kWh')
+c(CB + 6, 1, 'Energy (bn units)', BOLD); c(CB + 6, 2, f'=B{CB+2}*$B${CB+5}/1000', BOLD, '0.0'); c(CB + 6, 3, f'=C{CB+2}*$B${CB+5}/1000', BOLD, '0.0'); c(CB + 6, 4, f'=C{CB+6}-B{CB+6}', BOLD, '0.0'); c(CB + 6, 5, 'bn units')
+c(CB + 7, 1, '% of India demand'); c(CB + 7, 2, f'=B{CB+6}/B{r_ind}', BLK, '0.0%'); c(CB + 7, 3, f'=C{CB+6}/C{r_ind}', BLK, '0.0%')
+c(CB + 8, 1, "Share of India's FY20→FY26 increase", BOLD); c(CB + 8, 4, f'=D{CB+6}/G{r_ind}', BOLD, '0.0%')
+c(CB + 9, 1, 'Share of ACs running at the evening peak'); c(CB + 9, 2, 0.30, BLUE, '0%', YEL); c(CB + 9, 6, 'Assumption', NOTE)
+c(CB + 10, 1, 'Evening-peak load (GW)', BOLD); c(CB + 10, 3, f'=C{CB+2}*B{CB+3}*B{CB+9}', BOLD, '0.0'); c(CB + 10, 5, 'GW'); c(CB + 10, 6, 'mn units x kW x share = GW', NOTE)
+c(CB + 11, 1, '% of evening peak (256GW)'); c(CB + 11, 3, f'=C{CB+10}/256', BLK, '0.0%')
+c(CB + 12, 1, 'Room ACs only – excludes fans, coolers and commercial central air-conditioning, so total cooling demand is higher.', NOTE)
+
 for col, w in zip('ABCDEFGHIJKL', (30, 12, 12, 14, 10, 14, 16, 14, 14, 14, 14, 95)):
     M.column_dimensions[col].width = w
 M.sheet_view.showGridLines = False
 
 # ---------------- Reference ----------------
+A = wb.create_sheet('AC_sales')
+A['A1'] = 'Room AC sales volumes (mn units)'; A['A1'].font = TITLE
+for j, h in enumerate(['FY', 'RAC sales (mn units)', 'Source']):
+    x = A.cell(2, 1 + j, h); x.font = HDR; x.fill = NAVY
+acs = [('FY11', 3.1, 'Estimate (FY12 growth of 2% applied backwards)')] + [(f'FY{y}', v, 'Industry, Avendus Spark Research (user-supplied)') for y, v in
+       zip(range(12, 27), [3.2, 3.4, 4.0, 4.4, 5.0, 5.5, 6.2, 6.5, 7.0, 5.2, 6.4, 8.4, 9.5, 12.8, 11.3])]
+for i, (y, v, src) in enumerate(acs):
+    A.cell(3 + i, 1, y).font = BLK; x = A.cell(3 + i, 2, v); x.font = BLUE; x.number_format = '0.0'; A.cell(3 + i, 3, src).font = NOTE
+A.cell(3, 2).fill = YEL
+A.column_dimensions['A'].width = 10; A.column_dimensions['B'].width = 20; A.column_dimensions['C'].width = 50
+A.sheet_view.showGridLines = False
 R = wb.create_sheet('DC_reference')
 R['A1'] = 'Data centre reference data'; R['A1'].font = TITLE
 for j, h in enumerate(['Point in time', 'Operational IT capacity (MW)', 'Source']):
