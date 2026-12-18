@@ -14,11 +14,19 @@ class Builder:
         self.wb = openpyxl.Workbook(); self.wb.remove(self.wb.active)
         self.n = 0; self.out_pptx, self.out_xlsx = out_pptx, out_xlsx
 
+    DIVIDERS = {'Demand': 'Power Demand', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
+                'Hydro': 'Hydro Power', 'Nuclear': 'Nuclear Power', 'Solar': 'Solar', 'Wind': 'Wind', 'Renewable Auctions': 'Renewable Auctions',
+                'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
+                'Power Markets': 'Power Markets – IEX'}
+
     def slide(self, section, icon, headline, charts, comments, source, layout='2stack', note=None):
-        self.n += 1
+        if section != getattr(self, '_last_section', None):
+            self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1
+            self._last_section = section
+        self.n += 1; self.page = getattr(self, 'page', 0) + 1
         self.d.add(section, icon, headline, charts, comments, source, layout)
-        ws = self.wb.create_sheet(f"S{self.n:02d}")
-        ws['A1'] = f"Slide {self.n}: {headline}"; ws['A1'].font = Font(bold=True)
+        ws = self.wb.create_sheet(f"P{self.page:02d}")
+        ws['A1'] = f"Page {self.page}: {headline}"; ws['A1'].font = Font(bold=True)
         ws['A2'] = source
         if note: ws['A3'] = 'Note: ' + note
         r = 5

@@ -101,6 +101,13 @@ class Deck:
             if size: r.font.size = Pt(size)
             if bold is not None: r.font.bold = bold
 
+    # ---------- section divider (Dec-25 'Section_Header' layout) ----------
+    def divider(self, title):
+        lay = [l for l in self.prs.slide_layouts if l.name == 'Section_Header'][0]
+        s = self.prs.slides.add_slide(lay)
+        s.shapes.title.text = title
+        return s
+
     # ---------- public: add a content slide ----------
     def add(self, section, icon, headline, charts, comments, source, layout='2stack'):
         s = self.prs.slides.add_slide(self.layout)
