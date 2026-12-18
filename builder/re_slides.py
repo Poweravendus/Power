@@ -45,12 +45,12 @@ def part_auctions(B):
         "RE Auction Tariffs – solar tariffs have bottomed out; wind, FDRE, RTC and solar+storage tariffs are moving up as buyers pay for firm power",
         [{'kind': 'stacked', 'title': 'Renewable Capacity Awarded by Agency, GW', 'cats': cats,
           'series': [(nm, [AG[k].get(y, 0) / 1000 for y in Y]) for k, nm, _ in ags], 'colors': [c for *_, c in ags], 'fmt': '0.0', 'label_series': ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']},
-         {'kind': 'line', 'title': 'Capacity-weighted Auction Tariff by Tender Type, Rs/kWh', 'cats': tc,
-          'series': [('Solar', tar('Solar')), ('Wind', tar('Wind')), ('Hybrid', tar('Hybrid')), ('FDRE', tar('FDRE')), ('RTC', tar('RTC')), ('Solar + ESS', tar('Solar + ESS'))],
-          'fmt': '0.00', 'colors': ['FFC000', '0EAFE2', '336699', '0A83A9', 'C00000', '92D050'], 'label_series': ['Solar', 'Wind', 'Solar + ESS'], 'show_vaxis': True, 'vmin': 2.0}],
+         {'kind': 'bar', 'title': 'Capacity-weighted Auction Tariff by Tender Type, Rs/kWh', 'cats': ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS'],
+          'series': [(RB.lab(y), [RB.tariff(t_, y) for t_ in ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS']]) for y in (2024, 2025, 2026, 2027)],
+          'fmt': '0.00', 'colors': ['D9D9D9', 'A5A5A5', '75A3D1', '336699'], 'gap': 80}],
         [f"State agencies awarded {AG['States'].get(2027,0)/1000:.1f}GW in 8MFY27 – more than SECI and the central PSUs together – led by RTC and BESS tenders",
          f"Solar tariffs fell to Rs{RB.tariff('Solar',2026):.2f}/kWh in FY26; 8MFY27 awards average Rs{RB.tariff('Solar',2027):.2f}/kWh as ALMM-II (domestic cells) raises costs",
-         f"Wind tariffs have risen steadily, from Rs{RB.tariff('Wind',2021):.2f} in FY21 to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
+         f"Wind tariffs have risen steadily, from Rs{RB.tariff('Wind',2024):.2f} in FY24 to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
          f"Solar+ESS tariffs: Rs{RB.tariff('Solar + ESS',2025):.2f} (FY25) → Rs{RB.tariff('Solar + ESS',2027):.2f}/kWh (8MFY27); RTC awards at Rs{RB.tariff('RTC',2027):.2f}/kWh"],
         SRC_BIDS, note='Tariff = capacity-weighted average of awards with a numeric Rs/kWh tariff (1-12). Years without awards left blank. RTC 8MFY27 covers 3.8GW of 5.55GW priced.')
     # developers
@@ -60,14 +60,14 @@ def part_auctions(B):
         return s, t
     cum, ctot = top(tuple(range(2021, 2028)), 12)
     y27, t27 = top((2027,), 10)
-    rows = [[i + 1, k, f"{v/1000:.1f}", pct(v / ctot, 1)] for i, (k, v) in enumerate(cum)]
+    rows = [[i + 1, k, f"{v/1000:.1f}", pct(v / ctot, 1)] for i, (k, v) in enumerate(cum[:10])] + [['', 'Others / smaller bidders', f"{(ctot-sum(v for _, v in cum[:10]))/1000:.1f}", pct(1-sum(v for _, v in cum[:10])/ctot, 1)], ['', 'Total', f"{ctot/1000:.1f}", '100.0%']]
     B.slide('Renewable Auctions', 'Auctions',
         "RE Bidders – JSW Energy, NTPC and Avaada lead cumulative awards since FY21; Adani, NLC and Coal India have been the most active bidders in 8MFY27",
-        [{'kind': 'table', 'title': f"Top Developers – Capacity Won FY21–8MFY27 (total {ctot/1000:.0f}GW)", 'header': ['#', 'Developer', 'GW won', 'Share'],
-          'rows': rows, 'widths': [0.5, 3, 1.2, 1.2], 'font': 8},
+        [{'kind': 'table', 'title': f"Top Developers – Capacity Won FY21–8MFY27 (total {ctot/1000:.0f}GW)", 'header': ['#', 'Developer', 'GW won', 'Share', ], 'bold_last': True,
+          'rows': rows, 'widths': [0.45, 2.6, 1.1, 1.1], 'font': 9, 'align': [2, 1, 3, 3]},
          {'kind': 'hbar', 'title': f"Top Developers – Capacity Won in 8MFY27, GW (total {t27/1000:.1f}GW)", 'cats': [k for k, _ in y27][::-1],
           'series': [('GW won', [v / 1000 for _, v in y27][::-1])], 'fmt': '0.0'}],
-        [f"Since FY21, {ctot/1000:.0f}GW has been awarded; the top-10 named developers hold ~{sum(v for _,v in cum[:10])/ctot*100:.0f}%, with ~20% going to many smaller bidders",
+        [f"Since FY21, {ctot/1000:.0f}GW has been awarded; the top-10 developers hold ~{sum(v for _,v in cum[:10])/ctot*100:.0f}%, the rest is spread across many smaller bidders – a fragmented market",
          f"8MFY27 winners are led by Adani ({y27[0][1]/1000:.2f}GW, mostly RTC for MSEDCL/WBSEDCL), NLC ({y27[1][1]/1000:.1f}GW) and Coal India ({y27[2][1]/1000:.1f}GW)",
          "PSUs (NTPC, NLC, SJVN, NHPC, Coal India) together are a large share of recent awards",
          "Several large private developers (ReNew, Avaada, Tata Power) have slowed bidding, prioritising execution of existing backlogs"],

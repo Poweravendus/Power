@@ -240,9 +240,9 @@ class Deck:
         va.has_major_gridlines = False
         if spec.get('vmax') is not None: va.maximum_scale = spec['vmax']
         if spec.get('vmin') is not None: va.minimum_scale = spec['vmin']
-        va.tick_labels.font.size = Pt(7)
+        va.tick_labels.font.size = Pt(8)
         ca = ch.category_axis
-        ca.tick_labels.font.size = Pt(7)
+        ca.tick_labels.font.size = Pt(8)
         from pptx.enum.chart import XL_TICK_LABEL_POSITION
         ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW
         ca.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
@@ -252,9 +252,31 @@ class Deck:
         if ch.has_legend:
             ch.legend.position = XL_LEGEND_POSITION.BOTTOM
             ch.legend.include_in_layout = False
-            ch.legend.font.size = Pt(7)
+            ch.legend.font.size = Pt(8)
         if kind == 'barline' and line_series:
             self._add_line_overlay(ch, line_series, spec, len(bar_series))
+        if spec.get('clean'):
+            # analyst-style line chart: visible y-axis, light grey gridlines, no data labels, smooth lines
+            plot.has_data_labels = False
+            for ser in plot.series:
+                ser.smooth = True
+                ser.marker.style = None
+                from pptx.enum.chart import XL_MARKER_STYLE
+                ser.marker.style = XL_MARKER_STYLE.NONE
+                ser.format.line.width = Pt(2.25)
+            va.has_major_gridlines = True
+            gl = va.major_gridlines.format.line
+            gl.color.rgb = RGBColor(0xD9, 0xD9, 0xD9); gl.width = Pt(0.5)
+            from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP
+            va.tick_label_position = _TLP.NEXT_TO_AXIS
+            va.tick_labels.number_format = spec.get('axis_fmt', spec.get('fmt', '0')); va.tick_labels.number_format_is_linked = False
+            va.tick_labels.font.size = Pt(8)
+            va.format.line.fill.background()
+            ca.tick_label_position = _TLP.LOW
+        if spec.get('totals'):
+            n = len(spec['cats'])
+            tots = [sum((s_[1][i] or 0) for s_ in bar_series) for i in range(n)]
+            self._add_totals(ch, spec, tots, len(bar_series))
         self._normalise_axes(ch)
         return ch
 
@@ -274,6 +296,33 @@ class Deck:
                 cb = etree.Element(qn('c:crossBetween')); cb.set('val', 'between')
                 anchor = ax.find(qn('c:crosses')) if ax.find(qn('c:crosses')) is not None else ax.find(qn('c:crossesAt'))
                 anchor.addnext(cb)
+
+    def _add_totals(self, ch, spec, tots, n_bar):
+        """Invisible line on the bar chart's own axes, carrying bold total labels above each stack."""
+        C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
+        A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+        pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
+        bar = pa.find(qn('c:barChart'))
+        ax = [a.get('val') for a in bar.findall(qn('c:axId'))]
+        fmt = spec.get('total_fmt', spec.get('fmt', '#,##0')).replace('"', '&quot;')
+        cats = spec['cats']; idx = n_bar
+        pts_c = ''.join(f'<c:pt idx="{i}"><c:v>{c}</c:v></c:pt>' for i, c in enumerate(cats))
+        pts_v = ''.join(f'<c:pt idx="{i}"><c:v>{float(v)!r}</c:v></c:pt>' for i, v in enumerate(tots))
+        xml = (f'<c:lineChart xmlns:c="{C}" xmlns:a="{A}"><c:grouping val="standard"/><c:varyColors val="0"/>'
+               f'<c:ser><c:idx val="{idx}"/><c:order val="{idx}"/><c:tx><c:v>Total</c:v></c:tx>'
+               f'<c:spPr><a:ln><a:noFill/></a:ln></c:spPr><c:marker><c:symbol val="none"/></c:marker>'
+               f'<c:dLbls><c:numFmt formatCode="{fmt}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>'
+               f'<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="800" b="1"><a:solidFill><a:srgbClr val="000000"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>'
+               f'<c:dLblPos val="t"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>'
+               f'<c:cat><c:strLit><c:ptCount val="{len(cats)}"/>{pts_c}</c:strLit></c:cat>'
+               f'<c:val><c:numLit><c:formatCode>General</c:formatCode><c:ptCount val="{len(tots)}"/>{pts_v}</c:numLit></c:val><c:smooth val="0"/></c:ser>'
+               f'<c:marker val="1"/><c:axId val="{ax[0]}"/><c:axId val="{ax[1]}"/></c:lineChart>')
+        bar.addnext(etree.fromstring(xml))
+        # keep 'Total' out of the legend
+        leg = ch._chartSpace.find('.//' + qn('c:legend'))
+        if leg is not None:
+            le = etree.fromstring(f'<c:legendEntry xmlns:c="{C}"><c:idx val="{idx}"/><c:delete val="1"/></c:legendEntry>')
+            leg.find(qn('c:legendPos')).addnext(le)
 
     def _add_line_overlay(self, ch, line_series, spec, n_bar):
         """Add line series on a secondary (hidden) axis to an existing bar chart (combo)."""
@@ -363,7 +412,8 @@ class Deck:
         t = gt.table
         tblPr = t._tbl.tblPr
         sid = tblPr.find(qn('a:tableStyleId'))
-        if sid is not None: sid.text = '{5940675A-B579-460E-94D1-54222C63F5DA}'   # No style, table grid
+        if sid is not None: sid.text = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}'   # No style, no grid
+        for k in ('firstRow', 'bandRow'): tblPr.set(k, '0')
         widths = spec.get('widths')
         if widths:
             tot = sum(widths)
@@ -377,18 +427,30 @@ class Deck:
                 cell.text = '' if v is None else str(v)
                 cell.margin_left = cell.margin_right = Emu(36000); cell.margin_top = cell.margin_bottom = Emu(9000)
                 p = cell.text_frame.paragraphs[0]
-                p.alignment = 1 if c == 0 else 2
+                al = spec.get('align')
+                p.alignment = (al[c] if al else (1 if c == 0 else 3))
                 for run in p.runs:
                     run.font.size = Pt(fs)
                     run.font.bold = (r == 0) or (spec.get('bold_last') and r == nr - 1)
                     if r == 0: run.font.color.rgb = RGBColor(255, 255, 255)
+                tcPr = cell._tc.get_or_add_tcPr()
+                for side in ('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB'):
+                    for e in tcPr.findall(qn(side)): tcPr.remove(e)
+                    show = side == 'a:lnB'
+                    ln = etree.SubElement(tcPr, qn(side)); ln.set('w', '6350' if show else '0')
+                    if show:
+                        sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr')).set('val', 'BFBFBF')
+                    else:
+                        etree.SubElement(ln, qn('a:noFill'))
+                # border elements must precede the fill in tcPr
+                cell.anchor = 3
                 cell.fill.solid()
                 if r == 0:
                     cell.fill.fore_color.rgb = RGBColor.from_string(NAVY)
                 elif spec.get('bold_last') and r == nr - 1:
                     cell.fill.fore_color.rgb = RGBColor.from_string('D9E2F3')
                 else:
-                    cell.fill.fore_color.rgb = RGBColor(255, 255, 255) if r % 2 else RGBColor.from_string('F2F2F2')
+                    cell.fill.fore_color.rgb = RGBColor(255, 255, 255)
         return gt
 
     def save(self, path):
