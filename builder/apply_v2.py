@@ -7,16 +7,19 @@ from openpyxl.formula.translate import Translator
 from openpyxl.utils import get_column_letter as gl, column_index_from_string as ci
 
 SRC = '/tmp/claude-0/s/825975579187/scratchpad/db/India_Power_Sector_DataBase.xlsx'
-OUT = '/home/user/Power/India_Power_Sector_DataBase_v2.xlsx'
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/Power/India_Power_Sector_DataBase_v2.xlsx'
 LOG = []   # (sheet, cells, change, reason)
 
 b = Book(SRC)
 NAVY = '336699'
-S = dict(title=b.style(bold=True, size=11), hdr=b.style(bold=True, color='FFFFFF', fill=NAVY, wrap=True, halign='center'),
-         txt=b.style(), bold=b.style(bold=True), note=b.style(italic=True, color='595959', size=8),
-         in0=b.style(color='0000FF', fmt='#,##0'), in1=b.style(color='0000FF', fmt='0.0'), inp=b.style(color='0000FF', fmt='0%'),
-         est0=b.style(color='0000FF', fmt='#,##0', fill='FFF2CC'), est1=b.style(color='0000FF', fmt='0.0', fill='FFF2CC'),
-         f0=b.style(fmt='#,##0'), f1=b.style(fmt='0.0'), fp=b.style(fmt='0.0%'), fb0=b.style(bold=True, fmt='#,##0'), fbp=b.style(bold=True, fmt='0.0%'))
+# house format of the original database: Arial 9, red notes in rows 1-2, FY header bold in row 3 from column E,
+# block title bold with a thin bottom border in column B, numbers #,##0_);(#,##0), values in black
+S = dict(title=b.style(color='FF0000'), hdr=b.style(bold=True, halign='right'), blk=b.style(bold=True, bottom=True),
+         txt=b.style(), bold=b.style(bold=True), note=b.style(color='FF0000'),
+         in0=b.style(fmt='#,##0_);(#,##0)'), in1=b.style(fmt='#,##0.0_);(#,##0.0)'), inp=b.style(fmt='0%'),
+         est0=b.style(fmt='#,##0_);(#,##0)', fill='FFF2CC'), est1=b.style(fmt='#,##0.0_);(#,##0.0)', fill='FFF2CC'),
+         f0=b.style(fmt='#,##0_);(#,##0)'), f1=b.style(fmt='#,##0.0_);(#,##0.0)'), fp=b.style(fmt='0.0%'), fb0=b.style(bold=True, fmt='#,##0_);(#,##0)'), fbp=b.style(bold=True, fmt='0.0%'))
+S['blkline'] = b.style(bottom=True)
 
 # =====================================================================================
 # 1. Supply Demand: repoint the YTD columns (AH/AI) to 8MFY26 vs 8MFY27
@@ -82,25 +85,38 @@ LOG.append((q, 'X3:AG7', 'Rebuilt 1QFY25 and added 2QFY25–2QFY27 (quarterly pe
 # =====================================================================================
 # 4. New Section-1 data sheets (values, sources, estimate flags)
 # =====================================================================================
+def col_of(j):
+    return 'B' if j == 0 else gl(4 + j)          # label in B, values from E (as in the original sheets)
+
 def table(sheet, r0, title, header, rows, styles, notes=(), widths=None):
-    b.set_cell(sheet, f'A{r0}', string=title, style=S['bold'])
-    for j, h in enumerate(header): b.set_cell(sheet, f'{gl(1+j)}{r0+1}', string=h, style=S['hdr'])
+    """Header row r0 (bold, values from column E), block title r0+1 (bold, underlined B..last), data from r0+2."""
+    ncol = max(len(header), max(len(x) for x in rows))
+    for j, h in enumerate(header):
+        if j: b.set_cell(sheet, f'{col_of(j)}{r0}', string=h, style=S['hdr'])
+    b.set_cell(sheet, f'B{r0+1}', string=title, style=S['blk'])
+    for c in range(3, 4 + ncol): b.set_cell(sheet, f'{gl(c)}{r0+1}', style=S['blkline'])
     for i, row in enumerate(rows):
         r = r0 + 2 + i
         for j, v in enumerate(row):
             if v is None: continue
-            ref = f'{gl(1+j)}{r}'; st = styles[i][j] if isinstance(styles[i], (list, tuple)) else styles[i]
-            if isinstance(v, str) and v.startswith('='): b.set_cell(sheet, ref, formula=v, style=st)
+            ref = f'{col_of(j)}{r}'; st = styles[i][j] if isinstance(styles[i], (list, tuple)) else styles[i]
+            if isinstance(v, str) and v.startswith('='):
+                b.set_cell(sheet, ref, formula=Translator(v, origin=f'{gl(1+j)}{r}').translate_formula(ref), style=st)
             elif isinstance(v, str): b.set_cell(sheet, ref, string=v, style=S['txt'] if j == 0 else st)
             else: b.set_cell(sheet, ref, value=v, style=st)
     r = r0 + 2 + len(rows)
-    for k, t in enumerate(notes): b.set_cell(sheet, f'A{r+k}', string=t, style=S['note'])
+    for k, t in enumerate(notes): b.set_cell(sheet, f'B{r+k}', string=t, style=S['note'])
     return r + len(notes) + 1
 
+def sheet(name, label_w=40, text_cols=(), freeze='E5'):
+    w = {'B': label_w}
+    for c in text_cols: w[c] = 70
+    return b.add_sheet(name, widths=w, freeze=freeze)
+
 # ---- 4a. Consumption by category
-sh = b.add_sheet('S1_Consumption_Mix', widths={'A': 46, **{gl(c): 11 for c in range(2, 13)}, 'L': 60})
-b.set_cell(sh, 'A1', string='Electricity consumption by category – India (utilities + non-utilities/captive), bn units', style=S['title'])
-b.set_cell(sh, 'A2', string='FY18–FY24: CEA General Review (Table 9.1 / 9.3A) via C&I Database (Captive sheet rows 186–192). FY25: CEA provisional via BEE (May-26). FY25E/FY26E: C&I Database in-sheet estimates (shaded).', style=S['note'])
+sh = sheet('S1_Consumption_Mix', 40)
+b.set_cell(sh, 'B1', string='Electricity consumption by category – India (utilities + non-utilities/captive), bn units', style=S['title'])
+b.set_cell(sh, 'B2', string='FY18–FY24: CEA General Review (Table 9.1 / 9.3A) via C&I Database (Captive sheet rows 186–192). FY25: CEA provisional via BEE (May-26). FY25E/FY26E: C&I Database in-sheet estimates (shaded).', style=S['note'])
 yrs = ['FY18', 'FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25 CEA prov.', 'FY25E (C&I DB)', 'FY26E (C&I DB)']
 ci_db = {'Domestic': [273545, 288243, 308745, 330809, 339780, 353156, 369060, 388160, 391511],
          'Commercial': [93755, 98228, 106047, 86950, 97121, 117231, 128623, 135280, 136448],
@@ -127,9 +143,9 @@ r = table(sh, r, 'Increase FY19 → FY24 (latest CEA actual)', ['Category', 'Inc
 LOG.append((sh, 'new sheet', 'Consumption by category FY18–FY26 + shares + FY19→24 increase', 'Previously only in the C&I Database / CleanMax deck; FY25 provisional actual added'))
 
 # ---- 4b. Industrial consumption by source (captive)
-sh = b.add_sheet('S1_Industrial_Captive', widths={'A': 46, **{gl(c): 11 for c in range(2, 11)}})
-b.set_cell(sh, 'A1', string='Industrial electricity consumption by source – India, bn units', style=S['title'])
-b.set_cell(sh, 'A2', string='Source: CEA General Review via C&I Database (Captive sheet); as used in Avendus Spark CleanMax initiation (Sep-26). FY25E–FY26E estimates (shaded).', style=S['note'])
+sh = sheet('S1_Industrial_Captive', 40)
+b.set_cell(sh, 'B1', string='Industrial electricity consumption by source – India, bn units', style=S['title'])
+b.set_cell(sh, 'B2', string='Source: CEA General Review via C&I Database (Captive sheet); as used in Avendus Spark CleanMax initiation (Sep-26). FY25E–FY26E estimates (shaded).', style=S['note'])
 iy = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25E', 'FY26E']
 ind = {'Grid – industry without captive plants': [264, 256, 229, 280, 283, 321, 340, 335], 'Grid imports by captive users': [83, 81, 91, 101, 135, 129, 133, 142],
        'Captive self-generation': [172, 196, 189, 175, 176, 190, 196, 209]}
@@ -141,9 +157,9 @@ table(sh, 3, 'Industrial consumption by source (bn units)', ['Source'] + iy, row
 LOG.append((sh, 'new sheet', 'Grid vs captive industrial consumption FY19–FY26E', 'Used on the Industry driver slide'))
 
 # ---- 4c. IIP
-sh = b.add_sheet('S1_IIP', widths={'A': 34, **{gl(c): 9 for c in range(2, 18)}})
-b.set_cell(sh, 'A1', string='Index of Industrial Production (general index, base 2011-12 = 100, rebased FY12 = 100)', style=S['title'])
-b.set_cell(sh, 'A2', string='Source: MoSPI / PIB (compounded from published YoY growth) as used in Avendus Spark India Power Sector Outlook (Jul-26). MoSPI has since released a 2022-23 base series.', style=S['note'])
+sh = sheet('S1_IIP', 30)
+b.set_cell(sh, 'B1', string='Index of Industrial Production (general index, base 2011-12 = 100, rebased FY12 = 100)', style=S['title'])
+b.set_cell(sh, 'B2', string='Source: MoSPI / PIB (compounded from published YoY growth) as used in Avendus Spark India Power Sector Outlook (Jul-26). MoSPI has since released a 2022-23 base series.', style=S['note'])
 iipy = [f'FY{y}' for y in range(12, 27)]
 iipv = [100.0, 101.0, 100.9, 103.7, 107.2, 112.1, 117.1, 121.5, 120.5, 110.4, 123.0, 129.4, 136.9, 142.4, 148.2]
 rows = [['IIP index (FY12=100)'] + iipv, ['YoY growth'] + [None] + [f'={gl(c)}5/{gl(c-1)}5-1' for c in range(3, 17)]]
@@ -152,9 +168,9 @@ table(sh, 3, 'IIP', ['Item'] + iipy, rows, [[S['txt']] + [S['in1']] * 15, [S['tx
 LOG.append((sh, 'new sheet', 'IIP FY12–FY26', 'Industry driver; add FY27 monthly when compiled'))
 
 # ---- 4d. AC volumes
-sh = b.add_sheet('S1_AC_Volumes', widths={'A': 34, **{gl(c): 8 for c in range(2, 19)}})
-b.set_cell(sh, 'A1', string='Room air-conditioner (RAC) sales volume – India, mn units', style=S['title'])
-b.set_cell(sh, 'A2', string='Source: Industry, Avendus Spark Research (consumer durables team; user-supplied). FY11 is an estimate (shaded).', style=S['note'])
+sh = sheet('S1_AC_Volumes', 32)
+b.set_cell(sh, 'B1', string='Room air-conditioner (RAC) sales volume – India, mn units', style=S['title'])
+b.set_cell(sh, 'B2', string='Source: Industry, Avendus Spark Research (consumer durables team; user-supplied). FY11 is an estimate (shaded).', style=S['note'])
 acy = [f'FY{y}' for y in range(11, 27)]
 acv = [3.1, 3.2, 3.4, 4.0, 4.4, 5.0, 5.5, 6.2, 6.5, 7.0, 5.2, 6.4, 8.4, 9.5, 12.8, 11.3]
 rows = [['RAC sales (mn units)'] + acv, ['YoY growth'] + [None] + [f'={gl(c)}5/{gl(c-1)}5-1' for c in range(3, 18)],
@@ -165,9 +181,9 @@ table(sh, 9, 'AC penetration (% of households)', ['Country', 'Penetration'], [['
 LOG.append((sh, 'new sheet', 'RAC volumes FY11–FY26, YoY, AC stock; penetration', 'Cooling driver'))
 
 # ---- 4e. Rainfall & reservoirs
-sh = b.add_sheet('S1_Rainfall_Reservoir', widths={'A': 22, 'B': 16, 'C': 14, 'D': 14, 'E': 14, 'F': 16})
-b.set_cell(sh, 'A1', string='2026 south-west monsoon: rainfall deviation by state, and reservoir levels (Dec-26)', style=S['title'])
-b.set_cell(sh, 'A2', string='Source: IMD, Central Water Commission, as published in Avendus Spark Strategy "Keeping the Faith" (Dec-26). State values read from map labels – verify against IMD.', style=S['note'])
+sh = sheet('S1_Rainfall_Reservoir', 24, freeze='C4')
+b.set_cell(sh, 'B1', string='2026 south-west monsoon: rainfall deviation by state, and reservoir levels (Dec-26)', style=S['title'])
+b.set_cell(sh, 'B2', string='Source: IMD, Central Water Commission, as published in Avendus Spark Strategy "Keeping the Faith" (Dec-26). State values read from map labels – verify against IMD.', style=S['note'])
 rain = [('Punjab', -40), ('Himachal Pradesh', -10), ('Uttarakhand', 9), ('Haryana', -23), ('Delhi', 4), ('Uttar Pradesh', 8), ('Rajasthan', -22), ('Sikkim', 9),
         ('Arunachal Pradesh', -44), ('Bihar', -32), ('Assam', -28), ('Nagaland', 6), ('Meghalaya', -60), ('Manipur', -46), ('Madhya Pradesh', -4), ('Jharkhand', -4),
         ('Tripura', -16), ('West Bengal', 1), ('Gujarat', -10), ('Mizoram', -19), ('Chhattisgarh', 5), ('Odisha', 29), ('Maharashtra', -19), ('Telangana', -18),
@@ -182,8 +198,8 @@ table(sh, r, 'Reservoir storage (% of live capacity)', ['Region / state', 'Dec-2
 LOG.append((sh, 'new sheet', 'State rainfall deviation 2026; reservoir levels Dec-25/Dec-26', 'Weather driver; verify against IMD/CWC'))
 
 # ---- 4f. Data centres
-sh = b.add_sheet('S1_Data_Centres', widths={'A': 34, 'B': 18, 'C': 16, 'D': 14, 'E': 60})
-b.set_cell(sh, 'A1', string='Data centres – India operational IT capacity, pipeline, city and player split', style=S['title'])
+sh = sheet('S1_Data_Centres', 30, freeze='C4')
+b.set_cell(sh, 'B1', string='Data centres – India operational IT capacity, pipeline, city and player split', style=S['title'])
 tl = [('2020', 375, 'PIB (Aug-26 release: ~375MW in 2020)'), ('End-2024', '=B7-161', 'C&W H1-25: 1,280MW less 161MW added in H1-25'),
       ('H1 2025', 1280, 'Cushman & Wakefield India DC Update H1 2025'), ('End-2025', '=B9-178', 'C&W H1-26: 1,789MW less 178MW added in H1-26'),
       ('H1 2026', 1789, 'Cushman & Wakefield India DC H1 2026 Update (23-Sep-26)'), ('2030 if pipeline built', '=B9+3860', 'C&W: 509MW under construction + 3,351MW planned')]
@@ -201,8 +217,8 @@ table(sh, r, 'Player-wise, 2025 (user-supplied; not updated – 2026 operator fi
 LOG.append((sh, 'new sheet', 'DC capacity timeline (same-source C&W), city split, pipeline, player table 2025', 'Emerging loads'))
 
 # ---- 4g. EV sales
-sh = b.add_sheet('S1_EV_Sales', widths={'A': 28, **{gl(c): 12 for c in range(2, 10)}, 'I': 70})
-b.set_cell(sh, 'A1', string='Electric vehicle sales by segment – India, units', style=S['title'])
+sh = sheet('S1_EV_Sales', 28, text_cols=('L',))
+b.set_cell(sh, 'B1', string='Electric vehicle sales by segment – India, units', style=S['title'])
 evy = ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 ev = {'e2W': [26837, 44826, 252776, 728214, 948408, 1136674, 1381841], 'e3W (e-rickshaw + L5)': [90000, 88000, 177000, 401000, 633000, 698000, 830818],
       'e4W (passenger)': [3000, 5000, 18000, 48000, 91000, 108700, 199952], 'e-CV (goods 4W+)': [500, 800, 1500, 3000, 6000, 8850, 19648],
@@ -215,8 +231,8 @@ table(sh, 3, 'EV sales (units)', ['Segment'] + evy + ['Source'], rows, sty, note
 LOG.append((sh, 'new sheet', 'EV sales by segment FY20–FY26', 'Emerging loads; non-2W FY20–24 approximate'))
 
 # ---- 4h. Green H2
-sh = b.add_sheet('S1_Green_H2', widths={'A': 46, 'B': 14, 'C': 12, 'D': 70})
-b.set_cell(sh, 'A1', string='Green hydrogen – capacity commissioned and awarded', style=S['title'])
+sh = sheet('S1_Green_H2', 44, text_cols=('G',), freeze='C4')
+b.set_cell(sh, 'B1', string='Green hydrogen – capacity commissioned and awarded', style=S['title'])
 table(sh, 3, 'Green H2', ['Item', 'Value', 'Unit', 'Source'],
       [['Commissioned production capacity (Feb-26)', 8000, 't H2/yr', 'MNRE / NGHM progress, as reported (Energetica India, Mar-26)'],
        ['Awarded production capacity (SIGHT Comp-II)', 862000, 't H2/yr', 'SECI SIGHT awards to 19 companies, as reported'],
@@ -228,11 +244,11 @@ LOG.append((sh, 'new sheet', 'Green H2 commissioned/awarded', 'Emerging loads'))
 # =====================================================================================
 # 5. Change log sheet
 # =====================================================================================
-sh = b.add_sheet('S1_Change_Log', widths={'A': 26, 'B': 16, 'C': 90, 'D': 90})
-b.set_cell(sh, 'A1', string=f'v2 change log – Section 1 (Demand) – {datetime.date(2026,12,18):%d-%b-%Y}', style=S['title'])
-b.set_cell(sh, 'A2', string='All other sheets, charts (69), external links and comments are unchanged from v1. Workbook recalculates fully on open.', style=S['note'])
-for j, h in enumerate(['Sheet', 'Cells', 'Change', 'Why']): b.set_cell(sh, f'{gl(1+j)}4', string=h, style=S['hdr'])
+sh = b.add_sheet('S1_Change_Log', widths={'B': 24, 'C': 16, 'D': 90, 'E': 90}, freeze='B5')
+b.set_cell(sh, 'B1', string=f'v2 change log – Section 1 (Demand) – {datetime.date(2026,12,18):%d-%b-%Y}', style=S['title'])
+b.set_cell(sh, 'B2', string='All other sheets, charts (69), external links and comments are unchanged from v1. Workbook recalculates fully on open.', style=S['note'])
+for j, h in enumerate(['Sheet', 'Cells', 'Change', 'Why']): b.set_cell(sh, f'{gl(2+j)}4', string=h, style=S['blk'])
 for i, (a, c_, d, e) in enumerate(LOG):
-    for j, v in enumerate((a, c_, d, e)): b.set_cell(sh, f'{gl(1+j)}{5+i}', string=v, style=S['txt'])
+    for j, v in enumerate((a, c_, d, e)): b.set_cell(sh, f'{gl(2+j)}{5+i}', string=v, style=S['txt'])
 b.save(OUT)
 print('saved', OUT, len(LOG), 'log entries')

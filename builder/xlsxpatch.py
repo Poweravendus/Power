@@ -98,8 +98,8 @@ class Book:
         el = etree.SubElement(nfs, q('numFmt')); el.set('numFmtId', str(nid)); el.set('formatCode', code)
         nfs.set('count', str(len(nfs))); return nid
 
-    def style(self, bold=False, color='000000', size=9, italic=False, fill=None, fmt=None, wrap=False, halign=None):
-        key = (bold, color, size, italic, fill, fmt, wrap, halign)
+    def style(self, bold=False, color='000000', size=9, italic=False, fill=None, fmt=None, wrap=False, halign=None, bottom=False):
+        key = (bold, color, size, italic, fill, fmt, wrap, halign, bottom)
         if key in self._style_cache: return self._style_cache[key]
         font = self._append('fonts', f'<font xmlns="{NS}">' + ('<b/>' if bold else '') + ('<i/>' if italic else '') +
                             f'<sz val="{size}"/><color rgb="FF{color}"/><name val="Arial"/><family val="2"/></font>')
@@ -107,16 +107,17 @@ class Book:
         if fill:
             fill_id = self._append('fills', f'<fill xmlns="{NS}"><patternFill patternType="solid"><fgColor rgb="FF{fill}"/><bgColor indexed="64"/></patternFill></fill>')
         nid = self.numfmt(fmt) if fmt else 0
+        bid = self._append('borders', f'<border xmlns="{NS}"><left/><right/><top/><bottom style="thin"><color auto="1"/></bottom><diagonal/></border>') if bottom else 0
         al = ''
         if wrap or halign:
             al = '<alignment' + (f' horizontal="{halign}"' if halign else '') + (' wrapText="1"' if wrap else '') + ' vertical="center"/>'
-        xf = (f'<xf xmlns="{NS}" numFmtId="{nid}" fontId="{font}" fillId="{fill_id}" borderId="0" xfId="0" applyFont="1"' +
+        xf = (f'<xf xmlns="{NS}" numFmtId="{nid}" fontId="{font}" fillId="{fill_id}" borderId="{bid}" xfId="0" applyFont="1"' + (' applyBorder="1"' if bottom else '') +
               (' applyFill="1"' if fill else '') + (' applyNumberFormat="1"' if fmt else '') + (' applyAlignment="1">' + al + '</xf>' if al else '/>'))
         idx = self._append('cellXfs', xf)
         self._style_cache[key] = idx; return idx
 
     # ---------- new sheet ----------
-    def add_sheet(self, name, widths=None, gridlines=False):
+    def add_sheet(self, name, widths=None, gridlines=False, freeze=None):
         sheets = self.wb.find(q('sheets'))
         sid = max(int(s.get('sheetId')) for s in sheets) + 1
         n = 1
@@ -126,8 +127,13 @@ class Book:
         cols = ''
         if widths:
             cols = '<cols>' + ''.join(f'<col min="{ci(c)}" max="{ci(c)}" width="{w}" customWidth="1"/>' for c, w in widths.items()) + '</cols>'
+        pane = ''
+        if freeze:
+            fc, fr = split_ref(freeze)
+            pane = (f'<pane xSplit="{ci(fc)-1}" ySplit="{fr-1}" topLeftCell="{freeze}" activePane="bottomRight" state="frozen"/>'
+                    f'<selection pane="bottomRight" activeCell="{freeze}" sqref="{freeze}"/>')
         xml = (f'<worksheet xmlns="{NS}" xmlns:r="{RNS}"><sheetViews><sheetView workbookViewId="0"' + ('' if gridlines else ' showGridLines="0"') +
-               f'/></sheetViews><sheetFormatPr defaultRowHeight="12"/>{cols}<sheetData/><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>')
+               f'>{pane}</sheetView></sheetViews><sheetFormatPr defaultColWidth="8.6640625" defaultRowHeight="12" customHeight="1"/>{cols}<sheetData/><pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>')
         self.files[path] = xml.encode(); self.order.append(path)
         el = etree.SubElement(sheets, q('sheet')); el.set('name', name); el.set('sheetId', str(sid)); el.set(f'{{{RNS}}}id', rid)
         r = etree.SubElement(self.rels, f'{{{PR}}}Relationship'); r.set('Id', rid)
