@@ -1,0 +1,167 @@
+report_month,fy,fuel,sector,mw,event_type,description,source_url
+2019-06,FY20,coal,Private,45,addition,Niwari TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/f4dd39b5-eadd-4215-a89b-7c20b0b3c203
+2019-07,FY20,coal,State,660,addition,IB Valley TPS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/60bd868e-7b02-454f-9536-ee0b2e30bb25
+2019-07,FY20,coal,Central,660,addition,Nabinagar STPS U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/60bd868e-7b02-454f-9536-ee0b2e30bb25
+2019-08,FY20,coal,State,660,addition,IB Valley TPS U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/57fb1d6f-425a-48fc-b2cd-76d146a4cfb8
+2019-08,FY20,diesel,State,127.92,retirement,Yelhanka DG U1-6,https://cea.nic.in/api/dashboardReports/download-pdf/en/57fb1d6f-425a-48fc-b2cd-76d146a4cfb8
+2019-08,FY20,coal,State,200,retirement,Korba-II TPP U1-4,https://cea.nic.in/api/dashboardReports/download-pdf/en/57fb1d6f-425a-48fc-b2cd-76d146a4cfb8
+2019-09,FY20,coal,Central,660,addition,Tanda TPS U5,https://cea.nic.in/api/dashboardReports/download-pdf/en/e245d7fa-6501-4437-8ced-ec4c4d07302f
+2019-09,FY20,coal,Central,660,addition,Khargone STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/e245d7fa-6501-4437-8ced-ec4c4d07302f
+2019-09,FY20,coal,Private,500,retirement,Trombay TPS U6 (booked under coal by CEA),https://cea.nic.in/api/dashboardReports/download-pdf/en/e245d7fa-6501-4437-8ced-ec4c4d07302f
+2019-09,FY20,coal,Private,60,retirement,Sabarmati (C) U15-16,https://cea.nic.in/api/dashboardReports/download-pdf/en/e245d7fa-6501-4437-8ced-ec4c4d07302f
+2019-09,FY20,coal,State,135,retirement,Rajghat TPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/e245d7fa-6501-4437-8ced-ec4c4d07302f
+2019-10,FY20,coal,State,800,addition,Wanakbori TPS U8,https://cea.nic.in/api/dashboardReports/download-pdf/en/68f1475a-3bfe-47ac-94be-3aff08ff3a87
+2019-12,FY20,lignite,Central,500,addition,Neyveli New TPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb4b62b2-6777-451f-9200-c7c8e9dcc35b
+2019-12,FY20,coal,Central,800,addition,Darlipali STPS U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb4b62b2-6777-451f-9200-c7c8e9dcc35b
+2020-01,FY20,coal,State,420,retirement,Parli TPS U4-5,https://cea.nic.in/api/dashboardReports/download-pdf/en/4d06b0c2-e331-4d8d-90c8-60079b3ad243
+2020-01,FY20,coal,State,110,retirement,DPL TPS U6,https://cea.nic.in/api/dashboardReports/download-pdf/en/4d06b0c2-e331-4d8d-90c8-60079b3ad243
+2020-01,FY20,gas,Private,18.14,revision,Kondapalli CCPP capacity revision (+),https://cea.nic.in/api/dashboardReports/download-pdf/en/4d06b0c2-e331-4d8d-90c8-60079b3ad243
+2020-02,FY20,hydro,Central,300,addition,Kameng HPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/42dea707-4943-4bbb-975e-bdb7ae38dfc6
+2020-03,FY20,coal,State,660,addition,Suratgarh TPS U7,https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-03,FY20,coal,Central,660,addition,Khargone STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-03,FY20,coal,State,420,retirement,"Kothagudem TPS U1,2,4,5,7",https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-03,FY20,coal,Central,130,retirement,Chandrapura (DVC) U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-03,FY20,lignite,Central,150,retirement,"Neyveli TPS-I U1,9",https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-03,FY20,coal,State,210,retirement,Panipat TPS U5,https://cea.nic.in/api/dashboardReports/download-pdf/en/a10708a3-4b43-4d52-90e1-f86061de0d5c
+2020-05,FY21,gas,State,36.15,addition,Namrup CCPP U8,https://cea.nic.in/api/dashboardReports/download-pdf/en/8c5eac6d-3dac-4f97-8c14-9f6387787f22
+2020-06,FY21,coal,State,270,addition,Bhadradri TPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/230a866f-16a6-4076-91a2-b71bacaac7ee
+2020-07,FY21,coal,Central,800,addition,Lara STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/5f8e4c0f-bea1-4f29-9f14-10e8c17dd85d
+2020-07,FY21,lignite,Central,250,retirement,"Neyveli TPS-I U2,3,4,8",https://cea.nic.in/api/dashboardReports/download-pdf/en/5f8e4c0f-bea1-4f29-9f14-10e8c17dd85d
+2020-08,FY21,gas,State,35,retirement,Namrup CCPP U4-5,https://cea.nic.in/api/dashboardReports/download-pdf/en/2bd5751d-e408-4589-84ad-0fa24d0d8bea
+2020-09,FY21,lignite,Central,100,retirement,Neyveli TPS-I U5-6,https://cea.nic.in/api/dashboardReports/download-pdf/en/58aeec21-7b05-4b50-bbac-c6cfa43892c7
+2020-12,FY21,coal,State,270,addition,Bhadradri TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/bdad3ca2-61db-4775-b9c6-ecaa1574ca6f
+2020-12,FY21,hydro,Private,99,addition,Singoli Bhatwari HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/bdad3ca2-61db-4775-b9c6-ecaa1574ca6f
+2021-01,FY21,hydro,State,111,addition,Sawra Kuddu HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/37f932ee-5180-4012-9198-45ec67db4536
+2021-01,FY21,coal,Central,660,addition,Meja STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/37f932ee-5180-4012-9198-45ec67db4536
+2021-01,FY21,hydro,Central,150,addition,Kameng HPS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/37f932ee-5180-4012-9198-45ec67db4536
+2021-01,FY21,coal,State,240,retirement,Korba-III U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/37f932ee-5180-4012-9198-45ec67db4536
+2021-01,FY21,lignite,State,140,retirement,Kutch Lignite TPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/37f932ee-5180-4012-9198-45ec67db4536
+2021-02,FY21,coal,Central,800,addition,Gadarwara STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/7c76c647-cb8a-47a0-ab62-b536860f5a6f
+2021-02,FY21,lignite,Central,500,addition,Neyveli New TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/7c76c647-cb8a-47a0-ab62-b536860f5a6f
+2021-02,FY21,hydro,Central,150,addition,Kameng HPS U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/7c76c647-cb8a-47a0-ab62-b536860f5a6f
+2021-03,FY21,coal,State,270,addition,Bhadradri TPP U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/c6475f39-2913-480b-8d06-8f1279b2f4f0
+2021-03,FY21,coal,Central,660,addition,Nabinagar STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/c6475f39-2913-480b-8d06-8f1279b2f4f0
+2021-03,FY21,coal,Central,660,addition,Tanda TPS U6,https://cea.nic.in/api/dashboardReports/download-pdf/en/c6475f39-2913-480b-8d06-8f1279b2f4f0
+2021-03,FY21,gas,State,16.5,retirement,Baramura GT U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/c6475f39-2913-480b-8d06-8f1279b2f4f0
+2021-03,FY21,gas,State,16,retirement,Rokhia GT U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/c6475f39-2913-480b-8d06-8f1279b2f4f0
+2021-06,FY22,hydro,Private,113,addition,Rongnichu HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/1e5c1cad-05aa-458e-b318-b24b25ffc3f3
+2021-06,FY22,coal,Central,210,retirement,Bokaro B TPS U3 (w.e.f. 01.04.2021),https://cea.nic.in/api/dashboardReports/download-pdf/en/1e5c1cad-05aa-458e-b318-b24b25ffc3f3
+2021-06,FY22,coal,Central,460,retirement,Talcher (Old) TPS U1-6 (w.e.f. 01.04.2021),https://cea.nic.in/api/dashboardReports/download-pdf/en/1e5c1cad-05aa-458e-b318-b24b25ffc3f3
+2021-07,FY22,coal,Central,800,addition,Darlipali STPS U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/801f7080-ad5a-44c1-bf49-10ca30afbea4
+2021-07,FY22,hydro,Private,45,uprate,Karcham Wangtoo HPS 1000->1045,https://cea.nic.in/api/dashboardReports/download-pdf/en/801f7080-ad5a-44c1-bf49-10ca30afbea4
+2021-08,FY22,hydro,State,45,uprate,Kalinadi HPS U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/b0103651-2bf6-4dfc-b571-eb9514235290
+2021-08,FY22,coal,Private,600,reclass_out,Sterlite TPP U1 converted IPP->CPP,https://cea.nic.in/api/dashboardReports/download-pdf/en/b0103651-2bf6-4dfc-b571-eb9514235290
+2021-09,FY22,hydro,Private,100,addition,Sorang HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6001684-10fe-4868-b88d-8a0ce9d04b68
+2021-09,FY22,coal,State,210,retirement,Koradi TPS U7,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6001684-10fe-4868-b88d-8a0ce9d04b68
+2021-09,FY22,gas,Private,9,retirement,Adamtilla CCPP U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6001684-10fe-4868-b88d-8a0ce9d04b68
+2021-09,FY22,gas,Private,15.5,retirement,Baskhandi CCPP U1-4,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6001684-10fe-4868-b88d-8a0ce9d04b68
+2021-10,FY22,coal,State,660,addition,Suratgarh TPS U8,https://cea.nic.in/api/dashboardReports/download-pdf/en/f4fdaad4-693f-45d0-9466-ad262c077e47
+2021-10,FY22,coal,Central,660,addition,Barh I U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/f4fdaad4-693f-45d0-9466-ad262c077e47
+2021-10,FY22,coal,Private,900,reclass_out,JSW Ratnagiri TPP U2-4 used as CPP,https://cea.nic.in/api/dashboardReports/download-pdf/en/f4fdaad4-693f-45d0-9466-ad262c077e47
+2021-11,FY22,coal,Central,250,addition,Nabinagar TPP (BRBCL) U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/2aec789b-cdca-4acd-b056-456fbf5b1418
+2021-12,FY22,coal,Private,525,addition,Tuticorin TPP St-IV U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/ecdf3732-7b1d-451c-a2c5-9e0b9f758e4a
+2022-01,FY22,coal,State,270,addition,Bhadradri TPP U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/492d344f-e68f-4c6e-9401-8e7b9a4ba302
+2022-01,FY22,coal,State,660,addition,Harduaganj TPS U10,https://cea.nic.in/api/dashboardReports/download-pdf/en/492d344f-e68f-4c6e-9401-8e7b9a4ba302
+2022-01,FY22,coal,State,220,retirement,Muzaffarpur TPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/492d344f-e68f-4c6e-9401-8e7b9a4ba302
+2022-02,FY22,hydro,State,12.3,uprate,Hirakud HPS U5-6,https://cea.nic.in/api/dashboardReports/download-pdf/en/a4708645-4c3f-461a-b9d3-f2c3f4b8a6e7
+2022-03,FY22,coal,Central,660,addition,Nabinagar STPP U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/84c0fe31-65fc-4d29-b4ec-f421f13f4e2e
+2022-03,FY22,hydro,Private,180,addition,Bajoli Holi HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/84c0fe31-65fc-4d29-b4ec-f421f13f4e2e
+2022-03,FY22,coal,State,60,retirement,Bandel TPS U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/84c0fe31-65fc-4d29-b4ec-f421f13f4e2e
+2022-03,FY22,coal,State,420,retirement,Kolaghat TPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/84c0fe31-65fc-4d29-b4ec-f421f13f4e2e
+2022-03,FY22,hydro,State,18,uprate,Bhakra Left HPS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/84c0fe31-65fc-4d29-b4ec-f421f13f4e2e
+2022-05,FY23,gas,State,20,retirement,Siliguri GPS U1 (removed),https://cea.nic.in/api/dashboardReports/download-pdf/en/e4d40914-37b3-47ff-9d12-462486a3eb8b
+2022-05,FY23,gas,State,0.3,revision,Ramgarh CCPP U4 corrected 37.8->37.5 (-),https://cea.nic.in/api/dashboardReports/download-pdf/en/e4d40914-37b3-47ff-9d12-462486a3eb8b
+2022-06,FY23,hydro,State,120,addition,Vyasi HPS,https://cea.nic.in/api/dashboardReports/download-pdf/en/721d658e-f6fd-4866-8db1-4a41ec53d6ae
+2022-06,FY23,hydro,State,7.65,uprate,Nariamangalam HEP,https://cea.nic.in/api/dashboardReports/download-pdf/en/721d658e-f6fd-4866-8db1-4a41ec53d6ae
+2022-06,FY23,gas,State,23,derate,"Namrup CCGT U2,3,6 derated",https://cea.nic.in/api/dashboardReports/download-pdf/en/721d658e-f6fd-4866-8db1-4a41ec53d6ae
+2022-09,FY23,diesel,State,52.66,revision,A&N Islands diesel revised 40.05->92.71 (+),https://cea.nic.in/api/dashboardReports/download-pdf/en/884e5cff-bd35-4f09-95a8-fda778320ec0
+2022-09,FY23,gas,State,32,retirement,Rokhia GT U3-6,https://cea.nic.in/api/dashboardReports/download-pdf/en/884e5cff-bd35-4f09-95a8-fda778320ec0
+2022-10,FY23,coal,State,94,retirement,Obra TPS U7,https://cea.nic.in/api/dashboardReports/download-pdf/en/fa9674ea-1466-4c2f-a366-c083a99f62d2
+2022-11,FY23,diesel,State,26.83,revision,Lakshadweep diesel capacity included (+),https://cea.nic.in/api/dashboardReports/download-pdf/en/4e30e30e-2612-4f3e-82af-2f00998f53bd
+2022-12,FY23,coal,Central,210,retirement,Durgapur TPS U4 (DVC),https://cea.nic.in/api/dashboardReports/download-pdf/en/019c2733-ce80-408b-b90f-21ca602020b1
+2023-01,FY23,coal,Central,660,addition,North Karanpura STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/72257552-7183-4fab-bea1-448c33478413
+2023-03,FY23,coal,State,800,addition,Damodaram Sanjeevaiah TPS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/fa136688-2236-4015-b1f9-a065a9d0077b
+2023-06,FY24,nuclear,Central,700,addition,Kakrapar APS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/6f83a0f0-dde2-4b02-9cab-6d6b0307e9b6
+2023-06,FY24,coal,Central,660,addition,Barh I U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/6f83a0f0-dde2-4b02-9cab-6d6b0307e9b6
+2023-07,FY24,gas,Private,214,addition,Kashipur CCPP Ph-II,https://cea.nic.in/api/dashboardReports/download-pdf/en/520b1cd6-fefc-4b94-af0e-e16cb6520b2d
+2023-08,FY24,coal,Private,300,reclass_in,"Shree Cement TPS 2x150 (commissioned FY12, first included Aug-2023)",https://cea.nic.in/api/dashboardReports/download-pdf/en/1a308800-12ba-4666-8757-093d34b55c25
+2023-09,FY24,coal,Central,800,addition,Telangana STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/01b98733-8e4e-4243-867d-99b8716c4670
+2023-09,FY24,coal,Private,50,uprate,Anuppur TPP 1200->1250,https://cea.nic.in/api/dashboardReports/download-pdf/en/01b98733-8e4e-4243-867d-99b8716c4670
+2023-10,FY24,coal,State,220,retirement,Parichha TPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/76bde334-ef7f-48f9-af62-ef41f0d5b8cc
+2023-11,FY24,hydro,State,30,addition,Naitwar Mori HEP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/d7e08c48-6535-4eee-b905-c18373642531
+2023-12,FY24,hydro,State,30,addition,Naitwar Mori HEP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/6e9377ea-08c4-451b-997f-4540a388c27c
+2023-12,FY24,coal,State,800,addition,Dr N Tata Rao TPS U8,https://cea.nic.in/api/dashboardReports/download-pdf/en/6e9377ea-08c4-451b-997f-4540a388c27c
+2023-12,FY24,coal,Private,150,addition,Shirpur TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/6e9377ea-08c4-451b-997f-4540a388c27c
+2024-01,FY24,coal,Private,414,reclass_in,OPG Power existing station (4 units) first included,https://cea.nic.in/api/dashboardReports/download-pdf/en/86b81836-c4b7-49b2-8195-e492cb80eca0
+2024-01,FY24,hydro,State,18,uprate,Bhakra Left HPS U1 108->126,https://cea.nic.in/api/dashboardReports/download-pdf/en/86b81836-c4b7-49b2-8195-e492cb80eca0
+2024-02,FY24,coal,State,660,addition,Obra-C STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/32552828-179c-465d-b1ad-85ec686d71f8
+2024-02,FY24,coal,State,660,addition,Jawaharpur STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/32552828-179c-465d-b1ad-85ec686d71f8
+2024-02,FY24,coal,Central,800,addition,Telangana STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/32552828-179c-465d-b1ad-85ec686d71f8
+2024-02,FY24,coal,Central,660,addition,North Karanpura STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/32552828-179c-465d-b1ad-85ec686d71f8
+2024-03,FY24,nuclear,Central,700,addition,Kakrapar APP U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/92077359-bdea-45cc-bddb-5118a654288d
+2024-04,FY25,gas,Private,220,retirement,GMR Kakinada U1-5,https://cea.nic.in/api/dashboardReports/download-pdf/en/122395c2-aeb8-4591-b86b-31597527563a
+2024-09,FY25,coal,Private,60,addition,Maadurga TPP U1-2 (2x30),https://cea.nic.in/api/dashboardReports/download-pdf/en/20188d94-de34-4f34-9462-7d44e7dd33ef
+2024-10,FY25,hydro,State,40,addition,Thottiyar HEP U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/68ac35ef-4e62-488f-9f8f-d783b36edfb9
+2024-12,FY25,coal,Central,660,addition,Ghatampur TPP U1 (NUPPL),https://cea.nic.in/api/dashboardReports/download-pdf/en/0caa16db-c663-42da-89ff-d9aee3b52d69
+2024-12,FY25,coal,State,660,addition,Jawaharpur STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/0caa16db-c663-42da-89ff-d9aee3b52d69
+2025-01,FY25,coal,Central,660,addition,Khurja STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/7bbf66f6-de6c-443d-82da-76ef68748bac
+2025-01,FY25,coal,State,800,addition,Yadadri TPS U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/7bbf66f6-de6c-443d-82da-76ef68748bac
+2025-02,FY25,coal,State,660,addition,Bhusawal TPS U6,https://cea.nic.in/api/dashboardReports/download-pdf/en/d0a79810-aa81-494e-bfa0-e70ab968b274
+2025-02,FY25,coal,State,660,addition,Panki TPS Extn U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/d0a79810-aa81-494e-bfa0-e70ab968b274
+2025-02,FY25,gas,State,370.05,addition,Yelahanka CCPP (KPCL),https://cea.nic.in/api/dashboardReports/download-pdf/en/d0a79810-aa81-494e-bfa0-e70ab968b274
+2025-03,FY25,hydro,Central,600,addition,Parbati-II HPS U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/9f594e3b-4a87-4000-b9e1-8170f21a9e8c
+2025-03,FY25,hydro,State,100,addition,UHL-III HPS U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/9f594e3b-4a87-4000-b9e1-8170f21a9e8c
+2025-03,FY25,hydro,State,60,addition,Pallivasal Extn HPS U1-2,https://cea.nic.in/api/dashboardReports/download-pdf/en/9f594e3b-4a87-4000-b9e1-8170f21a9e8c
+2025-03,FY25,gas,Private,655,retirement,Paguthan CCPP U1-4,https://cea.nic.in/api/dashboardReports/download-pdf/en/9f594e3b-4a87-4000-b9e1-8170f21a9e8c
+2025-04,FY26,coal,All,2825,temp_removal,Long-outage coal capacity removed temporarily w.e.f. 30.04.2025,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-04,FY26,gas,All,4400.84,temp_removal,Long-outage gas capacity removed temporarily w.e.f. 30.04.2025,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-04,FY26,nuclear,Central,100,temp_removal,Long-outage nuclear capacity removed temporarily w.e.f. 30.04.2025,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-04,FY26,hydro,Central,200,addition,Parbati-II HPS U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-04,FY26,nuclear,Central,700,addition,RAPS U7,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-04,FY26,coal,Private,350,addition,JSW Energy (Utkal) U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/4cbc61ac-4890-4339-b27c-072d6c418cd0
+2025-05,FY26,coal,State,830,retirement,Satpura TPS U6-9 (already within temporarily-removed capacity; no net deduction),https://cea.nic.in/api/dashboardReports/download-pdf/en/d470ea87-89fb-4d13-a5d5-ab4f5bbfc6d9
+2025-06,FY26,coal,Central,660,addition,North Karanpura STPP U3 (CoD 14.04.2025),https://cea.nic.in/api/dashboardReports/download-pdf/en/b0803b75-3349-44d5-8433-5e575a1c4ae3
+2025-06,FY26,coal,Central,660,addition,Barh I U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/b0803b75-3349-44d5-8433-5e575a1c4ae3
+2025-06,FY26,coal,State,660,addition,Obra C U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/b0803b75-3349-44d5-8433-5e575a1c4ae3
+2025-06,FY26,hydro,Central,250,addition,Tehri PSP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/b0803b75-3349-44d5-8433-5e575a1c4ae3
+2025-06,FY26,hydro,Private,1200,addition,Pinnapuram PSP U1-5 (5x240),https://cea.nic.in/api/dashboardReports/download-pdf/en/b0803b75-3349-44d5-8433-5e575a1c4ae3
+2025-07,FY26,coal,Private,350,addition,Thamminapatnam TPS U3 (Meenakshi),https://cea.nic.in/api/dashboardReports/download-pdf/en/03e19278-00f5-4ea0-9c44-9eda38bd35d7
+2025-07,FY26,coal,Private,600,addition,Vedanta Chhattisgarh TPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/03e19278-00f5-4ea0-9c44-9eda38bd35d7
+2025-07,FY26,hydro,Central,250,addition,Tehri PSP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/03e19278-00f5-4ea0-9c44-9eda38bd35d7
+2025-07,FY26,coal,State,800,addition,Yadadri TPS U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/03e19278-00f5-4ea0-9c44-9eda38bd35d7
+2025-08,FY26,coal,Private,350,addition,Meenakshi Ph-II U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/be293106-6244-4eb2-bd9f-5621a7c6fa5d
+2025-08,FY26,hydro,Private,240,addition,Kutehr HEP U1-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/be293106-6244-4eb2-bd9f-5621a7c6fa5d
+2025-08,FY26,hydro,Private,240,addition,Pinnapuram PSP U7-8,https://cea.nic.in/api/dashboardReports/download-pdf/en/be293106-6244-4eb2-bd9f-5621a7c6fa5d
+2025-09,FY26,coal,Central,660,addition,Khurja STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/a6171bc6-d1fc-4b62-aa9f-7e9ec96e443d
+2025-10,FY26,hydro,Private,240,addition,Pinnapuram PSP U5 (as listed by CEA),https://cea.nic.in/api/dashboardReports/download-pdf/en/599acdd9-8333-4642-a0fa-459d6c56dc53
+2025-10,FY26,coal,Central,800,addition,Patratu STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/599acdd9-8333-4642-a0fa-459d6c56dc53
+2025-11,FY26,coal,Central,660,addition,Buxar TPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/abb9ef64-9b27-4f46-87d0-fbe5b5a13441
+2025-11,FY26,coal,Central,660,addition,Ghatampur TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/abb9ef64-9b27-4f46-87d0-fbe5b5a13441
+2025-11,FY26,coal,Private,44,reclass_in,Shree Cement TPS U3-5 converted CPP->IPP,https://cea.nic.in/api/dashboardReports/download-pdf/en/abb9ef64-9b27-4f46-87d0-fbe5b5a13441
+2025-12,FY26,hydro,Central,250,addition,Tehri PSP U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/5c0338e9-ed74-4fef-9515-290620ea4483
+2025-12,FY26,hydro,Central,250,addition,Subansiri Lower U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/5c0338e9-ed74-4fef-9515-290620ea4483
+2026-01,FY26,coal,State,800,addition,Yadadri TPS U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/60260fb1-c3d3-4f99-8983-5d66e9b1b648
+2026-01,FY26,hydro,Central,250,addition,Subansiri Lower U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/60260fb1-c3d3-4f99-8983-5d66e9b1b648
+2026-01,FY26,coal,State,800,addition,North Chennai TPP St-3 U6,https://cea.nic.in/api/dashboardReports/download-pdf/en/60260fb1-c3d3-4f99-8983-5d66e9b1b648
+2026-03,FY26,hydro,Central,250,addition,Subansiri Lower U1 (CoD 28.02.2026),https://cea.nic.in/api/dashboardReports/download-pdf/en/9cd67eaa-07c9-430a-8f6b-4e4a67d3b0e7
+2026-03,FY26,coal,State,660,addition,Sagardighi U5,https://cea.nic.in/api/dashboardReports/download-pdf/en/9cd67eaa-07c9-430a-8f6b-4e4a67d3b0e7
+2026-03,FY26,coal,Private,70,reclass_in,Tulsyan NEC U1-2 converted CPP->IPP,https://cea.nic.in/api/dashboardReports/download-pdf/en/9cd67eaa-07c9-430a-8f6b-4e4a67d3b0e7
+2026-04,FY27,hydro,Central,250,addition,Tehri PSP U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/201d1b7a-2522-4f7a-bfc3-4c741c808696
+2026-04,FY27,coal,State,62.5,retirement,Ramagundam-B TPS U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/201d1b7a-2522-4f7a-bfc3-4c741c808696
+2026-04,FY27,coal,Central,20,uprate,Dadri U5-6 490->500 each,https://cea.nic.in/api/dashboardReports/download-pdf/en/201d1b7a-2522-4f7a-bfc3-4c741c808696
+2026-04,FY27,gas,State,175,retirement,Pampore GPS U1-7 (already within temporarily-removed capacity; no net deduction),https://cea.nic.in/api/dashboardReports/download-pdf/en/201d1b7a-2522-4f7a-bfc3-4c741c808696
+2026-05,FY27,hydro,Central,250,addition,Subansiri Lower U4,https://cea.nic.in/api/dashboardReports/download-pdf/en/e1161c15-25c9-4486-b584-e385a8003745
+2026-05,FY27,hydro,Private,50,addition,Tidong-I U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/e1161c15-25c9-4486-b584-e385a8003745
+2026-05,FY27,coal,Central,800,addition,Patratu STPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/e1161c15-25c9-4486-b584-e385a8003745
+2026-05,FY27,coal,State,800,addition,Yadadri TPS U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/e1161c15-25c9-4486-b584-e385a8003745
+2026-06,FY27,coal,Central,660,addition,Ghatampur U3,https://cea.nic.in/api/dashboardReports/download-pdf/en/0c9b9ff3-4a14-4bba-8d26-eefd5b8bbb25
+2026-06,FY27,hydro,Private,100,addition,Tidong-I U2-3,https://cea.nic.in/api/dashboardReports/download-pdf/en/0c9b9ff3-4a14-4bba-8d26-eefd5b8bbb25
+2026-08,FY27,coal,Private,150,addition,Nagai TPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,coal,Central,660,addition,Buxar TPP U2,https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,coal,Central,440,retirement,Tanda TPS St-I U1-4,https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,gas,Private,208,retirement,Godavari CCPP (already removed w.e.f. 30.04.2025; not deducted again),https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,coal+lignite,All,370,temp_removal,Long-outage coal & lignite capacity removed temporarily w.e.f. 31.08.2026 (CEA does not split; IC tables imply coal 120 / lignite 250),https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,gas,All,978.4,temp_removal,Long-outage gas capacity removed temporarily w.e.f. 31.08.2026,https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-08,FY27,diesel,All,300.861,temp_removal,Long-outage diesel capacity removed temporarily w.e.f. 31.08.2026,https://cea.nic.in/api/dashboardReports/download-pdf/en/1c00da2a-33af-4587-9b37-f4374522c81e
+2026-09,FY27,coal,State,660,addition,Udangudi STPP U1,https://cea.nic.in/api/dashboardReports/download-pdf/en/b353d351-b900-43e1-b5b1-98a76342e0f1
+2026-10,FY27,hydro,Central,250,addition,Subansiri Lower U5,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb5966d3-82ad-4ea4-9c53-03922adc610f

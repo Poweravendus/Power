@@ -1,0 +1,19 @@
+as_of,category,on_stream_nos,on_stream_MW,offstream_open_nos,offstream_open_MW,offstream_closed_nos,offstream_closed_MW,offstream_total_nos,offstream_total_MW,total_nos,total_MW,source_url
+2026-11,Potential,61,55170.6,76,91083,187,205019,263,296102,324,351272.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,In Operation,8,4845.6,,,2,2580,2,2580,10,7425.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Under Construction,3,3850,7,10420,2,2550,9,12970,12,16820,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,DPR concurred/appraised by CEA,2,1640,3,3900,3,4860,6,8760,8,10400,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Under Examination,0,0,,,,,0,0,0,0,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Under S&I - in CEA,1,1000,17,30800,25,37800,42,68600,43,69600,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Under S&I - not in CEA,1,500,1,600,10,13300,11,13900,12,14400,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Under S&I total,2,1500,18,31400,35,51100,53,82500,55,84000,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-11,Grand total except in operation,7,6990,28,45720,40,58510,68,104230,75,111220,https://cea.nic.in/api/dashboardReports/download-pdf/en/213edb2f-50a1-41b1-9e93-1afa02208c9a
+2026-03,Potential,63,56926,,,,,199,231670,262,288595.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,In Operation,8,4595.6,,,,,2,2580,10,7175.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Under Construction,4,4100,,,,,8,12020,12,16120,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,DPR concurred/appraised by CEA,1,1000,,,,,4,5580,5,6580,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Under Examination,1,640,,,,,0,0,1,640,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Under S&I - in CEA,1,1000,,,,,31,49560,32,50560,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Under S&I - not in CEA,1,500,,,,,32,42050,33,42550,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Under S&I total,2,1500,,,,,63,91610,65,93110,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8
+2026-03,Grand total except in operation,8,7240,,,,,75,109210,83,116450,https://cea.nic.in/api/dashboardReports/download-pdf/en/d06dd86c-b261-46ca-9bf7-482a42b336f8

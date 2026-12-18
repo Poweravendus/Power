@@ -1,0 +1,96 @@
+company,scope,status,fuel,value_MW,as_of,source_url,page,note
+NTPC,"Group (incl. JVs/subs, incl. NGEL)",operational,Coal,67364,2026-12-12,https://ntpc.co.in/installed-capacity,"Installed Capacity page, regional table total","NTPC-owned 54,750 + JV/sub 12,614; site last updated 17-Dec-2026; group total 91,673.99 matches 12-Dec-2026 BSE disclosure"
+NTPC,Group,operational,Gas/liquid fuel,6511,2026-12-12,https://ntpc.co.in/installed-capacity,same,"owned 4,017 + JV 2,494"
+NTPC,Group,operational,Hydro (incl. small hydro),3757,2026-12-12,https://ntpc.co.in/installed-capacity,same,"owned 800+8; JV 2,925+24"
+NTPC,Group,operational,Solar,12019.04,2026-12-12,https://ntpc.co.in/installed-capacity,same,"owned 1,417 + JV/sub 10,602.04"
+NTPC,Group,operational,Wind,1022.95,2026-12-12,https://ntpc.co.in/installed-capacity,same,JV/sub
+NTPC,Group,operational,Storage,1000,2026-12-12,https://ntpc.co.in/installed-capacity,same,"""Energy Storage"" 1 plant, JV/sub, NR region (THDC Tehri PSP presumed - not stated)"
+NTPC,Group,operational,Total,91673.99,2026-12-12,https://ntpc.co.in/installed-capacity,same,"commercial capacity 90,594 MW (BSE disclosure 12-Dec-2026, https://assets.stockscans.in/docs/8vzhjzbtpo4h5x71vb08wa8m.pdf); H1-end figure 91,506 MW per Q2 FY27 call"
+NTPC,Group,under construction,Coal,17320,2026-12-17,https://ntpc.co.in/future-capacity-additions,Future Capacity Additions page,"owned 14,120 + JV 3,200 (Meja-II 2,400, Patratu 800); call: 17.32 GW"
+NTPC,Group,under construction,Hydro,3581,2026-12-17,https://ntpc.co.in/future-capacity-additions,same,"owned 811 + JV 2,770"
+NTPC,Group,under construction,"RE (solar/wind/hybrid, split not given)",15829.71,2026-12-17,https://ntpc.co.in/future-capacity-additions,same,"owned 66 + JV/sub 15,763.71"
+NTPC,Group,under planning,Coal,3000,2026-12-17,https://ntpc.co.in/future-capacity-additions,same,"TTPP-IV 800, Bhilai Exp 800, BRBCL-II 800, Jhabua Exp 600"
+NTPC Green Energy,Group,operational,RE total (solar+wind; split not found),11430.59,2026-12-12,https://assets.stockscans.in/docs/vwyc6rr0eehnp3x2wi0so66i.pdf,p.1,"installed; commercial 11,424.29 before this addition. Fuel split not found in reachable docs"
+Adani Power,Consolidated portfolio,operational,Coal,18290,2026-11-17 (Nov-2026 investor deck),https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,"p.8, p.12-13, p.34","18,330 MW total incl 40 MWp Bitta solar; includes 1,200 MW Mutiara (Moxie, 49% held); 13 thermal assets sum to 18,290"
+Adani Power,Consolidated portfolio,operational,Solar,40,2026-11-17,https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,p.34 note 1,"Bitta, Kutch (MWp)"
+Adani Power,Consolidated portfolio,operational,Total,18330,2026-11-17,https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,p.8,
+Adani Power,Consolidated portfolio,under construction,Coal,11720,2026-11-17,https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,p.8,"of 23,720 MW locked-in (13 projects by FY32); +3 GW proposal stage excluded"
+Adani Power,Consolidated portfolio,locked-in pipeline,Coal,23720,2026-11-17,https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,p.18,"includes the 11,720 under construction"
+Adani Power,Consolidated portfolio,pending acquisition,Hydro,330,Q2 FY27 call 26-Oct-2026,https://assets.stockscans.in/docs/tkyah8go1bhc92bckszohx5q.pdf,p.4,GVK Alaknanda - APL declared successful resolution applicant; not yet in operating count
+Adani Green Energy,Consolidated,operational,Solar,14550,2026-09-30,https://assets.stockscans.in/docs/rm32w20k3kwinoyu1gkncvru.pdf,"p.15 (Q2 FY27 presentation, 21-Oct-2026)",MW AC
+Adani Green Energy,Consolidated,operational,Wind,2947,2026-09-30,https://assets.stockscans.in/docs/rm32w20k3kwinoyu1gkncvru.pdf,p.15,
+Adani Green Energy,Consolidated,operational,Hybrid (solar+wind),3266,2026-09-30,https://assets.stockscans.in/docs/rm32w20k3kwinoyu1gkncvru.pdf,p.15,
+Adani Green Energy,Consolidated,operational,Total,20763,2026-09-30,https://assets.stockscans.in/docs/rm32w20k3kwinoyu1gkncvru.pdf,p.15,
+Adani Green Energy,Consolidated,operational,Storage (BESS) MWh,6630,2026-09-30,https://assets.stockscans.in/docs/iynqnucb8hgkysibubx936uc.pdf,p.29 (Q2 results press release),"6.63 GWh energy, not MW"
+Adani Green Energy,Consolidated,under construction,RE (approx.),5000,2026-10-21,https://assets.stockscans.in/docs/rm32w20k3kwinoyu1gkncvru.pdf,p.28,"""Facilities available for ~5 GW under-construction RE projects and ~2 GWh under construction BESS"" - approximate, as stated"
+Adani Green Energy,Consolidated,under construction,Storage (PSP),500,2026-10-22,https://assets.stockscans.in/docs/n3vd2d28uroom06039p2mdvx.pdf,p.4 (Q2 call),"Chitravathi PSP, completion targeted by FY27 year-end"
+Tata Power,"Consolidated (incl. JVs, gross)",operational,Thermal (coal/gas),8800,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.25 (GW to 1dp); plant list p.70,"plant list: Mundra 4,150; Trombay 930 (coal/gas); Maithon 1,050; Prayagraj 1,980 (20% eff.); Jojobera 428; IEL 603 (coal/WHRS); PT CKP 54"
+Tata Power,Consolidated,operational,Waste heat recovery (WHRS),600,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.25,GW to 1dp
+Tata Power,Consolidated,operational,Hydro,880,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,"Bhira 300, Bhivpuri 75, Khopoli 72, Dagachhu 126, Itezhi Tezhi 120, Adjaristsqali 187"
+Tata Power,Consolidated,operational,Solar,5846,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,operational,Wind,1333,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,operational,Total,17400,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.25,17.4 GW
+Tata Power,Consolidated,under construction,Solar,588,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,under construction,Wind,951,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,under construction,Hybrid,1369,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,under construction,Complex/FDRE,1983,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,under construction,Storage (BESS),244,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,
+Tata Power,Consolidated,under construction,Storage (PSP),2800,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,"Bhivpuri PSP 1,000 + Shirwata PSP 1,800"
+Tata Power,Consolidated,under construction,Hydro,1725,2026-09-30,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,p.70,"Khorlochhu 600 (40%) + Dorjilung 1,125 (40%), Bhutan"
+JSW Energy,Consolidated,operational,Thermal (coal),5958,Q2 FY27 deck (Oct-2026),https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,operational,Wind,3125,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,operational,Solar,2426,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,operational,Hybrid,1857,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,operational,Hydro,1781,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,"Karcham Wangtoo 1,091, Baspa 300, Kutehr 240, Tidong 150"
+JSW Energy,Consolidated,operational,Total,15147,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,"15,311 MW as of 07-Dec-2026 per press release https://assets.stockscans.in/docs/y7geujsdriwgkkwdu4ajycsb.pdf"
+JSW Energy,Consolidated,under construction,Thermal (coal),5000,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,under construction,Wind,2545,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,under construction,Solar,3254,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,
+JSW Energy,Consolidated,under construction,Hybrid,4549,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.33,"total UC 17,348 incl. ~2 GW group captive ""under advanced discussion"" (footnote)"
+JSW Energy,Consolidated,locked-in storage,Storage (PSP) GWh,26400,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.22,"MWh not MW; MSEDCL 12 GWh FY30, UPPCL 12 GWh FY31, PCKL 2.4 GWh pipeline"
+JSW Energy,Consolidated,locked-in storage,Storage (BESS) GWh,3200,Q2 FY27 deck,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,p.22,MWh; target 1.0 GWh by FY27; operational BESS not stated
+Torrent Power,Consolidated,operational,Gas,2730,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,"p.8, p.10",
+Torrent Power,Consolidated,operational,Coal,1762,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,"p.8, p.10",includes Nabha Power (acquired FY27)
+Torrent Power,Consolidated,operational,Solar,1137,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,MWp
+Torrent Power,Consolidated,operational,Wind,921,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,
+Torrent Power,Consolidated,operational,Hybrid,254,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,MWp
+Torrent Power,Consolidated,operational,Total,6804,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,MWp
+Torrent Power,Consolidated,under development,Coal,1600,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.8,"Anuppur (MP); BTG/BOP awarded, financial closure"
+Torrent Power,Consolidated,under development,Wind,1329,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.8,
+Torrent Power,Consolidated,under development (derived),Solar,382,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,"DERIVED = 1,519 incl. pipeline - 1,137 installed"
+Torrent Power,Consolidated,under development (derived),Hybrid,2567,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.10,"DERIVED = 2,821 - 254"
+Torrent Power,Consolidated,under construction,Storage (PSP),3000,2026-09-30,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,p.8,"of ~8.4 GW PSP pipeline; 2 GW tied with Maharashtra, 300 MW SECI"
+NHPC,Consolidated (incl. subs & JVs),operational,Total,9332.9,FY26 Annual Report (filed 05-Aug-2026),https://assets.stockscans.in/docs/mea76k7ub4zmszeqgizph66x.pdf,"p.12, p.89","31 power stations; includes 4 units (1,000 MW) of Subansiri Lower"
+NHPC,Consolidated,operational,Solar+wind (RE),565.78,FY26 Annual Report,https://assets.stockscans.in/docs/mea76k7ub4zmszeqgizph66x.pdf,p.71,"wind 50 (Jaisalmer); solar 515.78 incl. NHDC 96, BSUL 65, Karnisar 300"
+NHPC,Consolidated,operational (derived),Hydro,8767.12,FY26 Annual Report,https://assets.stockscans.in/docs/mea76k7ub4zmszeqgizph66x.pdf,p.12/p.71,"DERIVED = 9,332.90 - 565.78"
+NHPC,Consolidated,addition after AR,Hydro,250,2026-10-23,https://assets.stockscans.in/docs/woo789p30qdg8rdtp0wzmp1w.pdf,p.9 note 10,"Subansiri Lower Unit 5; total Subansiri now 1,250 MW"
+NHPC,Consolidated,under construction,Total (hydro+RE),9204,FY26 Annual Report,https://assets.stockscans.in/docs/mea76k7ub4zmszeqgizph66x.pdf,p.12,"17 projects; RE as developer 1,197.68 MW (AR p.71); ~1,190 MW RE per Q2 call"
+SJVN,Consolidated,operational,Total,4931.5,2026-11-21,https://assets.stockscans.in/docs/8rpa2qkmnl21zp1yq3e9ouik.pdf,p.3,press release on Buxar Unit-2 dedication
+SJVN,Consolidated,operational,Coal,1320,2026-11-21,https://assets.stockscans.in/docs/8rpa2qkmnl21zp1yq3e9ouik.pdf,p.2,Buxar 2x660 MW both units commissioned
+SJVN,Consolidated,operational,Hydro,1972,FY26 AR,https://assets.stockscans.in/docs/6d1hkuzoo7dylgygg6nrgyli.pdf,p.38,"NJHPS 1,500 + Rampur 412 + Naitwar Mori 60"
+SJVN,Consolidated,operational (derived),Solar+wind (RE),1639.5,2026-11-21,derived,-,"DERIVED = 4,931.5 - 1,320 - 1,972; SGEL alone 1,460 MW RE (AR p.31)"
+SJVN,Consolidated,under construction,Total,3860.5,2026-11-21,https://assets.stockscans.in/docs/8rpa2qkmnl21zp1yq3e9ouik.pdf,p.3,"split not stated; AR FY26 list (p.8, total 3,926.5) had hydro 1,561.5 (Dhaulasidh 69.5, Luhri-I 210, Sunni 382, Arun-3 900), solar 1,705, thermal 660 (now commissioned)"
+NLC India,"Consolidated (incl. JVs NTPL, NUPPL)",operational,Thermal (lignite+coal),6620,H1 FY27 (Q2 deck 20-Nov-2026),https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,"p.16, p.37","NLCIL 3,640 + JV 2,980"
+NLC India,Consolidated,operational,Solar,1733,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,
+NLC India,Consolidated,operational,Wind,51,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,
+NLC India,Consolidated,operational,Total,8404,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.16,"sum 6,620 + 1,784"
+NLC India,Consolidated,under construction/contracted,Solar,3221,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,"p.15, p.17","""Under Implementation/Contracted & Awarded"""
+NLC India,Consolidated,under construction/contracted,Wind,999,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,
+NLC India,Consolidated,under construction/contracted,Hybrid,600,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,
+NLC India,Consolidated,under construction/contracted,"FDRE (MW, +1,800 MWh)",600,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,
+NLC India,Consolidated,under construction/contracted,Storage (BESS) MWh,1780,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.17,MWh
+NLC India,Consolidated,upcoming (not all under construction),Thermal (coal/lignite),8340,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,p.37,"TPS-II 2nd exp 1,000; Odisha pithead Ph-I 2,400 (BHEL awarded) & Ph-II 800; Machhakata 2,400; Ghatampur U4 660; NALCO 1,080; CODs FY29-FY32"
+CESC,Consolidated,operational,Coal,2125,Q2 FY27 deck (05-Nov-2026),https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,p.14-15,"Budge Budge 750, Southern 135, Haldia 600, Dhariwal/Chandrapur 600, Crescent 40 (washery rejects)"
+CESC,Consolidated,operational,"RE (solar+wind, MWp)",1800,Q2 FY27 deck,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,p.11,"~1.8 GWp incl 1,411 MWp acquired Aug-2026 and 435 MWp CESC Kolkata solar; solar/wind split not given"
+CESC,Consolidated,under implementation,RE (MWp),400,Q2 FY27 deck,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,p.11,FY27; contracted RE total 4.9 GWp (p.11-12)
+Reliance Power,Consolidated,operational,Coal,5160,FY26 Annual Report,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,p.107,"Sasan 3,960 + Rosa 1,200; Butibori 600 MW (Vidarbha) not listed as operating"
+Reliance Power,Consolidated,operational,Solar,140,FY26 Annual Report,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,p.107,Dhursar 40 + RSTEPL 100
+Reliance Power,Consolidated,operational,Wind,5,FY26 Annual Report,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,p.107,
+Reliance Power,Consolidated,awarded/under development,Solar,1930,FY26 Annual Report,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,"p.51, p.243",930 (SECI) + 350 (SJVN) + 650 (SJVN FDRE); construction status not stated
+Reliance Power,Consolidated,awarded/under development,Storage (BESS) MW,1390,FY26 Annual Report,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,p.51,"465 MW/1,860 MWh + 175 MW/700 MWh + 750 MW/3,300 MWh"
+ACME Solar,Consolidated,operational,Solar,2840,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,p.28-29,sum of project list
+ACME Solar,Consolidated,operational,Wind,150,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,p.29,
+ACME Solar,Consolidated,operational,Total,2990,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,"p.26, p.29",
+ACME Solar,Consolidated,partially commissioned,FDRE/hybrid/solar+BESS,1920,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,p.26,contracted MW
+ACME Solar,Consolidated,under construction,FDRE/hybrid/solar/wind,3460,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,p.26,"portfolio mix (total 8,370): solar 37%, wind 2%, FDRE/hybrid/others 61%"
+ACME Solar,Consolidated,operational,Storage (BESS) MWh,5200,Q2 FY27 deck,https://assets.stockscans.in/docs/idcg0col7244xn5bf9dn8ntp.pdf,p.5,~5.2 GWh commissioned; 20 GWh BESS in total portfolio

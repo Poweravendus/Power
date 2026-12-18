@@ -1,0 +1,127 @@
+date,as_on,fuel,MW,source_url
+2025-03,31.03.2025,Small Hydro,5100.55,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03,31.03.2025,Wind,50037.82,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03,31.03.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03,31.03.2025,Waste to Energy,840.21,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03,31.03.2025,Solar,105646.49,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03,31.03.2025,RES Total,172368.18,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-04,30.04.2025,Small Hydro,5102.05,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-04,30.04.2025,Wind,51058.55,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-04,30.04.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-04,30.04.2025,Waste to Energy,850.91,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-04,30.04.2025,Solar,107945.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-04,30.04.2025,RES Total,175700.23,https://cea.nic.in/api/dashboardReports/download-pdf/en/c721b3dc-ae7b-4367-b4da-07d23203f8f3
+2025-05,31.05.2025,Small Hydro,5102.05,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-05,31.05.2025,Wind,51292.25,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-05,31.05.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-05,31.05.2025,Waste to Energy,850.91,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-05,31.05.2025,Solar,110834.28,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-05,31.05.2025,RES Total,178822.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/b26c5891-8bb3-4d1f-8031-bd6e1d2651ef
+2025-06,30.06.2025,Small Hydro,5102.05,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-06,30.06.2025,Wind,51674.85,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-06,30.06.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-06,30.06.2025,Waste to Energy,853.2,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-06,30.06.2025,Solar,116247.83,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-06,30.06.2025,RES Total,184621.04,https://cea.nic.in/api/dashboardReports/download-pdf/en/7b1a375c-6458-4b52-8b2e-371b4e1cccfe
+2025-07,31.07.2025,Small Hydro,5108.71,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-07,31.07.2025,Wind,52140.1,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-07,31.07.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-07,31.07.2025,Waste to Energy,854.45,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-07,31.07.2025,Solar,119016.54,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-07,31.07.2025,RES Total,187862.91,https://cea.nic.in/api/dashboardReports/download-pdf/en/3a9ae971-3578-4aec-ae69-171d0d50f9af
+2025-08,31.08.2025,Small Hydro,5108.71,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-08,31.08.2025,Wind,52681.2,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-08,31.08.2025,BM Power/Cogen,10743.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-08,31.08.2025,Waste to Energy,854.45,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-08,31.08.2025,Solar,123130.13,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-08,31.08.2025,RES Total,192517.6,https://cea.nic.in/api/dashboardReports/download-pdf/en/97d33623-0451-4c31-9554-2137f5927744
+2025-09,30.09.2025,Small Hydro,5133.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-09,30.09.2025,Wind,53123.8,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-09,30.09.2025,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-09,30.09.2025,Waste to Energy,854.45,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-09,30.09.2025,Solar,127332.27,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-09,30.09.2025,RES Total,197201.44,https://cea.nic.in/api/dashboardReports/download-pdf/en/c1cd209f-5194-4fef-9020-7829f623eaac
+2025-10,31.10.2025,Small Hydro,5158.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-10,31.10.2025,Wind,53599.92,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-10,31.10.2025,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-10,31.10.2025,Waste to Energy,855.62,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-10,31.10.2025,Solar,129923.82,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-10,31.10.2025,RES Total,200295.28,https://cea.nic.in/api/dashboardReports/download-pdf/en/08bbd1ce-293f-4a36-8ca9-b3adbf5ed5e0
+2025-11,30.11.2025,Small Hydro,5158.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-11,30.11.2025,Wind,53986.02,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-11,30.11.2025,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-11,30.11.2025,Waste to Energy,856.62,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-11,30.11.2025,Solar,132848.25,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-11,30.11.2025,RES Total,203606.81,https://cea.nic.in/api/dashboardReports/download-pdf/en/b973a2a0-f20c-413a-84a1-24afb1c335b1
+2025-12,31.12.2025,Small Hydro,5158.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2025-12,31.12.2025,Wind,54510.93,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2025-12,31.12.2025,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2025-12,31.12.2025,Waste to Energy,856.62,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2025-12,31.12.2025,Solar,135809.94,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2025-12,31.12.2025,RES Total,207093.41,https://cea.nic.in/api/dashboardReports/download-pdf/en/7f345366-7d63-4d08-b785-3be21740f958
+2026-01,31.01.2026,Small Hydro,5158.61,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-01,31.01.2026,Wind,54650.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-01,31.01.2026,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-01,31.01.2026,Waste to Energy,856.62,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-01,31.01.2026,Solar,140601.73,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-01,31.01.2026,RES Total,212024.67,https://cea.nic.in/api/dashboardReports/download-pdf/en/ac355393-a92d-4a7d-abb7-295ad49c71fa
+2026-02,28.02.2026,Small Hydro,5171.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-02,28.02.2026,Wind,55132.5,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-02,28.02.2026,BM Power/Cogen,10757.31,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-02,28.02.2026,Waste to Energy,857.66,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-02,28.02.2026,Solar,143604.35,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-02,28.02.2026,RES Total,215523.18,https://cea.nic.in/api/dashboardReports/download-pdf/en/cb99e666-1851-41ec-9f17-b76e9dfa6a5e
+2026-03,31.03.2026,Small Hydro,5171.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03,31.03.2026,Wind,56094.84,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03,31.03.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03,31.03.2026,Waste to Energy,877.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03,31.03.2026,Solar,150260.7,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03,31.03.2026,RES Total,223273.43,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-04,30.04.2026,Small Hydro,5171.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-04,30.04.2026,Wind,56436.59,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-04,30.04.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-04,30.04.2026,Waste to Energy,877.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-04,30.04.2026,Solar,154236.11,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-04,30.04.2026,RES Total,227590.59,https://cea.nic.in/api/dashboardReports/download-pdf/en/f5b9f325-f7e2-491d-8598-2333283ca914
+2026-05,31.05.2026,Small Hydro,5179.36,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-05,31.05.2026,Wind,56807.04,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-05,31.05.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-05,31.05.2026,Waste to Energy,878.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-05,31.05.2026,Solar,157046.41,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-05,31.05.2026,RES Total,230780.38,https://cea.nic.in/api/dashboardReports/download-pdf/en/d6eb31c2-b2c3-48a6-a17d-153d431bc025
+2026-06,30.06.2026,Small Hydro,5181.76,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-06,30.06.2026,Wind,57443.39,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-06,30.06.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-06,30.06.2026,Waste to Energy,878.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-06,30.06.2026,Solar,162151.97,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-06,30.06.2026,RES Total,236524.69,https://cea.nic.in/api/dashboardReports/download-pdf/en/943d3778-dd55-407b-8976-c91f9dc7ca61
+2026-07,31.07.2026,Small Hydro,5181.76,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-07,31.07.2026,Wind,58136.89,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-07,31.07.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-07,31.07.2026,Waste to Energy,878.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-07,31.07.2026,Solar,164594.75,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-07,31.07.2026,RES Total,239660.97,https://cea.nic.in/api/dashboardReports/download-pdf/en/311bb32a-1a6d-4a8c-9e12-3e4e8e97f58e
+2026-08,31.08.2026,Small Hydro,5181.76,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-08,31.08.2026,Wind,58520.32,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-08,31.08.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-08,31.08.2026,Waste to Energy,878.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-08,31.08.2026,Solar,168040.05,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-08,31.08.2026,RES Total,243489.7,https://cea.nic.in/api/dashboardReports/download-pdf/en/ccb5c123-7d54-453c-ab4d-582ed424df9f
+2026-09,30.09.2026,Small Hydro,5181.76,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-09,30.09.2026,Wind,59201.07,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-09,30.09.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-09,30.09.2026,Waste to Energy,878.4,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-09,30.09.2026,Solar,171051.46,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-09,30.09.2026,RES Total,247181.86,https://cea.nic.in/api/dashboardReports/download-pdf/en/cd59e054-7615-47f8-af6e-60e56140793b
+2026-10,31.10.2026,Small Hydro,5189.26,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10,31.10.2026,Wind,59529.67,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10,31.10.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10,31.10.2026,Waste to Energy,1013.66,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10,31.10.2026,Solar,174547.05,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10,31.10.2026,RES Total,251148.81,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-11,30.11.2026,Small Hydro,5189.26,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11,30.11.2026,Wind,59769.02,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11,30.11.2026,BM Power/Cogen,10869.17,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11,30.11.2026,Waste to Energy,1017.52,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11,30.11.2026,Solar,180537.42,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11,30.11.2026,RES Total,257382.39,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068

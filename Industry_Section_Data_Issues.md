@@ -59,3 +59,10 @@ These are not from the databases:
 - **Room-AC volumes and penetration:** user-supplied Avendus Spark consumer durables chart (FY26 11.3mn). This supersedes the Outlook deck's model figures (FY26 12.6mn).
 - **Industrial output index (IIP):** taken from the India Power Sector Outlook (Jul-26), old base 2011-12.
 - **Hyperscaler RE contracting:** from the CleanMax initiation. This measures procurement, not data-centre load.
+
+## Section 2 update (18-Dec-2026) – status of earlier items
+- #4 confirmed: CEA's official 31-Mar-2025 report shows coal+lignite 221,813MW and gas 24,533MW (= the monthly Mar-25 column). The FY25 annual column holds post-30-Apr-2025 figures. Not changed in the database (fix at source: point AB5:AB10 to the Mar-25 column).
+- #5 explained: from 30-Apr-2025 CEA *temporarily removed* long-outage units (2,825MW coal, 4,400.84MW gas, 100MW nuclear); a second removal on 31-Aug-2026 (370MW coal/lignite, 978.4MW gas, 300.9MW diesel). Not retirements.
+- #6 fixed in v2: FY26 PLFs replaced with CEA official (All-India 65.18%).
+- #7 fixed in v2: FY26 RE ownership filled from CEA Mar-26 (CEA labels the RE sector split provisional).
+- Not obtainable: plant availability (PAF) after FY18 (CEA stopped publishing); Grid-India daily evening-peak generation mix (site refuses connections from this environment – needs manual download).

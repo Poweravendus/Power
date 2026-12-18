@@ -1,0 +1,17 @@
+date,sector,Coal,Lignite,Gas,Diesel,Thermal_Total,Nuclear,Hydro_large_incl_PSP,RES_MNRE,Renewable_Total_incl_hydro,Grand_Total,source_url
+2025-03-end,Central,69340.0,3640.0,7237.91,0.0,80217.91,8180.0,16342.72,1632.3,17975.02,106372.93,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03-end,State,72757.5,1150.0,7382.11,280.31,81569.92,0.0,27454.44,2632.42,30086.86,111656.78,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03-end,Private,73095.5,1830.0,9913.24,308.89,85147.64,0.0,3931.0,168103.46,172034.46,257182.1,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2025-03-end,All India,215193.0,6620.0,24533.26,589.2,246935.46,8180.0,47728.16,172368.18,220096.34,475211.8,https://cea.nic.in/api/dashboardReports/download-pdf/en/d88d2a6b-37db-45cb-9deb-183470e42900
+2026-03-end,Central,73230.0,3640.0,7237.91,0.0,84107.91,8780.0,18038.72,13181.29,31220.01,124107.92,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03-end,State,75647.5,1150.0,6961.01,280.31,84038.82,0.0,27524.94,18436.23,45961.17,129999.99,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03-end,Private,73062.5,1830.0,5923.5,308.89,81124.9,0.0,5851.0,191655.91,197506.91,278631.8,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-03-end,All India,221940.0,6620.0,20122.42,589.2,249271.62,8780.0,51414.66,223273.43,274688.09,532739.71,https://cea.nic.in/api/dashboardReports/download-pdf/en/dcb8eba3-930f-4a4e-9b86-3db5a0415279
+2026-10-end,Central,74930.0,3640.0,7237.91,0.0,85807.91,8780.0,18788.72,13181.29,31970.01,126557.92,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10-end,State,77045.0,900.0,6497.61,216.35,84658.96,0.0,27524.94,18454.13,45979.07,130638.03,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10-end,Private,73092.5,1830.0,5408.5,71.99,80402.99,0.0,6001.0,219513.39,225514.39,305917.38,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-10-end,All India,225067.5,6370.0,19144.02,288.34,250869.86,8780.0,52314.66,251148.81,303463.47,563113.34,https://cea.nic.in/api/dashboardReports/download-pdf/en/cc48447d-40d0-4f62-9a69-b84642859f2b
+2026-11-end,Central,74930.0,3640.0,7237.91,0.0,85807.91,8780.0,18788.72,13181.29,31970.01,126557.92,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11-end,State,77045.0,900.0,6497.61,216.35,84658.96,0.0,27524.94,18454.13,45979.07,130638.03,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11-end,Private,73092.5,1830.0,5408.5,71.99,80402.99,0.0,6001.0,225746.97,231747.97,312150.96,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
+2026-11-end,All India,225067.5,6370.0,19144.02,288.34,250869.86,8780.0,52314.66,257382.39,309697.05,569346.92,https://cea.nic.in/api/dashboardReports/download-pdf/en/52ac2a3f-2bd5-471d-b2a0-ddd1c1463068
