@@ -221,14 +221,15 @@ sh = sheet('S1_EV_Sales', 28, text_cols=('L',))
 b.set_cell(sh, 'B1', string='Electric vehicle sales by segment – India, units', style=S['title'])
 evy = ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 ev = {'e2W': [26837, 44826, 252776, 728214, 948408, 1136674, 1381841], 'e3W (e-rickshaw + L5)': [90000, 88000, 177000, 401000, 633000, 698000, 830818],
-      'e4W (passenger)': [3000, 5000, 18000, 48000, 91000, 108700, 199952], 'e-CV (goods 4W+)': [500, 800, 1500, 3000, 6000, 8850, 19648],
+      'e4W (passenger)': [1044, 4804, 17674, 40425, 80465, 96330, 180780], 'e-CV (goods 4W+)': [500, 800, 1500, 3000, 6000, 8850, 19648],
       'e-bus': [600, 500, 1200, 1900, 3600, 3475, 5039]}
-rows = [[k] + v + ['user data (Avendus Spark auto)' if k == 'e2W' else 'FY26: Autocar Pro / IESA / EVStory; FY25 back-calculated from FY26 growth; FY20–24 approximate'] for k, v in ev.items()]
-sty = [[S['txt']] + [S['in0']] * 7 + [S['note']]] + [[S['txt']] + [S['est0']] * 5 + [S['in0']] * 2 + [S['note']]] * 4
+own = ('e2W', 'e4W (passenger)')
+rows = [[k] + v + ['Avendus Spark auto data (retail)' if k in own else 'FY26: Autocar Pro / IESA / EVStory; FY25 back-calculated from FY26 growth; FY20–24 approximate'] for k, v in ev.items()]
+sty = [[S['txt']] + [S['in0']] * 7 + [S['note']] if k in own else [S['txt']] + [S['est0']] * 5 + [S['in0']] * 2 + [S['note']] for k in ev]
 rows.append(['Total EVs'] + [f'=SUM({gl(c)}5:{gl(c)}9)' for c in range(2, 9)] + [''])
 sty.append([S['bold']] + [S['fb0']] * 7 + [S['note']])
 table(sh, 3, 'EV sales (units)', ['Segment'] + evy + ['Source'], rows, sty, notes=['Shaded = approximate; replace with Vahan actuals.'])
-LOG.append((sh, 'new sheet', 'EV sales by segment FY20–FY26', 'Emerging loads; non-2W FY20–24 approximate'))
+LOG.append((sh, 'new sheet', 'EV sales by segment FY20–FY26', 'Emerging loads. e2W and e4W: Avendus Spark auto data; e3W, e-CV, e-bus FY20–24 approximate'))
 
 # ---- 4h. Green H2
 sh = sheet('S1_Green_H2', 44, text_cols=('G',), freeze='C4')

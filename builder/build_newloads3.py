@@ -76,9 +76,9 @@ for j, h in enumerate(['Item', 'e2W', 'e3W (e-rickshaw + L5)', 'e4W (passenger)'
     c(EVB, 1 + j, h, HDR, fill=NAVY, wrap=True)
 M.row_dimensions[EVB].height = 30
 sales = {'e2W': [26837, 44826, 252776, 728214, 948408, 1136674, 1381841], 'e3W': [90000, 88000, 177000, 401000, 633000, 698000, 830818],
-         'e4W': [3000, 5000, 18000, 48000, 91000, 108700, 199952], 'eCV': [500, 800, 1500, 3000, 6000, 8850, 19648], 'bus': [600, 500, 1200, 1900, 3600, 3475, 5039]}
-blk = [('Sales FY20', [v[0] for v in sales.values()], '#,##0', 'units', 'e2W: user data. Others: approximate (Vahan-based reports) – verify'),
-       ('Sales FY21–FY26 (added)', [sum(v[1:]) for v in sales.values()], '#,##0', 'units', 'FY26: e3W 830,818; e4W 199,952; e-CV 19,648; e-bus 5,039 (Autocar Pro / IESA / EVStory). FY21–24 non-2W approximate'),
+         'e4W': [1044, 4804, 17674, 40425, 80465, 96330, 180780], 'eCV': [500, 800, 1500, 3000, 6000, 8850, 19648], 'bus': [600, 500, 1200, 1900, 3600, 3475, 5039]}
+blk = [('Sales FY20', [v[0] for v in sales.values()], '#,##0', 'units', 'e2W, e4W: Avendus Spark auto data. e3W, e-CV, e-bus: approximate (Vahan-based reports) – verify'),
+       ('Sales FY21–FY26 (added)', [sum(v[1:]) for v in sales.values()], '#,##0', 'units', 'e2W and e4W FY20–26: Avendus Spark auto data. FY26: e3W 830,818; e-CV 19,648; e-bus 5,039 (Autocar Pro / IESA / EVStory). FY21–24 e3W, e-CV, e-bus approximate'),
        ('Fleet FY26 (FY20–26 sales)', None, '#,##0', 'units', 'FY20 + FY21–26 sales'),
        ('km per year', [9000, 30000, 12000, 25000, 66000], '#,##0', 'km', 'Assumption'),
        ('Wh per km (at the wall)', [30, 60, 150, 200, 1200], '#,##0', 'Wh/km', 'Assumption, incl. charging losses'),
@@ -101,7 +101,7 @@ c(EVB + 9, 1, 'Note: added demand = vehicles sold FY21–FY26 x kWh per vehicle 
 c(17, 1, 'Growth FY20 → FY26 (CAGR, 6 years)', BOLD)
 c(18, 1, 'India power demand'); c(18, 2, f'=(C{r_ind}/B{r_ind})^(1/6)-1', BLK, '0.0%')
 c(19, 1, 'Data centre IT capacity'); c(19, 2, f'=(C{r_dc}/B{r_dc})^(1/6)-1', BLK, '0.0%')
-c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', BLK, '0.0%'); c(20, 3, 'FY20 non-2W sales approximate – base-sensitive', NOTE)
+c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', BLK, '0.0%'); c(20, 3, 'FY20 e3W, e-CV, e-bus sales approximate – base-sensitive', NOTE)
 
 # ---------------- Cooling (room ACs) – core driver, same method ----------------
 CB = 34

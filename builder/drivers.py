@@ -94,8 +94,8 @@ def part_drivers(B, o):
          {'kind': 'bar', 'title': 'Growth FY20→FY26 (CAGR): India Power Demand vs Emerging Loads', 'cats': ['India power demand', 'Data centre capacity', 'EV sales'],
           'series': [('CAGR FY20–26', [g_dem, g_dc, g_ev])], 'fmt': '0%', 'gap': 120}],
         [f"Demand: India's power demand rose from {g(10,2):,.0f} to {g(10,3):,.0f}bn units over FY20–26 (+{inc:.0f}bn units, {pct(g_dem,1)} a year)",
-         f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, with ~{ev_fleet/1e6:.0f}mn now on the road",
+         f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, with ~{ev_fleet/1e6:.0f}mn now on the road. Penetration is still low: EVs were 6% of 2W and 4% of passenger-car sales in FY26 (e4W sales 1,044 in FY20 → 180,780)",
          f"Contribution: together they added ~{dc_add+ev_add:.0f}bn units – ~{pct(dc_sh+ev_sh,0)} of the increase; ~95% still came from the core drivers (weather, industry, cooling)",
          f"Ahead: the 3.9GW data-centre pipeline to 2030 would add ~{dc_pipe:.0f}bn units of 24x7 load – {dc_x:.0f}x what data centres added in FY20–26"],
         'Source: Cushman & Wakefield, PIB, Vahan, Autocar Pro, IESA, CEA, Avendus Spark Research',
-        note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h; FY20 DC base ~375MW (PIB 2020), FY26 = end-2025 (C&W). EV demand = vehicles sold FY21-26 x kWh/vehicle; FY20 EV fleet ~ FY20 sales (pre-FY20 fleet ignored); FY20 non-2W sales approximate. Green H2 negligible so far (8,000 t/yr).")
+        note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h; FY20 DC base ~375MW (PIB 2020), FY26 = end-2025 (C&W). EV demand = vehicles sold FY21-26 x kWh/vehicle; FY20 EV fleet ~ FY20 sales (pre-FY20 fleet ignored); FY20 e3W, e-CV and e-bus sales approximate; e2W and e4W from Avendus Spark auto data. Green H2 negligible so far (8,000 t/yr).")
