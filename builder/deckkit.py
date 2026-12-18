@@ -217,7 +217,26 @@ class Deck:
             else:
                 dl.position = XL_LABEL_POSITION.OUTSIDE_END if kind != 'hbar' else XL_LABEL_POSITION.OUTSIDE_END
         va = ch.value_axis
-        va.visible = spec.get('show_vaxis', False)
+        va.visible = True                       # never delete the axis: PowerPoint then mis-maps series
+        if not spec.get('show_vaxis', False):
+            from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP, XL_TICK_MARK as _TM
+            va.tick_label_position = _TLP.NONE
+            va.major_tick_mark = _TM.NONE; va.minor_tick_mark = _TM.NONE
+            va.format.line.fill.background()
+        # explicit primary scale so every renderer draws the bars the same way
+        if kind in ('bar', 'barline', 'stacked', 'hbar', 'hstacked') and spec.get('vmax') is None:
+            vals = []
+            if kind in ('stacked', 'hstacked'):
+                n = len(spec['cats'])
+                for i in range(n):
+                    pos = sum(max(0, (s[1][i] or 0)) for s in bar_series); neg = sum(min(0, (s[1][i] or 0)) for s in bar_series)
+                    vals += [pos, neg]
+            else:
+                vals = [v for s in bar_series for v in s[1] if v is not None]
+            if vals:
+                hi, lo = max(vals), min(vals)
+                va.maximum_scale = hi * 1.18 if hi > 0 else 0
+                va.minimum_scale = lo * 1.25 if lo < 0 else 0
         va.has_major_gridlines = False
         if spec.get('vmax') is not None: va.maximum_scale = spec['vmax']
         if spec.get('vmin') is not None: va.minimum_scale = spec['vmin']
@@ -236,7 +255,25 @@ class Deck:
             ch.legend.font.size = Pt(7)
         if kind == 'barline' and line_series:
             self._add_line_overlay(ch, line_series, spec, len(bar_series))
+        self._normalise_axes(ch)
         return ch
+
+    @staticmethod
+    def _normalise_axes(ch):
+        """Write axes the way Excel/PowerPoint do: scaling always has orientation first,
+        value axes carry crossBetween, and no axis is left with an implicit delete."""
+        pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
+        for ax in pa.findall(qn('c:valAx')) + pa.findall(qn('c:catAx')):
+            sc = ax.find(qn('c:scaling'))
+            if sc.find(qn('c:orientation')) is None:
+                o = etree.Element(qn('c:orientation')); o.set('val', 'minMax'); sc.insert(0, o)
+            d = ax.find(qn('c:delete'))
+            if d is not None and d.get('val') is None:
+                d.set('val', '1')
+            if ax.tag == qn('c:valAx') and ax.find(qn('c:crossBetween')) is None:
+                cb = etree.Element(qn('c:crossBetween')); cb.set('val', 'between')
+                anchor = ax.find(qn('c:crosses')) if ax.find(qn('c:crosses')) is not None else ax.find(qn('c:crossesAt'))
+                anchor.addnext(cb)
 
     def _add_line_overlay(self, ch, line_series, spec, n_bar):
         """Add line series on a secondary (hidden) axis to an existing bar chart (combo)."""
@@ -292,7 +329,9 @@ class Deck:
         lo = spec.get('line_min'); hi = spec.get('line_max')
         scal = '<c:scaling><c:orientation val="minMax"/>' + (f'<c:max val="{hi}"/>' if hi is not None else '') + (f'<c:min val="{lo}"/>' if lo is not None else '') + '</c:scaling>'
         val_ax = etree.fromstring(f'<c:valAx xmlns:c="{C}"><c:axId val="50002"/>{scal}<c:delete val="0"/><c:axPos val="r"/><c:numFmt formatCode="0%" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="none"/><c:spPr><a:ln xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:noFill/></a:ln></c:spPr><c:crossAx val="50001"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx>')
-        last_ax.addnext(cat_ax); cat_ax.addnext(val_ax)
+        last_ax.addnext(val_ax); val_ax.addnext(cat_ax)   # same order as PowerPoint writes it
+        if bar.find(qn('c:varyColors')) is None:
+            vc = etree.Element(qn('c:varyColors')); vc.set('val', '0'); bar.find(qn('c:grouping')).addnext(vc)
         # embed the line data in the chart's workbook so 'Edit Data' shows it
         try:
             import openpyxl, io
