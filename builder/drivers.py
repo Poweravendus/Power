@@ -4,29 +4,30 @@ def pct(x, d=0): return f"{x*100:.{d}f}%"
 def cagr(a, b, n): return (b / a) ** (1 / n) - 1
 
 def part_drivers(B, o):
-    # ---------- Driver 1: who consumes (CEA category data via CleanMax initiation) ----------
-    yrs = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25E', 'FY26E']
-    seg = {'Industrial': [519, 533, 509, 556, 594, 641, 669, 687], 'Commercial': [98, 106, 87, 97, 117, 129, 135, 136],
-           'Domestic': [288, 309, 331, 340, 353, 369, 388, 392], 'Agriculture': [213, 211, 221, 228, 244, 275, 290, 292],
-           'Traction & others': [91, 89, 82, 95, 132, 127, 133, 135]}
+    # ---------- Driver 1: who consumes (India_Power_Sector_DataBase_v2 – Captive / S1_Consumption_Mix) ----------
+    # FY19-FY24 CEA General Review actual; FY25 total CEA provisional + domestic at BEE residential growth, other segments at FY24 mix; FY26E estimate
+    yrs = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26E']
+    seg = {'Industrial': [519.2, 532.8, 508.8, 556.5, 593.9, 640.6, 665.9, 683.6], 'Commercial': [98.2, 106.0, 87.0, 97.1, 117.2, 128.6, 134.3, 135.5],
+           'Domestic': [288.2, 308.7, 330.8, 339.8, 353.2, 369.1, 402.5, 406.0], 'Agriculture': [213.4, 211.3, 221.3, 228.5, 243.9, 275.5, 287.7, 290.2],
+           'Traction & others': [90.9, 89.1, 82.4, 94.9, 132.1, 126.8, 132.4, 133.5]}
+    L = 6                                            # FY25 = latest actual year
     tot = [sum(v[i] for v in seg.values()) for i in range(len(yrs))]
-    cg = {k: cagr(v[0], v[5], 5) for k, v in seg.items()}; cg['Total'] = cagr(tot[0], tot[5], 5)
-    sh = {k: v[5] / tot[5] for k, v in seg.items()}
-    incr = {k: v[5] - v[0] for k, v in seg.items()}; itot = tot[5] - tot[0]
+    sh = {k: v[L] / tot[L] for k, v in seg.items()}
+    incr = {k: v[L] - v[0] for k, v in seg.items()}; itot = tot[L] - tot[0]
     ish = {k: v / itot for k, v in incr.items()}
     B.slide('Demand Drivers', 'Demand',
-        f"Demand Mix: Who Consumes – industry ({pct(ish['Industrial'],0)}) and homes ({pct(ish['Domestic'],0)}) drove most of the {itot:.0f}bn-unit rise in consumption over FY19–24; agriculture added another {pct(ish['Agriculture'],0)}",
+        f"Demand Mix: Who Consumes – industry ({pct(ish['Industrial'],0)}) and homes ({pct(ish['Domestic'],0)}) drove most of the {itot:.0f}bn-unit rise in consumption over FY19–25; agriculture added another {pct(ish['Agriculture'],0)}",
         [{'kind': 'stacked', 'title': 'Electricity Consumption by Segment, bn units', 'cats': yrs,
           'series': list(seg.items()), 'colors': ['336699', '0EAFE2', 'FFC000', '92D050', 'A5A5A5'], 'fmt': '#,##0',
           'label_series': ['Industrial', 'Domestic', 'Agriculture'], 'totals': True},
-         {'kind': 'bar', 'title': f'Increase in Consumption by Segment, FY19→FY24 (bn units; total +{itot:.0f})', 'cats': sorted(incr, key=lambda k: -incr[k]),
-          'series': [('Increase FY19–24, bn units', [incr[k] for k in sorted(incr, key=lambda k: -incr[k])])], 'fmt': '#,##0'}],
-        [f"Industry is the largest consumer at {pct(sh['Industrial'],0)} (FY24), followed by domestic ({pct(sh['Domestic'],0)}) and agriculture ({pct(sh['Agriculture'],0)}); commercial is {pct(sh['Commercial'],0)}",
-         f"Of the {itot:.0f}bn-unit rise over FY19–24: industry +{incr['Industrial']:.0f} ({pct(ish['Industrial'],0)}), homes +{incr['Domestic']:.0f} ({pct(ish['Domestic'],0)}), agriculture +{incr['Agriculture']:.0f} ({pct(ish['Agriculture'],0)}), traction +{incr['Traction & others']:.0f} ({pct(ish['Traction & others'],0)}), commercial +{incr['Commercial']:.0f} ({pct(ish['Commercial'],0)})",
-         "Homes and farms (~42% of use) swing with heat and rainfall – the main reason demand moves year to year; industry is the steady base",
+         {'kind': 'bar', 'title': f'Increase in Consumption by Segment, FY19→FY25 (bn units; total +{itot:.0f})', 'cats': sorted(incr, key=lambda k: -incr[k]),
+          'series': [('Increase FY19–25, bn units', [incr[k] for k in sorted(incr, key=lambda k: -incr[k])])], 'fmt': '#,##0'}],
+        [f"Consumption reached {tot[L]:,.0f}bn units in FY25 (CEA provisional), up {pct(tot[L]/tot[L-1]-1,1)}; industry is the largest consumer at {pct(sh['Industrial'],0)}, followed by domestic ({pct(sh['Domestic'],0)}) and agriculture ({pct(sh['Agriculture'],0)})",
+         f"Of the {itot:.0f}bn-unit rise over FY19–25: industry +{incr['Industrial']:.0f} ({pct(ish['Industrial'],0)}), homes +{incr['Domestic']:.0f} ({pct(ish['Domestic'],0)}), agriculture +{incr['Agriculture']:.0f} ({pct(ish['Agriculture'],0)}), traction & others +{incr['Traction & others']:.0f} ({pct(ish['Traction & others'],0)}), commercial +{incr['Commercial']:.0f} ({pct(ish['Commercial'],0)})",
+         f"Home consumption grew ~{pct(seg['Domestic'][L]/seg['Domestic'][L-1]-1,0)} in FY25, a year of record summer heat; homes and farms (~{pct(sh['Domestic']+sh['Agriculture'],0)} of use) swing with heat and rainfall, while industry is the steady base",
          "The next slides take each driver in turn: weather (cyclical), industry, cooling (structural) and emerging loads"],
-        'Source: Central Electricity Authority (General Review), Avendus Spark Research',
-        note='Consumption basis (ex-losses), utilities + captive; differs from energy-requirement totals. FY25E-FY26E are estimates (CEA category data lags 1-2 years). Data as used in Avendus Spark CleanMax initiation (Sep-26).')
+        'Source: CEA (General Review; FY25 provisional), BEE, Avendus Spark Research',
+        note='Consumption basis (ex-losses), utilities + captive; differs from energy-requirement totals. FY19-FY24 CEA actual. FY25: total CEA provisional (1,623bn units); domestic grown at BEE residential growth (+9.1%); other segments split at FY24 mix (CEA FY25 category data not yet published). FY26E estimate. Source workbook: India_Power_Sector_DataBase_v2, Captive sheet.')
     # ---------- Driver 3: industry and economy ----------
     iip_y = ['FY12', 'FY13', 'FY14', 'FY15', 'FY16', 'FY17', 'FY18', 'FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
     iip = [100.0, 101.0, 100.9, 103.7, 107.2, 112.1, 117.1, 121.5, 120.5, 110.4, 123.0, 129.4, 136.9, 142.4, 148.2]
