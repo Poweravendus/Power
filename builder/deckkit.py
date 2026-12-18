@@ -194,7 +194,7 @@ class Deck:
                 dl.show_value = True
                 dl.number_format = spec.get('fmt', '#,##0'); dl.number_format_is_linked = False
                 dl.font.size = Pt(7)
-                if kind != 'line' and colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000'):
+                if kind in ('stacked', 'stacked100', 'hstacked') and colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000'):
                     dl.font.color.rgb = RGBColor(255, 255, 255)
                 dl.position = XL_LABEL_POSITION.CENTER if kind in ('stacked', 'stacked100', 'hstacked') else (XL_LABEL_POSITION.ABOVE if kind == 'line' else XL_LABEL_POSITION.OUTSIDE_END)
         elif spec.get('labels', True):

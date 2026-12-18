@@ -5,7 +5,7 @@ The databases were read only; nothing in them was changed. The workarounds used 
 ## Must confirm before the deck goes out
 | # | Workbook / sheet | Issue | What the deck does now |
 |---|---|---|---|
-| 1 | IEX_Buy_and_Sell_Bids_DAM / DAM | Sep-26 and Oct-26 look abnormal: buy bids 25–27bn units a month (~2x normal), night-hour sell bids <1,000 MWh, 421 / 350 hours at the Rs10 cap. Could be real or a paste error. | Shown as-is and called out as an outlier on the IEX bids slide. It also lifts 8MFY27 average prices (Rs5.4/kWh). Please verify against IEX. |
+| 1 | IEX_Buy_and_Sell_Bids_DAM / DAM | Sep-26 and Oct-26 look abnormal: buy bids 25–27bn units a month (~2x normal), night-hour sell bids <1,000 MWh, 421 / 350 hours at the Rs10 cap. Could be real or a paste error. | Shown as-is. **Likely genuine:** the daily Grid-India data shows non-solar shortages on 28 of 30 days in Sep-26, up to 7.7GW, and 22 days in Oct-26. Still worth a check against IEX. |
 | 2 | Renewable_All_Bids_Master / ALL Schemes-Final | Probable duplicate: rows 3–7 (SECI ISTS XVII 2GW + 4GWh, Dec-24) and rows 11–15 (SECI Solar 2GW with 4GWh, Oct-24) have the same winners and tariffs. | Kept as-is (FY25 total 43.3GW). If it is a duplicate, FY25 falls to ~41.3GW and Solar+ESS to ~4.4GW. |
 | 3 | Bids master col U | BESS tariffs are mixed text; bare numbers (2.38, 3.9, 6.45…) are assumed to be Rs lakh/MW/month. UPPCL 6.45 and NVVN 6.64–6.65 look high. | Used as Rs lakh/MW/month on the BESS tariff slide. Please confirm the units. |
 
@@ -26,7 +26,6 @@ The databases were read only; nothing in them was changed. The workarounds used 
 | 15 | Power DB / Renewables rows 62–78 (Mercom split) | FY26 utility additions are a round 15,000MW (likely a plug), and off-grid is 13.1GW vs MNRE 5.8GW. | Only MNRE categories used (ground-mounted, rooftop, hybrid, off-grid). |
 
 ## Not in the databases (slides not built)
-- Solar vs non-solar hour demand and deficit (needs Grid-India hourly data).
 - Weather / monsoon rainfall and demand drivers (data centres, EVs, green hydrogen).
 - Category-wise consumption (industrial, domestic, agri).
 - Thermal and hydro project-wise under-construction pipeline (CEA Broad Status Report).
@@ -45,3 +44,7 @@ These are not from the databases:
 - The ~80GW coal plan by FY32.
 - PM Surya Ghar driving rooftop growth.
 - VGF support for state BESS tenders.
+
+## Day-wise peak demand file
+- Daily data covers 1-Sep-23 to 13-Dec-26; 1–14 Feb 2024 is missing.
+- The 'Solar-Non-solar' sheet (Jan-19 to Oct-26) matches my calculation from the daily rows for 36 of 38 overlapping months. Nov-24 and Jun-25 show small differences in the shortage figures (under 1GW). Nov-26 was computed from the daily data.

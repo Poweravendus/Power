@@ -80,16 +80,18 @@ def part12(B):
     # ---------- 3. Deficits ----------
     a, m = o['deficit_annual'], o['deficit_monthly']
     B.slide('Demand', 'Demand',
-        "India Power Deficit – despite record peaks, both energy and peak deficits remain near zero",
+        "India Power Deficit – energy and headline peak deficits remain near zero despite record demand",
         [{'kind': 'line', 'title': 'Peak and Energy Deficit, % of demand', 'cats': a['cats'],
           'series': [('Peak deficit, %', a['peak']), ('Energy deficit, %', a['energy'])], 'fmt': '0.0%', 'axis_fmt': '0%', 'colors': ['336699', 'C00000'], 'clean': True, 'show_vaxis': True},
          {'kind': 'bar', 'title': "Monthly Peak Shortage (Peak demand – peak met), GW", 'cats': m['cats'],
           'series': [('Peak shortage, GW', m['peak_gw'])], 'fmt': '0.0', 'colors': ['C00000']}],
         [f"Peak deficit has come down from {pct(a['peak'][2],0)} in FY10 to ~0% in FY25–26; energy deficit is below 0.1%",
-         f"Even as peak demand hit {o['peak_annual']['vals'][-1]:.0f}GW in FY27, the worst monthly peak shortage was only ~{max(m['peak_gw'][-8:]):.1f}GW",
-         "Shortages now show up in non-solar (evening) hours rather than as all-day deficits – which these daily-peak numbers do not capture",
+         f"At the time of the daily peak, the shortage in FY27 was at most ~{max(m['peak_gw'][-8:]):.1f}GW, even as peak demand hit {o['peak_annual']['vals'][-1]:.0f}GW",
+         "But this all-day view hides the evening problem: in non-solar hours, shortages reached up to ~7.7GW in FY27 (see next slides)",
          "Capacity additions, imported-coal plants (Sec. 11) and exchange purchases have kept the grid balanced so far"],
         SRC_CEA, note='Peak shortage = peak demand - peak demand met (Supply Demand rows 5,6).')
+    from daily_slides import part_daily
+    part_daily(B)
     # ---------- 4. State-wise ----------
     st = {k: v for k, v in o['states'].items() if 'Region' not in k and k != 'India' and v['fy26'] and v['ytdp']}
     top = sorted(st.items(), key=lambda kv: -kv[1]['fy26'])[:15]
@@ -200,7 +202,7 @@ def part_markets(B):
         [f"Sell bids on the DAM rose from ~98bn units in FY24 to ~192bn units in FY26 (sell/buy ratio 1.74x), as RE and new coal capacity met weak demand",
          f"Cleared volume grew modestly to {f(fyr[3],'cleared_MU')/1000:.1f}bn units in FY26 (+2% YoY); in 8MFY27 it is {f(fyr[4],'cleared_MU')/1000:.1f}bn units",
          "Sep–Oct'26 is an outlier: buy bids jumped to ~25–27bn units a month (~2x normal) while sell bids fell to ~8–10bn units, pulling the 8MFY27 ratio below 1x",
-         "Nov'26 is back to normal (sell/buy 1.4x)"],
+         "This coincides with record evening shortages in the Grid-India data (up to 7.7GW in Sep'26), so the spike looks genuine; Nov'26 is back to normal (sell/buy 1.4x)"],
         SRC_IEX, layout='2stack', note='Hourly IEX DAM data aggregated by calendar date. 8MFY27 = Apr-Nov 2026; 25-May-26 missing in source.')
     # prices
     B.slide('Power Markets', 'Demand',
