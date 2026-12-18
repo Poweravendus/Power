@@ -73,15 +73,22 @@ def part_drivers(B, o):
     tot_add, tot_sh, dc_pipe, dc_x, h2_pipe = g(14, 7), g(14, 8), g(11, 10), g(11, 11), g(13, 10)
     tl = [(R.cell(r, 1).value, R.cell(r, 2).value) for r in range(4, 10)]
     cy25 = R.cell(11, 2).value
+    g_dem, g_dc, g_ev = g(18, 2), g(19, 2), g(20, 2)
+    ev_fy20, ev_fleet, ev_fy26 = g(23, 7), g(12, 3), g(29, 7)
+    tbl = [['India power demand (bn units)', f"{g(10,2):,.0f}", f"{g(10,3):,.0f}", f"+{inc:,.0f}", pct(g_dem, 1), f"+{inc:,.0f}", '100%'],
+           ['Data centre capacity (MW, IT)', f"{g(11,2):,.0f}", f"{g(11,3):,.0f}", f"+{g(11,4):,.0f}", pct(g_dc, 1), f"+{dc_add:.1f}", pct(dc_sh, 1)],
+           ['EVs on the road (mn)', f"~{ev_fy20/1e6:.1f}", f"{ev_fleet/1e6:.1f}", f"+{g(12,4)/1e6:.1f}", f"{pct(g_ev,0)} (sales)", f"+{ev_add:.1f}", pct(ev_sh, 1)],
+           ['Data centres + EVs', '', '', '', '', f"+{dc_add+ev_add:.1f}", pct(dc_sh + ev_sh, 1)]]
     B.slide('Demand Drivers', 'Demand',
-        f"Emerging Loads – data centres and EVs added ~{tot_add:.0f}bn units of India's {inc:.0f}bn-unit rise in demand over FY20–26 (~{pct(tot_sh,0)}); the data-centre pipeline alone would add ~{dc_pipe:.0f}bn units, {dc_x:.0f}x what they added so far",
-        [{'kind': 'bar', 'title': "Share of India's FY20→FY26 Increase in Power Demand (+{:.0f}bn units)".format(inc), 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid)', 'Total emerging loads'],
-          'series': [('Share of increase', [dc_sh, ev_sh, g(13, 8), tot_sh])], 'fmt': '0.0%', 'gap': 100},
-         {'kind': 'bar', 'title': 'India Data Centre Operational IT Capacity, MW', 'cats': [('2020 (PIB)' if p_ == '2020' else p_) for p_, _ in tl],
-          'series': [('Operational IT capacity, MW', [v for _, v in tl])], 'fmt': '#,##0'}],
-        [f"Over FY20–FY26 India's demand rose by {inc:.0f}bn units; data centres added ~{dc_add:.0f}bn ({pct(dc_sh,1)}) and EVs ~{ev_add:.0f}bn ({pct(ev_sh,1)}) – ~{pct(tot_sh,0)} in all; the rest came from the core drivers (weather, industry, cooling)",
-         f"Both are accelerating: data-centre capacity is up ~4x since 2020 to {tl[3][1]:,.0f}MW (end-2025), with {cy25:,.0f}MW added in CY2025 alone; ~2.4mn EVs were sold in FY26 (+25%)",
-         f"Bigger ahead: the {tl[5][1]-tl[4][1]:,.0f}MW data-centre pipeline to 2030 would add ~{dc_pipe:.0f}bn units of 24x7 load – {dc_x:.0f}x what data centres added in FY20–26",
-         f"Green H2: awarded capacity needs ~38bn units, mostly from captive RE – only ~{h2_pipe:.0f}bn from the grid; we size all emerging loads in the growth outlook"],
-        'Source: Cushman & Wakefield, PIB, Vahan, Autocar Pro, IESA, MNRE, CEA, Avendus Spark Research',
-        note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h. FY20 DC base ~375MW (PIB 2020); FY26 = 1,611MW at end-2025 (C&W). EV = vehicles sold FY21-26 x kWh/vehicle by segment. Pipeline = if fully built, not a forecast.")
+        f"Emerging Loads – data centres (+{pct(g_dc,0)} a year) and EVs (+{pct(g_ev,0)}) are growing far faster than demand (+{pct(g_dem,0)}), but supplied only ~{pct(dc_sh+ev_sh,0)} (~{dc_add+ev_add:.0f}bn units) of India's {inc:.0f}bn-unit demand increase over FY20–26",
+        [{'kind': 'table', 'title': 'How demand moved, how emerging loads moved, and how much they added: FY20 vs FY26',
+          'header': ['', 'FY20', 'FY26', 'Change', 'Growth (CAGR)', 'Added demand (bn units)', "Share of India's increase"],
+          'rows': tbl, 'widths': [2.6, 1, 1, 1, 1.2, 1.4, 1.4], 'font': 9, 'align': [1, 3, 3, 3, 3, 3, 3], 'bold_last': True},
+         {'kind': 'bar', 'title': 'Growth FY20→FY26 (CAGR): India Power Demand vs Emerging Loads', 'cats': ['India power demand', 'Data centre capacity', 'EV sales'],
+          'series': [('CAGR FY20–26', [g_dem, g_dc, g_ev])], 'fmt': '0%', 'gap': 120}],
+        [f"Demand: India's power demand rose from {g(10,2):,.0f} to {g(10,3):,.0f}bn units over FY20–26 (+{inc:.0f}bn units, {pct(g_dem,1)} a year)",
+         f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, with ~{ev_fleet/1e6:.0f}mn now on the road",
+         f"Contribution: together they added ~{dc_add+ev_add:.0f}bn units – ~{pct(dc_sh+ev_sh,0)} of the increase; ~95% still came from the core drivers (weather, industry, cooling)",
+         f"Ahead: the 3.9GW data-centre pipeline to 2030 would add ~{dc_pipe:.0f}bn units of 24x7 load – {dc_x:.0f}x what data centres added in FY20–26"],
+        'Source: Cushman & Wakefield, PIB, Vahan, Autocar Pro, IESA, CEA, Avendus Spark Research',
+        note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h; FY20 DC base ~375MW (PIB 2020), FY26 = end-2025 (C&W). EV demand = vehicles sold FY21-26 x kWh/vehicle; FY20 EV fleet ~ FY20 sales (pre-FY20 fleet ignored); FY20 non-2W sales approximate. Green H2 negligible so far (8,000 t/yr).")

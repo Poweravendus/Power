@@ -93,7 +93,15 @@ for i, (lab, vals, f, unit, src) in enumerate(blk):
         c(r, col, v, BLK if isf(v) else BLUE, f, YEL if (not isf(v) and lab in ('km per year', 'Wh per km (at the wall)')) else None)
     if lab.startswith(('Sales', 'Fleet')): c(r, 7, f'=SUM(B{r}:F{r})', BOLD, '#,##0')
     c(r, 8, unit, NOTE); c(r, 9, src, NOTE)
-c(EVB + 8, 1, 'Note: added demand = vehicles sold FY21–FY26 x kWh per vehicle (full-year consumption at FY26).', NOTE)
+c(EVB + 7, 1, 'Sales FY26')
+for j, v in enumerate([s_[6] for s_ in sales.values()]): c(EVB + 7, 2 + j, v, BLUE, '#,##0')
+c(EVB + 7, 7, f'=SUM(B{EVB+7}:F{EVB+7})', BOLD, '#,##0'); c(EVB + 7, 8, 'units', NOTE); c(EVB + 7, 9, 'Also included in FY21–FY26 row above', NOTE)
+c(EVB + 9, 1, 'Note: added demand = vehicles sold FY21–FY26 x kWh per vehicle (full-year consumption at FY26).', NOTE)
+# growth block
+c(17, 1, 'Growth FY20 → FY26 (CAGR, 6 years)', BOLD)
+c(18, 1, 'India power demand'); c(18, 2, f'=(C{r_ind}/B{r_ind})^(1/6)-1', BLK, '0.0%')
+c(19, 1, 'Data centre IT capacity'); c(19, 2, f'=(C{r_dc}/B{r_dc})^(1/6)-1', BLK, '0.0%')
+c(20, 1, 'EV sales (all segments)'); c(20, 2, f'=(G{EVB+7}/G{EVB+1})^(1/6)-1', BLK, '0.0%'); c(20, 3, 'FY20 non-2W sales approximate – base-sensitive', NOTE)
 
 for col, w in zip('ABCDEFGHIJKL', (30, 12, 12, 14, 10, 14, 16, 14, 14, 14, 14, 95)):
     M.column_dimensions[col].width = w
