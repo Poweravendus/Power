@@ -131,8 +131,8 @@
   "trigger": "RBI decision 3-5 Feb 2027; lender borrowing costs",
   "how": "web search",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-18",
+  "note": " 18-Dec: MPC minutes: Governor says rate cuts off the table for now, calibrated tightening stance; members split on pace."
  },
  {
   "id": "L4",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-17",
-  "note": "Kotak Mahindra Bank says it will double its cybersecurity budget as AI-driven attacks rise (Business Standard, 15-Dec-2026). A budget, not yet an order to an Indian vendor. 17-Dec: RBI asked banks to strengthen cyber defences and hire specialists (Moneycontrol, RBI did not comment). Supervisory push, not yet a vendor order."
+  "last_change": "2026-12-18",
+  "note": "Kotak Mahindra Bank says it will double its cybersecurity budget as AI-driven attacks rise (Business Standard, 15-Dec-2026). A budget, not yet an order to an Indian vendor. 17-Dec: RBI asked banks to strengthen cyber defences and hire specialists (Moneycontrol, RBI did not comment). Supervisory push, not yet a vendor order. 18-Dec: MeitY launched Cyber Security Innovation Challenge 2.0 for indigenous tools for enterprises and MSMEs. JPMorgan: $1 of cyber software creates $3 of IT services (opinion)."
  },
  {
   "id": "C3",
@@ -292,9 +292,9 @@
   "theme": "Data centres",
   "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
   "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
-  "status": "building",
-  "last_change": "2026-12-17",
-  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec). 16-Dec: Nitin Fire Protection filed a purchase order for fire protection at an unnamed data-centre project (no value given). 17-Dec: Anarock says data centres and warehousing were 53% of 2026 real-estate investment."
+  "status": "hit",
+  "last_change": "2026-12-18",
+  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec). 16-Dec: Nitin Fire Protection filed a purchase order for fire protection at an unnamed data-centre project (no value given). 17-Dec: Anarock says data centres and warehousing were 53% of 2026 real-estate investment. 18-Dec: HIT. Black Box won a second US hyperscaler order in a week: extra $140m (Rs. 1,400 crore) for a Texas data-centre programme, total engagement $270m; hiring about 400 in Texas. Nitin Fire filed another purchase order."
  },
  {
   "id": "D2",

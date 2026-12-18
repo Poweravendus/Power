@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2026-12-18",
+  "id": "daily-2026-12-18",
+  "title": "Daily theme letter, Friday 18 December 2026",
+  "headline": "D1 hit: Black Box second US hyperscaler order (Rs. 1,400 crore); data-centre call stays Watch (ex-SETL it is down 5%). RBI minutes: no cuts. Shaily Abu Dhabi injector plant. Glass-lined rally day 3, reason unknown. Solar cells seen once.",
+  "html": "editions/daily-2026-12-18.html",
+  "pdf": "pdf/Daily_2026-12-18.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-18.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-17",
   "id": "daily-2026-12-17",
   "title": "Daily theme letter, Thursday 17 December 2026",
