@@ -20,6 +20,8 @@ class Builder:
                 'Power Markets': 'Power Markets – IEX'}
 
     def slide(self, section, icon, headline, charts, comments, source, layout='2stack', note=None):
+        if getattr(self, 'buffering', False):
+            self.buffer.append((section, icon, headline, charts, comments, source, layout, note)); return
         if section != getattr(self, '_last_section', None):
             self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1
             self._last_section = section
@@ -69,6 +71,8 @@ sn = lambda k: STATE_NAME.get(k, k)
 def part12(B):
     from data12 import OUT, M, MON
     o = OUT
+    # Demand section is built in data order, then emitted in story order (what -> why -> where -> peak -> evening -> so-what)
+    B.buffering, B.buffer = True, []
     # ---------- 1. Energy demand ----------
     a, m = o['base_annual'], o['base_monthly']
     B.slide('Demand', 'Demand',
@@ -95,19 +99,6 @@ def part12(B):
          f"Monthly peaks stayed above 255GW for all of Apr–Oct'26; Jul'26 and Sep'26 peaks were up {pct(m['g'][-5],0)} and {pct(m['g'][-3],0)} YoY",
          f"Over FY15–FY26, peak demand ({pct((a['vals'][-2]/a['vals'][0])**(1/11)-1,1)} CAGR) and energy demand ({pct((o['base_annual']['vals'][-2]/o['base_annual']['vals'][0])**(1/11)-1,1)}) grew at similar rates – the real change is in the timing of the peak (next slides)"],
         SRC_CEA, note='FY27 figure is the highest monthly peak in Apr-Nov 2026.')
-    # ---------- 3. Deficits ----------
-    a, m = o['deficit_annual'], o['deficit_monthly']
-    B.slide('Demand', 'Demand',
-        "India Power Deficit – energy and headline peak deficits remain near zero despite record demand",
-        [{'kind': 'line', 'title': 'Peak and Energy Deficit, % of demand', 'cats': a['cats'],
-          'series': [('Peak deficit, %', a['peak']), ('Energy deficit, %', a['energy'])], 'fmt': '0.0%', 'axis_fmt': '0%', 'colors': ['336699', 'C00000'], 'clean': True, 'show_vaxis': True},
-         {'kind': 'bar', 'title': "Monthly Peak Shortage (Peak demand – peak met), GW", 'cats': m['cats'],
-          'series': [('Peak shortage, GW', m['peak_gw'])], 'fmt': '0.0', 'colors': ['C00000']}],
-        [f"Peak deficit has come down from {pct(a['peak'][2],0)} in FY10 to ~0% in FY25–26; energy deficit is below 0.1%",
-         f"At the time of the daily peak, the shortage in FY27 was at most ~{max(m['peak_gw'][-8:]):.1f}GW, even as peak demand hit {o['peak_annual']['vals'][-1]:.0f}GW",
-         "But this all-day view hides the evening problem: in non-solar hours, shortages reached up to ~7.7GW in FY27 (see next slides)",
-         "At the all-day level, capacity additions, imported-coal plants (Sec. 11) and exchange purchases have kept the grid balanced – the stress is concentrated in the evening"],
-        SRC_CEA, note='Peak shortage = peak demand - peak demand met (Supply Demand rows 5,6).')
     from daily_slides import part_daily
     part_daily(B)
     # ---------- 4. State-wise ----------
@@ -143,6 +134,10 @@ def part12(B):
          "Reservoirs in the South are at just 51% of the 10-year normal (Dec'26) – expect elevated agri demand and weak hydro output to persist into the rabi season"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research', layout='1',
         note='Rainfall deviation = deficit/surplus vs long period average over the last 6 months to Dec-26, as published in Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')
+    B.buffering = False
+    energy, peak, solarnon, shortage, states, monsoon = B.buffer
+    for s_ in (energy, monsoon, states, peak, solarnon, shortage):
+        B.slide(*s_)
     # ---------- 5. Installed capacity ----------
     c = o['cap']; cats = c['cats']
     B.slide('Capacity', 'Capacity',

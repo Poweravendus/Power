@@ -51,16 +51,17 @@ def part_daily(B):
     prev2_non = sum(A[k]['non_sh_days'] for k in ks2 if (2024, 4) <= k <= (2024, 11))
     prev2_max = max(A[k]['non_sh_max'] for k in ks2 if (2024, 4) <= k <= (2024, 11))
     mx = max(ks2, key=lambda k: A[k]['non_sh_max'])
+    from data12 import OUT
+    dfa = OUT['deficit_annual']
     B.slide('Demand', 'Demand',
-        f"Evening Shortages – non-solar hours saw shortages on {tot_non} of 244 days in 8MFY27 (Apr–Nov'25: {prev_non}; Apr–Nov'24: {prev2_non}), peaking at {A[mx]['non_sh_max']/1000:.1f}GW in {lab(mx)}",
-        [{'kind': 'bar', 'title': 'Maximum Daily Peak Shortage in the Month – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks2],
+        f"Power Deficit – all-day deficits have vanished (peak deficit ~0% vs 13% in FY10), but evening shortages are back: {tot_non} of 244 days in 8MFY27, up to {A[mx]['non_sh_max']/1000:.1f}GW",
+        [{'kind': 'line', 'title': 'Peak and Energy Deficit (All-day), % of Demand', 'cats': dfa['cats'],
+          'series': [('Peak deficit, %', dfa['peak']), ('Energy deficit, %', dfa['energy'])], 'fmt': '0.0%', 'axis_fmt': '0%', 'colors': ['336699', 'C00000'], 'clean': True, 'show_vaxis': True},
+         {'kind': 'bar', 'title': 'Maximum Daily Peak Shortage in the Month – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks2],
           'series': [('Solar hours', [A[k]['solar_sh_max'] / 1000 for k in ks2]), ('Non-solar hours', [A[k]['non_sh_max'] / 1000 for k in ks2])],
-          'fmt': '0.0', 'colors': ['FFC000', 'C00000'], 'label_series': ['Non-solar hours'], 'gap': 60},
-         {'kind': 'bar', 'title': 'Number of Days with a Peak Shortage in the Month – Solar vs Non-solar Hours', 'cats': [lab(k) for k in ks2],
-          'series': [('Solar hours', [A[k]['solar_sh_days'] for k in ks2]), ('Non-solar hours', [A[k]['non_sh_days'] for k in ks2])],
-          'fmt': '0', 'colors': ['FFC000', 'C00000'], 'label_series': ['Non-solar hours'], 'gap': 60}],
-        [f"Shortages are now almost entirely an evening problem: in 8MFY27 there were shortages in non-solar hours on {tot_non} days vs {tot_sol} days in solar hours",
-         f"Evening shortages track demand: {prev2_non} days in Apr–Nov'24 (max {prev2_max/1000:.1f}GW), down to {prev_non} in the weak-demand FY26, and back up to {tot_non} days in FY27 – Sep'26 had shortages on {A[(2026,9)]['non_sh_days']} of 30 days",
-         f"The worst evening shortfall was {A[mx]['non_sh_max']/1000:.1f}GW ({lab(mx)}) – far larger than the ~0.5GW seen in the headline daily peak data",
-         "This is the clearest case for storage, flexible thermal and PSP – and supports evening exchange prices"],
-        SRC, note='Computed from daily Grid-India data (Day-wise Peak Demand sheet rows 143-147). Shortage = max over days of the shortage in that time band. Feb 1-14, 2024 missing in source.')
+          'fmt': '0.0', 'colors': ['FFC000', 'C00000'], 'label_series': ['Non-solar hours'], 'gap': 60}],
+        [f"On an all-day basis India's shortage problem is solved: peak deficit is down from {pct(dfa['peak'][2],0)} in FY10 to ~0% in FY25–26, and energy deficit is below 0.1%",
+         f"The evening is a different story: in 8MFY27 there were shortages in non-solar hours on {tot_non} of 244 days, vs {tot_sol} days in solar hours",
+         f"Evening shortages track demand – {prev2_non} days in Apr–Nov'24, {prev_non} in weak-demand FY26, {tot_non} in FY27 – and peaked at {A[mx]['non_sh_max']/1000:.1f}GW in {lab(mx)} (shortages on {A[(2026,9)]['non_sh_days']} of 30 days)",
+         "This is the clearest case for storage, flexible thermal and PSP – and it supports evening exchange prices"],
+        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', note='All-day deficits: CEA (Supply Demand rows 11,12). Solar/non-solar shortages computed from daily Grid-India data (Day-wise Peak Demand rows 143-147); Feb 1-14, 2024 missing.')
