@@ -64,25 +64,23 @@ def part_drivers(B, o):
         'Source: Industry, News articles, Avendus Spark Research',
         note='RAC volumes and penetration as per Avendus Spark consumer durables data. Connected load = units x ~1.2kW average rated input (illustrative); coincident peak impact is lower.')
 
-    # ---------- Driver 4: new loads (from New_Demand_Drivers_Model.xlsx, recalculated) ----------
+    # ---------- Emerging loads (from New_Demand_Drivers_Model.xlsx 'Model' sheet, recalculated) ----------
     import openpyxl
-    wb = openpyxl.load_workbook('/home/user/Power/New_Demand_Drivers_Model.xlsx', data_only=True)
-    S = wb['Summary']; E = wb['EV']
-    rows = {S.cell(r, 1).value: [S.cell(r, c).value for c in range(2, 9)] for r in range(5, 9)}
-    dc, ev, h2, tot = rows['Data centres'], rows['Electric vehicles'], rows['Green hydrogen (grid share)'], rows['Total new loads']
-    num = lambda x: x if isinstance(x, (int, float)) else None
-    names = ['Data centres', 'Electric vehicles', 'Green hydrogen (grid share)']
-    e3w = E['E14'].value; evt = E['E18'].value; fleet = E['J10'].value
-    dc_add = S['B13'].value; dc_add_pct = S['B14'].value
+    M = openpyxl.load_workbook('/home/user/Power/New_Demand_Drivers_Model.xlsx', data_only=True)['Model']
+    g = lambda r, c: M.cell(r, c).value
+    DC, DCP, EV, H2C, H2A, TOT = 2, 3, 4, 5, 6, 7
+    en, pctd, pk, add_en, gshare = 17, 18, 20, 23, 24
+    ev_e3w = g(43, 3) * g(46, 3) / 1e9 / g(en, EV)
     B.slide('Demand Drivers', 'Demand',
-        f"Driver 4: New Loads – data centres, EVs and green hydrogen are ~{pct(tot[1],1)} of demand today (~{tot[0]:.0f}bn units, ~{tot[2]:.1f}GW at the evening peak); the data-centre pipeline alone would add ~{dc[6]:.1f}GW of 24x7 load",
-        [{'kind': 'bar', 'title': 'New Loads – Electricity Demand Today vs If Announced Pipeline Is Built, bn units', 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid share)'],
-          'series': [('Today', [num(dc[0]), num(ev[0]), num(h2[0])]), ('If pipeline built', [num(dc[4]), None, num(h2[4])])], 'fmt': '0.0', 'colors': ['A5A5A5', '336699'], 'gap': 80},
-         {'kind': 'bar', 'title': 'New Loads – Contribution to the Evening (Non-solar) Peak, GW', 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid share)'],
-          'series': [('Today', [num(dc[2]), num(ev[2]), num(h2[2])]), ('If pipeline built', [num(dc[6]), None, num(h2[6])])], 'fmt': '0.0', 'colors': ['A5A5A5', '336699'], 'gap': 80}],
-        [f"Data centres: ~1.8GW of IT capacity uses ~{dc[0]:.0f}bn units ({pct(dc[1],1)} of demand); the 3.9GW pipeline to 2030 takes this to ~{dc[4]:.0f}bn units – flat 24x7 load that hits the evening peak in full",
-         f"EVs: ~{evt:.0f}bn units ({pct(ev[1],1)}) from an ~{fleet/1e6:.0f}mn fleet, ~{e3w/evt*100:.0f}% from e-rickshaws/e3W; charging is mostly evening/night (~{ev[2]:.0f}GW at peak)",
-         f"Green H2: awarded capacity needs ~38bn units, mostly from captive RE – only ~{h2[4]:.0f}bn units from the grid",
-         f"Small today, but it matters at the margin: ~{tot[2]:.1f}GW of mostly evening/24x7 load is about half the worst evening shortfall (7.7GW)"],
+        f"Emerging Loads – data centres and EVs are only ~{pct(g(pctd,TOT),1)} of demand today, but already ~{pct(g(gshare,TOT),0)} of each year's demand growth; the data-centre pipeline adds ~{g(pk,DCP):.1f}GW of 24x7 load by 2030",
+        [{'kind': 'bar', 'title': "Share of India's Annual Demand Growth Coming from Emerging Loads (one year of additions)", 'cats': ['Data centres', 'Electric vehicles', 'Total'],
+          'series': [('Share of annual demand growth', [g(gshare, DC), g(gshare, EV), g(gshare, TOT)])], 'fmt': '0.0%', 'gap': 120},
+         {'kind': 'bar', 'title': 'Contribution to the Evening (Non-solar) Peak, GW', 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid share)'],
+          'series': [('Today', [g(pk, DC), g(pk, EV), g(pk, H2C)]), ('Additional if pipeline / awards are built', [g(pk, DCP), None, g(pk, H2A)])],
+          'fmt': '0.0', 'colors': ['A5A5A5', '336699'], 'gap': 80}],
+        [f"Small today: data centres (~1.8GW IT) use ~{g(en,DC):.0f}bn units and EVs (~8mn vehicles) ~{g(en,EV):.0f}bn units – together ~{pct(g(pctd,TOT),1)} of India's demand",
+         f"But growing fast: one year of additions (~{g(add_en,DC):.1f}bn units from data centres, ~{g(add_en,EV):.1f}bn from EVs) is ~{pct(g(gshare,TOT),0)} of India's average annual demand growth",
+         f"Both land where the grid is tight: data centres run 24x7, and EV charging (~{ev_e3w*100:.0f}% of it from e-rickshaws/e3W) is mostly evening/night – ~{g(pk,TOT):.1f}GW at the evening peak today",
+         f"The 3.9GW data-centre pipeline to 2030 would add ~{g(en,DCP):.0f}bn units and ~{g(pk,DCP):.1f}GW; green H2 runs mostly on captive RE (grid ~{g(en,H2A):.0f}bn units) – we size these in the growth outlook"],
         'Source: Cushman & Wakefield, Vahan, Autocar Pro, IESA, MNRE, Avendus Spark Research',
-        note='All figures from New_Demand_Drivers_Model.xlsx (Summary sheet). Assumptions: DC utilisation 70%, PUE 1.5; EV km/yr and Wh/km by segment; H2 55 kWh/kg, 80% utilisation, 10% grid share. Pipeline = announced/awarded capacity if fully built, not a forecast.')
+        note="From New_Demand_Drivers_Model.xlsx (Model sheet): capacity x oversizing (PUE) x PLF x hours x grid share. DC: 70% utilisation, PUE 1.5. EV: fleet = FY20-26 sales; km/yr, Wh/km by segment. Annual demand growth = FY19-26 average (~62bn units/yr). Pipeline/awards = if fully built, not a forecast.")
