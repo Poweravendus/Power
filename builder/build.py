@@ -124,9 +124,9 @@ def part12(B):
     from drivers import part_drivers
     part_drivers(B, o)
     B.buffering = False
-    energy, peak, solarnon, shortage, weather, consumption, industry, cooling = B.buffer
+    energy, peak, solarnon, shortage, weather, consumption, industry, cooling, newloads = B.buffer
     # Part A: what is happening -> Part B: what is driving it
-    for s_ in (energy, peak, solarnon, shortage, consumption, weather, industry, cooling):
+    for s_ in (energy, peak, solarnon, shortage, consumption, weather, industry, cooling, newloads):
         B.slide(*s_)
     # ---------- 5. Installed capacity ----------
     c = o['cap']; cats = c['cats']

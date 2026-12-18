@@ -63,3 +63,26 @@ def part_drivers(B, o):
          "AC penetration is ~10% in India vs 80–90% in China and the US – a long runway that will keep pushing up the non-solar peak"],
         'Source: Industry, News articles, Avendus Spark Research',
         note='RAC volumes and penetration as per Avendus Spark consumer durables data. Connected load = units x ~1.2kW average rated input (illustrative); coincident peak impact is lower.')
+
+    # ---------- Driver 4: new loads (from New_Demand_Drivers_Model.xlsx, recalculated) ----------
+    import openpyxl
+    wb = openpyxl.load_workbook('/home/user/Power/New_Demand_Drivers_Model.xlsx', data_only=True)
+    S = wb['Summary']; E = wb['EV']
+    rows = {S.cell(r, 1).value: [S.cell(r, c).value for c in range(2, 9)] for r in range(5, 9)}
+    dc, ev, h2, tot = rows['Data centres'], rows['Electric vehicles'], rows['Green hydrogen (grid share)'], rows['Total new loads']
+    num = lambda x: x if isinstance(x, (int, float)) else None
+    names = ['Data centres', 'Electric vehicles', 'Green hydrogen (grid share)']
+    e3w = E['E14'].value; evt = E['E18'].value; fleet = E['J10'].value
+    dc_add = S['B13'].value; dc_add_pct = S['B14'].value
+    B.slide('Demand Drivers', 'Demand',
+        f"Driver 4: New Loads – data centres, EVs and green hydrogen are ~{pct(tot[1],1)} of demand today (~{tot[0]:.0f}bn units, ~{tot[2]:.1f}GW at the evening peak); the data-centre pipeline alone would add ~{dc[6]:.1f}GW of 24x7 load",
+        [{'kind': 'bar', 'title': 'New Loads – Electricity Demand Today vs If Announced Pipeline Is Built, bn units', 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid share)'],
+          'series': [('Today', [num(dc[0]), num(ev[0]), num(h2[0])]), ('If pipeline built', [num(dc[4]), None, num(h2[4])])], 'fmt': '0.0', 'colors': ['A5A5A5', '336699'], 'gap': 80},
+         {'kind': 'bar', 'title': 'New Loads – Contribution to the Evening (Non-solar) Peak, GW', 'cats': ['Data centres', 'Electric vehicles', 'Green H2 (grid share)'],
+          'series': [('Today', [num(dc[2]), num(ev[2]), num(h2[2])]), ('If pipeline built', [num(dc[6]), None, num(h2[6])])], 'fmt': '0.0', 'colors': ['A5A5A5', '336699'], 'gap': 80}],
+        [f"Data centres: ~1.8GW of IT capacity uses ~{dc[0]:.0f}bn units ({pct(dc[1],1)} of demand); the 3.9GW pipeline to 2030 takes this to ~{dc[4]:.0f}bn units – flat 24x7 load that hits the evening peak in full",
+         f"EVs: ~{evt:.0f}bn units ({pct(ev[1],1)}) from an ~{fleet/1e6:.0f}mn fleet, ~{e3w/evt*100:.0f}% from e-rickshaws/e3W; charging is mostly evening/night (~{ev[2]:.0f}GW at peak)",
+         f"Green H2: awarded capacity needs ~38bn units, mostly from captive RE – only ~{h2[4]:.0f}bn units from the grid",
+         f"Small today, but it matters at the margin: ~{tot[2]:.1f}GW of mostly evening/24x7 load is about half the worst evening shortfall (7.7GW)"],
+        'Source: Cushman & Wakefield, Vahan, Autocar Pro, IESA, MNRE, Avendus Spark Research',
+        note='All figures from New_Demand_Drivers_Model.xlsx (Summary sheet). Assumptions: DC utilisation 70%, PUE 1.5; EV km/yr and Wh/km by segment; H2 55 kWh/kg, 80% utilisation, 10% grid share. Pipeline = announced/awarded capacity if fully built, not a forecast.')
