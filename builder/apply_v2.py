@@ -146,13 +146,13 @@ LOG.append((sh, 'new sheet', 'Consumption by category FY18–FY26 + shares + FY1
 sh = sheet('S1_Industrial_Captive', 40)
 b.set_cell(sh, 'B1', string='Industrial electricity consumption by source – India, bn units', style=S['title'])
 b.set_cell(sh, 'B2', string='Source: CEA General Review via C&I Database (Captive sheet); as used in Avendus Spark CleanMax initiation (Sep-26). FY25E–FY26E estimates (shaded).', style=S['note'])
-iy = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25E', 'FY26E']
+iy = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 ind = {'Grid – industry without captive plants': [264, 256, 229, 280, 283, 321, 340, 335], 'Grid imports by captive users': [83, 81, 91, 101, 135, 129, 133, 142],
        'Captive self-generation': [172, 196, 189, 175, 176, 190, 196, 209]}
 rows = [[k] + v for k, v in ind.items()] + [['Total industrial consumption'] + [f'=SUM({gl(c)}5:{gl(c)}7)' for c in range(2, 10)],
         ['Self-generation share of industrial use'] + [f'={gl(c)}7/{gl(c)}8' for c in range(2, 10)],
         ['Grid share of captive users\' consumption'] + [f'={gl(c)}6/({gl(c)}6+{gl(c)}7)' for c in range(2, 10)]]
-sty = [[S['txt']] + [S['in0']] * 6 + [S['est0']] * 2] * 3 + [[S['bold']] + [S['fb0']] * 8, [S['txt']] + [S['fp']] * 8, [S['txt']] + [S['fp']] * 8]
+sty = [[S['txt']] + [S['in0']] * 8] * 3 + [[S['bold']] + [S['fb0']] * 8, [S['txt']] + [S['fp']] * 8, [S['txt']] + [S['fp']] * 8]
 table(sh, 3, 'Industrial consumption by source (bn units)', ['Source'] + iy, rows, sty)
 LOG.append((sh, 'new sheet', 'Grid vs captive industrial consumption FY19–FY26E', 'Used on the Industry driver slide'))
 

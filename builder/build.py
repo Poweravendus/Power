@@ -83,7 +83,7 @@ def part12(B):
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
         [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – in a mild, wet year (weather and other drivers are covered in the next section)",
          f"Demand has rebounded sharply in FY27: 8MFY27 (Apr–Nov'26) base demand is up {pct(a['g'][-1],1)} YoY, with every month since May'26 growing >10%",
-         f"Part of this is base effect – on a 2-year basis 8MFY27 demand has grown at a ~5.5% CAGR, in line with the long-run trend",
+         f"Part of this is base effect – on a 2-year basis (vs 8MFY25) demand has grown 5.5% a year, a little above the ~5% trend (FY20–26: 4.8% a year)",
          f"Oct'26 growth of {pct(m['g'][-2],0)} is flattered by a weak Oct'25 ({pct(m['g'][-14],0)} YoY)"],
         'Source: Central Electricity Authority, IMD, Avendus Spark Research', note='8MFY27 = Apr-Nov 2026, growth vs Apr-Nov 2025. Data: Supply Demand row 9.')
     # ---------- 2. Peak demand ----------
@@ -115,7 +115,7 @@ def part12(B):
         f"Driver 1: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; the South led the rebound",
         [{'kind': 'scatter', 'title': '2026 Monsoon Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
           'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30}],
-        [f"Weather moved demand ~4–6pp either side of the ~5.5% trend: FY26 +{pct(o['base_annual']['g'][-2],1)} (mild La Niña year) and 8MFY27 +{pct(o['base_annual']['g'][-1],0)} (El Niño heat and a failed monsoon)",
+        [f"Weather pushes demand well away from the ~5% trend (FY20–26: 4.8% a year): FY26 +{pct(o['base_annual']['g'][-2],1)} (~4pp below, mild La Niña year) and 8MFY27 +{pct(o['base_annual']['g'][-1],0)} (~7pp above, El Niño heat and a failed monsoon, plus a weak base)",
          f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for normal/surplus-rain states – farm pump-sets ran longer",
          "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; UP, West Bengal, Odisha and Delhi grew below the 12% India average",
          "Southern reservoirs are at 51% of the 10-year normal (Dec'26) – agri load should stay high into the rabi season, but this is cyclical, not structural"],

@@ -32,24 +32,30 @@ def part_drivers(B, o):
     iip_y = ['FY12', 'FY13', 'FY14', 'FY15', 'FY16', 'FY17', 'FY18', 'FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
     iip = [100.0, 101.0, 100.9, 103.7, 107.2, 112.1, 117.1, 121.5, 120.5, 110.4, 123.0, 129.4, 136.9, 142.4, 148.2]
     ig = [None] + [iip[i] / iip[i - 1] - 1 for i in range(1, len(iip))]
-    ind = {'Grid – industry without captive plants': [264, 256, 229, 280, 283, 321, 340, 335],
-           'Grid imports by captive users': [83, 81, 91, 101, 135, 129, 133, 142],
-           'Captive self-generation': [172, 196, 189, 175, 176, 190, 196, 209]}
+    # FY19-FY26 from India_Power_Sector_DataBase_v2 (S1_Industrial_Captive -> Captive sheet); FY25-FY26 treated as actuals (Avendus Spark channel checks)
+    ind = {'Grid – industry without captive plants': [264.0, 256.3, 229.3, 280.4, 282.8, 320.7, 337.1, 331.9],
+           'Grid imports by captive users': [82.7, 80.8, 91.0, 100.8, 134.9, 129.5, 133.1, 142.3],
+           'Captive self-generation': [172.5, 195.7, 188.6, 175.3, 176.2, 190.5, 195.8, 209.4]}
+    iyrs = ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
     a22 = sum(ig[-4:]) / 4; a13 = sum(ig[1:9]) / 8   # FY23-26 vs pre-Covid FY13-20 (excludes FY21 slump and FY22 rebound)
-    tind = [sum(v_[i] for v_ in ind.values()) for i in range(6)]          # FY19..FY24 actual
-    pg = [tind[i] / tind[i - 1] - 1 for i in range(1, 6)]
+    tind = [sum(v_[i] for v_ in ind.values()) for i in range(8)]          # FY19..FY26
+    pg = [tind[i] / tind[i - 1] - 1 for i in range(1, 8)]                 # FY20..FY26
+    pw, ou = cagr(tind[3], tind[7], 4), cagr(iip[10], iip[14], 4)        # post-Covid FY22 -> FY26
+    cap_sh = ind['Captive self-generation'][7] / tind[7]
+    grid_sh = ind['Grid imports by captive users'][7] / (ind['Grid imports by captive users'][7] + ind['Captive self-generation'][7])
+    grid_sh19 = ind['Grid imports by captive users'][0] / (ind['Grid imports by captive users'][0] + ind['Captive self-generation'][0])
     B.slide('Demand Drivers', 'Demand',
-        f"Driver 2: Industry – post-Covid, industrial power use has grown slightly faster than industrial output ({pct(sum(pg[2:])/3,1)} vs {pct(sum(ig[10:13])/3,1)} a year, FY22–24); ~30% of it is self-generated off-grid",
-        [{'kind': 'bar', 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': ['FY20', 'FY21', 'FY22', 'FY23', 'FY24'],
-          'series': [('IIP growth', ig[8:13]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699']},
-         {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': yrs,
+        f"Driver 2: Industry – post-Covid, industrial power use has grown slightly faster than industrial output ({pct(pw,1)} vs {pct(ou,1)} a year, FY22–26); ~{pct(cap_sh,0)} of it is self-generated off-grid",
+        [{'kind': 'bar', 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:],
+          'series': [('IIP growth', ig[8:15]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699']},
+         {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': iyrs,
           'series': list(ind.items()), 'colors': ['336699', '0EAFE2', 'A5A5A5'], 'fmt': '#,##0', 'totals': True}],
-        [f"FY22–FY24 (post-Covid): industrial power use grew {pct(sum(pg[2:])/3,1)} a year vs {pct(sum(ig[10:13])/3,1)} for industrial output – power demand is keeping pace with, and slightly outgrowing, output",
-         f"Including the Covid years (FY19–FY24), power held up better ({pct(cagr(519,641,5),1)} vs {pct(cagr(iip[7],iip[12],5),1)} a year) – likely as continuous-process plants kept running when output fell",
-         f"Industrial output growth has also picked up: {pct(a22,1)} a year in FY23–FY26 vs {pct(a13,1)} pre-Covid (FY13–FY20)",
-         "~30% of industrial power (~209bn units) is self-generated in captive plants and never appears as grid demand; captive users now buy ~40% from the grid (32% in FY19)"],
+        [f"FY22–FY26 (post-Covid): industrial power use grew {pct(pw,1)} a year vs {pct(ou,1)} for industrial output – power demand is keeping pace with, and slightly outgrowing, output",
+         f"Growth was strongest in FY23–24 (~7% a year) and slowed to {pct(pg[5],0)} in FY25 and {pct(pg[6],0)} in FY26, close to output ({pct(ig[13],0)}, {pct(ig[14],0)})",
+         f"Including the Covid years (FY19–FY26), power held up better than output ({pct(cagr(tind[0],tind[7],7),1)} vs {pct(cagr(iip[7],iip[14],7),1)} a year) – likely as continuous-process plants kept running when output fell",
+         f"~{pct(cap_sh,0)} of industrial power (~{ind['Captive self-generation'][7]:.0f}bn units) is self-generated in captive plants and never appears as grid demand; captive users now buy ~{pct(grid_sh,0)} from the grid ({pct(grid_sh19,0)} in FY19)"],
         'Source: MoSPI, Central Electricity Authority, Avendus Spark Research',
-        note='IIP general index, old base 2011-12=100, compounded from published YoY growth. Industrial consumption by source: CEA data as used in Avendus Spark CleanMax initiation; FY25E-FY26E estimates.')
+        note='IIP general index, old base 2011-12=100, compounded from published YoY growth. Industrial consumption by source: CEA General Review FY19-FY24; FY25-FY26 Avendus Spark Research (channel checks), India_Power_Sector_DataBase_v2.')
     # ---------- Driver 4: households and cooling ----------
     import openpyxl as _ox
     _M = _ox.load_workbook('/home/user/Power/New_Demand_Drivers_Model.xlsx', data_only=True)['Model']
@@ -94,9 +100,9 @@ def part_drivers(B, o):
           'rows': tbl, 'widths': [2.6, 1, 1, 1, 1.2, 1.4, 1.4], 'font': 9, 'align': [1, 3, 3, 3, 3, 3, 3], 'bold_last': True},
          {'kind': 'bar', 'title': 'Growth FY20→FY26 (CAGR): India Power Demand vs Emerging Loads', 'cats': ['India power demand', 'Data centre capacity', 'EV sales'],
           'series': [('CAGR FY20–26', [g_dem, g_dc, g_ev])], 'fmt': '0%', 'gap': 120}],
-        [f"Demand: India's power demand rose from {g(10,2):,.0f} to {g(10,3):,.0f}bn units over FY20–26 (+{inc:.0f}bn units, {pct(g_dem,1)} a year)",
-         f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, with ~{ev_fleet/1e6:.0f}mn now on the road. Penetration is still low: EVs were 6% of 2W and 4% of passenger-car sales in FY26 (e4W sales 1,044 in FY20 → 180,780)",
-         f"Contribution: together they added ~{dc_add+ev_add:.0f}bn units – ~{pct(dc_sh+ev_sh,0)} of the increase; ~95% still came from the core drivers (weather, industry, cooling)",
-         f"Ahead: the 3.9GW data-centre pipeline to 2030 would add ~{dc_pipe:.0f}bn units of 24x7 load – {dc_x:.0f}x what data centres added in FY20–26"],
+        [f"Demand: rose from {g(10,2):,.0f} to {g(10,3):,.0f}bn units over FY20–26 (+{inc:.0f}bn units, {pct(g_dem,1)} a year)",
+         f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, ~{ev_fleet/1e6:.0f}mn on the road, but still only 6% of 2W and 4% of car sales (FY26)",
+         f"Contribution: ~{dc_add+ev_add:.0f}bn units, ~{pct(dc_sh+ev_sh,0)} of the increase – but the 3.9GW data-centre pipeline alone would add ~{dc_pipe:.0f}bn units of 24x7 load, {dc_x:.0f}x FY20–26",
+         "So what: cooling, data centres and EVs all add evening/night load – exactly when shortages now occur (167 of 244 days in 8MFY27); new supply must serve the evening, not just add solar"],
         'Source: Cushman & Wakefield, PIB, Vahan, Autocar Pro, IESA, CEA, Avendus Spark Research',
         note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h; FY20 DC base ~375MW (PIB 2020), FY26 = end-2025 (C&W). EV demand = vehicles sold FY21-26 x kWh/vehicle; FY20 EV fleet ~ FY20 sales (pre-FY20 fleet ignored); FY20 e3W, e-CV and e-bus sales approximate; e2W and e4W from Avendus Spark auto data. Green H2 negligible so far (8,000 t/yr).")

@@ -187,7 +187,7 @@ for c, cc in zip('EFGHIJKL', ['V', 'W', 'X', 'Y', 'Z', 'AA', 'AB', 'AC']):
     b.set_cell(I, f'{c}5', formula=f"(Captive!{cc}170-Captive!{cc}156)/1000")
     b.set_cell(I, f'{c}6', formula=f"Captive!{cc}156/1000")
     b.set_cell(I, f'{c}7', formula=f"Captive!{cc}159/1000")
-b.set_cell(I, 'B2', string='Links to the Captive sheet: grid industry without captive = row 170 – row 156; grid imports by captive users = row 156; captive self-generation = row 159. FY25E–FY26E estimates (shaded).')
+b.set_cell(I, 'B2', string='Links to the Captive sheet: grid industry without captive = row 170 – row 156; grid imports by captive users = row 156; captive self-generation = row 159. FY25–FY26 per Avendus Spark Research (channel checks), treated as actuals.')
 
 # ---------------- change log ----------------
 L = 'S1_Change_Log'
