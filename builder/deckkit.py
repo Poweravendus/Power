@@ -260,6 +260,13 @@ class Deck:
             ch.legend.position = XL_LEGEND_POSITION.BOTTOM
             ch.legend.include_in_layout = False
             ch.legend.font.size = Pt(8)
+        if kind in ('bar', 'hbar', 'barline') and spec.get('neg_red', True):
+            # de-growth / negative bars in red
+            for i, ser in enumerate(plot.series):
+                for j, v in enumerate(bar_series[i][1] if i < len(bar_series) else []):
+                    if v is not None and v < 0:
+                        pt = ser.points[j]
+                        pt.format.fill.solid(); pt.format.fill.fore_color.rgb = RGBColor.from_string('C00000')
         if kind == 'barline' and line_series:
             self._add_line_overlay(ch, line_series, spec, len(bar_series))
         if spec.get('clean'):
