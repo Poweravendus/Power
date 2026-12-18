@@ -23,58 +23,52 @@ def put(ws, r, c, v, font=BLK, fmt=None, fill=None, note=None):
     if note: cell.comment = Comment(note, 'Avendus Spark Research')
     return cell
 
-# ------------------------------------------------------------------ Inputs
-I = wb.active; I.title = 'Inputs'
-I['A1'] = 'New Demand Drivers – Inputs & Assumptions'; I['A1'].font = TITLE
-I['A2'] = 'Blue = hardcoded input / assumption (edit these). Yellow fill = key judgement assumptions. Black = formula.'; I['A2'].font = Font(name=F, size=8, italic=True)
-rows = [
-    # label, value, fmt, unit, source/notes, key?
-    ('INDIA DEMAND BASE', None, None, None, None, False),
-    ('India energy requirement FY26', 1708.764, '#,##0', 'bn units', 'CEA (India_Power_Sector_DataBase, Supply Demand r9, FY26)', False),
-    ('India non-solar (evening) peak, 8MFY27', 256.0, '0.0', 'GW', 'Grid-India daily data, computed (Industry deck p4)', False),
-    ('Avg annual growth in energy requirement FY19-26', None, '#,##0', 'bn units/yr', 'formula below', False),
-    ('India energy requirement FY19', 1274.564, '#,##0', 'bn units', 'CEA (Supply Demand r9, FY19)', False),
-    ('DATA CENTRES', None, None, None, None, False),
-    ('Operational capacity, H1 2026 (top-7 markets)', 1789, '#,##0', 'MW (IT)', 'Cushman & Wakefield, India Data Centre H1 2026 Update (23-Sep-26). Assumed IT load (consultant convention; not stated).', False),
-    ('Operational capacity, 2025 (player-wise table)', 1453, '#,##0', 'MW (IT)', 'User-supplied player-wise table (2025)', False),
-    ('Capacity added in H1 2026', 178, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
-    ('Pipeline to 2030: under construction', 509, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
-    ('Pipeline to 2030: planned', 3351, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
-    ('Average IT utilisation', 0.70, '0%', '%', 'Assumption: 60-75% typical for colocation/hyperscale ramp', True),
-    ('PUE (facility power / IT power)', 1.5, '0.00', 'x', 'Assumption: 1.4-1.6 typical for Indian facilities (hot climate)', True),
-    ('Coincidence with evening peak', 0.95, '0%', '%', 'Assumption: DC load is flat 24x7', True),
-    ('EVs', None, None, None, None, False),
-    ('(per-vehicle assumptions in EV sheet)', None, None, None, None, False),
-    ('GREEN HYDROGEN', None, None, None, None, False),
-    ('Commissioned green H2 capacity (Feb-26)', 8000, '#,##0', 'tonnes/yr', 'MNRE / NGHM progress (Feb-26), as reported in trade press', False),
-    ('Awarded green H2 production capacity (SIGHT Comp-II)', 862000, '#,##0', 'tonnes/yr', 'MNRE / SECI SIGHT awards to 19 companies, as reported', False),
-    ('Electricity per kg H2 (electrolysis + balance of plant)', 55, '0', 'kWh/kg', 'Assumption: 50-55 kWh/kg typical for alkaline/PEM', True),
-    ('Share of H2 power drawn from the grid', 0.10, '0%', '%', 'Assumption: most projects use dedicated captive RE + storage; grid only for balancing', True),
-    ('Plant utilisation', 0.80, '0%', '%', 'Assumption', True),
-    ('Coincidence with evening peak (grid share)', 0.50, '0%', '%', 'Assumption', True),
-    ('HOURS', 8760, '#,##0', 'h/yr', '', False),
-]
-hdr(I, 4, ['Item', 'Value', 'Unit', 'Source / note'])
+# ------------------------------------------------------------------ Sheets (assumptions live on the same tab as the calculations, in columns J-M)
+S = wb.active; S.title = 'Summary'
+D = wb.create_sheet('Data_Centres'); E = wb.create_sheet('EV'); H = wb.create_sheet('Green_H2')
+GROUPS = {
+    S: ('INDIA DEMAND BASE (used by all tabs)', [
+        ('India energy requirement FY26', 1708.764, '#,##0', 'bn units', 'CEA (India_Power_Sector_DataBase, Supply Demand r9, FY26)', False),
+        ('India non-solar (evening) peak, 8MFY27', 256.0, '0.0', 'GW', 'Grid-India daily data, computed (Industry deck)', False),
+        ('India energy requirement FY19', 1274.564, '#,##0', 'bn units', 'CEA (Supply Demand r9, FY19)', False),
+        ('Avg annual growth in energy requirement FY19-26', None, '#,##0', 'bn units/yr', 'Formula: (FY26 - FY19) / 7', False),
+        ('HOURS', 8760, '#,##0', 'h/yr', '', False)]),
+    D: ('DATA CENTRE ASSUMPTIONS', [
+        ('Operational capacity, H1 2026 (top-7 markets)', 1789, '#,##0', 'MW (IT)', 'Cushman & Wakefield, India Data Centre H1 2026 Update (23-Sep-26); assumed IT load', False),
+        ('Operational capacity, 2025 (player-wise table)', 1453, '#,##0', 'MW (IT)', 'User-supplied player-wise table (2025)', False),
+        ('Capacity added in H1 2026', 178, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
+        ('Pipeline to 2030: under construction', 509, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
+        ('Pipeline to 2030: planned', 3351, '#,##0', 'MW', 'Cushman & Wakefield H1 2026', False),
+        ('Average IT utilisation', 0.70, '0%', '%', 'Assumption: 60-75% typical', True),
+        ('PUE (facility power / IT power)', 1.5, '0.00', 'x', 'Assumption: 1.4-1.6 typical in India', True),
+        ('Coincidence with evening peak', 0.95, '0%', '%', 'Assumption: DC load is flat 24x7', True)]),
+    H: ('GREEN HYDROGEN ASSUMPTIONS', [
+        ('Commissioned green H2 capacity (Feb-26)', 8000, '#,##0', 't/yr', 'MNRE / NGHM progress (Feb-26), as reported', False),
+        ('Awarded green H2 production capacity (SIGHT Comp-II)', 862000, '#,##0', 't/yr', 'SECI SIGHT awards to 19 companies, as reported', False),
+        ('Electricity per kg H2 (electrolysis + balance of plant)', 55, '0', 'kWh/kg', 'Assumption: 50-55 kWh/kg', True),
+        ('Share of H2 power drawn from the grid', 0.10, '0%', '%', 'Assumption: mostly captive RE + storage', True),
+        ('Plant utilisation', 0.80, '0%', '%', 'Assumption', True),
+        ('Coincidence with evening peak (grid share)', 0.50, '0%', '%', 'Assumption', True)]),
+}
+AC = 10  # assumption block starts in column J
 R = {}
-r = 5
-for lab, val, fmt, unit, src, key in rows:
-    if val is None and unit is None:
-        put(I, r, 1, lab, BOLD); r += 1; continue
-    put(I, r, 1, lab)
-    if lab.startswith('Avg annual growth'):
-        put(I, r, 2, None)
-    else:
-        put(I, r, 2, val, BLUE, fmt, YEL if key else None)
-    put(I, r, 3, unit); put(I, r, 4, src, Font(name=F, size=8, italic=True))
-    R[lab] = f"Inputs!$B${r}"; r += 1
-# formula for avg annual growth
+for ws, (title, items) in GROUPS.items():
+    put(ws, 3, AC, title, BOLD)
+    hdr(ws, 4, ['Assumption', 'Value', 'Unit', 'Source / note'], c0=AC)
+    for k, (lab, val, fmt, unit, src, key) in enumerate(items):
+        r = 5 + k
+        put(ws, r, AC, lab)
+        if val is not None: put(ws, r, AC + 1, val, BLUE, fmt, YEL if key else None)
+        put(ws, r, AC + 2, unit); put(ws, r, AC + 3, src, Font(name=F, size=8, italic=True))
+        R[lab] = f"{ws.title}!$K${r}"
+    ws.column_dimensions['J'].width = 46; ws.column_dimensions['K'].width = 12; ws.column_dimensions['L'].width = 10; ws.column_dimensions['M'].width = 70
 gr = int(R['Avg annual growth in energy requirement FY19-26'].split('$')[-1])
-I.cell(gr, 2, f"=({R['India energy requirement FY26']}-{R['India energy requirement FY19']})/7").number_format = '#,##0'
-I.column_dimensions['A'].width = 52; I.column_dimensions['B'].width = 12; I.column_dimensions['C'].width = 12; I.column_dimensions['D'].width = 95
+S.cell(gr, 11, f"=({R['India energy requirement FY26']}-{R['India energy requirement FY19']})/7").number_format = '#,##0'
+S.cell(gr, 11).font = BLK
+LEG = 'Blue = input you can edit (yellow = key judgement). Black = formula. Green = link to another tab. Assumptions are in columns J-M of each tab.'
 
 # ------------------------------------------------------------------ Data centres
-D = wb.create_sheet('Data_Centres')
-D['A1'] = 'Data Centres – capacity and power demand'; D['A1'].font = TITLE
+D['A1'] = 'Data Centres – capacity and power demand'; D['A1'].font = TITLE; D['A2'] = LEG; D['A2'].font = Font(name=F, size=8, italic=True)
 hdr(D, 3, ['Market view', 'IT capacity (MW)', 'Avg facility draw (GW)', 'Energy (bn units/yr)', '% of FY26 India demand', 'Evening-peak load (GW)', '% of evening peak'])
 views = [('Operational 2025 (player table)', f"={R['Operational capacity, 2025 (player-wise table)']}"),
          ('Operational H1 2026', f"={R['Operational capacity, H1 2026 (top-7 markets)']}"),
@@ -94,7 +88,7 @@ put(D, 10, 1, 'Annual addition at H1-26 run-rate (178MW per half-year x2)', BLK)
 put(D, 10, 2, f"={R['Capacity added in H1 2026']}*2", BLK, '#,##0')
 put(D, 10, 4, f"=B10*{R['Average IT utilisation']}*{R['PUE (facility power / IT power)']}/1000*{R['HOURS']}/1000", BLK, '0.0')
 put(D, 10, 5, f"=D10/{R['Avg annual growth in energy requirement FY19-26']}", BLK, '0.0%', note='Share of India\'s average annual demand growth (FY19-26) that one year of DC additions represents')
-put(D, 10, 8, '<- col E here = share of avg annual India demand growth', Font(name=F, size=8, italic=True))
+
 # city split
 put(D, 12, 1, 'City-wise (Cushman & Wakefield, H1 2026)', BOLD)
 hdr(D, 13, ['City', 'Operational (MW)', 'Upcoming (MW)', 'Share of operational'])
@@ -118,12 +112,11 @@ tr = 26 + len(players)
 put(D, tr, 1, 'Total', BOLD)
 for c in (2, 3, 4): put(D, tr, c, f"=SUM({openpyxl.utils.get_column_letter(c)}26:{openpyxl.utils.get_column_letter(c)}{tr-1})", BOLD, '#,##0')
 put(D, tr + 1, 1, "Note: 'Planned' in the 2025 table (8,000MW) includes operational + upcoming (1,453 + 6,547). C&W's 2030 pipeline (3,860MW) is lower – a narrower definition of committed supply.", Font(name=F, size=8, italic=True))
-for col, w in zip('ABCDEFGH', (52, 16, 16, 16, 16, 16, 14, 40)): D.column_dimensions[col].width = w
+for col, w in zip('ABCDEFG', (52, 16, 16, 16, 16, 16, 14)): D.column_dimensions[col].width = w
 
 # ------------------------------------------------------------------ EVs
-E = wb.create_sheet('EV')
 E['A1'] = 'Electric vehicles – fleet and power demand'; E['A1'].font = TITLE
-E['A2'] = 'Sales by FY (units). e2W from user (Avendus Spark auto data); other segments FY25-26 from Vahan-based industry reports; FY20-FY24 for non-2W are approximate (blue, verify).'; E['A2'].font = Font(name=F, size=8, italic=True)
+E['A2'] = 'Assumptions for this tab are in the yellow cells (life, km/yr, Wh/km, charging share, charger kW). Sales by FY (units). e2W from user (Avendus Spark auto data); other segments FY25-26 from Vahan-based industry reports; FY20-FY24 for non-2W are approximate (blue, verify).'; E['A2'].font = Font(name=F, size=8, italic=True)
 yrs = ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
 hdr(E, 4, ['Segment'] + yrs + ['Life (yrs)', 'Fleet FY26 (units)'])
 sales = {'e2W': [26837, 44826, 252776, 728214, 948408, 1136674, 1381841],
@@ -170,8 +163,7 @@ for k, t in enumerate(notes): put(E, 20 + k, 1, t, Font(name=F, size=8, italic=T
 for col, w in zip('ABCDEFGHIJ', (26, 12, 16, 14, 16, 14, 16, 12, 16, 14)): E.column_dimensions[col].width = w
 
 # ------------------------------------------------------------------ Green H2
-H = wb.create_sheet('Green_H2')
-H['A1'] = 'Green hydrogen – power demand'; H['A1'].font = TITLE
+H['A1'] = 'Green hydrogen – power demand'; H['A1'].font = TITLE; H['A2'] = LEG; H['A2'].font = Font(name=F, size=8, italic=True)
 hdr(H, 3, ['View', 'H2 capacity (t/yr)', 'Total electricity at plant utilisation (bn units)', 'Grid electricity (bn units)', 'Grid % of FY26 India demand', 'Evening-peak grid load (GW)', '% of evening peak'])
 for i, (lab, ref) in enumerate([('Commissioned (Feb-26)', R['Commissioned green H2 capacity (Feb-26)']), ('Awarded under SIGHT (if all built)', R['Awarded green H2 production capacity (SIGHT Comp-II)'])]):
     rr = 4 + i
@@ -186,7 +178,6 @@ put(H, 7, 1, 'Total electricity of awarded capacity is large (~38bn units at 80%
 for col, w in zip('ABCDEFG', (40, 16, 18, 18, 18, 18, 14)): H.column_dimensions[col].width = w
 
 # ------------------------------------------------------------------ Summary
-S = wb.create_sheet('Summary', 0)
 S['A1'] = 'New Demand Drivers – Summary (feeds the slide)'; S['A1'].font = TITLE
 S['A2'] = 'Today = latest actual (DC: H1-26 operational; EV: FY26 fleet; H2: commissioned). Pipeline = announced/awarded capacity if fully built – not a forecast.'; S['A2'].font = Font(name=F, size=8, italic=True)
 hdr(S, 4, ['Driver', 'Energy today (bn units)', '% of FY26 demand', 'Evening-peak load today (GW)', '% of evening peak', 'Energy if pipeline built (bn units)', '% of FY26 demand', 'Evening-peak if pipeline built (GW)'])
