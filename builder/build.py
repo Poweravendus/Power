@@ -114,15 +114,12 @@ def part12(B):
     B.slide('Demand Drivers', 'Demand',
         f"Driver 2: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; the South led the rebound",
         [{'kind': 'scatter', 'title': '2026 Monsoon Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
-          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30},
-         {'kind': 'bar', 'title': 'Base Demand Growth by State (Top 15 by size) – FY26 vs 8MFY27 YoY', 'cats': [sn(k) for k, _ in top],
-          'series': [('FY26', [v['fy26'] / v['fy25'] - 1 for _, v in top]), ('8MFY27', [v['ytd'] / v['ytdp'] - 1 for _, v in top])],
-          'fmt': '0%', 'colors': ['A5A5A5', '336699']}],
+          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30}],
         ["Weather explains most of the FY26 → FY27 swing: La Niña gave a mild FY26 summer and good monsoon; El Niño brought FY27 heat and a failed monsoon",
          f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for normal/surplus-rain states – farm pump-sets ran longer",
          "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; UP, West Bengal, Odisha and Delhi grew below the 12% India average",
          "Southern reservoirs are at 51% of the 10-year normal (Dec'26) – agri load should stay high into the rabi season, but this is cyclical, not structural"],
-        'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',
+        'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research', layout='1',
         note='Rainfall deviation = last 6 months to Dec-26 vs LPA, from Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')
     from drivers import part_drivers
     part_drivers(B, o)
