@@ -14,7 +14,7 @@ class Builder:
         self.wb = openpyxl.Workbook(); self.wb.remove(self.wb.active)
         self.n = 0; self.out_pptx, self.out_xlsx = out_pptx, out_xlsx
 
-    DIVIDERS = {'Demand': 'Power Demand', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
+    DIVIDERS = {'Demand': 'Power Demand – What is Happening', 'Demand Drivers': 'Power Demand – What is Driving It', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
                 'Hydro': 'Hydro Power', 'Nuclear': 'Nuclear Power', 'Solar': 'Solar', 'Wind': 'Wind', 'Renewable Auctions': 'Renewable Auctions',
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets – IEX'}
@@ -101,42 +101,35 @@ def part12(B):
         SRC_CEA, note='FY27 figure is the highest monthly peak in Apr-Nov 2026.')
     from daily_slides import part_daily
     part_daily(B)
-    # ---------- 4. State-wise ----------
+    # ---------- Drivers: weather (monsoon scatter + state growth) ----------
     st = {k: v for k, v in o['states'].items() if 'Region' not in k and k != 'India' and v['fy26'] and v['ytdp']}
     top = sorted(st.items(), key=lambda kv: -kv[1]['fy26'])[:15]
     reg = [(k, v) for k, v in o['states'].items() if 'Region' in k]
-    B.slide('Demand', 'Demand',
-        "State-wise Demand – southern states lead the FY27 rebound; Karnataka and Telangana up >20% YoY in 8MFY27",
-        [{'kind': 'bar', 'title': 'Base Demand by State – Top 15, FY26 (bn units)', 'cats': [sn(k) for k, _ in top],
-          'series': [('FY26 base demand, bn units', [v['fy26'] / 1000 for _, v in top])], 'fmt': '#,##0'},
-         {'kind': 'bar', 'title': 'Base Demand Growth by State – FY26 vs 8MFY27 YoY', 'cats': [sn(k) for k, _ in top],
-          'series': [('FY26', [v['fy26'] / v['fy25'] - 1 for _, v in top]), ('8MFY27', [v['ytd'] / v['ytdp'] - 1 for _, v in top])],
-          'fmt': '0%', 'colors': ['A5A5A5', '336699']}],
-        ["Top-5 states (Maharashtra, UP, Gujarat, Tamil Nadu, Rajasthan) account for ~45% of India's demand"] +
-        [f"8MFY27 growth by region: " + ", ".join(f"{k.replace(' Region','')} {pct(v['ytd']/v['ytdp']-1,0)}" for k, v in reg if 'North-Eastern' not in k)] +
-        ["Southern states lead – Karnataka, Telangana and Andhra Pradesh – where the 2026 monsoon failed (rainfall 18–30% below normal) and agri pumping load surged",
-         "UP, West Bengal and Rajasthan grew slower at 7–8% YoY"],
-        SRC_CEA, note='Shares computed on FY26 all-India base demand.')
-    # ---------- 4b. Monsoon vs demand ----------
     rain = {'Karnataka': -30, 'Andhra P.': -25, 'Telangana': -18, 'Maharashtra': -19, 'Tamil Nadu': -20, 'Rajasthan': -22, 'Punjab': -40,
             'Haryana': -23, 'Gujarat': -10, 'Madhya P.': -4, 'U.P.': 8, 'Bihar': -32, 'West Bengal': 1, 'Orissa': 29, 'Chhattisgarh': 5,
             'Kerala': -28, 'Delhi': 4, 'Jharkhand': -4, 'Uttarakhand': 9}
     pts = [(rain[k] / 100, o['states'][k]['ytd'] / o['states'][k]['ytdp'] - 1, sn(k)) for k in rain]
     dry = [p_ for p_ in pts if p_[0] <= -0.15]; wet = [p_ for p_ in pts if p_[0] >= 0]
     avg = lambda L: sum(x[1] for x in L) / len(L)
-    B.slide('Demand', 'Demand',
-        f"Monsoon and Demand – states hit by the 2026 drought grew demand faster ({pct(avg(dry),0)} avg) than states with normal/surplus rain ({pct(avg(wet),0)})",
+    B.slide('Demand Drivers', 'Demand',
+        f"Driver 2: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; the South led the rebound",
         [{'kind': 'scatter', 'title': '2026 Monsoon Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
-          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Base demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30}],
-        [f"Drought states (rainfall ≥15% below normal) grew demand by {pct(avg(dry),0)} on average in 8MFY27, vs {pct(avg(wet),0)} for states with normal or surplus rain",
-         "Karnataka (–30% rain, +27% demand), Telangana and Andhra Pradesh stand out – farm pump-sets ran longer to make up for failed rains",
-         "UP, West Bengal, Odisha, Chhattisgarh and Delhi, all with normal/surplus rain, grew below the all-India average of 12%",
-         "Reservoirs in the South are at just 51% of the 10-year normal (Dec'26) – expect elevated agri demand and weak hydro output to persist into the rabi season"],
-        'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research', layout='1',
-        note='Rainfall deviation = deficit/surplus vs long period average over the last 6 months to Dec-26, as published in Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')
+          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30},
+         {'kind': 'bar', 'title': 'Base Demand Growth by State (Top 15 by size) – FY26 vs 8MFY27 YoY', 'cats': [sn(k) for k, _ in top],
+          'series': [('FY26', [v['fy26'] / v['fy25'] - 1 for _, v in top]), ('8MFY27', [v['ytd'] / v['ytdp'] - 1 for _, v in top])],
+          'fmt': '0%', 'colors': ['A5A5A5', '336699']}],
+        ["Weather explains most of the FY26 → FY27 swing: La Niña gave a mild FY26 summer and good monsoon; El Niño brought FY27 heat and a failed monsoon",
+         f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for normal/surplus-rain states – farm pump-sets ran longer",
+         "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; UP, West Bengal, Odisha and Delhi grew below the 12% India average",
+         "Southern reservoirs are at 51% of the 10-year normal (Dec'26) – agri load should stay high into the rabi season, but this is cyclical, not structural"],
+        'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',
+        note='Rainfall deviation = last 6 months to Dec-26 vs LPA, from Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')
+    from drivers import part_drivers
+    part_drivers(B, o)
     B.buffering = False
-    energy, peak, solarnon, shortage, states, monsoon = B.buffer
-    for s_ in (energy, monsoon, states, peak, solarnon, shortage):
+    energy, peak, solarnon, shortage, weather, consumption, industry, cooling, corporate = B.buffer
+    # Part A: what is happening -> Part B: what is driving it
+    for s_ in (energy, peak, solarnon, shortage, consumption, weather, industry, cooling, corporate):
         B.slide(*s_)
     # ---------- 5. Installed capacity ----------
     c = o['cap']; cats = c['cats']

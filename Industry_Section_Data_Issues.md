@@ -52,3 +52,10 @@ These are not from the databases:
 ## Inputs taken from Avendus Spark Strategy (Dec-26)
 - State-wise rainfall deviation (last 6 months to Dec-26) and reservoir levels (South 51% / All-India 79% of the 10-year normal) feed the monsoon-vs-demand slide and the hydro commentary.
 - The state rainfall figures were read off the report's map labels. Check them against IMD before publishing.
+
+## Demand drivers – external inputs
+- **Consumption by segment and industrial consumption by source (FY19–FY26):** CEA data as used in the Avendus Spark CleanMax initiation (Sep-26). **FY25–FY26 are estimates**: domestic, commercial, agri and traction all show identical +5.2% (FY25) and +0.9% (FY26) growth. The slides use FY24 as the last actual year for CAGRs and shares.
+- The India Power Sector Outlook (Jul-26) has a different FY26E category split (domestic 406 vs 392bn units) on a different basis; not used.
+- **Room-AC volumes and penetration:** user-supplied Avendus Spark consumer durables chart (FY26 11.3mn). This supersedes the Outlook deck's model figures (FY26 12.6mn).
+- **Industrial output index (IIP):** taken from the India Power Sector Outlook (Jul-26), old base 2011-12.
+- **Hyperscaler RE contracting:** from the CleanMax initiation. This measures procurement, not data-centre load.
