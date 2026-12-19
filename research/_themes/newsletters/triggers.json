@@ -85,9 +85,9 @@
   "theme": "GLP-1",
   "trigger": "Shaily new pen line sales from Dec-2026",
   "how": "getNews SHAILY",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-18",
+  "note": " 18-Dec: Shaily to set up advanced injector manufacturing in Abu Dhabi with ADIO."
  },
  {
   "id": "G5",
@@ -186,7 +186,7 @@
   "how": "commerce ministry data, mid-month",
   "status": "not yet",
   "last_change": null,
-  "note": ""
+  "note": " 19-Dec filings scan: 'EU FTA' mentioned by 29 companies in 19-Sep to 18-Dec 2026 vs 7 a year earlier (textiles lead: Filatex, Indo Rama, Arvind, Gokaldas)."
  },
  {
   "id": "E3",
@@ -322,5 +322,23 @@
   "status": "building",
   "last_change": "2026-12-17",
   "note": "16-Dec: Nvidia about 50% below peak; US indices gave up 2026 gains; Nscale paused a West Virginia data-centre build last week for lack of funding (Financial Express citing Reuters). Hit if a hyperscaler cuts its capex guidance. 17-Dec: Nasdaq futures +2%, Nvidia +5% pre-market after strong AI hardware demand updates; Accenture +7% on results. Eased, still building."
+ },
+ {
+  "id": "X1",
+  "theme": "Process equipment",
+  "trigger": "Q3 FY27 order intake and backlog at GMM Pfaudler and HLE (results Feb 2027); glass-lined price increases",
+  "how": "getLatestResult, concall search 'order intake'",
+  "status": "not yet",
+  "last_change": "2026-12-19",
+  "note": "GMM Q2 FY27 (5-Nov-2026): record order intake, more than double q/q; India plant full; heavy engineering booked to Q2 FY28."
+ },
+ {
+  "id": "X2",
+  "theme": "Process equipment",
+  "trigger": "Pharma CDMO, peptide and specialty chemical capex announcements (new plants, EU-linked chemical orders)",
+  "how": "searchDocuments Press Release 'capex', 'CDMO'; getNews",
+  "status": "not yet",
+  "last_change": "2026-12-19",
+  "note": "Watch for EU FTA chemical exports and US generic/CDMO plants."
  }
 ]

@@ -1,5 +1,15 @@
 [
  {
+  "type": "weekly",
+  "date": "2026-12-19",
+  "id": "weekly-2026-12-19",
+  "title": "Weekly theme letter, week ending 18 December 2026",
+  "headline": "Three trade deals in five days, Nifty -0.7%. New themes did the work (Europe+1 +13%, data centres +8%, D1 hit); top buys trail by 3.1% and steady power likely fails its January test. NEW watch call: process equipment for drug and chemical plants (GMM, HLE, SETL) after GMM's record orders. Filings scan: EU FTA and post-quantum mentions surge; cyber talk flat.",
+  "html": "editions/weekly-2026-12-19.html",
+  "pdf": "pdf/Weekly_2026-12-19.pdf",
+  "md": "research/_themes/newsletters/weekly/2026-12-19.md"
+ },
+ {
   "type": "daily",
   "date": "2026-12-18",
   "id": "daily-2026-12-18",

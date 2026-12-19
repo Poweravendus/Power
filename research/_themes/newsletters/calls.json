@@ -598,6 +598,44 @@
     "nifty": 25728.55,
     "smallcap": 18164.15
    }
+  },
+  {
+   "id": "2026-12-N4",
+   "call": "Process equipment for drug and chemical plants: glass-lined makers (watch basket)",
+   "kind": "theme",
+   "theme": "Process equipment",
+   "stance": "Watch",
+   "tickers": [
+    "GMMPFAUDLR",
+    "HLEGLAS",
+    "SETL"
+   ],
+   "entry_date": "2026-12-18",
+   "entry_prices": {
+    "GMMPFAUDLR": 1598.6,
+    "HLEGLAS": 529.3,
+    "SETL": 551.85
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25728.55,
+   "entry_smallcap": 18164.15,
+   "source": "weekly-2026-12-19",
+   "due_3m": "2027-03-18",
+   "due_6m": "2027-06-18",
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": "Top industry group 16-18 Dec (three dailies). Reason found in GMM Q2 FY27 call (5-Nov-2026): record order intake, more than double q/q, from pharma CDMO, peptides, petrochem, fertiliser, defence; India plant full; glass-lined prices rising. Entry after 30-35% one-week runs in HLE and SETL: no chase. SETL is also in N2.",
+   "latest": {
+    "date": "2026-12-18",
+    "prices": {
+     "GMMPFAUDLR": 1598.6,
+     "HLEGLAS": 529.3,
+     "SETL": 551.85
+    },
+    "nifty": 25728.55,
+    "smallcap": 18164.15
+   }
   }
  ]
 }
