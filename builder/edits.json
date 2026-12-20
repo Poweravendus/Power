@@ -1,3 +1,12 @@
-[{"sheet": "Model with Storage", "cell": "AC37", "old": "=+AB37*(1+AC36) = 254,538", "new": 255952, "blue": true,
-  "why": "FY27E non-solar peak was below a peak already recorded: max non-solar-hour demand Apr-Nov 2026 = 255,952MW (Grid-India day-wise data). Hard input; update if exceeded in Dec-Mar. Later years still grow at the model's own rate.",
-  "approved": "User, 20-Dec-26", "date": "20-Dec-2026"}]
+[
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC36",
+  "old": 0.07032836724653402,
+  "new": 0.07627421545500046,
+  "blue": true,
+  "why": "FY27E non-solar peak growth input. Old 7.03% gave FY27E non-solar peak 254,538MW, below the peak already recorded in Apr-Nov 2026 (255,952MW, Grid-India day-wise). Growth reset to 255,952/237,813-1 = 7.63%, same method as solar-hours growth in AC13; AC37 formula =+AB37*(1+AC36) unchanged. FY28E onwards growth inputs unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ }
+]
