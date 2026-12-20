@@ -85,10 +85,21 @@ def rebuild(b, src_path):
     anu = ({**raw[144][0]}, raw[144][1])
     anu[0].update({4: 'M B Power / APPPL', 5: 'Anuppur TPP Ph-II', 7: 'U-1', 8: 800, 9: ST_UC, 10: me(2031, 1), 11: me(2031, 1),
                    12: '=K{r}+30*12', 14: 'M B Power'})
+    # new units (20-Dec-26): DVC-CIL Chandrapura, JSW Salboni Ph-II, Vedanta Sakti U-2
+    def newrow(tmpl, upd):
+        v = {c: (None if c in (10, 11) else raw[tmpl][0].get(c)) for c in range(2, 33)}
+        v.update(upd); return (v, raw[tmpl][1])
+    NEW = {
+     'CH1': newrow(113, {3: 'Jharkhand', 4: 'DVC-CIL JV (DVCCIL)', 5: 'Chandrapura TPS (DVC-CIL)', 7: 'U-1', 8: 800, 9: 'Awarded (main plant LNTP Oct-26)', 12: D(2032, 4, 30), 13: 'NO', 14: 'DVC'}),
+     'CH2': newrow(113, {3: 'Jharkhand', 4: 'DVC-CIL JV (DVCCIL)', 5: 'Chandrapura TPS (DVC-CIL)', 7: 'U-2', 8: 800, 9: 'Awarded (main plant LNTP Oct-26)', 12: D(2032, 10, 31), 13: 'NO', 14: 'DVC'}),
+     'SB3': newrow(168, {5: 'Salboni USCTPP Ph-II', 7: 'U-3', 8: 800, 9: 'PPA signed Jan-26; TG ordered (JSW)', 12: D(2032, 1, 31)}),
+     'SB4': newrow(168, {5: 'Salboni USCTPP Ph-II', 7: 'U-4', 8: 800, 9: 'PPA signed Jan-26; TG ordered (JSW)', 12: D(2032, 7, 31)}),
+     'VS2': newrow(166, {3: 'Chhattisgarh', 4: 'Vedanta', 5: 'Sakti TPP (ex-Athena Singhitarai)', 7: 'U-2', 8: 600, 9: 'Insolvency-resolved, under commissioning', 12: D(2027, 6, 30), 14: 'Vedanta'}),
+    }
     # --- target order
-    central = list(range(68, 97)) + [103, 104, 105, 106, 107] + list(range(109, 115))      # drops 97-102 (Obra, Anpara, Patratu-II), 108 (merged)
+    central = list(range(68, 97)) + [103, 104, 105, 106, 107] + list(range(109, 115)) + ['CH1', 'CH2']      # drops 97-102 (Obra, Anpara, Patratu-II), 108 (merged)
     state = list(range(116, 131))
-    private = list(range(132, 138)) + [157, 158] + list(range(138, 145)) + ['ANU'] + list(range(145, 157)) + list(range(159, 170))
+    private = list(range(132, 138)) + [157, 158] + list(range(138, 145)) + ['ANU'] + list(range(145, 157)) + list(range(159, 167)) + ['VS2', 167, 168, 'SB3', 'SB4', 169]
     layout = []; t = 68
     for blk in (central, state, private):
         for s in blk: layout.append((t, s)); t += 1
@@ -102,8 +113,8 @@ def rebuild(b, src_path):
         if src is None:
             for c in range(2, 33): b.clear_cell(U, f'{gl(c)}{tgt}')
             continue
-        vals, sty = (anu if src == 'ANU' else raw[src])
-        srow = 144 if src == 'ANU' else src
+        vals, sty = (anu if src == 'ANU' else NEW[src] if src in NEW else raw[src])
+        srow = 144 if src == 'ANU' else {'CH1': 113, 'CH2': 113, 'SB3': 168, 'SB4': 168, 'VS2': 166}.get(src, src)
         for c in range(2, 33):
             v = vals.get(c); ref = f'{gl(c)}{tgt}'; s = sty.get(c)
             if v is None: b.clear_cell(U, ref); continue
@@ -136,5 +147,9 @@ def rebuild(b, src_path):
     L('Kawai Ph-III rows', 'Kawai Ph-III 2x800, Jan-33', 'Raipur Ext Ph-III 2x800, Jan-33', '2d. Adani Q2 FY27 presentation: Kawai Ph-III no longer in locked-in list; Raipur Ph-III 1,600 MW added (EC in progress)')
     L(f'Row {[tg for tg, s in layout if s == "ANU"][0]}', '-', 'Anuppur TPP Ph-II U-1 800 MW, K Jan-31, L =K+12 months', '2d. In CEA Broad Status Oct-26 UC list (M B Power / APPPL; PPA 800 MW MPPMCL 27-01-2026); missing from model')
     L(f'Rows 68-{last["p"]}', 'Mixed labels', 'Tidied', 'Format: State, plant and unit names per CEA; Status column (I) filled; CEA original CoD in J; H stored as numbers; block re-ordered (blank separators), formulas written per cell; sector sum ranges rows 188-191 and H170 updated')
+    pos = {s: tg for tg, s in layout}
+    L(f'Rows {pos["CH1"]}-{pos["CH2"]}', '-', 'DVC-CIL Chandrapura 2x800, Apr-32 / Oct-32 (FY33)', 'New: L&T limited notice to proceed for main plant from DVC-CIL JV, 7-Oct-26 (company filing). Dates = award + 66/72 months. Not yet in CEA list')
+    L(f'Rows {pos["SB3"]}-{pos["SB4"]}', '-', 'JSW Salboni Ph-II 2x800, Jan-32 (FY32) / Jul-32 (FY33)', 'New: PPA with WBSEDCL Jan-26 (Rs5.81/kWh), TG ordered Sep-26; JSW reports 3,200 MW UC at Salboni (Q2 FY27). JSW company model runs to FY30 only, so dates = PPA + 72 months')
+    L(f'Row {pos["VS2"]}', '-', 'Vedanta Sakti TPP U-2 600 MW, Jun-27 (FY28)', 'New: Vedanta Power Q2 FY27 presentation, 600 MW under commissioning (ex-Athena Singhitarai, CEA insolvency-resolved list); one quarter allowed')
     L('Note', '-', '-', 'Change_Log rows above this one that cite UC sheet row numbers (2b/2c) refer to the layout before this rebuild; the units are the same')
     return log, first, last, layout

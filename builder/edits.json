@@ -834,5 +834,230 @@
   "why": "2b. Private coal range extended to row 169 to include Nagai",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L68",
+  "old": "=K68+30*6 = 28-Mar-28",
+  "new": 46721,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Talcher St-III U-1 COD 30-Nov-27. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L69",
+  "old": "=K69+30*6 = 27-Sep-28",
+  "new": 46904,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Talcher St-III U-2 COD 31-May-28. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L70",
+  "old": "=K70+3*30 = 29-Feb-28",
+  "new": 46904,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Lara St-II U-3 COD 31-May-28. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L71",
+  "old": "=K71+3*30 = 28-Sep-28",
+  "new": 47087,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Lara St-II U-4 COD 30-Nov-28. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L72",
+  "old": "=K72+30*6 = 29-Mar-30",
+  "new": 47390,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Sipat St-III U-6 COD 29-Sep-29. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L73",
+  "old": "=K73+30*6 = 26-Nov-29",
+  "new": 47330,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Singrauli St-III U-8 COD 31-Jul-29. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L74",
+  "old": "=K74+30*6 = 27-Aug-30",
+  "new": 47599,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Singrauli St-III U-9 COD 26-Apr-30. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L75",
+  "old": "=K75+30*6 = 30-Jul-31",
+  "new": 47879,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Darlipalli St-II U-3 COD 31-Jan-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L76",
+  "old": "=K76+30*6 = 28-Mar-30",
+  "new": 47390,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Gadarwara St-II U-3 COD 29-Sep-29. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L77",
+  "old": "=K77+30*6 = 26-Sep-30",
+  "new": 47572,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Gadarwara St-II U-4 (model 31-Mar-30, FY30) COD 30-Mar-30. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L78",
+  "old": "=K78+30*12 = 25-Jul-30",
+  "new": 47329,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Nabinagar St-II U-4 COD 30-Jul-29. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L79",
+  "old": "=K79+30*12 = 25-Jan-31",
+  "new": 47514,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Nabinagar St-II U-5 COD 31-Jan-30. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L80",
+  "old": "=K80+30*12 = 25-Jul-31",
+  "new": 47694,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Nabinagar St-II U-6 COD 30-Jul-30. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L83",
+  "old": "=K83+30*24 = 20-Sep-31",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Meja St-II U-3 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L84",
+  "old": "=K84+30*24 = 18-Mar-32",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Meja St-II U-4 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L85",
+  "old": "=K85+30*24 = 14-Sep-32",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Meja St-II U-5 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L86",
+  "old": "=K86+30*24 = 19-Sep-31",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Telangana St-II U-3 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L87",
+  "old": "=K87+30*24 = 18-Dec-31",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Telangana St-II U-4 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L88",
+  "old": "=K88+30*24 = 17-Mar-32",
+  "new": 47937,
+  "why": "Align with NTPC company model (Assumptions, under-construction list, 'Approx COD'): Telangana St-II U-5 (model 31-Mar-31, FY31) COD 30-Mar-31. Replaces CEA date + buffer. Dates of 31-Mar moved to 30-Mar so the unit counts in the same FY as in the company model (this sheet's day-count puts 31-Mar in the next FY)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K76",
+  "old": "=[4]Assumptions!J276 = 29-Sep-29",
+  "new": 47391,
+  "why": "K76 linked to the NTPC model's Assumptions!J276, which in the current NTPC model is a Telangana Ph-II row (31-Mar-31), not Gadarwara. Stale link replaced by CEA Oct-26 anticipated date for Gadarwara St-II U-3 (Sep-29)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L164",
+  "old": "31-Mar-28",
+  "new": 46842,
+  "why": "Align with JSW Energy company model (Assumptions, KSK Mahanadi capacity 1,800/2,400/3,000/3,600 MW FY27-FY30): U-4 (FY28). Set to 30-Mar of that FY",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L165",
+  "old": "31-Mar-29",
+  "new": 47207,
+  "why": "Align with JSW Energy company model (Assumptions, KSK Mahanadi capacity 1,800/2,400/3,000/3,600 MW FY27-FY30): U-5 (FY29). Set to 30-Mar of that FY",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L166",
+  "old": "=L165+30*6 = 27-Sep-29",
+  "new": 47572,
+  "why": "Align with JSW Energy company model (Assumptions, KSK Mahanadi capacity 1,800/2,400/3,000/3,600 MW FY27-FY30): U-6 (FY30). Set to 30-Mar of that FY",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L162",
+  "old": "=K162+30*8 = 25-Feb-32",
+  "new": 48060,
+  "why": "Align with Torrent Power company model (Key: MP Thermal 2x800, COD FY32; U-1: SCOD 66 months from PPA (27-Jan-26))",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L163",
+  "old": "01-Jan-32",
+  "new": 48244,
+  "why": "Align with Torrent Power company model (Key: MP Thermal 2x800, COD FY32; U-2: SCOD 72 months from PPA)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]
