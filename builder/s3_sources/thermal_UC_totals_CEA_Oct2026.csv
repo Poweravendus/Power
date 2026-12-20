@@ -1,0 +1,43 @@
+cut,key,mw,units,projects,cea_printed_total,check,source_url
+status,"Under construction (in 51,780)",51780.0,67,35,51780,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+status,"NCLT-resolved (excluded from 51,780; in 4,845)",4845.0,9,5,4845,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+status,On hold (excluded),2260.0,3,2,2260,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"sector (UC 51,780 only)",Central,21040.0,27,13,21040,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"sector (UC 51,780 only)",Private,21600.0,27,12,21600,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"sector (UC 51,780 only)",State,9140.0,13,10,9140,OK,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",Adani Power,17600.0,22,9,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",CSPGCL,1320.0,2,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",DVC,2920.0,4,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",GSECL,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",HPGCL,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",JSW Energy,1600.0,2,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",M B Power / APPPL,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",MPPGCL,1320.0,2,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",MSPGCL,1320.0,2,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",NLC,2400.0,3,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",NTPC group,15720.0,20,10,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",SCCL,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",TNPGCL,1980.0,3,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",TSGENCO/TGGENCO,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"developer_group (UC 51,780 only)",Torrent Power,1600.0,2,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Assam,3200.0,4,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Bihar,4800.0,6,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Chhattisgarh,8520.0,11,6,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Gujarat,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Haryana,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Jharkhand,2400.0,3,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Madhya Pradesh,10920.0,14,8,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Maharashtra,1320.0,2,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Odisha,4520.0,6,3,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Tamil Nadu,1980.0,3,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Telangana,4000.0,5,3,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",Uttar Pradesh,5600.0,7,3,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"state (UC 51,780 only)",West Bengal,2920.0,4,2,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY27,2260.0,3,3,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY28,5180.0,7,6,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY29,7720.0,10,8,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY30,19820.0,26,17,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY31,8800.0,11,8,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY32,7200.0,9,5,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+"anticipated_fy (UC 51,780 only)",FY33,800.0,1,1,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815
+note,"CEA Exec Summary II tentative year-wise (FY27..FY33) totals 56,625 = 51,780 UC + 4,845 NCLT; differences by FY vs UC-only list: FY27 +1845; FY28 +600; FY29 +600; FY30 +1200; FY31 +0; FY32 +600; FY33 +0",,,,,,https://cea.nic.in/api/dashboardReports/download-pdf/en/44e8b683-5f51-495d-9ed7-55c667a50815

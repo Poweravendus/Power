@@ -1,0 +1,33 @@
+month,cil_production_mt_first_reported,cil_offtake_mt_first_reported,source_first_reported,cil_production_mt_revised,cil_offtake_mt_revised,source_revised,cil_despatch_to_power_mt,source_power
+2024-04,,,not extracted (Apr-24 release image-only; not OCR-read),61.8,64.2,CIL monthly provisional release for Apr-25 (coalindia.in/performance/physical/) - same period last year col,51.88,MoC MSG Apr-25 (LY col)
+2024-05,,,Apr-24..Jan-25 releases for May-24 not on CIL site list,64.4,69.4,CIL monthly provisional release for May-25 (coalindia.in/performance/physical/) LY col,55.81,MoC MSG May-25 (LY col)
+2024-06,,,not extracted,63.1,65.2,CIL monthly provisional release for Jun-25 (coalindia.in/performance/physical/) LY col,52.72,MoC MSG Jun-25 (LY col)
+2024-07,,,release not on CIL site list,55.0,60.5,CIL monthly provisional release for Jul-25 (coalindia.in/performance/physical/) LY col,48.75,MoC MSG Jul-25 (LY col)
+2024-08,46.1,52.1,CIL monthly provisional release for Aug-24 (coalindia.in/performance/physical/),46.1,52.7,CIL monthly provisional release for Aug-25 (coalindia.in/performance/physical/) LY col,43.27,MoC MSG Aug-25 (LY col)
+2024-09,,,release not on CIL site list,50.94,54.16,CIL monthly provisional release for Sep-25 (coalindia.in/performance/physical/) LY col,45.52,DERIVED: MoC MSG Oct-25 YTD-LY 349.43 - Oct-LY 50.71 - MSG Aug-25 YTD-LY 253.20
+2024-10,,,not extracted,62.5,62.0,CIL monthly provisional release for Oct-25 (coalindia.in/performance/physical/) LY col,50.71,MoC MSG Oct-25 (LY col)
+2024-11,67.2,63.0,CIL monthly provisional release for Nov-24 (coalindia.in/performance/physical/) (OCR text; consistent with growth %),67.2,62.9,CIL monthly provisional release for Nov-25 (coalindia.in/performance/physical/) LY col,51.04,MoC MSG Nov-25 (LY col)
+2024-12,,,release not on CIL site list,72.4,68.5,CIL monthly provisional release for Dec-25 (coalindia.in/performance/physical/) LY col,54.48,MoC MSG Dec-25 (LY col)
+2025-01,,,not extracted,77.8,69.5,CIL monthly provisional release for Jan-26 (coalindia.in/performance/physical/) LY col,55.01,MoC MSG Jan-26 (LY col)
+2025-02,74.1,62.1,CIL monthly provisional release for Feb-25 (coalindia.in/performance/physical/),74.12,62.838,MoC MSG Feb-26 (coal.gov.in/sites/default/files/2026-03/msg-feb26.pdf) LY col,49.53,MoC MSG Feb-26 (LY col)
+2025-03,,,not extracted,85.8,69.0,CIL monthly provisional release for Mar-26 (coalindia.in/performance/physical/) LY col,55.42,MoC MSG Mar-26 (LY col)
+2025-04,62.1,63.4,CIL monthly provisional release for Apr-25 (coalindia.in/performance/physical/),62.1,64.5,CIL monthly provisional release for Apr-26 (coalindia.in/performance/physical/) LY col,51.19,MoC MSG Apr-25
+2025-05,63.5,64.0,CIL monthly provisional release for May-25 (coalindia.in/performance/physical/),63.5,65.2,CIL monthly provisional release for May-26 (coalindia.in/performance/physical/) LY col,52.46,MoC MSG May-25
+2025-06,57.8,60.4,CIL monthly provisional release for Jun-25 (coalindia.in/performance/physical/),57.8,61.2,CIL monthly provisional release for Jun-26 (coalindia.in/performance/physical/) LY col,48.8,MoC MSG Jun-25
+2025-07,46.4,53.7,CIL monthly provisional release for Jul-25 (coalindia.in/performance/physical/),46.4,54.2,CIL monthly provisional release for Jul-26 (coalindia.in/performance/physical/) LY col,43.3,MoC MSG Jul-25
+2025-08,50.4,56.7,CIL monthly provisional release for Aug-25 (coalindia.in/performance/physical/),50.4,57.4,CIL monthly provisional release for Aug-26 (coalindia.in/performance/physical/) LY col,46.56,MoC MSG Aug-25
+2025-09,48.97,53.56,CIL monthly provisional release for Sep-25 (coalindia.in/performance/physical/),49.0,54.4,CIL monthly provisional release for Sep-26 (coalindia.in/performance/physical/) LY col,44.23,MoC MSG Sep-26 (LY col); MSG Sep-25 not found
+2025-10,56.4,58.3,CIL monthly provisional release for Oct-25 (coalindia.in/performance/physical/),56.4,59.2,CIL monthly provisional release for Oct-26 (coalindia.in/performance/physical/) LY col,47.48,MoC MSG Oct-25
+2025-11,68.0,62.7,CIL monthly provisional release for Nov-25 (coalindia.in/performance/physical/),68.0,63.5,CIL monthly provisional release for Nov-26 (coalindia.in/performance/physical/) LY col,49.86,MoC MSG Nov-25
+2025-12,75.7,64.9,CIL monthly provisional release for Dec-25 (coalindia.in/performance/physical/),,,,51.04,MoC MSG Dec-25
+2026-01,79.8,66.3,CIL monthly provisional release for Jan-26 (coalindia.in/performance/physical/),,,,53.27,MoC MSG Jan-26
+2026-02,74.66,62.813,CIL Feb-26 release not listed on CIL site; figure from MoC MSG Feb-26,,,,48.49,MoC MSG Feb-26
+2026-03,84.5,69.5,CIL monthly provisional release for Mar-26 (coalindia.in/performance/physical/),,,,53.95,MoC MSG Mar-26
+2026-04,56.1,63.2,CIL monthly provisional release for Apr-26 (coalindia.in/performance/physical/),,,,50.29,MoC MSG Apr-26
+2026-05,56.1,66.7,CIL monthly provisional release for May-26 (coalindia.in/performance/physical/),,,,53.46,MoC MSG May-26
+2026-06,57.4,65.8,CIL monthly provisional release for Jun-26 (coalindia.in/performance/physical/),,,,51.45,MoC MSG Jun-26
+2026-07,50.4,63.7,CIL monthly provisional release for Jul-26 (coalindia.in/performance/physical/),,,,50.08,MoC MSG Jul-26
+2026-08,47.5,60.6,CIL monthly provisional release for Aug-26 (coalindia.in/performance/physical/),,,,49.29,DERIVED: MSG Sep-26 YTD 302.82 - Sep 48.87 - MSG Jul-26 YTD 204.66 (MSG Aug-26 not found)
+2026-09,53.5,61.2,CIL monthly provisional release for Sep-26 (coalindia.in/performance/physical/),,,,48.87,MoC MSG Sep-26
+2026-10,67.2,70.3,CIL monthly provisional release for Oct-26 (coalindia.in/performance/physical/),,,,57.05,DERIVED: MSG Nov-26 YTD 415.72 - Nov 55.85 - MSG Sep-26 YTD 302.82 (MSG Oct-26 not found)
+2026-11,71.2,69.2,CIL monthly provisional release for Nov-26 (coalindia.in/performance/physical/),,,,55.85,MoC MSG Nov-26

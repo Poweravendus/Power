@@ -84,7 +84,7 @@ def part_supply(B, o):
         [f"FY26 additions: solar {ad['Solar'][-1]:.0f}GW, coal {ad['Coal & Lignite'][-1]:.1f}GW net, wind {ad['Wind'][-1]:.1f}GW, hydro {ad['Hydro'][-1]:.1f}GW; 8MFY27: solar {ytd8['Solar']:.0f}GW, coal {ytd8['Coal & Lignite']:.1f}GW",
          f"Solar has been {pct(min(sol_sh[5:]),0)}–{pct(max(sol_sh[5:]),0)} of each year's additions since FY22; coal, hydro and nuclear together were only {pct(firm_sh,0)} of FY20–26 additions",
          "The government's coal target has been raised twice: from 80GW by FY32, to 97GW by FY35 and now 105GW by FY36",
-         "51.8GW of thermal is under construction (CEA, Oct'26), but only ~18GW is scheduled before FY30; 21GW is due in FY30 alone"],
+         "51.8GW of thermal is under construction (CEA, Oct'26), but only ~15GW is scheduled before FY30; ~20GW is due in FY30 alone"],
         SRC_CEA_MNRE, note="Net additions = change in installed capacity; FY26 and 8MFY27 exclude CEA's temporary removal of long-outage units (Apr-25, Aug-26). 8MFY27 = Apr-Nov 2026. Plans: PIB, Lok Sabha (Jul-26), CEA Broad Status (Oct-26).")
 
     # ============ 3. Ownership ============

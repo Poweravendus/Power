@@ -66,3 +66,10 @@ These are not from the databases:
 - #6 fixed in v2: FY26 PLFs replaced with CEA official (All-India 65.18%).
 - #7 fixed in v2: FY26 RE ownership filled from CEA Mar-26 (CEA labels the RE sector split provisional).
 - Not obtainable: plant availability (PAF) after FY18 (CEA stopped publishing); Grid-India daily evening-peak generation mix (site refuses connections from this environment – needs manual download).
+
+## Thermal section (20-Dec-2026) – issues found
+- **Dec-25 deck, slide 20 (thermal target vs actual):** text says targets were missed in 11 of 19 years; CEA data and the deck's own chart show **14 of 19**. FY25 actual (2,840MW) has no official source (CEA: 4,530MW gross). NTPC series has errors in FY09, FY15 (includes NLC's Tuticorin), FY16, FY17 (omits 1,550MW), FY19 (omits Solapur U2) and FY25–26 (switches to standalone). Corrected series in S3_Thermal_Targets.
+- **GenCap Jul-26, slide 18 (coal pipeline):** Adani "23.9GW under construction" mixes projects CEA does not list (Kawai Ph-II/III, Raigarh Ph-III = 4.8GW) and double-counts Mahan; CEA lists 17.6GW for Adani. Only Anuppur's Rs5.838/kWh tariff could be verified. See S3_Adani_Reconciliation.
+- **GenCap slide 15 (coal by owner, May-26):** several owner totals differ from CEA's Nov-26 station data (UPRVUNL 6.8 vs 9.1GW, TSGENCO 5.8 vs 7.2GW, NTPC JVs 13.0 vs 9.3GW, Essar 3.6 vs 1.2GW – Mahan now Adani).
+- **Your Private plant-wise sheet:** covers only part of Adani's and others' fleets; owner PLFs in the deck use CEA's station-wise report instead. Owner attribution of acquired plants (Coastal Energen, Butibori, Simhapuri) is low-confidence – please verify.
+- **Not obtainable:** Indonesian HBA coal prices Oct-23 to Oct-26 (official site down); merchant volumes for Tata, Torrent, CESC (not disclosed).

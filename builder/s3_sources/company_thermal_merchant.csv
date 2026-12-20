@@ -1,0 +1,118 @@
+company,metric,value,unit,as_of,source_url/doc,page
+Tata Power,Thermal capacity (2023 baseline),8860,MW,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Tata Power,Thermal PPA share (2023 baseline),94,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Tata Power,Thermal merchant share (2023 baseline),6,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Torrent Power,Thermal capacity (2023 baseline),3093,MW,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Torrent Power,Thermal PPA share (2023 baseline),48,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Torrent Power,Thermal merchant share (2023 baseline),52,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+JSW Energy,Thermal capacity (2023 baseline),3158,MW,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+JSW Energy,Thermal PPA share (2023 baseline),74,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+JSW Energy,Thermal merchant share (2023 baseline),26,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+CESC,Thermal capacity (2023 baseline),2325,MW,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+CESC,Thermal PPA share (2023 baseline),87,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+CESC,Thermal merchant share (2023 baseline),13,%,Sep-2023 deck,user deck India_Power_-_Sector_Update_29th_Sep_2023.pptx,slide 27
+Adani Power,Installed capacity (thermal; incl 40 MWp solar Bitta and 1200 MW Moxie/Mutiara 49% held),18330,MW,30-Sep-2026,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Installed capacity year-ago,18150,MW,30-Sep-2025,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Operating capacity tied under LT+MT PPAs,95,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12
+Adani Power,Operating capacity open/short-term,5,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12
+Adani Power,PPAs for share of capacity yet to be operationalised (within the 95%),5.5,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12 (note 3)
+Adani Power,Sales volume total Q2 FY27,26385,MU,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Sales volume total Q2 FY26,23663,MU,Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,PPA dispatch Q2 FY27,23.2,BU,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,PPA dispatch Q2 FY26,18,BU,Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Merchant/short-term volume Q2 FY27,3.2,BU,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Merchant/short-term volume Q2 FY26,5.6,BU,Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,17
+Adani Power,Sales mix contracted/merchant Q2 FY27,88/12,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,2
+Adani Power,Sales mix contracted/merchant Q2 FY26,76/24,%,Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,2
+Adani Power,Merchant realisation Q2 FY27,7.2,Rs/kWh,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,3
+Adani Power,Merchant realisation YoY change,33.1,%,Q2 FY27 vs Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,3
+Adani Power,Merchant realisation Q2 FY26 (DERIVED = 7.2/1.331; not directly disclosed),5.4,Rs/kWh,Q2 FY26,derived from https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,3
+Adani Power,PPA realisation Q2 FY27,6.4,Rs/kWh,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,3
+Adani Power,PLF Q2 FY27,70,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,2
+Adani Power,PLF Q2 FY26,63,%,Q2 FY26,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,2
+Adani Power,Imported-coal based plants: Mundra 4620 MW (import fuel; PPA 95%) + Udupi 1200 MW (import fuel; PPA 91%) + Godda 1600 MW (imported+blended; 100% Bangladesh),7420,MW,Q2 FY27,https://assets.stockscans.in/docs/deggratmnpw1crlqc57cb6gl.pdf,12-13
+Adani Power,Locked-in (under construction/pipeline) capacity,23720,MW,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12
+Adani Power,Locked-in capacity PPA-tied share,62,%,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12
+Adani Power,Fuel mix of operating capacity,All coal (domestic + imported); only non-thermal is 40 MWp solar at Bitta; no gas,text,Q2 FY27,https://assets.stockscans.in/docs/rru41nsef812t6o12q7shx0h.pdf,12
+Tata Power,Thermal installed capacity (Q2 FY27 capacity chart),8.8,GW,30-Sep-2026,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,24
+Tata Power,Thermal capacity by plant: Mundra 4150 (coal-imported 100%) / Trombay 930 (coal+gas) / Maithon 1050 (coal 74%) / Prayagraj 1980 (coal 20%) / Jojobera 428 (coal) / Haldia 120 (WHRS) / IEL 603 (coal+WHRS 74%) / PT CKP 54 (coal 30%),see text,MW,Q2 FY27,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,69
+Tata Power,Thermal: regulated tariff (Trombay; Maithon; Jojobera U2&3; Rithala),2328,MW,FY26 AR (31-Mar-2026),https://assets.stockscans.in/docs/pl9n0xnttej2c42wgs5a70e0.pdf,119
+Tata Power,Thermal: PPA/fixed tariff bid (Jojobera U1&4; Mundra; IEL 40 MW),4378,MW,FY26 AR,https://assets.stockscans.in/docs/pl9n0xnttej2c42wgs5a70e0.pdf,119
+Tata Power,Thermal: captive (IEL U5; CKP),174,MW,FY26 AR,https://assets.stockscans.in/docs/pl9n0xnttej2c42wgs5a70e0.pdf,119
+Tata Power,Thermal: PPA-based under platform management (Prayagraj),1980,MW,FY26 AR,https://assets.stockscans.in/docs/pl9n0xnttej2c42wgs5a70e0.pdf,119
+Tata Power,Thermal subtotal per AR (no thermal capacity classified merchant; merchant 446 MW is Haldia WHRS + Dagachhu hydro + TPTCL solar under Clean & Green),8860,MW,FY26 AR,https://assets.stockscans.in/docs/pl9n0xnttej2c42wgs5a70e0.pdf,119
+Tata Power,Thermal PLF excl Mundra Q2 FY27,76,%,Q2 FY27,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,22
+Tata Power,Thermal PLF excl Mundra Q2 FY26,75,%,Q2 FY26,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,22
+Tata Power,Mundra PLF Q2 FY27,69,%,Q2 FY27,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,22
+Tata Power,Mundra PLF Q2 FY26,Temporarily suspended operations,text,Q2 FY26,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,22
+Tata Power,Mundra availability Q2 FY27,89,%,Q2 FY27,https://assets.stockscans.in/docs/w36jgy3l3q3g2ib3si206533.pdf,22
+Tata Power,Mundra (4150 MW imported coal) runs under Section 11,Yes - extended Section 11 directive; operating under Sec 11 till end-Dec 2026; SPPA signed with Gujarat and filed at CERC; billing all 5 DISCOMs under SPPA,text,Nov-2026,https://assets.stockscans.in/docs/hwtujyktncdnt4ztxh0ewz1f.pdf,3-4
+Tata Power,Merchant thermal volume and realisation,NOT DISCLOSED in Q2 FY27 presentation,,Q2 FY27,,
+JSW Energy,Thermal operational capacity (incl 18 MW Nandyal),5958,MW,30-Sep-2026,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Thermal capacity year-ago,5.7,GW,30-Sep-2025,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,6
+JSW Energy,Thermal by plant: Ratnagiri 1200 (imported coal) / Barmer 1080 (lignite) / Vijayanagar 860 (imported coal) / Utkal 700 (domestic) / Mahanadi 1800 operating (domestic; +1800 u/c) / Maruti 300 (domestic),see text,MW,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,PPA/tied-up thermal: Ratnagiri 1105 / Barmer 1080 / Vijayanagar 860 / Utkal 639 / Mahanadi 1712 / Maruti 236 (Utkal/Mahanadi/Maruti net of 7.5% aux & state variable-cost power),5632,MW,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Thermal tied-up share (DERIVED 5632/5958; mixes net and gross MW),94.5,%,Q2 FY27,derived from https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Thermal offtaker profile: Open (untied),5,%,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Thermal offtaker profile: Group captive 28 / RJ 18 / UP 18 / TN 9 / KA 7 / MH 5 / PTC 4 / Others 5 / Open 5,see text,%,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Maruti (acq Aug-2026) LT PPA 195 MW net (Rajasthan; ~14 yr residual) + 64 MW net merchant,64,MW merchant,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,7
+JSW Energy,Thermal short-term net generation Q2 FY27,999,MU,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,36
+JSW Energy,Thermal short-term net generation Q2 FY26,1442,MU,Q2 FY26,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,36
+JSW Energy,Thermal long-term net generation Q2 FY27 / Q2 FY26,7891 / 6403,MU,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,36
+JSW Energy,Company-level short-term PPA sales Q2 FY27 / Q2 FY26,1.1 / 1.5,BU,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,6
+JSW Energy,Merchant realisation Q2 FY27 (vs DAM avg 5.7) - from earnings call transcript not presentation,6.9,Rs/kWh,Q2 FY27,https://assets.stockscans.in/docs/a9aw63akl5ulzgz1ij3xft3c.pdf,concall
+JSW Energy,Consolidated thermal PLF Q2 FY27 (transcript; vs All-India 67.8%),75,%,Q2 FY27,https://assets.stockscans.in/docs/a9aw63akl5ulzgz1ij3xft3c.pdf,7
+JSW Energy,Thermal long-term PLF Q2 FY27 / Q2 FY26,71 / 67,%,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,36
+JSW Energy,Thermal long-term deemed PLF Q2 FY27 / Q2 FY26,90 / 100,%,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,36
+JSW Energy,Imported-coal capacity: Ratnagiri 1200 + Vijayanagar 860,2060,MW,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+JSW Energy,Gas capacity,0,MW,Q2 FY27,https://assets.stockscans.in/docs/qaskza6hgd2mh78kk3gyq42e.pdf,35
+Torrent Power,Gas-based operational capacity (SUGEN+UNOSUGEN 1530; DGEN 1200),2730,MW,30-Sep-2026,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,7-8
+Torrent Power,Coal-based operational capacity (AMGEN 362 + Nabha 1400; Nabha acquired w.e.f. 25-Jun-2026),1762,MW,30-Sep-2026,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,7
+Torrent Power,Coal under development,1600,MW,30-Sep-2026,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,7
+Torrent Power,Gas capacity available for short-term/merchant (company: ~1.5 GW; c.50% of gas capacity),1500,MW (approx),Q2 FY27,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,25
+Torrent Power,Gas capacity PPA-tied (India Ratings rationale),1.1,GW,Oct-2026,https://assets.stockscans.in/docs/thoaos53rdbjjo6zrko6yjtt.pdf,5
+Torrent Power,DGEN 1200 MW has no long-term PPA (stranded; ~24% of operational capacity per Crisil),1200,MW,Oct-2026,https://assets.stockscans.in/docs/thoaos53rdbjjo6zrko6yjtt.pdf,12-13
+Torrent Power,Gross capacity under PPA: own discom 33% / Punjab (Nabha) 31% / MP 1% (Ind-Ra; basis = generation assets),see text,%,Oct-2026,https://assets.stockscans.in/docs/thoaos53rdbjjo6zrko6yjtt.pdf,3
+Torrent Power,Untied thermal share (DERIVED: ~1500/4492 total thermal),33,% (approx),Q2 FY27,derived,
+Torrent Power,Gas fleet PLF Q2 FY27 / Q2 FY26,16.6 / 25.2,%,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,18
+Torrent Power,PLF SUGEN / UNOSUGEN / DGEN Q2 FY27,18.9 / 6.9 / 17.4,%,Q2 FY27,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,18
+Torrent Power,PLF SUGEN / UNOSUGEN / DGEN Q2 FY26,33.9 / 11.0 / 21.4,%,Q2 FY26,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,18
+Torrent Power,PLF AMGEN Q2 FY27 / Q2 FY26,86.8 / 88.5,%,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,18
+Torrent Power,PLF Nabha Q2 FY27 (no YoY - acquired Jun-2026),87.9,%,Q2 FY27,https://assets.stockscans.in/docs/9h2mf0fgiqv5ci3z77qne4ns.pdf,18
+Torrent Power,Merchant volume (MU) and realisation,NOT DISCLOSED; concall: merchant profit down Rs55 cr YoY on high LNG prices,,Q2 FY27,https://assets.stockscans.in/docs/as-7d055023d3c558ae80b988ba.pdf,concall
+Torrent Power,Imported coal / Section 11,No imported-coal plants (AMGEN & Nabha domestic coal); gas plants were covered by Sec 11 in Q1 FY25 per Crisil,text,Oct-2026,https://assets.stockscans.in/docs/thoaos53rdbjjo6zrko6yjtt.pdf,13
+CESC,Thermal capacity: BBGS 750 + Southern 135 + Haldia 600 + Dhariwal/Chandrapur 600 + Crescent 40 (all coal/washery rejects; no gas),2125,MW,30-Sep-2026,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,14
+CESC,LT tied: BBGS + Southern + Haldia to CESC Kolkata (regulated),1485,MW,Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,14
+CESC,Dhariwal LT PPAs: NPCL 187 MW + TANGEDCO 100 MW,287,MW,Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,14
+CESC,Dhariwal balance under medium-term/short-term/merchant (Q1 FY27 deck: medium-term PPAs 225 MW),313,MW (DERIVED 600-287),Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf; https://assets.stockscans.in/docs/tm0qwg74qmvqcmctgtoi8lo0.pdf,14
+CESC,Crescent 40 MW: short-term supply - competitive,40,MW,Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,14
+CESC,Thermal LT-PPA share (DERIVED (1485+287)/2125),83,%,Q2 FY27,derived,
+CESC,Thermal non-LT share (MT/ST/merchant; DERIVED 353/2125),17,%,Q2 FY27,derived,
+CESC,PLF Q2 FY27: BBGS 90.4 / Southern 83.8 / Haldia 99.2 / Dhariwal 88.1 / Crescent 75.9,see text,%,Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,15
+CESC,PLF Q2 FY26: BBGS 85.8 / Southern 29.8 / Haldia 100.6 / Dhariwal 85.2 / Crescent 93,see text,%,Q2 FY26,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,15
+CESC,Sent-out Q2 FY27 / Q2 FY26 total thermal (sum of 5 plants),3948 / 3723,MU,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,15
+CESC,Merchant volume / realisation,NOT DISCLOSED,,Q2 FY27,,
+CESC,Imported coal / Section 11,None - all CIL linkage/e-auction/captive mine coal,text,Q2 FY27,https://assets.stockscans.in/docs/ue2fe194iuyv0vi6usrmaxp0.pdf,14
+NTPC,Group coal operating capacity (standalone 54.75 + subs 3.92 + JV 8.69),67.36,GW,30-Jun-2026 (Q1 FY27 deck; Q2 deck not indexed),https://assets.stockscans.in/docs/ys1fq7ri7xjy4u1uoru1liwv.pdf,12
+NTPC,Group gas operating capacity (standalone 4.02 + subs 2.49),6.51,GW,30-Jun-2026,https://assets.stockscans.in/docs/ys1fq7ri7xjy4u1uoru1liwv.pdf,12
+NTPC,Group coal / gas capacity per FY26 AR,67364 / 6511,MW,31-Mar-2026,https://assets.stockscans.in/docs/cm7jqlcyw1gkk2agh6jtrsne.pdf,16
+NTPC,Group installed capacity (all sources),91506,MW,30-Sep-2026,https://assets.stockscans.in/docs/40s1q4lqns7146ytjnux3zok.pdf,concall
+NTPC,PPA status,Regulated cost-plus (CERC) LT PPAs; no merchant capacity disclosed; Ratnagiri (RGPPL gas JV) sold via market operations in H1 FY27 (no MW/MU disclosed),text,Q2 FY27,https://assets.stockscans.in/docs/40s1q4lqns7146ytjnux3zok.pdf,concall
+NTPC,Coal station PLF H1 FY27 (vs rest of India 68.35%),75.11,%,H1 FY27,https://assets.stockscans.in/docs/40s1q4lqns7146ytjnux3zok.pdf,5
+NTPC,Coal station PLF FY26 / FY25,72.04 / 77.44,%,FY26 / FY25,https://assets.stockscans.in/docs/cm7jqlcyw1gkk2agh6jtrsne.pdf,8
+NTPC,Q2 FY27 coal PLF and Q2 FY26 coal PLF,NOT FOUND (Q2 FY27 presentation not in StockScans index),,,,
+NTPC,Imported coal / Section 11,No imported coal used in FY26 (100% domestic); not a Sec 11 imported-coal plant owner,text,FY26,https://assets.stockscans.in/docs/cm7jqlcyw1gkk2agh6jtrsne.pdf,33
+NLC India,Thermal capacity (NLCIL lignite standalone 3640 + JV NTPL 1000 coal + NUPPL Ghatampur 1980 coal),6620,MW,30-Sep-2026,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,16
+NLC India,PPA status,CERC-regulated tariffs (billing per 2019-24 CERC orders pending 2024-29 orders); no merchant thermal disclosed,text,Q2 FY27,https://assets.stockscans.in/docs/fnqq7vu6xyh2sbabb4wlwb4g.pdf,14
+NLC India,Group thermal generation H1 FY27 (+19% YoY),14.62,BU,H1 FY27,https://assets.stockscans.in/docs/pj005uwngh5xacsuh5o855fl.pdf,6
+NLC India,NNTPS plant availability Q2 FY27 / Q2 FY26 (concall),~60 / 72,%,Q2 FY27 / Q2 FY26,https://assets.stockscans.in/docs/as-e9d8e16101f750e49c707f64.pdf,concall
+NLC India,Fleet PLF Q2,NOT FOUND,,,,
+Reliance Power,Thermal capacity: Sasan UMPP 3960 + Rosa 1200 (both coal; no gas operating),5160,MW,FY26 AR,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,107
+Reliance Power,PPA status,Sasan UMPP under LT PPA (UMPP procurers); Rosa 100% to UPPCL under 25-yr PPA; i.e. ~100% LT-tied,text,FY26 AR,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,51; 245
+Reliance Power,Sasan PLF FY26,~87,%,FY26,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,23
+Reliance Power,Rosa generation FY26,6952,MU,FY26,https://assets.stockscans.in/docs/0fpo9ele3913o1ot6pc5r9s1.pdf,23
+Reliance Power,Q2 FY27 PLF / merchant,NOT FOUND (no Q2 FY27 concall/presentation in StockScans),,,,
+Sector,Section 11 for imported-coal plants,MoP directed imported-coal plants to run at full capacity for 3 months from 1-Apr-2026 (news),text,Mar-2026,https://www.business-standard.com/industry/news/power-ministry-directs-plants-using-imported-coal-to-run-at-full-capacity-126032500941_1.html,
+Sector,Section 11 extension to 31-Dec-2026,MoP invoked Sec 11 for >100 captive coal plants and CGPL (Tata Mundra) to maximise generation till 31-Dec-2026 (IEX Q2 FY27 call),text,Oct-2026,https://assets.stockscans.in/docs/85uss26mnyyov7cm4im731kr.pdf,4
+Adani Power,Section 11 status of Mundra/Udupi/Godda,NOT CONFIRMED for Jul-Dec 2026; only CGPL named in the Oct-2026 extension; Adani Mundra/Udupi capacity largely PPA-tied (95%/91%),text,Q2 FY27,,
+JSW Energy,Section 11 status of Ratnagiri/Vijayanagar,NOT CONFIRMED for Jul-Dec 2026; both largely PPA-tied (1105/1200; 860/860),text,Q2 FY27,,

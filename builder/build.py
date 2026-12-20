@@ -243,8 +243,14 @@ def part_trans(B):
 if __name__ == '__main__':
     B = Builder('/tmp/claude-0/s/825975579187/scratchpad/out/part12.pptx', '/tmp/claude-0/s/825975579187/scratchpad/out/part12_data.xlsx')
     part12(B)
+    from thermal import part_thermal
+    from data12 import OUT as _O
+    part_thermal(B, _O)
+    _orig = B.slide
+    B.slide = lambda *a, **k: None if (a and a[0] == 'Thermal') else _orig(*a, **k)   # old thermal slides replaced by thermal.py
     from conv import part_conv
     part_conv(B)
+    B.slide = _orig
     import re as _re_unused
     sys.path.insert(0,'/tmp/claude-0/s/825975579187/scratchpad')
     import importlib; REm = importlib.import_module('re_slides')
