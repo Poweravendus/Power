@@ -1792,5 +1792,95 @@
   "why": "Kundah PSP (TANGEDCO, 500 MW): CEA PSP status Nov-26 anticipated Feb-27 (model had Feb-26). Your +12 month buffer in L unchanged, so L = Feb-28 (FY28)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB126",
+  "old": "2151 (no CEA/MoP source found)",
+  "new": 1057,
+  "why": "4a. FY26 BESS base = India BESS Database (BESS Estimates: row 19 installed MW, row 51 additions MW) FY26A 1,057 MW / 3,352 MWh (unit-level Operational sheet). CEA BESS status (IESA) shows ~278 MW for end-FY26; no source gives 2,151",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_from": "AB126"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB185",
+  "old": "2151",
+  "new": 985,
+  "why": "4a. FY26 BESS additions = India BESS Database (BESS Estimates: row 19 installed MW, row 51 additions MW) FY26A 985 MW (feeds Charts with Storage AX18)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC185",
+  "old": "='Under Construction Power Plants'!G245 (CEA Jun-26 pipeline phasing)",
+  "new": 6224,
+  "blue": true,
+  "why": "4b. FY27 BESS additions aligned to India BESS Database (BESS Estimates row 51): 6,224 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AD185",
+  "old": "='Under Construction Power Plants'!H245 (CEA Jun-26 pipeline phasing)",
+  "new": 12089,
+  "blue": true,
+  "why": "4b. FY28 BESS additions aligned to India BESS Database (BESS Estimates row 51): 12,089 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AE185",
+  "old": "='Under Construction Power Plants'!I245 (CEA Jun-26 pipeline phasing)",
+  "new": 17981,
+  "blue": true,
+  "why": "4b. FY29 BESS additions aligned to India BESS Database (BESS Estimates row 51): 17,981 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AF185",
+  "old": "='Under Construction Power Plants'!J245 (CEA Jun-26 pipeline phasing)",
+  "new": 16114,
+  "blue": true,
+  "why": "4b. FY30 BESS additions aligned to India BESS Database (BESS Estimates row 51): 16,114 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AG185",
+  "old": "='Under Construction Power Plants'!K245 (CEA Jun-26 pipeline phasing)",
+  "new": 18935,
+  "blue": true,
+  "why": "4b. FY31 BESS additions aligned to India BESS Database (BESS Estimates row 51): 18,935 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AH185",
+  "old": "='Under Construction Power Plants'!L245 (CEA Jun-26 pipeline phasing)",
+  "new": 13333,
+  "blue": true,
+  "why": "4b. FY32 BESS additions aligned to India BESS Database (BESS Estimates row 51): 13,333 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK185",
+  "old": "(blank)",
+  "new": "<< Row 185 FY27-FY32: from India BESS Database (BESS Estimates row 51, MW); FY33-34 from UC sheet upcoming. Link to database pending",
+  "string": true,
+  "note_style": true,
+  "why": "Note for 4b",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]
