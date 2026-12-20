@@ -88,12 +88,21 @@ def part12(B):
         'Source: Central Electricity Authority, IMD, Avendus Spark Research', note='8MFY27 = Apr-Nov 2026, growth vs Apr-Nov 2025. Data: Supply Demand row 9.')
     # ---------- 2. Peak demand ----------
     a, m = o['peak_annual'], o['peak_monthly']
+    pm_ = M('Supply Demand', 5); mons = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar']
+    def fy_series(fy):
+        out = []
+        for i, mn in enumerate(mons):
+            yy = (fy - 1) % 100 if i < 9 else fy % 100
+            k = f'{mn}-{yy:02d}'
+            out.append(pm_.get(k) if k in pm_ and pm_.get(k) else None)
+        return out
     B.slide('Demand', 'Demand',
         f"India Peak Demand – new record of {a['vals'][-1]:.0f}GW in FY27 (May'26), {pct(a['g'][-1],0)} above the FY26 peak",
         [{'kind': 'barline', 'highlight': {'from': '8MFY27', 'to': '8MFY27', 'label': f"Record {a['vals'][-1]:.0f}GW"}, 'title': 'Peak Demand, GW', 'cats': a['cats'],
           'series': [('Peak demand, GW', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
-         {'kind': 'barline', 'title': 'Monthly Peak Demand, GW', 'cats': m['cats'],
-          'series': [('Peak demand, GW', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
+         {'kind': 'line', 'title': 'Monthly Peak Demand by Financial Year, GW', 'cats': mons,
+          'series': [(f'FY{y}', fy_series(y)) for y in (24, 25, 26, 27)], 'fmt': '0', 'colors': ['BFBFBF', '7F7F7F', '0EAFE2', 'C00000'],
+          'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280}],
         [f"Peak demand touched a record {a['vals'][-1]:.1f}GW in May'26 vs {a['vals'][-2]:.1f}GW peak in FY26 and {a['vals'][-3]:.1f}GW in FY25",
          f"FY26 was the first year in over a decade when peak demand fell ({pct(a['g'][-2],1)}) – a pause rather than a trend break, as FY27 shows",
          f"Monthly peaks stayed above 255GW for all of Apr–Oct'26; Jul'26 and Sep'26 peaks were up {pct(m['g'][-5],0)} and {pct(m['g'][-3],0)} YoY",

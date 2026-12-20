@@ -25,6 +25,10 @@ def part_supply(B, o):
     nov['Total'] = ai(N26, 'Grand_Total') / 1000
     nf_n = (nov['Hydro'] + nov['Nuclear'] + ai(N26, 'RES_MNRE') / 1000) / nov['Total']
 
+    from data12 import F as _F
+    _cap = _F('India - Installed Capacity', 5); _pk = _F('Supply Demand', 5)
+    _g = lambda d, a, b: (d[b] / d[a]) ** (1 / (int(b[2:]) - int(a[2:]))) - 1
+    ph = dict(c1=_g(_cap, 'FY07', 'FY17'), d1=_g(_pk, 'FY07', 'FY17'), c2=_g(_cap, 'FY17', 'FY26'), d2=_g(_pk, 'FY17', 'FY26'))
     # ============ 1. Installed capacity ============
     c = o['cap']; cats = c['cats'][:-1] + ['Nov-26']
     ser = {k: c[k][:-1] + [nov[k]] for k in ['Coal & Lignite', 'Gas & Diesel', 'Hydro', 'Nuclear', 'Solar', 'Wind', 'Other RE', 'Total']}
@@ -39,7 +43,7 @@ def part_supply(B, o):
           'series': [(k, [ser[k][i] / ser['Total'][i] for i in range(len(cats))]) for k, _ in keys], 'colors': [x for _, x in keys], 'fmt': '0%',
           'label_series': ['Coal & Lignite', 'Solar'], 'gap': 40,
           'highlight': {'from': 'FY21', 'to': 'Nov-26', 'label': f"Since FY21: coal down from {pct(ser['Coal & Lignite'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Coal & Lignite']/nov['Total'],0)}, solar up from {pct(ser['Solar'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Solar']/nov['Total'],0)}"}}],
-        [f"Capacity has grown from {ser['Total'][0]:.0f}GW in FY16 to {nov['Total']:.0f}GW in Nov'26 (~{pct((nov['Total']/ser['Total'][0])**(1/10.67)-1,0)} a year)",
+        [f"Two phases: in FY07–17 coal capacity grew {pct(ph['c1'],1)} a year vs {pct(ph['d1'],1)} for peak demand, building a surplus; in FY17–26 coal grew only {pct(ph['c2'],1)} a year vs {pct(ph['d2'],1)} for demand",
          f"Solar is up {nov['Solar']/ser['Solar'][0]:.0f}x to {nov['Solar']:.0f}GW (incl. {rooftop_n/1000:.0f}GW rooftop); coal & lignite at {nov['Coal & Lignite']:.0f}GW ({pct(nov['Coal & Lignite']/nov['Total'],0)}) is still the largest single source",
          f"Non-fossil sources are {pct(nf_n,0)} of capacity (from {pct(nf[0],0)} in FY16) – the 50% target for 2030 was met early, in FY26",
          "The ~7GW fall in coal, gas and nuclear in Apr'25 was CEA temporarily removing plants idle for a very long time – not retirements"],
