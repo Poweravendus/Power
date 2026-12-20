@@ -14,7 +14,11 @@ for e in EDITS:
     c = b.get_cell(e['sheet'], e['cell'])
     st = int(c.get('s')) if c is not None and c.get('s') else None
     kw = {'formula': e['new'][1:]} if str(e['new']).startswith('=') else {'value': e['new']}
-    b.set_cell(e['sheet'], e['cell'], style=(blue if e.get('blue') else st), **kw)
+    if e.get('style_from'):
+        sf = b.get_cell(e['sheet'], e['style_from']); st = int(sf.get('s'))
+    elif e.get('blue'):
+        st = blue
+    b.set_cell(e['sheet'], e['cell'], style=st, **kw)
     log.append(e)
 L = b.add_sheet('Change_Log', widths={'B': 6, 'C': 22, 'D': 10, 'E': 34, 'F': 34, 'G': 70, 'H': 16, 'I': 14})
 hdr = b.style(bold=True, color='FFFFFF', fill='336699'); t = b.style(); red = b.style(color='FF0000')

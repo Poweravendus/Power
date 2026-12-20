@@ -71,6 +71,7 @@ class Book:
                 cell = etree.Element(q('c')); cell.set('r', ref); c.addprevious(cell); break
         if cell is None:
             cell = etree.SubElement(row, q('c')); cell.set('r', ref)
+        self._release_shared_master(sd, cell)
         for ch in list(cell): cell.remove(ch)
         for a in ('t',):
             if a in cell.attrib: del cell.attrib[a]
@@ -83,6 +84,22 @@ class Book:
         elif value is not None:
             v = etree.SubElement(cell, q('v')); v.text = repr(float(value)) if isinstance(value, float) else str(value)
         return cell
+
+    def _release_shared_master(self, sd, cell):
+        """If `cell` is the master of a shared formula, promote the next child to master
+        (formula translated to its position) so the other cells keep their formulas."""
+        f = cell.find(q('f'))
+        if f is None or f.get('t') != 'shared' or not f.get('ref'): return
+        from openpyxl.formula.translate import Translator
+        si, rng, src = f.get('si'), f.get('ref'), cell.get('r')
+        kids = [c for c in sd.iter(q('c')) if c is not cell and c.find(q('f')) is not None
+                and c.find(q('f')).get('t') == 'shared' and c.find(q('f')).get('si') == si]
+        if not kids: return
+        def key(c):
+            col, r = split_ref(c.get('r')); return (r, ci(col))
+        kids.sort(key=key); nm = kids[0]; nf = nm.find(q('f'))
+        nf.text = Translator('=' + f.text, origin=src).translate_formula(nm.get('r'))[1:]
+        nf.set('ref', nm.get('r') + ':' + rng.split(':')[-1])
 
     # ---------- styles ----------
     def _append(self, tag, xml):

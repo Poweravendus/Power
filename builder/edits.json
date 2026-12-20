@@ -4,8 +4,18 @@
   "cell": "AC36",
   "old": 0.07032836724653402,
   "new": 0.07627421545500046,
-  "blue": true,
-  "why": "FY27E non-solar peak growth input. Old 7.03% gave FY27E non-solar peak 254,538MW, below the peak already recorded in Apr-Nov 2026 (255,952MW, Grid-India day-wise). Growth reset to 255,952/237,813-1 = 7.63%, same method as solar-hours growth in AC13; AC37 formula =+AB37*(1+AC36) unchanged. FY28E onwards growth inputs unchanged.",
+  "why": "FY27E non-solar peak growth input. Old 7.03% gave FY27E non-solar peak 254,538MW, below the peak already recorded in Apr-Nov 2026 (255,952MW, Grid-India day-wise). Growth reset to 255,952/237,813-1 = 7.63%, same method as solar-hours growth in AC13; AC37 formula =+AB37*(1+AC36) unchanged. FY28E onwards growth inputs unchanged. Styled as input like AC13.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_from": "AC13"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC15",
+  "old": "=AC13 (10.4%)",
+  "new": 0.11,
+  "style_from": "AC13",
+  "why": "FY27E base demand (energy) growth set as own input at 11% (user call), instead of being linked to solar-hours peak growth. Evidence: Apr-Nov 2026 energy growth +11.7%; 11% for the year implies ~9.6% Dec-Mar. FY28E onwards (AD15 onwards) stay linked to peak growth (=AD13 etc.), unchanged.",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  }
