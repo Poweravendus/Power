@@ -6,11 +6,31 @@ from xlsxpatch import Book
 from openpyxl.utils import get_column_letter as gl
 SRC = '/tmp/claude-0/s/825975579187/scratchpad/dsm/m.xlsx'
 OUT = '/home/user/Power/India_Power_Demand_Supply_Model_v3.xlsx'
+from lxml import etree as _et
+NSM='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+def set_ext_cache(b, link, sheet, ref, value):
+    path=f'xl/externalLinks/externalLink{link}.xml'
+    x=_et.fromstring(b.files[path]); q=lambda t:'{%s}%s'%(NSM,t)
+    names=[e.get('val') for e in x.iter(q('sheetName'))]; sid=str(names.index(sheet))
+    sds=next(x.iter(q('sheetDataSet')))
+    sd=next((e for e in sds if e.get('sheetId')==sid), None)
+    if sd is None: sd=_et.SubElement(sds,q('sheetData')); sd.set('sheetId',sid)
+    rn=''.join(ch for ch in ref if ch.isdigit())
+    row=next((e for e in sd if e.get('r')==rn), None)
+    if row is None: row=_et.SubElement(sd,q('row')); row.set('r',rn)
+    cell=next((e for e in row if e.get('r')==ref), None)
+    if cell is None: cell=_et.SubElement(row,q('cell')); cell.set('r',ref)
+    for ch in list(cell): cell.remove(ch)
+    if 't' in cell.attrib: del cell.attrib['t']
+    v=_et.SubElement(cell,q('v')); v.text=repr(float(value))
+    b.files[path]=_et.tostring(x, xml_declaration=True, encoding='UTF-8', standalone=True)
 EDITS = json.load(open('/tmp/claude-0/s/825975579187/scratchpad/dsm/edits.json'))
 b = Book(SRC)
 blue = b.style(color='0000FF', fmt='#,##0')
 log = []
 for e in EDITS:
+    if e.get('extcache'):
+        set_ext_cache(b, e['link'], e['xsheet'], e['cell'], e['new']); log.append(e); continue
     c = b.get_cell(e['sheet'], e['cell'])
     st = int(c.get('s')) if c is not None and c.get('s') else None
     if str(e['new']).startswith('='): kw = {'formula': e['new'][1:]}
