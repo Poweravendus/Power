@@ -1159,5 +1159,14 @@
   "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB118",
+  "old": "=AA118+AB177 (circular with AB177 =AB118-AA118; Excel shows 589.2)",
+  "new": 589.2,
+  "why": "Circular reference removed: FY26 diesel set to CEA Mar-26 actual 589.2 MW, typed in like FY24-FY25. FY27E diesel = 589.2 - 300.861 = 288.3 MW, matches CEA Nov-26",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]
