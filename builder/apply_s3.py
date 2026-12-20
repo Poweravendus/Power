@@ -40,6 +40,16 @@ rows = [[f'{o} – {f} ({s_})'] + [(pv.get((s_, o, f, m)) or 0) / 100 if pv.get(
 table(sh, 3, 'PLF by owner', [''] + mons, rows, [[S['txt']] + [S['fp']] * len(mons)] * len(rows))
 LOG.append((sh, 'new sheet', 'Monthly PLF by owner Apr-Nov 2026', 'Thermal slide 4'))
 
+H = rd('T4b/owner_plf_FY24_FY26.csv')
+per = []; [per.append(x['period']) for x in H if x['period'] not in per]
+own = []; [own.append((x['sector'], x['owner_group'])) for x in H if (x['sector'], x['owner_group']) not in own]
+hv = {(x['sector'], x['owner_group'], x['period']): num(x['PLF_pct']) for x in H}
+sh = sheet('S3_Owner_PLF_Annual', 44)
+head(sh, 'Coal & lignite PLF by owner, FY24-FY26, 8MFY26 and 8MFY27', 'Source: CEA station-wise generation reports (Sub-Report 16), Apr-23 to Nov-26; owners as of today for all years (e.g. JSW incl. KSK Mahanadi). All-India within 0.1pp of CEA published (FY24 69.0 vs 69.1, FY25 69.5 vs 69.5, FY26 65.2 vs 65.2).')
+rows = [[f'{o} ({s_})'] + [(hv.get((s_, o, pp)) or 0) / 100 if hv.get((s_, o, pp)) is not None else None for pp in per] for s_, o in own]
+table(sh, 3, 'PLF by owner', [''] + [pp.split(' (')[0] for pp in per], rows, [[S['txt']] + [S['fp']] * len(per)] * len(rows))
+LOG.append((sh, 'new sheet', 'Coal PLF by owner FY24-FY26, 8MFY26, 8MFY27 (CEA station-wise)', 'Thermal page 24 trend chart'))
+
 # 3. central PLF (own calc from plant-wise sheet)
 cp = json.load(open(D + '/own/central_plf.json'))
 fys = ['FY23', 'FY24', 'FY25', 'FY26', '8MFY26', '8MFY27']

@@ -1,0 +1,266 @@
+owner_group,sector,period,capacity_MW_end,generation_GWh,PLF_pct,station_months_with_data
+ALL INDIA,All India,FY24,217589.51,1294852.39,69.01,12
+ALL Central,Central,FY24,71660.0,460311.63,75.05,12
+DVC,Central,FY24,6540.0,44127.9,76.81,12
+NLC India (incl. JVs),Central,FY24,4640.0,25009.84,61.36,12
+NTPC (parent),Central,FY24,54060.0,353573.22,77.07,12
+NTPC JVs/subsidiaries,Central,FY24,6420.0,37600.67,66.67,12
+SJVN,Central,FY24,0.0,0.0,,12
+ALL State,State,FY24,71127.5,390514.11,64.42,12
+State: APGENCO incl. APPDCL (AP),State,FY24,6610.0,32237.61,61.34,12
+State: CSPGCL (Chhattisgarh),State,FY24,2840.0,21068.45,84.45,12
+State: DPL (West Bengal),State,FY24,550.0,2375.21,49.16,12
+State: GMDC (Gujarat),State,FY24,250.0,451.98,20.58,12
+State: GSECL (Gujarat),State,FY24,5160.0,23375.34,51.57,12
+State: HPGCL (Haryana),State,FY24,2510.0,11524.24,52.27,12
+State: KPCL incl. RPCL (Karnataka),State,FY24,5020.0,22313.44,50.6,12
+State: MAHAGENCO (Maharashtra),State,FY24,9540.0,55642.77,66.4,12
+State: MPPGCL (MP),State,FY24,5400.0,28609.05,60.31,12
+State: OPGC (Odisha),State,FY24,1740.0,11799.68,77.2,12
+State: PSPCL (Punjab),State,FY24,2300.0,9248.67,55.58,12
+State: RVUNL (Rajasthan),State,FY24,7830.0,42374.65,61.61,12
+State: SCCL (Telangana),State,FY24,1200.0,8853.53,83.99,12
+State: TANGEDCO/TNGECL (Tamil Nadu),State,FY24,4320.0,25479.11,67.14,12
+State: TSGENCO/TGGENCO (Telangana),State,FY24,4042.5,28280.18,79.64,12
+State: TVNL (Jharkhand),State,FY24,420.0,2374.59,64.37,12
+State: UPRVUNL (UP),State,FY24,7135.0,33704.12,63.4,12
+State: WBPDCL (West Bengal),State,FY24,4260.0,30801.49,82.31,12
+ALL Private,Private,FY24,74802.01,444026.65,67.61,12
+Adani Electricity Mumbai (Dahanu),Private,FY24,500.0,3248.48,73.96,12
+Adani Power,Private,FY24,15410.0,87073.43,64.33,12
+Apraava (CLP) Jhajjar,Private,FY24,1320.0,8251.07,71.16,12
+Bajaj (Lalitpur/BEPL),Private,FY24,2430.0,14055.02,65.85,12
+CESC (RPSG),Private,FY24,2325.0,15361.16,75.22,12
+DB Power,Private,FY24,1200.0,9004.67,85.43,12
+Essar,Private,FY24,1200.0,4029.55,38.23,12
+GMR,Private,FY24,1650.0,11956.39,82.49,12
+Hinduja (HNPC),Private,FY24,1040.0,5454.21,59.71,12
+IL&FS Tamil Nadu,Private,FY24,1200.0,7440.83,70.59,12
+JSW Energy,Private,FY24,4930.0,28293.79,65.34,12
+Jaiprakash Power Ventures,Private,FY24,1820.0,13169.54,82.38,12
+Jindal India (BC Jindal),Private,FY24,1200.0,8289.6,78.64,12
+Jindal Power (JSPL group),Private,FY24,4000.0,27756.33,79.0,12
+L&T (Nabha Power),Private,FY24,1400.0,10344.57,84.12,12
+Lanco Anpara,Private,FY24,1200.0,8161.55,77.43,12
+MB Power (Hindustan Power),Private,FY24,1250.0,8429.27,77.81,12
+Others - private,Private,FY24,6325.01,30364.58,54.79,12
+RKM Powergen,Private,FY24,1440.0,7379.7,58.34,12
+RattanIndia,Private,FY24,2700.0,9758.55,41.15,12
+Reliance Power,Private,FY24,5760.0,40139.44,79.33,12
+Sembcorp,Private,FY24,2640.0,18809.77,81.11,12
+Tata Power,Private,FY24,6040.0,34347.36,64.74,12
+Tata Power (Resurgent),Private,FY24,1980.0,12699.02,73.02,12
+Torrent Power,Private,FY24,362.0,2892.14,90.96,12
+Vedanta,Private,FY24,3480.0,17316.63,56.65,12
+ALL INDIA,All India,FY25,221813.01,1331867.02,69.54,12
+ALL Central,Central,FY25,72980.0,475071.69,75.28,12
+DVC,Central,FY25,6540.0,43373.22,75.71,12
+NLC India (incl. JVs),Central,FY25,5300.0,25620.21,60.19,12
+NTPC (parent),Central,FY25,54060.0,365318.77,77.14,12
+NTPC JVs/subsidiaries,Central,FY25,7080.0,40759.49,70.68,12
+SJVN,Central,FY25,0.0,0.0,,12
+ALL State,State,FY25,73907.5,396998.49,63.21,12
+State: APGENCO incl. APPDCL (AP),State,FY25,6610.0,35559.76,61.41,12
+State: CSPGCL (Chhattisgarh),State,FY25,2840.0,18839.9,75.73,12
+State: DPL (West Bengal),State,FY25,550.0,3887.17,80.68,12
+State: GMDC (Gujarat),State,FY25,250.0,88.13,4.02,12
+State: GSECL (Gujarat),State,FY25,5160.0,21067.92,46.61,12
+State: HPGCL (Haryana),State,FY25,2510.0,13384.52,60.87,12
+State: KPCL incl. RPCL (Karnataka),State,FY25,5020.0,22406.96,50.95,12
+State: MAHAGENCO (Maharashtra),State,FY25,10200.0,54539.08,64.78,12
+State: MPPGCL (MP),State,FY25,5400.0,28789.8,60.86,12
+State: OPGC (Odisha),State,FY25,1740.0,12769.14,83.77,12
+State: PSPCL (Punjab),State,FY25,2300.0,12480.77,61.95,12
+State: RVUNL (Rajasthan),State,FY25,7830.0,45990.26,67.05,12
+State: SCCL (Telangana),State,FY25,1200.0,7986.3,75.97,12
+State: TANGEDCO/TNGECL (Tamil Nadu),State,FY25,4320.0,21942.69,57.98,12
+State: TSGENCO/TGGENCO (Telangana),State,FY25,4842.5,23540.68,63.38,12
+State: TVNL (Jharkhand),State,FY25,420.0,2252.32,61.22,12
+State: UPRVUNL (UP),State,FY25,8455.0,38256.72,58.74,12
+State: WBPDCL (West Bengal),State,FY25,4260.0,33216.37,89.01,12
+ALL Private,Private,FY25,74925.51,459796.84,70.08,12
+Adani Electricity Mumbai (Dahanu),Private,FY25,500.0,3200.8,73.08,12
+Adani Power,Private,FY25,15410.0,96618.58,71.57,12
+Apraava (CLP) Jhajjar,Private,FY25,1320.0,8132.51,70.33,12
+Bajaj (Lalitpur/BEPL),Private,FY25,2430.0,14478.38,68.01,12
+CESC (RPSG),Private,FY25,2325.0,15307.54,75.16,12
+DB Power,Private,FY25,1200.0,8917.5,84.83,12
+Essar,Private,FY25,1200.0,5707.93,54.3,12
+GMR,Private,FY25,1650.0,12397.04,85.77,12
+Hinduja (HNPC),Private,FY25,1040.0,3897.66,42.78,12
+IL&FS Tamil Nadu,Private,FY25,1200.0,6936.33,65.99,12
+JSW Energy,Private,FY25,4930.0,29660.63,68.68,12
+Jaiprakash Power Ventures,Private,FY25,1820.0,12364.21,77.55,12
+Jindal India (BC Jindal),Private,FY25,1200.0,9043.44,86.03,12
+Jindal Power (JSPL group),Private,FY25,4000.0,29525.32,84.26,12
+L&T (Nabha Power),Private,FY25,1400.0,10085.85,82.24,12
+Lanco Anpara,Private,FY25,1200.0,8160.08,77.63,12
+MB Power (Hindustan Power),Private,FY25,1250.0,8515.23,77.77,12
+Others - private,Private,FY25,6448.51,34359.51,61.05,12
+RKM Powergen,Private,FY25,1440.0,7657.23,60.7,12
+RattanIndia,Private,FY25,2700.0,9278.9,39.23,12
+Reliance Power,Private,FY25,5760.0,38827.6,76.95,12
+Sembcorp,Private,FY25,2640.0,17620.2,76.19,12
+Tata Power,Private,FY25,6040.0,35786.74,67.65,12
+Tata Power (Resurgent),Private,FY25,1980.0,12987.15,74.88,12
+Torrent Power,Private,FY25,362.0,2578.41,81.31,12
+Vedanta,Private,FY25,3480.0,17752.07,58.23,12
+ALL INDIA,All India,FY26,228560.01,1280668.84,65.17,12
+ALL Central,Central,FY26,76870.0,457597.62,69.47,12
+DVC,Central,FY26,6540.0,39720.57,69.33,12
+NLC India (incl. JVs),Central,FY26,5960.0,26685.07,54.66,12
+NTPC (parent),Central,FY26,55170.0,344720.2,71.61,12
+NTPC JVs/subsidiaries,Central,FY26,8540.0,45348.67,65.84,12
+SJVN,Central,FY26,660.0,1123.11,46.96,12
+ALL State,State,FY26,76797.5,379997.02,58.08,12
+State: APGENCO incl. APPDCL (AP),State,FY26,6610.0,34436.29,59.47,12
+State: CSPGCL (Chhattisgarh),State,FY26,2840.0,19018.2,76.44,12
+State: DPL (West Bengal),State,FY26,550.0,3529.9,73.27,12
+State: GMDC (Gujarat),State,FY26,250.0,268.63,12.27,12
+State: GSECL (Gujarat),State,FY26,5160.0,16278.25,36.03,12
+State: HPGCL (Haryana),State,FY26,2510.0,10932.46,49.72,12
+State: KPCL incl. RPCL (Karnataka),State,FY26,5020.0,21693.04,49.33,12
+State: MAHAGENCO (Maharashtra),State,FY26,10200.0,53160.79,59.5,12
+State: MPPGCL (MP),State,FY26,4570.0,26579.51,65.39,12
+State: OPGC (Odisha),State,FY26,1740.0,12527.45,82.19,12
+State: PSPCL (Punjab),State,FY26,2300.0,12243.57,60.77,12
+State: RVUNL (Rajasthan),State,FY26,7830.0,39039.86,56.92,12
+State: SCCL (Telangana),State,FY26,1200.0,7578.47,72.09,12
+State: TANGEDCO/TNGECL (Tamil Nadu),State,FY26,5120.0,19892.84,50.3,12
+State: TSGENCO/TGGENCO (Telangana),State,FY26,6442.5,27898.84,56.46,12
+State: TVNL (Jharkhand),State,FY26,420.0,2085.22,56.68,12
+State: UPRVUNL (UP),State,FY26,9115.0,41322.39,52.55,12
+State: WBPDCL (West Bengal),State,FY26,4920.0,31511.31,83.84,12
+ALL Private,Private,FY26,74892.51,443074.2,67.95,12
+Adani Electricity Mumbai (Dahanu),Private,FY26,500.0,2869.39,65.51,12
+Adani Power,Private,FY26,15410.0,89879.21,66.58,12
+Apraava (CLP) Jhajjar,Private,FY26,1320.0,7099.84,61.4,12
+Bajaj (Lalitpur/BEPL),Private,FY26,2430.0,13440.27,63.14,12
+CESC (RPSG),Private,FY26,2085.0,15082.06,82.58,12
+DB Power,Private,FY26,1200.0,8966.56,85.3,12
+Essar,Private,FY26,1200.0,5965.49,56.75,12
+GMR,Private,FY26,1650.0,12427.96,85.98,12
+Hinduja (HNPC),Private,FY26,1040.0,5494.56,60.31,12
+IL&FS Tamil Nadu,Private,FY26,1200.0,5395.68,51.33,12
+JSW Energy,Private,FY26,5280.0,33604.89,72.65,12
+Jaiprakash Power Ventures,Private,FY26,1820.0,13561.71,85.06,12
+Jindal India (BC Jindal),Private,FY26,1200.0,9194.8,87.47,12
+Jindal Power (JSPL group),Private,FY26,4000.0,28894.6,82.46,12
+L&T (Nabha Power),Private,FY26,1400.0,9677.75,78.91,12
+Lanco Anpara,Private,FY26,1200.0,8257.11,78.55,12
+MB Power (Hindustan Power),Private,FY26,1250.0,8542.52,78.02,12
+Others - private,Private,FY26,6355.51,33603.06,61.1,12
+RKM Powergen,Private,FY26,1440.0,8269.25,65.55,12
+RattanIndia,Private,FY26,1350.0,9708.86,82.1,12
+Reliance Power,Private,FY26,5760.0,39640.79,78.56,12
+Sembcorp,Private,FY26,2640.0,17758.25,76.79,12
+Tata Power,Private,FY26,6040.0,18655.5,35.26,12
+Tata Power (Resurgent),Private,FY26,1980.0,12869.7,74.2,12
+Torrent Power,Private,FY26,362.0,2472.9,77.98,12
+Vedanta,Private,FY26,4780.0,21741.49,56.45,12
+ALL INDIA,All India,8MFY26 (Apr-Nov 2025),226230.01,831169.02,63.73,8
+ALL Central,Central,8MFY26 (Apr-Nov 2025),76870.0,295281.13,67.8,8
+DVC,Central,8MFY26 (Apr-Nov 2025),6540.0,26343.94,68.79,8
+NLC India (incl. JVs),Central,8MFY26 (Apr-Nov 2025),5960.0,16493.3,52.34,8
+NTPC (parent),Central,8MFY26 (Apr-Nov 2025),55170.0,223558.19,69.61,8
+NTPC JVs/subsidiaries,Central,8MFY26 (Apr-Nov 2025),8540.0,28633.4,64.97,8
+SJVN,Central,8MFY26 (Apr-Nov 2025),660.0,252.3,53.09,8
+ALL State,State,8MFY26 (Apr-Nov 2025),74537.5,243675.3,56.13,8
+State: APGENCO incl. APPDCL (AP),State,8MFY26 (Apr-Nov 2025),6610.0,22249.44,57.48,8
+State: CSPGCL (Chhattisgarh),State,8MFY26 (Apr-Nov 2025),2840.0,12140.27,73.0,8
+State: DPL (West Bengal),State,8MFY26 (Apr-Nov 2025),550.0,2269.19,70.46,8
+State: GMDC (Gujarat),State,8MFY26 (Apr-Nov 2025),250.0,77.97,5.33,8
+State: GSECL (Gujarat),State,8MFY26 (Apr-Nov 2025),5160.0,11613.43,38.45,8
+State: HPGCL (Haryana),State,8MFY26 (Apr-Nov 2025),2510.0,7311.64,49.74,8
+State: KPCL incl. RPCL (Karnataka),State,8MFY26 (Apr-Nov 2025),5020.0,12906.35,43.9,8
+State: MAHAGENCO (Maharashtra),State,8MFY26 (Apr-Nov 2025),10200.0,33009.82,55.26,8
+State: MPPGCL (MP),State,8MFY26 (Apr-Nov 2025),4570.0,16712.9,61.04,8
+State: OPGC (Odisha),State,8MFY26 (Apr-Nov 2025),1740.0,8002.52,78.53,8
+State: PSPCL (Punjab),State,8MFY26 (Apr-Nov 2025),2300.0,8670.54,64.37,8
+State: RVUNL (Rajasthan),State,8MFY26 (Apr-Nov 2025),7830.0,24708.57,53.89,8
+State: SCCL (Telangana),State,8MFY26 (Apr-Nov 2025),1200.0,4807.41,68.41,8
+State: TANGEDCO/TNGECL (Tamil Nadu),State,8MFY26 (Apr-Nov 2025),4320.0,12456.51,49.24,8
+State: TSGENCO/TGGENCO (Telangana),State,8MFY26 (Apr-Nov 2025),5642.5,16271.71,51.99,8
+State: TVNL (Jharkhand),State,8MFY26 (Apr-Nov 2025),420.0,1232.93,50.13,8
+State: UPRVUNL (UP),State,8MFY26 (Apr-Nov 2025),9115.0,28054.29,53.78,8
+State: WBPDCL (West Bengal),State,8MFY26 (Apr-Nov 2025),4260.0,21179.81,84.9,8
+ALL Private,Private,8MFY26 (Apr-Nov 2025),74822.51,292212.59,67.23,8
+Adani Electricity Mumbai (Dahanu),Private,8MFY26 (Apr-Nov 2025),500.0,1851.1,63.22,8
+Adani Power,Private,8MFY26 (Apr-Nov 2025),15410.0,57203.06,63.39,8
+Apraava (CLP) Jhajjar,Private,8MFY26 (Apr-Nov 2025),1320.0,4789.18,61.96,8
+Bajaj (Lalitpur/BEPL),Private,8MFY26 (Apr-Nov 2025),2430.0,9043.37,63.55,8
+CESC (RPSG),Private,8MFY26 (Apr-Nov 2025),2085.0,10143.86,83.08,8
+DB Power,Private,8MFY26 (Apr-Nov 2025),1200.0,5868.09,83.5,8
+Essar,Private,8MFY26 (Apr-Nov 2025),1200.0,3788.61,53.91,8
+GMR,Private,8MFY26 (Apr-Nov 2025),1650.0,8029.98,83.11,8
+Hinduja (HNPC),Private,8MFY26 (Apr-Nov 2025),1040.0,3285.61,53.95,8
+IL&FS Tamil Nadu,Private,8MFY26 (Apr-Nov 2025),1200.0,4211.46,59.93,8
+JSW Energy,Private,8MFY26 (Apr-Nov 2025),5280.0,21984.75,71.1,8
+Jaiprakash Power Ventures,Private,8MFY26 (Apr-Nov 2025),1820.0,8800.15,82.57,8
+Jindal India (BC Jindal),Private,8MFY26 (Apr-Nov 2025),1200.0,6276.29,89.31,8
+Jindal Power (JSPL group),Private,8MFY26 (Apr-Nov 2025),4000.0,18776.2,80.16,8
+L&T (Nabha Power),Private,8MFY26 (Apr-Nov 2025),1400.0,6362.95,77.61,8
+Lanco Anpara,Private,8MFY26 (Apr-Nov 2025),1200.0,5484.9,78.05,8
+MB Power (Hindustan Power),Private,8MFY26 (Apr-Nov 2025),1250.0,5800.87,79.25,8
+Others - private,Private,8MFY26 (Apr-Nov 2025),6285.51,22475.46,61.33,8
+RKM Powergen,Private,8MFY26 (Apr-Nov 2025),1440.0,5273.78,62.54,8
+RattanIndia,Private,8MFY26 (Apr-Nov 2025),1350.0,6399.8,80.95,8
+Reliance Power,Private,8MFY26 (Apr-Nov 2025),5760.0,25827.89,76.57,8
+Sembcorp,Private,8MFY26 (Apr-Nov 2025),2640.0,11835.3,76.56,8
+Tata Power,Private,8MFY26 (Apr-Nov 2025),6040.0,14845.12,41.97,8
+Tata Power (Resurgent),Private,8MFY26 (Apr-Nov 2025),1980.0,8747.09,75.44,8
+Torrent Power,Private,8MFY26 (Apr-Nov 2025),362.0,1743.1,82.23,8
+Vedanta,Private,8MFY26 (Apr-Nov 2025),4780.0,13364.62,54.25,8
+ALL INDIA,All India,8MFY27 (Apr-Nov 2026),231437.51,937123.84,69.39,8
+ALL Central,Central,8MFY27 (Apr-Nov 2026),78570.0,326636.87,71.4,8
+DVC,Central,8MFY27 (Apr-Nov 2026),6540.0,27316.48,71.32,8
+NLC India (incl. JVs),Central,8MFY27 (Apr-Nov 2026),6620.0,19737.45,52.37,8
+NTPC (parent),Central,8MFY27 (Apr-Nov 2026),54750.0,239052.31,74.19,8
+NTPC JVs/subsidiaries,Central,8MFY27 (Apr-Nov 2026),9340.0,37840.1,70.17,8
+SJVN,Central,8MFY27 (Apr-Nov 2026),1320.0,2690.53,50.55,8
+ALL State,State,8MFY27 (Apr-Nov 2026),77945.0,287074.83,63.19,8
+State: APGENCO incl. APPDCL (AP),State,8MFY27 (Apr-Nov 2026),6610.0,25526.45,65.95,8
+State: CSPGCL (Chhattisgarh),State,8MFY27 (Apr-Nov 2026),2840.0,12412.99,74.64,8
+State: DPL (West Bengal),State,8MFY27 (Apr-Nov 2026),550.0,2271.08,70.51,8
+State: GMDC (Gujarat),State,8MFY27 (Apr-Nov 2026),250.0,498.65,34.06,8
+State: GSECL (Gujarat),State,8MFY27 (Apr-Nov 2026),5160.0,14350.87,47.49,8
+State: HPGCL (Haryana),State,8MFY27 (Apr-Nov 2026),2510.0,8886.54,60.46,8
+State: KPCL incl. RPCL (Karnataka),State,8MFY27 (Apr-Nov 2026),5020.0,18040.92,61.37,8
+State: MAHAGENCO (Maharashtra),State,8MFY27 (Apr-Nov 2026),10200.0,38753.67,64.88,8
+State: MPPGCL (MP),State,8MFY27 (Apr-Nov 2026),4570.0,19163.38,71.61,8
+State: OPGC (Odisha),State,8MFY27 (Apr-Nov 2026),1740.0,8674.07,85.13,8
+State: PSPCL (Punjab),State,8MFY27 (Apr-Nov 2026),2300.0,7995.95,59.37,8
+State: RVUNL (Rajasthan),State,8MFY27 (Apr-Nov 2026),7580.0,28694.06,63.08,8
+State: SCCL (Telangana),State,8MFY27 (Apr-Nov 2026),1200.0,5457.23,77.66,8
+State: TANGEDCO/TNGECL (Tamil Nadu),State,8MFY27 (Apr-Nov 2026),5780.0,16717.83,53.31,8
+State: TSGENCO/TGGENCO (Telangana),State,8MFY27 (Apr-Nov 2026),7180.0,22657.95,54.88,8
+State: TVNL (Jharkhand),State,8MFY27 (Apr-Nov 2026),420.0,1654.2,67.26,8
+State: UPRVUNL (UP),State,8MFY27 (Apr-Nov 2026),9115.0,32094.69,60.13,8
+State: WBPDCL (West Bengal),State,8MFY27 (Apr-Nov 2026),4920.0,23224.3,80.61,8
+ALL Private,Private,8MFY27 (Apr-Nov 2026),74922.51,323412.14,73.7,8
+Adani Electricity Mumbai (Dahanu),Private,8MFY27 (Apr-Nov 2026),500.0,2138.47,73.04,8
+Adani Power,Private,8MFY27 (Apr-Nov 2026),15410.0,64614.45,71.6,8
+Apraava (CLP) Jhajjar,Private,8MFY27 (Apr-Nov 2026),1320.0,5646.05,73.04,8
+Bajaj (Lalitpur/BEPL),Private,8MFY27 (Apr-Nov 2026),2430.0,9994.89,70.24,8
+CESC (RPSG),Private,8MFY27 (Apr-Nov 2026),2085.0,10827.21,88.68,8
+DB Power,Private,8MFY27 (Apr-Nov 2026),1200.0,6316.35,89.88,8
+Essar,Private,8MFY27 (Apr-Nov 2026),1200.0,4420.32,62.9,8
+GMR,Private,8MFY27 (Apr-Nov 2026),1650.0,8020.1,83.0,8
+Hinduja (HNPC),Private,8MFY27 (Apr-Nov 2026),1040.0,4407.15,72.36,8
+IL&FS Tamil Nadu,Private,8MFY27 (Apr-Nov 2026),1200.0,4352.2,61.93,8
+JSW Energy,Private,8MFY27 (Apr-Nov 2026),5280.0,22595.59,73.08,8
+Jaiprakash Power Ventures,Private,8MFY27 (Apr-Nov 2026),1820.0,7430.5,69.72,8
+Jindal India (BC Jindal),Private,8MFY27 (Apr-Nov 2026),1200.0,5992.36,85.27,8
+Jindal Power (JSPL group),Private,8MFY27 (Apr-Nov 2026),4000.0,20114.35,85.87,8
+L&T (Nabha Power),Private,8MFY27 (Apr-Nov 2026),1400.0,6637.37,80.96,8
+Lanco Anpara,Private,8MFY27 (Apr-Nov 2026),1200.0,5424.83,77.2,8
+MB Power (Hindustan Power),Private,8MFY27 (Apr-Nov 2026),1250.0,6039.97,82.52,8
+Others - private,Private,8MFY27 (Apr-Nov 2026),6385.51,24497.33,65.36,8
+RKM Powergen,Private,8MFY27 (Apr-Nov 2026),1440.0,7036.79,83.45,8
+RattanIndia,Private,8MFY27 (Apr-Nov 2026),1350.0,6730.9,85.14,8
+Reliance Power,Private,8MFY27 (Apr-Nov 2026),5760.0,26090.81,77.35,8
+Sembcorp,Private,8MFY27 (Apr-Nov 2026),2640.0,12416.74,80.32,8
+Tata Power,Private,8MFY27 (Apr-Nov 2026),6040.0,24962.54,70.58,8
+Tata Power (Resurgent),Private,8MFY27 (Apr-Nov 2026),1980.0,8649.0,74.59,8
+Torrent Power,Private,8MFY27 (Apr-Nov 2026),362.0,1733.5,81.77,8
+Vedanta,Private,8MFY27 (Apr-Nov 2026),4780.0,16322.37,58.31,8

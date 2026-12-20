@@ -143,6 +143,8 @@ class Deck:
         boxes = {'2stack': [(0.17, 0.225, 0.59, 0.35), (0.17, 0.59, 0.59, 0.355)],
                  '1': [(0.17, 0.235, 0.59, 0.70)],
                  '2side': [(0.165, 0.235, 0.295, 0.70), (0.465, 0.235, 0.295, 0.70)],
+                 'tbl3pie': [(0.165, 0.228, 0.255, 0.715), (0.425, 0.235, 0.112, 0.33), (0.537, 0.235, 0.112, 0.33), (0.649, 0.235, 0.112, 0.33),
+                             (0.425, 0.585, 0.336, 0.355)],
                  '4grid': [(0.165, 0.225, 0.295, 0.35), (0.465, 0.225, 0.295, 0.35),
                            (0.165, 0.59, 0.295, 0.355), (0.465, 0.59, 0.295, 0.355)]}[layout]
         for spec, box in zip(charts, boxes):
@@ -199,6 +201,8 @@ class Deck:
         cats, series=[(name, values, 'bar'|'line')], title, fmt (number format),
         line_fmt, labels (bool), legend (bool), colors (list)."""
         kind = spec['kind']
+        if kind == 'pie':
+            return self._pie(slide, spec, box)
         cd = CategoryChartData()
         cd.categories = spec['cats']
         bar_series = [s for s in spec['series'] if len(s) < 3 or s[2] != 'line']
@@ -419,6 +423,27 @@ class Deck:
                 p_ = tf.paragraphs[0]; p_.alignment = PP_ALIGN.CENTER
                 r = p_.add_run(); r.text = lab; r.font.size = Pt(8); r.font.bold = True; r.font.color.rgb = RGBColor(255, 255, 255)
 
+    def _pie(self, slide, spec, box):
+        cd = CategoryChartData(); cd.categories = spec['cats']
+        cd.add_series(spec['series'][0][0], spec['series'][0][1])
+        x, y, w, h = self.E(*box)
+        ch = slide.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT if spec.get('donut') else XL_CHART_TYPE.PIE, x, y, w, h, cd).chart
+        ch.font.size = Pt(7); ch.font.name = 'Calibri'
+        ch.has_title = bool(spec.get('title'))
+        if ch.has_title:
+            ch.chart_title.text_frame.text = spec['title']
+            r = ch.chart_title.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(8); r.font.bold = True
+        colors = spec.get('colors', PALETTE)
+        plot = ch.plots[0]
+        for i, pt in enumerate(plot.series[0].points):
+            pt.format.fill.solid(); pt.format.fill.fore_color.rgb = RGBColor.from_string(colors[i % len(colors)])
+            pt.format.line.color.rgb = RGBColor(255, 255, 255)
+        plot.has_data_labels = True
+        dl = plot.data_labels; dl.show_percentage = True; dl.show_value = False; dl.number_format = '0%'; dl.number_format_is_linked = False
+        dl.font.size = Pt(7); dl.font.color.rgb = RGBColor(255, 255, 255); dl.font.bold = True
+        ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(6.5)
+        return ch
+
     @staticmethod
     def _normalise_axes(ch):
         """Write axes the way Excel/PowerPoint do: scaling always has orientation first,
@@ -563,14 +588,14 @@ class Deck:
             for c in range(nc):
                 cell = t.cell(r, c)
                 v = header[c] if r == 0 else rows[r - 1][c]
-                cell.text = '' if v is None else str(v)
+                cell.text = ' ' if v in (None, '') else str(v)   # a run keeps the small font, so empty cells don't grow the row
                 cell.margin_left = cell.margin_right = Emu(36000); cell.margin_top = cell.margin_bottom = Emu(9000)
                 p = cell.text_frame.paragraphs[0]
                 al = spec.get('align')
                 p.alignment = (al[c] if al else (1 if c == 0 else 3))
                 for run in p.runs:
                     run.font.size = Pt(fs)
-                    run.font.bold = (r == 0) or (spec.get('bold_last') and r == nr - 1)
+                    run.font.bold = (r == 0) or (spec.get('bold_last') and r == nr - 1) or (r - 1) in spec.get('bold_rows', ())
                     if r == 0: run.font.color.rgb = RGBColor(255, 255, 255)
                 tcPr = cell._tc.get_or_add_tcPr()
                 for side in ('a:lnL', 'a:lnR', 'a:lnT', 'a:lnB'):
@@ -588,6 +613,8 @@ class Deck:
                     cell.fill.fore_color.rgb = RGBColor.from_string(NAVY)
                 elif spec.get('bold_last') and r == nr - 1:
                     cell.fill.fore_color.rgb = RGBColor.from_string('D9E2F3')
+                elif (r - 1) in spec.get('fill_rows', {}):
+                    cell.fill.fore_color.rgb = RGBColor.from_string(spec['fill_rows'][r - 1])
                 else:
                     cell.fill.fore_color.rgb = RGBColor(255, 255, 255)
         return gt
