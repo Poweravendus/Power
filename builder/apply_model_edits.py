@@ -1,0 +1,27 @@
+"""Apply user-approved edits to a COPY of the demand-supply model. Every edit is listed in EDITS and logged in a Change_Log sheet.
+XML-level edits only (charts and external links untouched)."""
+import sys, json
+sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad/patch')
+from xlsxpatch import Book
+from openpyxl.utils import get_column_letter as gl
+SRC = '/tmp/claude-0/s/825975579187/scratchpad/dsm/m.xlsx'
+OUT = '/home/user/Power/India_Power_Demand_Supply_Model_v3.xlsx'
+EDITS = json.load(open('/tmp/claude-0/s/825975579187/scratchpad/dsm/edits.json'))
+b = Book(SRC)
+blue = b.style(color='0000FF', fmt='#,##0')
+log = []
+for e in EDITS:
+    c = b.get_cell(e['sheet'], e['cell'])
+    st = int(c.get('s')) if c is not None and c.get('s') else None
+    kw = {'formula': e['new'][1:]} if str(e['new']).startswith('=') else {'value': e['new']}
+    b.set_cell(e['sheet'], e['cell'], style=(blue if e.get('blue') else st), **kw)
+    log.append(e)
+L = b.add_sheet('Change_Log', widths={'B': 6, 'C': 22, 'D': 10, 'E': 34, 'F': 34, 'G': 70, 'H': 16, 'I': 14})
+hdr = b.style(bold=True, color='FFFFFF', fill='336699'); t = b.style(); red = b.style(color='FF0000')
+b.set_cell(L, 'B1', string='Change log – edits to the user\'s demand-supply model (only user-approved changes)', style=red)
+for j, h in enumerate(['#', 'Sheet', 'Cell', 'Old (formula / value)', 'New', 'Why / evidence', 'Approved', 'Date']):
+    b.set_cell(L, f'{gl(2+j)}3', string=h, style=hdr)
+for i, e in enumerate(log):
+    for j, v in enumerate([str(i + 1), e['sheet'], e['cell'], str(e['old']), str(e['new']), e['why'], e['approved'], e['date']]):
+        b.set_cell(L, f'{gl(2+j)}{4+i}', string=v, style=t)
+b.save(OUT); print('saved', OUT, len(log), 'edits')
