@@ -92,13 +92,15 @@ row(22, '  of which C&I rooftop')
 row(23, 'Rooftop – PM Surya Ghar (households)')
 row(24, 'KUSUM / off-grid')
 row(25, 'C&I wind (C&I Database, Captive row 47)')
-seg = {21: [14400, 12000, 12000, 12000, 12000, 12000, 12000, 12000], 22: [4400, 2000, 2000, 2000, 2000, 2000, 0, 0],
-       23: [14800, 5000, 5000, 5000, 5000, 5000, 0, 0], 24: [6000, 5000, 4000, 3000, 2000, 2000, 0, 0], 25: [2000] * 8}
+seg = {21: [14400, 12000, 12000, 12000, 12000, 12000, 12000, 12000], 22: [4400, 2000, 2000, 2000, 2000, 2000, 2000, 2000],
+       23: [14800, 10000, 7500, 5000, 5000, 5000, 5000, 5000], 24: [6000, 5000, 4000, 3000, 2000, 2000, 2000, 2000], 25: [2000] * 8}
 for r, vals in seg.items():
     for c, v in zip(FC, vals): V(H, f'{c}{r}', v, 'inp')
 V(H, 'E21', 15224, 'inp'); V(H, 'E22', 1990, 'inp'); V(H, 'E23', 6720, 'inp'); V(H, 'E24', 7670, 'inp'); V(H, 'E25', 4500, 'inp')
 S(H, 'N22', '<< FY27: rooftop +12.8 GW Apr–Nov (MNRE), full year at same pace = 19.2 GW, split 77% PM Surya Ghar / 23% C&I (FY26). FY28+ as in Demand-Supply Model', 'note')
-S(H, 'N24', '<< FY28+ and FY33-34 values as in Demand-Supply Model (UC sheet rows 227-229); FY33-34 blank there', 'note')
+S(H, 'N23', '<< FY28 10 GW, FY29 7.5 GW, then 5 GW (assumption, 20-Dec-26): Apr-Nov 2026 rooftop run-rate ~19 GW/yr, PM Surya Ghar scheme period ends Mar-27', 'note')
+S(H, 'N24', '<< FY28-FY32 as in Demand-Supply Model; FY33-34 held at FY32 level (blank before)', 'note')
+S(H, 'N43', '<< Wind 20% flat (assumption, 20-Dec-26): FY27 shows ~20% of CEA-due wind getting built; at 30% wind ran at 12-14 GW/yr vs record ~6 GW', 'note')
 # C. Utility pipeline
 row(27, 'C. Utility pipeline – CEA under-construction list, excl. C&I (MW due)', 'blk')
 row(28, 'No-date projects assumed due in'); S(H, 'F28', 'FY29', 'inpt')
@@ -127,7 +129,7 @@ row(41, 'E. Build engine – utility-scale (excl. C&I, rooftop, KUSUM)', 'blk')
 row(42, 'Conversion rate – solar (share of available built in year)')
 row(43, 'Conversion rate – wind')
 for c, v in zip(FC, [0.35, 0.40, 0.45, 0.50, 0.50, 0.50, 0.50, 0.50]): V(H, f'{c}42', v, 'inpp')
-for c, v in zip(FC, [0.20, 0.25, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30]): V(H, f'{c}43', v, 'inpp')
+for c, v in zip(FC, [0.20, 0.20, 0.20, 0.20, 0.20, 0.20, 0.20, 0.20]): V(H, f'{c}43', v, 'inpp')
 S(H, 'N42', '<< FY27 = Oct-Mar build on the Sep-26 list. Measured: of 16.7 GW CEA expected by Sep-26 (Jun-26 edition), ~6 GW was built (~35-40%)', 'note')
 for base, due, ent, rate, lab in ((45, 30, 38, 42, 'Solar'), (51, 31, 39, 43, 'Wind')):
     row(base, f'{lab} – carried in from earlier years', 'lab'); row(base + 1, f'{lab} – available to build'); row(base + 2, f'{lab} – built'); row(base + 3, f'{lab} – carried forward')
@@ -171,6 +173,23 @@ for dc, hc in zip(dbc, FC):
         b.set_cell(R, f'{dc}{rr}', formula=f'RE_Hub!{hc}{hr}', style=st_old)
 S(R, 'AM109', '<< FY27-FY34 from RE_Hub (CEA list + build engine); old award-lag rows above kept for reference', 'note')
 S(R, 'AM141', '<< FY27-FY34 from RE_Hub (total wind incl. C&I)', 'note')
+CL = 'RE_Change_Log'
+b.add_sheet(CL, widths={'A': 2, 'B': 5, 'C': 14, 'D': 14, 'E': 30, 'F': 22, 'G': 90}, gridlines=False)
+S(CL, 'B1', 'Change log – RE hub build in India Power Sector DataBase (copy), 20-Dec-2026', 't')
+for j, x in enumerate(['#', 'Sheet', 'Cell / range', 'Old', 'New', 'Why']): S(CL, f'{gl(2+j)}3', x, 'hdrl')
+items = [('RE_CEA_UC', 'new sheet', '-', 'CEA UC RE list, 600 projects', 'CEA Quarterly Report on Under-construction RE Projects, Sep-26; paste each new edition over B6:M605'),
+         ('RE_Hub', 'new sheet', '-', 'Blocks A-G', 'Single RE hub: MNRE actuals, non-utility segments, CEA pipeline, new awards, build engine, output, checks'),
+         ('RE_Hub', 'F42:M43', '-', 'Solar 35/40/45/50%; wind 20%', 'Conversion rates: solar measured ~35-40% (Jun-26 vs Sep-26 CEA editions); wind 20% = FY27 observed (assumption, 20-Dec-26)'),
+         ('RE_Hub', 'F23:M23', '-', '14.8/10/7.5/5 GW', 'PM Surya Ghar: FY27 from MNRE run-rate; FY28-29 taper (assumption); FY33-34 held at FY32'),
+         ('RE_Hub', 'F34:M36', '-', 'Renewables_Master award assumptions', 'Hybrid 15-30 GW/yr and wind 1.5-3 GW/yr FY27-FY32 (user assumptions carried over); enter pipeline after 2-year lag')]
+for (sh, cell, old, new, why) in items: pass
+r = 4
+for i, (sh, cell, old, new, why) in enumerate(items, start=1):
+    for j, x in enumerate([str(i), sh, cell, old, new, why]): S(CL, f'{gl(2+j)}{r}', x, 'lab')
+    r += 1
+for (sh, cell, old, new) in log:
+    for j, x in enumerate([str(r - 3), sh, cell, old or '(blank)', new, 'FY27-FY34 now read RE_Hub (utility solar row 58 / total wind row 62); old award-lag rows kept above for reference']): S(CL, f'{gl(2+j)}{r}', x, 'lab')
+    r += 1
 b.save(OUT)
 import json; json.dump(log, open('/tmp/claude-0/s/825975579187/scratchpad/re_hub/db_log.json', 'w'), indent=1)
 print('saved', OUT, 'CEA rows', len(rows), 'total row', rt)

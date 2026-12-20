@@ -1826,9 +1826,9 @@
   "sheet": "Model with Storage",
   "cell": "AD185",
   "old": "='Under Construction Power Plants'!H245 (CEA Jun-26 pipeline phasing)",
-  "new": 12089,
+  "new": 17089,
   "blue": true,
-  "why": "4b. FY28 BESS additions aligned to India BESS Database (BESS Estimates row 51): 12,089 MW. Replaces CEA Jun-26 pipeline phasing from the UC sheet. To be linked to the database later (parked)",
+  "why": "4b/7a. FY28 BESS additions: India BESS Database 12,089 MW + 5,000 MW user calibration (20-Dec-26) to bring the evening balance closer to the original model. When linking to the BESS database, keep the +5,000 as a separate visible adjustment",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -1876,7 +1876,7 @@
   "sheet": "Model with Storage",
   "cell": "AK185",
   "old": "(blank)",
-  "new": "<< Row 185 FY27-FY32: from India BESS Database (BESS Estimates row 51, MW); FY33-34 from UC sheet upcoming. Link to database pending",
+  "new": "<< Row 185 FY27-FY32 from India BESS Database (BESS Estimates row 51); FY28 includes +5,000 MW user adjustment; FY33-34 from UC sheet. Link to database pending",
   "string": true,
   "note_style": true,
   "why": "Note for 4b",
@@ -1941,7 +1941,7 @@
   "cell": "AD141",
   "old": "award-lag value",
   "new": 5637,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -1964,8 +1964,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AE141",
   "old": "award-lag value",
-  "new": 7843,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 6675,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -1988,8 +1988,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AF141",
   "old": "award-lag value",
-  "new": 12034,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 8923,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2012,8 +2012,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AG141",
   "old": "award-lag value",
-  "new": 12779,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 10042,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2036,8 +2036,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AH141",
   "old": "award-lag value",
-  "new": 13475,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 11053,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2060,8 +2060,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AI141",
   "old": "award-lag value",
-  "new": 14383,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 12143,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2084,8 +2084,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AJ141",
   "old": "award-lag value",
-  "new": 13668,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 12114,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2108,8 +2108,8 @@
   "sheet": "(link cache) India Power Sector_DataBase",
   "cell": "AK141",
   "old": "award-lag value",
-  "new": 12417,
-  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2)",
+  "new": 11591,
+  "why": "5. Cached value of linked cell = RE_Hub total wind incl. C&I (India Power Sector DataBase v2) (wind conversion 20%, 20-Dec-26)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
  },
@@ -2123,6 +2123,157 @@
   "new": 14400,
   "why": "5. Cached value = C&I Database v2 Captive AD46 (FY27 C&I solar incl. rooftop)",
   "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC223",
+  "old": "=AB223+1.5%",
+  "new": "=AB223+3.5%",
+  "why": "7a. User calibration: evening coal availability raised by 2 percentage points from FY27 (carries to all later years via the row chain), to bring the evening balance closer to the original model. Evidence for reference: MoP Lok Sabha Q.73 (23-Jul-26) coal ~188.8 GW at non-solar peak = ~82% of capacity (Central)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC224",
+  "old": "=AB224-1%",
+  "new": "=AB224+1%",
+  "why": "7a. User calibration: evening coal availability raised by 2 percentage points from FY27 (carries to all later years via the row chain), to bring the evening balance closer to the original model. Evidence for reference: MoP Lok Sabha Q.73 (23-Jul-26) coal ~188.8 GW at non-solar peak = ~82% of capacity (State)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC225",
+  "old": "=AB225+1%",
+  "new": "=AB225+3%",
+  "why": "7a. User calibration: evening coal availability raised by 2 percentage points from FY27 (carries to all later years via the row chain), to bring the evening balance closer to the original model. Evidence for reference: MoP Lok Sabha Q.73 (23-Jul-26) coal ~188.8 GW at non-solar peak = ~82% of capacity (Private)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK223",
+  "old": "(blank)",
+  "new": "<< FY27 steps raised by +2 pts (user calibration, 20-Dec-26); rows 223-225 = coal availability at the evening peak (energy uses rows 193-195)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for 7a",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB123",
+  "old": "=AA123+AB182 (circular with AB182 =AB123-AA123; Excel holds 17,423.34)",
+  "new": 17423.34,
+  "why": "Circular reference removed (same as diesel AB118): FY26 Others (biomass, small hydro, WtE) set to the value your Excel holds, 17,423.34 MW. Without this, a full recalculation drops Others to 0 (17.4 GW, ~27 bn units/yr). Note: CEA Mar-26 small hydro + bio + WtE = 16,917.89 MW (505 MW lower) - kept your figure",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "extcache": true,
+  "link": 5,
+  "xsheet": "Captive",
+  "sheet": "(link cache) C&I Database_1",
+  "cell": "AJ46",
+  "old": "(none: sheet ended FY32)",
+  "new": 12000,
+  "why": "FY33-34 C&I solar held at FY32 level (C&I Database v2); the model previously read 0",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "extcache": true,
+  "link": 5,
+  "xsheet": "Captive",
+  "sheet": "(link cache) C&I Database_1",
+  "cell": "AK46",
+  "old": "(none: sheet ended FY32)",
+  "new": 12000,
+  "why": "FY33-34 C&I solar held at FY32 level (C&I Database v2); the model previously read 0",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H227",
+  "old": "5000",
+  "new": 10000,
+  "blue": true,
+  "why": "7. PM Surya Ghar FY28 10 GW (run-rate ~19 GW/yr rooftop in Apr-Nov 2026; scheme period ends Mar-27; assumption). Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I227",
+  "old": "5000",
+  "new": 7500,
+  "blue": true,
+  "why": "7. PM Surya Ghar FY29 7.5 GW (taper; assumption). Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M227",
+  "old": "(blank)",
+  "new": 5000,
+  "blue": true,
+  "why": "7. FY33 held at FY32 level (blank before). Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N227",
+  "old": "(blank)",
+  "new": 5000,
+  "blue": true,
+  "why": "7. FY34 held at FY32 level. Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M228",
+  "old": "(blank)",
+  "new": 2000,
+  "blue": true,
+  "why": "7. C&I rooftop FY33 held at FY32 level. Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N228",
+  "old": "(blank)",
+  "new": 2000,
+  "blue": true,
+  "why": "7. C&I rooftop FY34 held at FY32 level. Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M229",
+  "old": "(blank)",
+  "new": 2000,
+  "blue": true,
+  "why": "7. KUSUM/off-grid FY33 held at FY32 level. Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N229",
+  "old": "(blank)",
+  "new": 2000,
+  "blue": true,
+  "why": "7. KUSUM/off-grid FY34 held at FY32 level. Same value in RE_Hub (Power DB v2)",
+  "approved": "Claude (user away: proceed on judgement), 20-Dec-26",
   "date": "20-Dec-2026"
  }
 ]
