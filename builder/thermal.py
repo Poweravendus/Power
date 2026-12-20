@@ -92,10 +92,10 @@ def part_thermal(B, o):
     trows, bold, fill = [], [], {}
     for sec, n in (('Central', 5), ('State', 6), ('Private', 7)):
         rows_ = secrows(sec, n)
-        bold.append(len(trows)); fill[len(trows)] = 'D9E2F3'
+        bold.append(len(trows)); fill[len(trows)] = 'ADC1D6'
         trows.append([sec, '', ''])
         for k, v in rows_: trows.append(['  ' + k, f"{v:,.0f}", pct(v / tot_c, 1)])
-        bold.append(len(trows)); fill[len(trows)] = 'F2F2F2'
+        bold.append(len(trows)); fill[len(trows)] = 'ADC1D6'
         trows.append([f'Total {sec.lower()}', f"{sec_c[sec]:,.0f}", pct(sec_c[sec] / tot_c, 0)])
     trows.append(['Total India', f"{tot_c:,.0f}", '100%'])
     def pie(sec, n):

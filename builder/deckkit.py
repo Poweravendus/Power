@@ -603,7 +603,7 @@ class Deck:
                     show = side == 'a:lnB'
                     ln = etree.SubElement(tcPr, qn(side)); ln.set('w', '6350' if show else '0')
                     if show:
-                        sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr')).set('val', 'BFBFBF')
+                        sf = etree.SubElement(ln, qn('a:solidFill')); etree.SubElement(sf, qn('a:srgbClr')).set('val', 'FFFFFF')
                     else:
                         etree.SubElement(ln, qn('a:noFill'))
                 # border elements must precede the fill in tcPr
@@ -612,11 +612,13 @@ class Deck:
                 if r == 0:
                     cell.fill.fore_color.rgb = RGBColor.from_string(NAVY)
                 elif spec.get('bold_last') and r == nr - 1:
-                    cell.fill.fore_color.rgb = RGBColor.from_string('D9E2F3')
+                    cell.fill.fore_color.rgb = RGBColor.from_string(NAVY)            # total row: theme accent 1
+                    for run in p.runs: run.font.color.rgb = RGBColor(255, 255, 255)
                 elif (r - 1) in spec.get('fill_rows', {}):
                     cell.fill.fore_color.rgb = RGBColor.from_string(spec['fill_rows'][r - 1])
                 else:
-                    cell.fill.fore_color.rgb = RGBColor(255, 255, 255)
+                    # body rows banded in theme accent-1 tints (lighter 80% / 90%) instead of white
+                    cell.fill.fore_color.rgb = RGBColor.from_string('C9D7E8' if r % 2 else 'E4ECF5')
         return gt
 
     def save(self, path):
