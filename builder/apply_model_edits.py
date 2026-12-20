@@ -24,6 +24,14 @@ for e in EDITS:
         st = blue
     b.set_cell(e['sheet'], e['cell'], style=st, **kw)
     log.append(e)
+TMP = OUT.replace('.xlsx', '_phase1.tmp.xlsx')
+b.save(TMP)
+sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad/dsm')
+import rebuild_coal
+b = Book(TMP)
+rlog, first, last, layout = rebuild_coal.rebuild(b, TMP)
+log += rlog
+import os
 L = b.add_sheet('Change_Log', widths={'B': 6, 'C': 22, 'D': 10, 'E': 34, 'F': 34, 'G': 70, 'H': 16, 'I': 14})
 hdr = b.style(bold=True, color='FFFFFF', fill='336699'); t = b.style(); red = b.style(color='FF0000')
 b.set_cell(L, 'B1', string='Change log – edits to the user\'s demand-supply model (only user-approved changes)', style=red)
@@ -32,4 +40,4 @@ for j, h in enumerate(['#', 'Sheet', 'Cell', 'Old (formula / value)', 'New', 'Wh
 for i, e in enumerate(log):
     for j, v in enumerate([str(i + 1), e['sheet'], e['cell'], str(e['old']), str(e['new']), e['why'], e['approved'], e['date']]):
         b.set_cell(L, f'{gl(2+j)}{4+i}', string=v, style=t)
-b.save(OUT); print('saved', OUT, len(log), 'edits')
+b.save(OUT); os.remove(TMP); print('saved', OUT, len(log), 'log rows', first, last)

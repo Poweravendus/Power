@@ -101,6 +101,15 @@ class Book:
         nf.text = Translator('=' + f.text, origin=src).translate_formula(nm.get('r'))[1:]
         nf.set('ref', nm.get('r') + ':' + rng.split(':')[-1])
 
+    def clear_cell(self, name, ref, keep_style=True):
+        c = self.get_cell(name, ref)
+        if c is None: return
+        sd = self.sheet(name).find(q('sheetData'))
+        self._release_shared_master(sd, c)
+        for ch in list(c): c.remove(ch)
+        if 't' in c.attrib: del c.attrib['t']
+        if not keep_style and 's' in c.attrib: del c.attrib['s']
+
     # ---------- styles ----------
     def _append(self, tag, xml):
         parent = self.styles.find(q(tag))
