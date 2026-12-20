@@ -214,6 +214,6 @@ def part_supply(B, o):
         [f"Firm capacity rose from {firm[0]:.0f}GW to {firm[-1]:.0f}GW since FY20, while the evening peak rose from {evening[0]:.0f}GW to {evening[-1]:.0f}GW",
          f"Cover has fallen from {r_n[0]:.2f}x to {r_n[-1]:.2f}x; counting only the gas plants that gas supply can run, it is {r_a[-1]:.2f}x – and plant breakdowns and low coal stocks cut it further",
          f"In the daytime India has spare capacity – {nov['Solar']:.0f}GW of solar covers the midday peak; after sunset the cushion is thin, hence evening shortages on 167 of 244 days in 8MFY27",
-         "Pumped storage (7.4GW operating, 16.8GW under construction) and ~17GWh of batteries help, but are still small – this evening gap is what the rest of the report is about"],
+         "Pumped storage (7.4GW operating, 16.8GW under construction) and ~17GWh of batteries help, but are still small relative to a 256GW evening peak"],
         SRC_CEA_MNRE.replace('MNRE', 'Grid-India, PPAC'),
         note="Firm capacity = coal & lignite + gas + large hydro (incl. pumped storage) + nuclear, nameplate, at March of each FY (Nov-26 for 8MFY27). Evening peak = highest non-solar-hour demand of the year (Grid-India daily data). Gas-adjusted: gas capacity limited to what PPAC gas supply can run (4.5 MMSCMD/GW). No plant-availability adjustment (CEA has not published PAF since FY18). From Apr-25 CEA temporarily removed ~7.3GW of long-idle units.")

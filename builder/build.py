@@ -81,7 +81,7 @@ def part12(B):
           'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'barline', 'title': 'Monthly Base Demand, bn units', 'cats': m['cats'],
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
-        [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – in a mild, wet year (weather and other drivers are covered in the next section)",
+        [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – in a mild, wet year",
          f"Demand has rebounded sharply in FY27: 8MFY27 (Apr–Nov'26) base demand is up {pct(a['g'][-1],1)} YoY, with every month since May'26 growing >10%",
          f"Part of this is base effect – on a 2-year basis (vs 8MFY25) demand has grown 5.5% a year, a little above the ~5% trend (FY20–26: 4.8% a year)",
          f"Oct'26 growth of {pct(m['g'][-2],0)} is flattered by a weak Oct'25 ({pct(m['g'][-14],0)} YoY)"],
@@ -97,7 +97,7 @@ def part12(B):
         [f"Peak demand touched a record {a['vals'][-1]:.1f}GW in May'26 vs {a['vals'][-2]:.1f}GW peak in FY26 and {a['vals'][-3]:.1f}GW in FY25",
          f"FY26 was the first year in over a decade when peak demand fell ({pct(a['g'][-2],1)}) – a pause rather than a trend break, as FY27 shows",
          f"Monthly peaks stayed above 255GW for all of Apr–Oct'26; Jul'26 and Sep'26 peaks were up {pct(m['g'][-5],0)} and {pct(m['g'][-3],0)} YoY",
-         f"Over FY15–FY26, peak demand ({pct((a['vals'][-2]/a['vals'][0])**(1/11)-1,1)} CAGR) and energy demand ({pct((o['base_annual']['vals'][-2]/o['base_annual']['vals'][0])**(1/11)-1,1)}) grew at similar rates – the real change is in the timing of the peak (next slides)"],
+         f"Over FY15–FY26, peak demand ({pct((a['vals'][-2]/a['vals'][0])**(1/11)-1,1)} CAGR) and energy demand ({pct((o['base_annual']['vals'][-2]/o['base_annual']['vals'][0])**(1/11)-1,1)}) grew at similar rates"],
         SRC_CEA, note='FY27 figure is the highest monthly peak in Apr-Nov 2026.')
     from daily_slides import part_daily
     part_daily(B)
