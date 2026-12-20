@@ -1168,5 +1168,620 @@
   "why": "Circular reference removed: FY26 diesel set to CEA Mar-26 actual 589.2 MW, typed in like FY24-FY25. FY27E diesel = 589.2 - 300.861 = 288.3 MW, matches CEA Nov-26",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC119",
+  "old": "=AB119+AC178+4595.6 = 50214.66",
+  "new": "=AB119+AC178+3845.6",
+  "why": "3b. Only legacy on-stream PSPs (Kadana 240, Sardar Sarovar 1,200, Ghatghar 250, Bhira 150, Srisailam 900, Kadamparai 400, Nagarjunasagar 705.6 = 3,845.6 MW) treated as hydro from FY27; Tehri PSP (THDC, 1,000 MW, commissioned 2025-26, built to pump) stays PSP. CEA PSP status Nov-26",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC125",
+  "old": "=AB125+AC184-4595.6 = 3330",
+  "new": "=AB125+AC184-3845.6",
+  "why": "3b. As AC119: FY27 PSP = Tehri 1,000 + Pinnapuram 1,680 + Purulia 900 + Kundah 500 = 4,080 MW (was 3,330)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK119",
+  "old": "None",
+  "new": "<< FY27: +3,845.6 legacy on-stream PSPs moved from PSP (Tehri PSP 1,000 MW kept as PSP)",
+  "why": "Note for 3b",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "note_style": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L60",
+  "old": "=K60+30*12 = 25-Oct-29",
+  "new": 47057,
+  "why": "3c. Align with Torrent Power company model (Key: Raigad 3,000 MW PSP, COD Oct'28). CEA lists it as Karjat (Saidongar-1), Torrent, anticipated Dec-29",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K60",
+  "old": "30-Oct-28",
+  "new": 47483,
+  "why": "3c. CEA PSP status Nov-26 anticipated date (Karjat/Saidongar-1, Dec-29); reference only, L follows Torrent model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "E60",
+  "old": "Raigad",
+  "new": "Raigad (CEA: Karjat Saidongar-1)",
+  "why": "3c. Name per CEA",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N60",
+  "old": "Tata Power",
+  "new": "Torrent Power",
+  "why": "3c. Developer was labelled Tata Power; CEA and Torrent filings show Torrent Power (3,000 MW Raigad/Karjat)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L55",
+  "old": "=K55+30*12 = 25-Dec-30",
+  "new": 47317,
+  "why": "3c. Align with JSW Energy company model (Renewables: PSP MSEDCL Bhavali 1,500 MW, COD 18-Jul-29). CEA anticipated Dec-28",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K55",
+  "old": "30-Dec-29",
+  "new": 47118,
+  "why": "3c. CEA PSP status Nov-26 anticipated date (Dec-28); reference only, L follows JSW model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H56",
+  "old": "1680",
+  "new": 1500,
+  "why": "3c. JSW: Kandhaura 1,500 MW / 12,000 MWh (PHESFA with UPPCL; JSW company model Key). CEA lists 1,680 MW, DPR concurred, not yet under construction",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L56",
+  "old": "=K56+30*12 = 25-Dec-31",
+  "new": 47937,
+  "why": "3c. JSW SCOD FY2031 (company model Key); set to 30-Mar-31 so it counts in FY31",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "E56",
+  "old": "Kandhuara ",
+  "new": "Kandhaura (JSW)",
+  "why": "3c. Name per CEA / JSW",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N56",
+  "old": "JSW Energy",
+  "new": "JSW Energy",
+  "why": "3c. Developer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "B52",
+  "old": "None",
+  "new": "State",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "B51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "C52",
+  "old": "None",
+  "new": "Andhra Pradesh",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "C51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "E52",
+  "old": "None",
+  "new": "Kamalapadu PSP (APGENCO)",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "E51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "F52",
+  "old": "None",
+  "new": "Off Stream",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "F51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H52",
+  "old": "None",
+  "new": 950,
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": false,
+  "style_copy": "H51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K52",
+  "old": "None",
+  "new": 47542,
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": false,
+  "style_copy": "K51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M52",
+  "old": "None",
+  "new": "YES",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "M51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N52",
+  "old": "None",
+  "new": "APGENCO",
+  "why": "3c. New: Kamalapadu PSP 950 MW, APGENCO, under construction per CEA PSP status Nov-26, anticipated Feb-30",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true,
+  "style_copy": "N51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L52",
+  "old": "None",
+  "new": "=K52+30*12",
+  "why": "3c. Kamalapadu: your usual +12 month PSP buffer (Feb-31, FY31)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "L51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "P52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(P$3,3,31)-$L52),(DATE(P$3,3,31)-$L52)>=365),365,IF((DATE(P$3,3,31)-$L52)<=0,0,DATE(P$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "P51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Q52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(Q$3,3,31)-$L52),(DATE(Q$3,3,31)-$L52)>=365),365,IF((DATE(Q$3,3,31)-$L52)<=0,0,DATE(Q$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Q51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "R52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(R$3,3,31)-$L52),(DATE(R$3,3,31)-$L52)>=365),365,IF((DATE(R$3,3,31)-$L52)<=0,0,DATE(R$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "R51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "S52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(S$3,3,31)-$L52),(DATE(S$3,3,31)-$L52)>=365),365,IF((DATE(S$3,3,31)-$L52)<=0,0,DATE(S$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "S51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "T52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(T$3,3,31)-$L52),(DATE(T$3,3,31)-$L52)>=365),365,IF((DATE(T$3,3,31)-$L52)<=0,0,DATE(T$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "T51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "U52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(U$3,3,31)-$L52),(DATE(U$3,3,31)-$L52)>=365),365,IF((DATE(U$3,3,31)-$L52)<=0,0,DATE(U$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "U51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "V52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(V$3,3,31)-$L52),(DATE(V$3,3,31)-$L52)>=365),365,IF((DATE(V$3,3,31)-$L52)<=0,0,DATE(V$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "V51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "W52",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(W$3,3,31)-$L52),(DATE(W$3,3,31)-$L52)>=365),365,IF((DATE(W$3,3,31)-$L52)<=0,0,DATE(W$3,3,31)-$L52)),0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "W51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Y52",
+  "old": "None",
+  "new": "=IF(P52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Y51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Z52",
+  "old": "None",
+  "new": "=IF(Q52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Z51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AA52",
+  "old": "None",
+  "new": "=IF(R52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AA51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AB52",
+  "old": "None",
+  "new": "=IF(S52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AB51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AC52",
+  "old": "None",
+  "new": "=IF(T52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AC51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AD52",
+  "old": "None",
+  "new": "=IF(U52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AD51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AE52",
+  "old": "None",
+  "new": "=IF(V52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AE51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AF52",
+  "old": "None",
+  "new": "=IF(W52>0,$H52,0)",
+  "why": "3c. Kamalapadu row formulas",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AF51"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "G218",
+  "old": "=SUM(Y49:Y51) = 500",
+  "new": "=SUM(Y49:Y52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H218",
+  "old": "=SUM(Z49:Z51)-SUM(Y49:Y51) = 0",
+  "new": "=SUM(Z49:Z52)-SUM(Y49:Y52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I218",
+  "old": "=SUM(AA49:AA51)-SUM(Z49:Z51) = 0",
+  "new": "=SUM(AA49:AA52)-SUM(Z49:Z52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "J218",
+  "old": "=SUM(AB49:AB51)-SUM(AA49:AA51) = 1350",
+  "new": "=SUM(AB49:AB52)-SUM(AA49:AA52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K218",
+  "old": "=SUM(AC49:AC51)-SUM(AB49:AB51) = 0",
+  "new": "=SUM(AC49:AC52)-SUM(AB49:AB52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L218",
+  "old": "=SUM(AD49:AD51)-SUM(AC49:AC51) = 0",
+  "new": "=SUM(AD49:AD52)-SUM(AC49:AC52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M218",
+  "old": "=SUM(AE49:AE51)-SUM(AD49:AD51) = 0",
+  "new": "=SUM(AE49:AE52)-SUM(AD49:AD52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N218",
+  "old": "=SUM(AF49:AF51)-SUM(AE49:AE51) = 2000",
+  "new": "=SUM(AF49:AF52)-SUM(AE49:AE52)",
+  "why": "3c. State PSP sum extended to row 52 (Kamalapadu)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K12",
+  "old": "30-Nov-26",
+  "new": 46477,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Rangit-IV (NHPC) anticipated Mar-27. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K16",
+  "old": "31-Mar-27",
+  "new": 46660,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Pakal Dul (CVPPL) anticipated Sep-27. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K19",
+  "old": "28-Feb-30",
+  "new": 47634,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Luhri-I (SJVN) anticipated May-30. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K20",
+  "old": "31-Mar-27",
+  "new": 46691,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Dhaulasidh (SJVN) anticipated Oct-27. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K22",
+  "old": "30-Sep-27",
+  "new": 46934,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Vishnugad Pipalkoti (THDC) anticipated Jun-28. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K25",
+  "old": "30-Sep-29",
+  "new": 47483,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Heo (NEEPCO) anticipated Dec-29. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K26",
+  "old": "30-Sep-29",
+  "new": 47483,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Tato - I (NEEPCO) anticipated Dec-29. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K30",
+  "old": "30-Oct-26",
+  "new": 46477,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Lower Kopli (APGCL) anticipated Mar-27. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K33",
+  "old": "30-May-27",
+  "new": 46934,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Shahpurkandi (PSPCL/ Irrigation Deptt., Pb.) anticipated Jun-28. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K34",
+  "old": "30-Dec-27",
+  "new": 46996,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Chanju-III (HPPCL) anticipated Aug-28. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K35",
+  "old": "30-Nov-27",
+  "new": 47269,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Mankulam (KSEB) anticipated May-29. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K37",
+  "old": "30-Aug-26",
+  "new": 46446,
+  "why": "3d. CEA 'Hydro Electric Projects under Execution' 30-Nov-26: Lower Sileru Extension (APGENCO) anticipated Feb-27. Your buffer in L unchanged",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L5",
+  "old": "=K5 = 30-May-26",
+  "new": 46143,
+  "why": "3d. Subansiri Lower U-4 commissioned 01-May-26 (CEA)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L6",
+  "old": "=L5+30*3 = 28-Aug-26",
+  "new": 46313,
+  "why": "3d. Subansiri Lower U-5 commissioned 18-Oct-26 (CEA)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L8",
+  "old": "=L7+30*3 = 24-Feb-27",
+  "new": 46476,
+  "why": "3d. Subansiri Lower U-7: CEA anticipates U-6 to U-8 by Mar-27; set to 30-Mar-27 so U-6/U-7 stay in FY27 and U-8 in FY28 as before (U-6 =L5+3m chain now 16-Jan-27; U-8 =L8+3m Jun-27)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L22",
+  "old": "=K22+30*12 = 24-Sep-28",
+  "new": 46842,
+  "why": "3d. Align with NTPC company model (Subs & JV: THDC hydro +444 MW in FY28); CEA anticipated Jun-28",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L23",
+  "old": "=K23+30*24 = 21-Mar-31",
+  "new": 48918,
+  "why": "3d. Align with NTPC company model (Assumptions: Tapovan Vishnugad U1-4 COD 05-Dec-33); CEA anticipated Mar-29",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L24",
+  "old": "=K24+30*24 = 21-Mar-31",
+  "new": 48918,
+  "why": "3d. Align with NTPC company model (Assumptions: Rammam-III COD 05-Dec-33); CEA anticipated Mar-29",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]
