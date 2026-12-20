@@ -46,7 +46,7 @@ def part_drivers(B, o):
     grid_sh19 = ind['Grid imports by captive users'][0] / (ind['Grid imports by captive users'][0] + ind['Captive self-generation'][0])
     B.slide('Demand Drivers', 'Demand',
         f"Driver 2: Industry – post-Covid, industrial power use has grown slightly faster than industrial output ({pct(pw,1)} vs {pct(ou,1)} a year, FY22–26); ~{pct(cap_sh,0)} of it is self-generated off-grid",
-        [{'kind': 'bar', 'highlight': {'from': 'FY22', 'to': 'FY26', 'label': f"Post-Covid: power {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:],
+        [{'kind': 'bar', 'highlight': {'from': 'FY22', 'to': 'FY26', 'label': f"FY22–26: power use up {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:],
           'series': [('IIP growth', ig[8:15]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699']},
          {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': iyrs,
           'series': list(ind.items()), 'colors': ['336699', '0EAFE2', 'A5A5A5'], 'fmt': '#,##0', 'totals': True}],
@@ -67,7 +67,7 @@ def part_drivers(B, o):
     rg = [0.02] + [rac[i] / rac[i - 1] - 1 for i in range(1, len(rac))]
     B.slide('Demand Drivers', 'Demand',
         f"Driver 3: Cooling – room-AC sales have more than doubled since FY16 to {rac[-1]:.1f}mn units; with only ~10% of homes owning an AC, cooling is a key structural driver of peak demand, day and night",
-        [{'kind': 'barline', 'highlight': {'from': 'FY22', 'to': 'FY26', 'label': f"AC sales doubled: {rac[ry.index('FY21')]:.1f}mn (FY21) to {rac[-1]:.1f}mn (FY26)"}, 'title': 'India Room AC Sales Volume (mn units) and YoY Growth', 'cats': ry,
+        [{'kind': 'barline', 'highlight': {'from': 'FY21', 'to': 'FY26', 'label': f"AC sales doubled: {rac[ry.index('FY21')]:.1f}mn (FY21) to {rac[-1]:.1f}mn (FY26)"}, 'title': 'India Room AC Sales Volume (mn units) and YoY Growth', 'cats': ry,
           'series': [('RAC volumes, mn units', rac), ('YoY growth, %', rg, 'line')], 'fmt': '0.0', 'line_min': -0.6, 'line_max': 0.6},
          {'kind': 'bar', 'title': 'Air Conditioner Penetration – % of Households', 'cats': ['USA', 'China', 'India'],
           'series': [('AC penetration', [0.90, 0.80, 0.10])], 'fmt': '0%', 'gap': 150}],

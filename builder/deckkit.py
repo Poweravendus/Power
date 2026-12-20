@@ -358,6 +358,24 @@ class Deck:
             self._highlight(slide, ch, spec, (x, y, w, h))
         return ch
 
+    @staticmethod
+    def _check_highlight(cats, i0, i1, label, title):
+        """Fail the build if a callout label names a period outside its dashed box, or if the box does not
+        start at the period a 'from'/'since' statement starts from."""
+        import re
+        norm = lambda t: re.sub(r"^([A-Z][a-z]{2})'(\d\d)$", r'\1-\2', t)
+        toks = [norm(t) for t in re.findall(r"\d?M?FY\d\d|[A-Z][a-z]{2}['-]\d\d", label)]
+        named = [t for t in toks if t in cats]
+        bad = [t for t in named if not (i0 <= cats.index(t) <= i1)]
+        if bad:
+            raise ValueError(f'Highlight "{label}" on "{title}" names {bad} outside its box {cats[i0]}..{cats[i1]}')
+        if named and re.search(r'\b(from|since)\b', label) and not re.search(r'\d+%?\s*[–-]\s*\d+%? of', label):
+            first = min(cats.index(t) for t in named)
+            if first != i0 and 'since' not in label.lower():
+                raise ValueError(f'Highlight "{label}" on "{title}" starts from {cats[first]} but its box starts at {cats[i0]}')
+            if 'since' in label.lower() and first != i0:
+                raise ValueError(f'Highlight "{label}" on "{title}" says since {cats[first]} but its box starts at {cats[i0]}')
+
     def _highlight(self, slide, ch, spec, frame):
         """Dashed box around a run of categories with a label tab on top (analyst 'movement' callout).
         Fixes the plot area with a manual layout so category positions are known."""
@@ -379,6 +397,7 @@ class Deck:
         hls = spec['highlight'] if isinstance(spec['highlight'], list) else [spec['highlight']]
         for hl in hls:
             i0, i1 = cats.index(str(hl['from'])), cats.index(str(hl['to']))
+            self._check_highlight(cats, i0, i1, hl.get('label') or '', spec.get('title'))
             cw = pw * w / n
             bx0 = x + px * w + i0 * cw + cw * 0.06
             bx1 = x + px * w + (i1 + 1) * cw - cw * 0.06

@@ -38,7 +38,7 @@ def part_supply(B, o):
          {'kind': 'stacked100', 'title': 'Capacity Mix by Source, % of total', 'cats': cats,
           'series': [(k, [ser[k][i] / ser['Total'][i] for i in range(len(cats))]) for k, _ in keys], 'colors': [x for _, x in keys], 'fmt': '0%',
           'label_series': ['Coal & Lignite', 'Solar'], 'gap': 40,
-          'highlight': {'from': 'FY22', 'to': 'Nov-26', 'label': f"Since FY21: coal down from {pct(ser['Coal & Lignite'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Coal & Lignite']/nov['Total'],0)}, solar up from {pct(ser['Solar'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Solar']/nov['Total'],0)}"}}],
+          'highlight': {'from': 'FY21', 'to': 'Nov-26', 'label': f"Since FY21: coal down from {pct(ser['Coal & Lignite'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Coal & Lignite']/nov['Total'],0)}, solar up from {pct(ser['Solar'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Solar']/nov['Total'],0)}"}}],
         [f"Capacity has grown from {ser['Total'][0]:.0f}GW in FY16 to {nov['Total']:.0f}GW in Nov'26 (~{pct((nov['Total']/ser['Total'][0])**(1/10.67)-1,0)} a year)",
          f"Solar is up {nov['Solar']/ser['Solar'][0]:.0f}x to {nov['Solar']:.0f}GW (incl. {rooftop_n/1000:.0f}GW rooftop); coal & lignite at {nov['Coal & Lignite']:.0f}GW ({pct(nov['Coal & Lignite']/nov['Total'],0)}) is still the largest single source",
          f"Non-fossil sources are {pct(nf_n,0)} of capacity (from {pct(nf[0],0)} in FY16) – the 50% target for 2030 was met early, in FY26",
@@ -72,7 +72,7 @@ def part_supply(B, o):
         f"Capacity Additions – a record {fy26_tot:.0f}GW added in FY26, ~{pct(ad['Solar'][-1]/fy26_tot,0)} of it solar; coal, hydro and nuclear were only {pct(firm_sh,0)} of what India added in FY20–26",
         [{'kind': 'stacked', 'title': 'Net Capacity Additions by Source, GW', 'cats': add_cats, 'series': [(k, ad[k] + [ytd8[k]]) for k, _ in k2],
           'colors': [x for _, x in k2], 'fmt': '0', 'label_series': ['Coal & Lignite', 'Solar'], 'totals': True,
-          'highlight': {'from': 'FY24', 'to': '8MFY27', 'label': f"Additions up from {tot_y[add_cats.index('FY23')]:.0f}GW in FY23 to {fy26_tot:.0f}GW in FY26"}},
+          'highlight': {'from': 'FY23', 'to': 'FY26', 'label': f"Additions up from {tot_y[add_cats.index('FY23')]:.0f}GW in FY23 to {fy26_tot:.0f}GW in FY26"}},
          {'kind': 'stacked100', 'title': 'Share of Net Additions by Source, %', 'cats': add_cats,
           'series': [(k, [max(0, v) / t for v, t in zip(ad[k] + [ytd8[k]], tot_y)]) for k, _ in k2], 'colors': [x for _, x in k2], 'fmt': '0%',
           'label_series': ['Coal & Lignite', 'Solar'], 'gap': 40,
@@ -103,7 +103,7 @@ def part_supply(B, o):
         f"Ownership – private players own {pct(psh[-1],0)} of India's capacity, {pct(priv_re,0)} of it renewables; coal is still ~{pct(gov_coal,0)} owned by central and state utilities",
         [{'kind': 'stacked', 'title': 'Installed Capacity by Owner, GW', 'cats': ocats, 'series': [(s, oc[s]) for s in ('Central', 'State', 'Private')],
           'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '#,##0', 'totals': True, 'gap': 40, 'label_series': ['Private'],
-          'highlight': {'from': 'FY22', 'to': 'Nov-26', 'label': f"Private capacity up from {oc['Private'][ocats.index('FY21')]:.0f}GW to {oc['Private'][-1]:.0f}GW, led by renewables"}},
+          'highlight': {'from': 'FY21', 'to': 'Nov-26', 'label': f"Private capacity up from {oc['Private'][ocats.index('FY21')]:.0f}GW (FY21) to {oc['Private'][-1]:.0f}GW (Nov'26), led by renewables"}},
          {'kind': 'line', 'title': 'Private Share of Capacity, %', 'cats': ocats,
           'series': [('Renewables', ps_re), ('Total', ps_tot), ('Coal & lignite', ps_coal)], 'fmt': '0%', 'colors': ['FFC000', '336699', 'A5A5A5'],
           'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 1}],
@@ -117,22 +117,22 @@ def part_supply(B, o):
     g = o['gen']; gy = o['gen_ytd']
     keys = [('Coal & Lignite', '336699'), ('Gas', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
     i20 = g['cats'].index('FY20')
-    inc = {k: g[k][-1] - g[k][i20] for k, _ in keys}; inct = g['Total'][-1] - g['Total'][i20]
+    inc = {k: g[k][-1] - g[k][i20] for k, _ in keys}; inct = sum(inc.values())
     growth = [(k, gy[k][0] / gy[k][1] - 1) for k in ['Coal & Lignite', 'Gas', 'Hydro', 'Nuclear', 'RE', 'Total']]
     def mix_row(i):
         v = [g['Coal & Lignite'][i], g['Gas'][i], g['Hydro'][i], g['Nuclear'][i], g['Solar'][i] + g['Wind'][i] + g['Other RE'][i]]; t = sum(v); return [x / t for x in v]
     yv = [gy['Coal & Lignite'][0], gy['Gas'][0], gy['Hydro'][0], gy['Nuclear'][0], gy['RE'][0]]; yt_ = sum(yv)
     rows_ = [mix_row(i) for i in range(len(g['cats']))] + [[x / yt_ for x in yv]]
     mix_ser = [(n, [r[j] for r in rows_]) for j, n in enumerate(['Coal & Lignite', 'Gas', 'Hydro', 'Nuclear', 'Renewables'])]
-    re_sh = lambda i: (g['Solar'][i] + g['Wind'][i] + g['Other RE'][i]) / g['Total'][i]
+    re_sh = lambda i: mix_ser[4][1][i if i >= 0 else len(g['cats']) + i]
     B.slide('Capacity', 'Capacity',
-        f"Generation Mix – coal still generates {pct(g['Coal & Lignite'][-1]/g['Total'][-1],0)} of India's power and met {pct(inc['Coal & Lignite']/inct,0)} of the rise in generation since FY20; renewables met {pct((inc['Solar']+inc['Wind']+inc['Other RE'])/inct,0)}",
+        f"Generation Mix – coal still generates {pct(mix_ser[0][1][len(g['cats'])-1],0)} of India's power and met {pct(inc['Coal & Lignite']/inct,0)} of the rise in generation since FY20; renewables met {pct((inc['Solar']+inc['Wind']+inc['Other RE'])/inct,0)}",
         [{'kind': 'stacked', 'title': 'Power Generation by Source, bn units', 'cats': g['cats'], 'series': [(k, g[k]) for k, _ in keys],
           'colors': [x for _, x in keys], 'fmt': '#,##0', 'label_series': ['Coal & Lignite'], 'totals': True},
          {'kind': 'stacked100', 'title': 'Generation Mix by Source, % of total', 'cats': g['cats'] + ['8MFY27'],
           'series': mix_ser, 'colors': ['336699', 'A5A5A5', '0A83A9', '7030A0', '92D050'], 'fmt': '0%', 'label_series': ['Coal & Lignite', 'Renewables'], 'gap': 40,
-          'highlight': {'from': 'FY22', 'to': '8MFY27', 'label': f"Renewables up from {pct(mix_ser[4][1][g['cats'].index('FY21')],0)} to {pct(mix_ser[4][1][-1],0)} of generation; coal still ~{pct(mix_ser[0][1][-1],0)}"}}],
-        [f"Coal is {pct(g['Coal & Lignite'][-1]/g['Total'][-1],0)} of generation (FY26) but ~{pct(o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2],0)} of capacity; renewables rose from {pct(re_sh(0),0)} (FY16) to {pct(re_sh(-1),0)} of generation",
+          'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Renewables up from {pct(mix_ser[4][1][g['cats'].index('FY21')],0)} (FY21) to {pct(mix_ser[4][1][-1],0)} (8MFY27) of generation; coal {pct(mix_ser[0][1][-1],0)} in 8MFY27"}}],
+        [f"Coal is {pct(mix_ser[0][1][len(g['cats'])-1],0)} of generation (FY26) but ~{pct(o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2],0)} of capacity; renewables rose from {pct(re_sh(0),0)} (FY16) to {pct(re_sh(-1),0)} of generation",
          f"Of the {inct:.0f}bn-unit rise in generation over FY20–26, coal supplied {inc['Coal & Lignite']:.0f}bn units ({pct(inc['Coal & Lignite']/inct,0)}) and solar {inc['Solar']:.0f}bn ({pct(inc['Solar']/inct,0)})",
          f"8MFY27: renewables +{pct(growth[4][1],0)}, nuclear +{pct(growth[3][1],0)} and coal +{pct(growth[0][1],0)} met the demand rebound; hydro fell {pct(-growth[2][1],0)} on a weaker monsoon",
          "At the evening peak coal does even more of the work: ~189GW, about 75% of generation at the 2026 summer non-solar peak (Lok Sabha, Jul'26)"],
@@ -153,7 +153,7 @@ def part_supply(B, o):
         f"Plant Load Factors – coal PLF dipped to {pct(plf['FY26']['All India'],0)} in FY26 and is back to ~{pct(ser_p[0][1][-1],0)} in 8MFY27; renewables are {pct(re_cap[-1],0)} of capacity but {pct(o['re_share_gen'][-1],0)} of generation",
         [{'kind': 'line', 'title': 'Coal & Lignite PLF by Sector, %', 'cats': pyrs + ['8MFY27'], 'series': ser_p, 'fmt': '0%',
           'colors': ['336699', '0EAFE2', 'A5A5A5', 'FFC000'], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8,
-          'highlight': {'from': 'FY22', 'to': 'FY25', 'label': f"Demand-led recovery: {pct(plf['FY21']['All India'],0)} in FY21 to {pct(plf['FY25']['All India'],0)} in FY25"}},
+          'highlight': {'from': 'FY21', 'to': 'FY25', 'label': f"Demand-led recovery: {pct(plf['FY21']['All India'],0)} in FY21 to {pct(plf['FY25']['All India'],0)} in FY25"}},
          {'kind': 'bar', 'title': 'Renewables: Share of Capacity vs Share of Generation, %', 'cats': o['gen']['cats'],
           'series': [('Share of capacity', re_cap), ('Share of generation', o['re_share_gen'])], 'fmt': '0%', 'colors': ['FFC000', '336699']}],
         [f"Coal PLF tracks demand: {pct(plf['FY25']['All India'],0)} in FY25, {pct(plf['FY26']['All India'],0)} in FY26 (mild year, strong hydro) and ~{pct(ser_p[0][1][-1],0)} in 8MFY27",
@@ -210,7 +210,7 @@ def part_supply(B, o):
           'series': [('Firm capacity', firm), ('Evening peak demand', evening)], 'fmt': '0', 'colors': ['336699', 'C00000'], 'neg_red': False},
          {'kind': 'bar', 'title': 'Firm Capacity Cover over the Evening Peak, x', 'cats': [p_ for p_, _ in pts],
           'series': [('Nameplate', r_n), ('Allowing for gas supply', r_a)], 'fmt': '0.00"x"', 'colors': ['336699', 'FFC000'], 'vmin': 0, 'vmax': 1.9, 'neg_red': False,
-          'highlight': {'from': 'FY22', 'to': '8MFY27', 'label': f"Cover down from {r_n[1]:.2f}x in FY21 to {r_n[-1]:.2f}x now"}}],
+          'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Cover down from {r_n[1]:.2f}x in FY21 to {r_n[-1]:.2f}x in 8MFY27"}}],
         [f"Firm capacity rose from {firm[0]:.0f}GW to {firm[-1]:.0f}GW since FY20, while the evening peak rose from {evening[0]:.0f}GW to {evening[-1]:.0f}GW",
          f"Cover has fallen from {r_n[0]:.2f}x to {r_n[-1]:.2f}x; counting only the gas plants that gas supply can run, it is {r_a[-1]:.2f}x – and plant breakdowns and low coal stocks cut it further",
          f"In the daytime India has spare capacity – {nov['Solar']:.0f}GW of solar covers the midday peak; after sunset the cushion is thin, hence evening shortages on 167 of 244 days in 8MFY27",

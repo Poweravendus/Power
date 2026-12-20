@@ -35,7 +35,7 @@ def part_daily(B):
         [{'kind': 'line', 'title': 'Monthly Peak Demand – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks],
           'series': [('Solar hours', [P[k][0] for k in ks]), ('Non-solar hours', [P[k][1] for k in ks])],
           'fmt': '0', 'colors': ['FFC000', '336699'], 'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280},
-         {'kind': 'bar', 'highlight': {'from': 'FY24', 'to': '8MFY27', 'label': f"Evening peak up from {F['FY23'][1]:.0f}GW (FY23) to {n27:.0f}GW"}, 'title': 'Peak Demand by FY – Solar vs Non-solar Hours, GW', 'cats': list(F),
+         {'kind': 'bar', 'highlight': {'from': 'FY23', 'to': '8MFY27', 'label': f"Evening peak up from {F['FY23'][1]:.0f}GW (FY23) to {n27:.0f}GW"}, 'title': 'Peak Demand by FY – Solar vs Non-solar Hours, GW', 'cats': list(F),
           'series': [('Solar hours', [v[0] for v in F.values()]), ('Non-solar hours', [v[1] for v in F.values()])],
           'fmt': '0', 'colors': ['FFC000', '336699']}],
         [f"Since FY21 the daily peak has come in solar hours (FY26: {s26:.0f}GW vs {n26:.0f}GW non-solar), led by daytime AC and farm pumping; ~35GW of rooftop solar also means the true daytime peak is higher than grid data shows",
