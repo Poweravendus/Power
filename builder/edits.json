@@ -1783,5 +1783,14 @@
   "why": "3d. Align with NTPC company model (Assumptions: Rammam-III COD 05-Dec-33); CEA anticipated Mar-29",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K50",
+  "old": "28-Feb-26 (value)",
+  "new": 46446,
+  "why": "Kundah PSP (TANGEDCO, 500 MW): CEA PSP status Nov-26 anticipated Feb-27 (model had Feb-26). Your +12 month buffer in L unchanged, so L = Feb-28 (FY28)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]
