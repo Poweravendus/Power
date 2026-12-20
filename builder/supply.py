@@ -203,16 +203,17 @@ def part_supply(B, o):
     gas_mm = [gas[(f, 'ng_consumption_power_total')] for f in gfy] + [gavg('ng_consumption_power_total')]
     firm_adj = [f - gc + min(gc, gm / 4.5) for f, gc, gm in zip(firm, gasc, gas_mm)]
     r_n = [f / e for f, e in zip(firm, evening)]; r_a = [f / e for f, e in zip(firm_adj, evening)]
+    sp_n = [f - e for f, e in zip(firm, evening)]; sp_a = [f - e for f, e in zip(firm_adj, evening)]
     gf = (firm[-1] / firm[0]) ** (1 / 6.67) - 1; ge = (evening[-1] / evening[0]) ** (1 / 7) - 1
     B.slide('Capacity', 'Capacity',
-        f"Supply Position at Peak – plants that can run after sunset grew {pct(gf,1)} a year since FY20 vs {pct(ge,0)} for the evening peak; cover has fallen from {r_n[0]:.2f}x to {r_n[-1]:.2f}x ({r_a[-1]:.2f}x allowing for gas supply)",
+        f"Supply Position at Peak – plants that can run after sunset grew {pct(gf,1)} a year since FY20 vs {pct(ge,0)} for the evening peak; the spare firm capacity above the evening peak has shrunk from {sp_n[0]:.0f}GW to {sp_n[-1]:.0f}GW",
         [{'kind': 'bar', 'title': 'Firm Capacity (Coal, Gas, Hydro, Nuclear) vs Evening (Non-solar) Peak Demand, GW', 'cats': [p_ for p_, _ in pts],
           'series': [('Firm capacity', firm), ('Evening peak demand', evening)], 'fmt': '0', 'colors': ['336699', 'C00000'], 'neg_red': False},
-         {'kind': 'bar', 'title': 'Firm Capacity Cover over the Evening Peak, x', 'cats': [p_ for p_, _ in pts],
-          'series': [('Nameplate', r_n), ('Allowing for gas supply', r_a)], 'fmt': '0.00"x"', 'colors': ['336699', 'FFC000'], 'vmin': 0, 'vmax': 1.9, 'neg_red': False,
-          'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Cover down from {r_n[1]:.2f}x in FY21 to {r_n[-1]:.2f}x in 8MFY27"}}],
+         {'kind': 'bar', 'title': 'Spare Firm Capacity above the Evening Peak (firm capacity less evening peak), GW', 'cats': [p_ for p_, _ in pts],
+          'series': [('Spare firm capacity, GW', sp_n)], 'fmt': '0', 'colors': ['336699'], 'neg_red': False, 'legend': False,
+          'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Spare capacity down from {sp_n[1]:.0f}GW in FY21 to {sp_n[-1]:.0f}GW in 8MFY27"}}],
         [f"Firm capacity rose from {firm[0]:.0f}GW to {firm[-1]:.0f}GW since FY20, while the evening peak rose from {evening[0]:.0f}GW to {evening[-1]:.0f}GW",
-         f"Cover has fallen from {r_n[0]:.2f}x to {r_n[-1]:.2f}x; counting only the gas plants that gas supply can run, it is {r_a[-1]:.2f}x – and plant breakdowns and low coal stocks cut it further",
+         f"The spare margin has fallen from {sp_n[0]:.0f}GW ({pct(sp_n[0]/evening[0],0)} of the peak) to {sp_n[-1]:.0f}GW ({pct(sp_n[-1]/evening[-1],0)}); counting only the gas plants that gas supply can actually run, it is ~{sp_a[-1]:.0f}GW – before plant breakdowns and low coal stocks",
          f"In the daytime India has spare capacity – {nov['Solar']:.0f}GW of solar covers the midday peak; after sunset the cushion is thin, hence evening shortages on 167 of 244 days in 8MFY27",
          "Pumped storage (7.4GW operating, 16.8GW under construction) and ~17GWh of batteries help, but are still small relative to a 256GW evening peak"],
         SRC_CEA_MNRE.replace('MNRE', 'Grid-India, PPAC'),

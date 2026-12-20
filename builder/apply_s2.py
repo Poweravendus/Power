@@ -263,8 +263,11 @@ rows.append(['Firm capacity with gas at fuel-limited level'] + [f'={gl(c)}5+{gl(
 rows.append(['Fuel-adjusted firm capacity / evening peak (x)'] + [f'={gl(c)}15/{gl(c)}10' for c in range(2, 10)])
 rows.append(['Growth a year since FY20 – firm capacity'] + [None] + [f'=({gl(c)}9/$E$9)^(1/{(c-2) if c < 9 else 6.67})-1' for c in range(3, 10)])
 rows.append(['Growth a year since FY20 – evening peak'] + [None] + [f'=({gl(c)}10/$E$10)^(1/{(c-2) if c < 9 else 7})-1' for c in range(3, 10)])
+rows.append(['Spare firm capacity above evening peak (nameplate)'] + [f'={gl(c)}9-{gl(c)}10' for c in range(2, 10)])
+rows.append(['Spare firm capacity above evening peak (gas fuel-limited)'] + [f'={gl(c)}15-{gl(c)}10' for c in range(2, 10)])
 sty = [[S['txt']] + [S['in0']] * 8] * 4 + [[S['bold']] + [S['fb0']] * 8, [S['txt']] + [S['in0']] * 8, [S['txt']] + [S['in0']] * 8, [S['bold']] + [S['fbx']] * 8,
-       [S['txt']] + [S['in1']] * 8, [S['txt']] + [S['in0']] * 8, [S['txt']] + [S['in0']] * 8, [S['bold']] + [S['fbx']] * 8, [S['txt']] + [S['fp']] * 8, [S['txt']] + [S['fp']] * 8]
+       [S['txt']] + [S['in1']] * 8, [S['txt']] + [S['in0']] * 8, [S['txt']] + [S['in0']] * 8, [S['bold']] + [S['fbx']] * 8, [S['txt']] + [S['fp']] * 8, [S['txt']] + [S['fp']] * 8,
+       [S['bold']] + [S['fb0']] * 8, [S['txt']] + [S['in0']] * 8]
 table(sh, 3, 'Firm capacity vs evening peak', [''] + [p for p, _ in pts], rows, sty,
       notes=['Nameplate basis: not all firm capacity is available at once (outages, maintenance). CEA last published plant availability for FY18 (coal PAF 70.7%), so no official availability adjustment is applied.',
              'From Apr-25 CEA temporarily removed ~7.3GW of long-outage capacity (coal 2.8GW, gas 4.4GW, nuclear 0.1GW) – those units were not generating anyway.',
