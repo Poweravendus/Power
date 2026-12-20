@@ -1059,5 +1059,105 @@
   "why": "Align with Torrent Power company model (Key: MP Thermal 2x800, COD FY32; U-2: SCOD 72 months from PPA)",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC113",
+  "old": "=AB113+('Under Construction Power Plants'!G196*1000)",
+  "new": "=AB113+('Under Construction Power Plants'!G196*1000)-440+20",
+  "why": "FY27 actual: NTPC Tanda St-I U1-4 (4x110 MW) retired 27-Aug-26 (-440); NTPC Dadri U5/U6 uprated 490 to 500 MW each 07-Apr-26 (+20). CEA Installed Capacity reports Apr-26 to Nov-26 (capacity retired / removed notes)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC114",
+  "old": "=AB114+('Under Construction Power Plants'!G197*1000)",
+  "new": "=AB114+('Under Construction Power Plants'!G197*1000)-62.5-250",
+  "why": "FY27 actual: TSGENCO Ramagundam-B U1 (62.5 MW) retired 07-Apr-26 (-62.5); lignite 250 MW (state) removed temporarily w.e.f. 31-Aug-26 as under very long outage (-250). CEA Installed Capacity reports Apr-26 to Nov-26 (capacity retired / removed notes)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC115",
+  "old": "=AB115+('Under Construction Power Plants'!G198*1000)",
+  "new": "=AB115+('Under Construction Power Plants'!G198*1000)-120",
+  "why": "FY27 actual: private coal 120 MW removed temporarily w.e.f. 31-Aug-26 as under very long outage (CEA 370 MW coal+lignite in total, unit names not given). CEA Installed Capacity reports Apr-26 to Nov-26 (capacity retired / removed notes)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC176",
+  "old": "0",
+  "new": -978.4,
+  "why": "FY27 actual: gas 978.4 MW removed temporarily w.e.f. 31-Aug-26 (very long outage). Godavari CCPP 208 MW retired Aug-26 was already out since Apr-25, so not deducted again. CEA Installed Capacity reports Apr-26 to Nov-26 (capacity retired / removed notes)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AC177",
+  "old": "0",
+  "new": -300.861,
+  "why": "FY27 actual: diesel 300.861 MW removed temporarily w.e.f. 31-Aug-26 (very long outage). CEA Installed Capacity reports Apr-26 to Nov-26 (capacity retired / removed notes)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK113",
+  "old": "(blank)",
+  "new": "<< FY27: -440 Tanda St-I U1-4 retired (Aug-26); +20 Dadri U5/U6 uprate (Apr-26)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK114",
+  "old": "(blank)",
+  "new": "<< FY27: -62.5 Ramagundam-B U1 retired (Apr-26); -250 lignite long-outage removal (Aug-26, CEA)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK115",
+  "old": "(blank)",
+  "new": "<< FY27: -120 coal long-outage removal (Aug-26, CEA)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK176",
+  "old": "(blank)",
+  "new": "<< FY27: -978.4 gas long-outage removal (Aug-26, CEA; may return if units restart)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AK177",
+  "old": "(blank)",
+  "new": "<< FY27: -300.9 diesel long-outage removal (Aug-26, CEA)",
+  "string": true,
+  "note_style": true,
+  "why": "Note for the FY27 retirement / removal adjustment (user asked for a comment naming the plants)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]

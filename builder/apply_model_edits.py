@@ -16,7 +16,9 @@ for e in EDITS:
     if str(e['new']).startswith('='): kw = {'formula': e['new'][1:]}
     elif e.get('string'): kw = {'string': e['new']}
     else: kw = {'value': e['new']}
-    if e.get('style_copy'):
+    if e.get('note_style'):
+        st = b.style(italic=True, color='7F7F7F')
+    elif e.get('style_copy'):
         sc = b.get_cell(e['sheet'], e['style_copy']); st = int(sc.get('s')) if sc is not None and sc.get('s') else st
     elif e.get('style_from'):
         sf = b.get_cell(e['sheet'], e['style_from']); st = int(sf.get('s'))
