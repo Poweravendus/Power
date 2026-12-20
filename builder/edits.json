@@ -18,5 +18,821 @@
   "why": "FY27E base demand (energy) growth set as own input at 11% (user call), instead of being linked to solar-hours peak growth. Evidence: Apr-Nov 2026 energy growth +11.7%; 11% for the year implies ~9.6% Dec-Mar. FY28E onwards (AD15 onwards) stay linked to peak growth (=AD13 etc.), unchanged.",
   "approved": "User, 20-Dec-26",
   "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB114",
+  "old": "74142.51",
+  "new": 76797.5,
+  "why": "2a. FY26 State coal+lignite = CEA Mar-26 (75,647.5 coal + 1,150 lignite). Old value matched CEA Feb-26 total with a different State/Private split. CEA Installed Capacity report Mar-26 (All-India utilities, coal+lignite by sector)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Model with Storage",
+  "cell": "AB115",
+  "old": "76817.5",
+  "new": 74892.5,
+  "why": "2a. FY26 Private coal+lignite = CEA Mar-26 (73,062.5 coal + 1,830 lignite). CEA Installed Capacity report Mar-26 (All-India utilities, coal+lignite by sector). Central AB113 76,870 already correct; total now 228,560 (was 227,830)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L81",
+  "old": "=K81+30*6 = 26-Nov-26",
+  "new": 46153,
+  "why": "2b. Patratu U-2 commissioned 11-05-2026 (CEA Broad Status Oct-26 table 1.1; CEA installed capacity notes). Actual date replaces anticipated + buffer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L120",
+  "old": "=K120+30*6 = 26-Nov-26",
+  "new": 46155,
+  "why": "2b. Yadadri U-3 commissioned 13-05-2026 (CEA Broad Status Oct-26 table 1.1; CEA installed capacity notes). Actual date replaces anticipated + buffer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L103",
+  "old": "=K103+30*6 = 26-Nov-26",
+  "new": 46181,
+  "why": "2b. Ghatampur U-3 commissioned 08-06-2026 (CEA Broad Status Oct-26 table 1.1; CEA installed capacity notes). Actual date replaces anticipated + buffer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L109",
+  "old": "=K109+30*6 = 27-Dec-26",
+  "new": 46265,
+  "why": "2b. Buxar U-2 commissioned 31-08-2026 (CEA Broad Status Oct-26 table 1.1; CEA installed capacity notes). Actual date replaces anticipated + buffer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L118",
+  "old": "=K118+30*6 = 26-Nov-26",
+  "new": 46270,
+  "why": "2b. Udangudi U-1 commissioned 05-09-2026 (CEA Broad Status Oct-26 table 1.1; CEA installed capacity notes). Actual date replaces anticipated + buffer",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K69",
+  "old": "31-Mar-28",
+  "new": 46873,
+  "why": "2c. Talcher St-III U-2: CEA anticipated trial run Apr-28 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K70",
+  "old": "01-Dec-27",
+  "new": 47026,
+  "why": "2c. Lara St-II U-3: CEA anticipated trial run Sep-28 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K71",
+  "old": "30-Jun-28",
+  "new": 47087,
+  "why": "2c. Lara St-II U-4: CEA anticipated trial run Nov-28 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K82",
+  "old": "28-Feb-27",
+  "new": 46507,
+  "why": "2c. Patratu U-3: CEA anticipated trial run Apr-27 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K116",
+  "old": "31-Mar-27",
+  "new": 46660,
+  "why": "2c. Ennore SEZ U-1: CEA anticipated trial run Sep-27 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K117",
+  "old": "31-May-27",
+  "new": 46721,
+  "why": "2c. Ennore SEZ U-2: CEA anticipated trial run Nov-27 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K119",
+  "old": "30-Aug-26",
+  "new": 46446,
+  "why": "2c. Udangudi U-2: CEA anticipated trial run Feb-27 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K121",
+  "old": "30-Jun-26",
+  "new": 46356,
+  "why": "2c. Yadadri U-5: CEA anticipated trial run Nov-26 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K132",
+  "old": "30-Jan-27",
+  "new": 46477,
+  "why": "2c. Mahan Ph-II U-3: CEA anticipated trial run Mar-27 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K144",
+  "old": "31-Jan-31",
+  "new": 47999,
+  "why": "2c. Anuppur U-3: CEA anticipated trial run May-31 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K127",
+  "old": "30-Nov-29",
+  "new": 47330,
+  "why": "2c. Korba West U-1: CEA anticipated trial run Jul-29 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K128",
+  "old": "30-Jul-29",
+  "new": 47514,
+  "why": "2c. Korba West U-2: CEA anticipated trial run Jan-30 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K83",
+  "old": "30-Sep-29",
+  "new": 48029,
+  "why": "2c. Meja St-II (CEA U-3): CEA anticipated trial run Jun-31 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K84",
+  "old": "=K83+30*6 = 29-Mar-30",
+  "new": 48304,
+  "why": "2c. Meja St-II (CEA U-4): CEA anticipated trial run Mar-32 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K85",
+  "old": "=K84+30*6 = 25-Sep-30",
+  "new": 48579,
+  "why": "2c. Meja St-II (CEA U-5): CEA anticipated trial run Dec-32 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K86",
+  "old": "=[4]Assumptions!J273 = 29-Sep-29",
+  "new": 47879,
+  "why": "2c. Telangana St-II (CEA U-3): CEA anticipated trial run Jan-31 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K87",
+  "old": "=K86+30*3 = 28-Dec-29",
+  "new": 48060,
+  "why": "2c. Telangana St-II (CEA U-4): CEA anticipated trial run Jul-31 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K88",
+  "old": "=K87+30*3 = 28-Mar-30",
+  "new": 48244,
+  "why": "2c. Telangana St-II (CEA U-5): CEA anticipated trial run Jan-32 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K145",
+  "old": "None",
+  "new": 47756,
+  "why": "2c. Chapar U-1: CEA anticipated trial run Sep-30 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K146",
+  "old": "None",
+  "new": 47938,
+  "why": "2c. Chapar U-2: CEA anticipated trial run Mar-31 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K147",
+  "old": "None",
+  "new": 48121,
+  "why": "2c. Chapar U-3: CEA anticipated trial run Sep-31 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K148",
+  "old": "None",
+  "new": 48213,
+  "why": "2c. Chapar U-4: CEA anticipated trial run Dec-31 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K159",
+  "old": "None",
+  "new": 47299,
+  "why": "2c. Pirpainti U-1: CEA anticipated trial run Jun-29 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K160",
+  "old": "None",
+  "new": 47483,
+  "why": "2c. Pirpainti U-2: CEA anticipated trial run Dec-29 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K161",
+  "old": "None",
+  "new": 47664,
+  "why": "2c. Pirpainti U-3: CEA anticipated trial run Jun-30 (Broad Status Oct-26, as on 31.10.2026). Your delay buffer in L (formula) is unchanged.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K167",
+  "old": "None",
+  "new": 47664,
+  "why": "2c. Salboni U-1: CEA anticipated trial run Jun-30 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K168",
+  "old": "None",
+  "new": 47848,
+  "why": "2c. Salboni U-2: CEA anticipated trial run Dec-30 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K153",
+  "old": "None",
+  "new": 47361,
+  "why": "2c. Korba Ph-III U-1: CEA anticipated trial run Aug-29 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K154",
+  "old": "None",
+  "new": 47542,
+  "why": "2c. Korba Ph-III U-2: CEA anticipated trial run Feb-30 (Broad Status Oct-26, as on 31.10.2026). L is a hard date in the model, so this K update is for reference only and does not move the unit.",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I83",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I84",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I85",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I86",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I87",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I88",
+  "old": "Announced",
+  "new": "Under Construction",
+  "why": "2c. CEA Broad Status Oct-26 lists this project as under construction (was 'Announced'). Buffer in L unchanged (user call, see 2e)",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L119",
+  "old": "=K119+30*6 = 26-Feb-27",
+  "new": "=K119",
+  "why": "2c. Udangudi U-2 (97% complete): no buffer, unit nearly complete and due in FY27 per CEA (user-approved). Was K+6 months",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L121",
+  "old": "=K121+30*6 = 27-Dec-26",
+  "new": "=K121",
+  "why": "2c. Yadadri U-5 (96% complete): no buffer, unit nearly complete and due in FY27 per CEA (user-approved). Was K+6 months",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "B169",
+  "old": "None",
+  "new": "Private",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "B168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "C169",
+  "old": "None",
+  "new": "TN",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "C168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "D169",
+  "old": "None",
+  "new": "Nagai Power",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "D168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "E169",
+  "old": "None",
+  "new": "Nagai TPP",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "E168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "G169",
+  "old": "None",
+  "new": "U-1",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "G168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H169",
+  "old": "None",
+  "new": 150,
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "H168",
+  "string": false
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I169",
+  "old": "None",
+  "new": "Commissioned",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "I168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L169",
+  "old": "None",
+  "new": 46244,
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "L168",
+  "string": false
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M169",
+  "old": "None",
+  "new": "YES",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "M168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N169",
+  "old": "None",
+  "new": "Nagai Power",
+  "why": "2b. New unit: Nagai TPP U-1 150MW (Nagai Power, private), commissioned 10-08-2026 as 'additional capacity' (CEA Broad Status Oct-26). Missing from model",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "N168",
+  "string": true
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "P169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(P$3,3,31)-$L169),(DATE(P$3,3,31)-$L169)>=365),365,IF((DATE(P$3,3,31)-$L169)<=0,0,DATE(P$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "P168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Q169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(Q$3,3,31)-$L169),(DATE(Q$3,3,31)-$L169)>=365),365,IF((DATE(Q$3,3,31)-$L169)<=0,0,DATE(Q$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Q168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "R169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(R$3,3,31)-$L169),(DATE(R$3,3,31)-$L169)>=365),365,IF((DATE(R$3,3,31)-$L169)<=0,0,DATE(R$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "R168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "S169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(S$3,3,31)-$L169),(DATE(S$3,3,31)-$L169)>=365),365,IF((DATE(S$3,3,31)-$L169)<=0,0,DATE(S$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "S168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "T169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(T$3,3,31)-$L169),(DATE(T$3,3,31)-$L169)>=365),365,IF((DATE(T$3,3,31)-$L169)<=0,0,DATE(T$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "T168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "U169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(U$3,3,31)-$L169),(DATE(U$3,3,31)-$L169)>=365),365,IF((DATE(U$3,3,31)-$L169)<=0,0,DATE(U$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "U168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "V169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(V$3,3,31)-$L169),(DATE(V$3,3,31)-$L169)>=365),365,IF((DATE(V$3,3,31)-$L169)<=0,0,DATE(V$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "V168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "W169",
+  "old": "None",
+  "new": "=IFERROR(IF(OR(ISERROR(DATE(W$3,3,31)-$L169),(DATE(W$3,3,31)-$L169)>=365),365,IF((DATE(W$3,3,31)-$L169)<=0,0,DATE(W$3,3,31)-$L169)),0)",
+  "why": "2b. Nagai row: same day-count formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "W168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Y169",
+  "old": "None",
+  "new": "=IF(P169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Y168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "Z169",
+  "old": "None",
+  "new": "=IF(Q169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "Z168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AA169",
+  "old": "None",
+  "new": "=IF(R169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AA168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AB169",
+  "old": "None",
+  "new": "=IF(S169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AB168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AC169",
+  "old": "None",
+  "new": "=IF(T169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AC168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AD169",
+  "old": "None",
+  "new": "=IF(U169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AD168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AE169",
+  "old": "None",
+  "new": "=IF(V169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AE168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "AF169",
+  "old": "None",
+  "new": "=IF(W169>0,$H169,0)",
+  "why": "2b. Nagai row: same capacity formula as other units",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026",
+  "style_copy": "AF168"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "G188",
+  "old": "=SUM(Y68:Y168) = 5040",
+  "new": "=SUM(Y68:Y169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "G191",
+  "old": "=SUM(Y132:Y168) = 0",
+  "new": "=SUM(Y132:Y169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H188",
+  "old": "=SUM(Z68:Z168) = 10220",
+  "new": "=SUM(Z68:Z169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "H191",
+  "old": "=SUM(Z132:Z168) = 1600",
+  "new": "=SUM(Z132:Z169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I188",
+  "old": "=SUM(AA68:AA168) = 15200",
+  "new": "=SUM(AA68:AA169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "I191",
+  "old": "=SUM(AA132:AA168) = 5120",
+  "new": "=SUM(AA132:AA169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "J188",
+  "old": "=SUM(AB68:AB168) = 23460",
+  "new": "=SUM(AB68:AB169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "J191",
+  "old": "=SUM(AB132:AB168) = 9520",
+  "new": "=SUM(AB132:AB169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K188",
+  "old": "=SUM(AC68:AC168) = 41960",
+  "new": "=SUM(AC68:AC169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "K191",
+  "old": "=SUM(AC132:AC168) = 17520",
+  "new": "=SUM(AC132:AC169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L188",
+  "old": "=SUM(AD68:AD168) = 55800",
+  "new": "=SUM(AD68:AD169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "L191",
+  "old": "=SUM(AD132:AD168) = 21520",
+  "new": "=SUM(AD132:AD169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M188",
+  "old": "=SUM(AE68:AE168) = 75000",
+  "new": "=SUM(AE68:AE169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "M191",
+  "old": "=SUM(AE132:AE168) = 28720",
+  "new": "=SUM(AE132:AE169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N188",
+  "old": "=SUM(AF68:AF168) = 75000",
+  "new": "=SUM(AF68:AF169)",
+  "why": "2b. Total coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
+ },
+ {
+  "sheet": "Under Construction Power Plants",
+  "cell": "N191",
+  "old": "=SUM(AF132:AF168) = 28720",
+  "new": "=SUM(AF132:AF169)",
+  "why": "2b. Private coal range extended to row 169 to include Nagai",
+  "approved": "User, 20-Dec-26",
+  "date": "20-Dec-2026"
  }
 ]

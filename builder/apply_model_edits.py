@@ -13,8 +13,12 @@ log = []
 for e in EDITS:
     c = b.get_cell(e['sheet'], e['cell'])
     st = int(c.get('s')) if c is not None and c.get('s') else None
-    kw = {'formula': e['new'][1:]} if str(e['new']).startswith('=') else {'value': e['new']}
-    if e.get('style_from'):
+    if str(e['new']).startswith('='): kw = {'formula': e['new'][1:]}
+    elif e.get('string'): kw = {'string': e['new']}
+    else: kw = {'value': e['new']}
+    if e.get('style_copy'):
+        sc = b.get_cell(e['sheet'], e['style_copy']); st = int(sc.get('s')) if sc is not None and sc.get('s') else st
+    elif e.get('style_from'):
         sf = b.get_cell(e['sheet'], e['style_from']); st = int(sf.get('s'))
     elif e.get('blue'):
         st = blue
