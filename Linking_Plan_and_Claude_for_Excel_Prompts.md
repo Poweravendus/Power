@@ -4,6 +4,25 @@ Prepared 20-Dec-2026. Covers the demand-supply model review (items 1–5 and par
 
 ---
 
+## 0. What is in the zip (Power_Models_for_Linking.zip)
+Unzip everything into **one folder**, open all files in desktop Excel, then run the prompts in section C in order. The files are already renamed to the target names used in the prompts:
+
+| File in zip | Was |
+|---|---|
+| India_Power_Demand_Supply_Model.xlsx | India_Power_Demand_Supply_Model_v3.xlsx (reviewed copy of your model) |
+| India_Power_Sector_DataBase.xlsx | India_Power_Sector_DataBase_v2.xlsx (with RE_Hub, RE_CEA_UC) |
+| CI_Database.xlsx | CI_Database_1_v2.xlsx |
+| India_BESS_Database.xlsx | your India_BESS_Database_Model.xlsx (unchanged) |
+| Renewable_All_Bids_Master.xlsx | your file (unchanged) |
+| Renewables_Master.xlsx | your file (unchanged; retired after Prompt 2) |
+| NTPC.xlsx, JSW_Energy.xlsx, Torrent_Power.xlsx | your company models (unchanged) |
+| India Day-Wise Peak Demand.xlsx | your file (unchanged; name kept, the model's Monthly sheet links to it) |
+| Linking_Plan_and_Claude_for_Excel_Prompts.md | this guide |
+
+When Excel asks to update links on opening, choose **Don't update** until the prompts have repointed them.
+
+---
+
 ## A. Files to review
 
 | # | File (this delivery) | What changed | Where to look |
