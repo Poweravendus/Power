@@ -28,6 +28,7 @@ for a, k in cv:
     if a[0] == 'Nuclear':
         a = list(a); a[4] = [c for c in a[4] if 'not yet in our database' not in c]
         B.slide(*a, **k)
+OL.nuclear_roadmap(B)
 OL.nuclear_outlook(B)
 REm = importlib.import_module('re_slides')
 sw = capture(B, REm.part_solar_wind, B)
@@ -38,7 +39,7 @@ for a, k in sw:
     if a[0] == 'Wind': B.slide(*a, **k)
 REm.part_auctions(B); OL.re_pipeline(B); OL.re_outlook(B)
 REm.part_bess(B); OL.bess_commissioned(B); OL.bess_outlook(B)
-OL.p3_demand(B); OL.p3_capacity(B); OL.p3_evening(B); OL.p3_daytime(B); OL.p3_energy(B)
+OL.p3_demand(B); OL.p3_capacity(B); OL.p3_daytime(B); OL.p3_energy(B)
 REm.part_mfg(B); part_trans(B); part_markets(B)
 B.save()
 print('slides', B.n)

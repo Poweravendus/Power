@@ -165,7 +165,7 @@ def nuclear_outlook(B):
         ["NPCIL's official dates have slipped repeatedly; we add one to three years to them (RAPP-8: Mar'27 official, FY28E ours; Kudankulam-3: Sep'27 official, FY31E ours)",
          f"Only RAPP-8 (700MW, FY28E) and Kudankulam-3 (1GW, FY31E) fall within FY31E; Kudankulam-4 follows in FY32E",
          "The 700MW fleet-mode units at Gorakhpur, Kaiga and Mahi Banswara are due only after FY35, so nuclear stays ~2% of capacity",
-         f"We take nuclear PLF at ~{pct(mv(200,'FY27'),0)} in FY27E (YTD trend) and 75% from FY28E"],
+         f"We take nuclear PLF at ~{pct(mv(200,'FY27'),0)} in FY27E (8MFY27 actual: ~84%) and 75% from FY28E"],
         'Source: Central Electricity Authority, NPCIL, Avendus Spark Research', layout='2stack',
         note="Demand-supply model row 120 and nuclear unit list ('Under Construction Power Plants' rows 173-183). Official dates from CEA/NPCIL.")
 
@@ -200,7 +200,7 @@ def re_pipeline(B, RB=None):
     built27 = (rm['29']['FY27'] + rm['68']['FY27']) / 1000; due27s = rm['16']['FY27'] / 1000 + rm['56']['FY27'] / 1000
     st = U['state']; top2 = st[0][1] + st[1][1]
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction (CEA, Sep'26); developers expect {due2:.0f}GW in FY27–FY28, we expect about a third of that",
+        f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction (CEA, Sep'26); developers expect {due2:.0f}GW in FY27–FY28, we expect less than half of that",
         [{'kind': 'stacked', 'title': 'Under-construction Utility RE by CEA Anticipated Year, GW', 'cats': yrs,
           'series': [(t, v[t]) for t in v], 'colors': [AMB, GRN, LB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY27', 'to': 'FY28', 'label': f"{due2:.0f}GW due in two years"}},
@@ -307,7 +307,7 @@ def p3_demand(B):
 
 
 SRC_ORDER = [('Coal & lignite', 116, NAVY), ('Gas', 117, GRY), ('Hydro', 119, LB), ('Nuclear', 120, PUR), ('Wind', 121, GRN), ('Solar', 122, AMB),
-             ('Other RE', 123, 'BFBFBF'), ('Pumped storage', 125, '1F4E79'), ('BESS', 126, RED)]
+             ('Other RE', 123, 'BFBFBF'), ('Pumped storage', 125, '1F4E79'), ('BESS', 126, ORG)]
 
 def p3_capacity(B):
     fl = fys(16, 31); cats = [lab(f) for f in fl]
@@ -341,7 +341,7 @@ def p3_evening(B):
     chk = [mv(38, f) / 1000 for f in fl]
     assert all(abs(a - b) < 1.5 for a, b in zip(sup, chk)), (sup, chk)
     bal = [mv(42, f) / 1000 for f in fl]; dem = [mv(37, f) / 1000 for f in fl]
-    cols = [NAVY, GRY, LB, PUR, GRN, 'BFBFBF', RED]
+    cols = [NAVY, GRY, LB, PUR, GRN, 'BFBFBF', ORG]
     B.slide('Outlook', 'Capacity',
         f"Evening Peak Balance – {abs(bal[2]):.1f}GW and {abs(bal[3]):.1f}GW short in FY28E–FY29E as storage arrives late; balanced in FY30E and in surplus from FY31E",
         [{'kind': 'stacked', 'title': 'Supply Available at the Evening Peak by Source, GW', 'cats': cats,
@@ -363,14 +363,14 @@ def p3_daytime(B):
     dd = [mv(4, f) / 1000 for f in fl]; ds = [mv(5, f) / 1000 for f in fl]
     sto = [(mv(125, f) + mv(126, f)) / 1000 for f in fl]
     B.slide('Outlook', 'Capacity',
-        f"Day vs Evening – solar-hour surplus widens from {day[1]:.0f}GW (FY27E) to {day[-1]:.0f}GW (FY31E) while evenings stay tight; the gap is the market for storage",
+        f"Peak Balance – solar hours are in surplus every year, but evenings are {abs(eve[2]):.1f}GW and {abs(eve[3]):.1f}GW short in FY28E–FY29E until storage scales up",
         [{'kind': 'bar', 'title': 'Peak Demand vs Supply Available in Solar Hours, GW', 'cats': cats,
           'series': [('Solar-hour peak demand', dd), ('Supply available', ds)], 'fmt': '0', 'colors': [GRY, AMB]},
          {'kind': 'bar', 'title': 'Peak Balance: Solar Hours vs Evening, GW', 'cats': cats,
-          'series': [('Solar hours', day), ('Evening', eve)], 'fmt': '0', 'colors': [AMB, NAVY],
+          'series': [('Solar hours', day), ('Evening', eve)], 'fmt': '0.0', 'colors': [AMB, NAVY],
           'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Daytime surplus, evening deficit'}}],
         [f"In solar hours, supply exceeds the peak by {day[1]:.0f}–{max(day):.0f}GW in every year – even after storage charging is taken out",
-         f"Evenings swing from {abs(eve[2]):.0f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY31E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
+         f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY31E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
          "Moving daytime solar into the evening is the cheapest new capacity: the Rs4–5/kWh day-evening price spread on IEX already pays for 2–4 hour storage",
          "If storage slips by a year, the evening deficit runs into FY30E; if it comes faster, FY28E–FY29E tightness eases"],
         SRC_M, note="Demand-supply model rows 4, 5, 21 (solar hours) and 37, 38, 42 (evening); storage = rows 125 + 126. Solar-hour supply is net of storage charging.")
@@ -384,13 +384,37 @@ def p3_energy(B):
     fl5 = fys(27, 31)
     bal = [mv(24, f) / 1000 for f in fl5]
     B.slide('Outlook', 'Capacity',
-        f"Energy Balance and Coal – coal must run at ~{pct(mv(26,'FY27'),0)} in FY27E–FY28E to meet demand; as solar scales up, the coal PLF needed falls to ~{pct(mv(26,'FY31'),0)} by FY31E",
+        f"Energy Balance and Coal – coal must run at 69–70% in FY27E–FY28E to meet demand; as solar scales up, the coal PLF needed falls to ~{pct(mv(26,'FY31'),0)} by FY31E",
         [{'kind': 'stacked', 'title': 'Generation by Source, bn units', 'cats': cats,
           'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']},
          {'kind': 'line', 'title': 'Coal & Lignite PLF: Actual / Assumed vs Required to Meet Demand, %', 'cats': cats,
           'series': [('Coal PLF (actual / assumed)', plf), ('Coal PLF required', req)], 'fmt': '0%', 'colors': [NAVY, RED], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8}],
         [f"Coal generation stays at ~{mv(259,'FY28')/1e6:.2f}–{mv(259,'FY31')/1e6:.2f}tn units, but its share falls from {pct(mv(259,'FY26')/mv(270,'FY26'),0)} (FY26) to {pct(mv(259,'FY31')/mv(270,'FY31'),0)} (FY31E) as solar generation rises ~{mv(265,'FY31')/mv(265,'FY26'):.0f}x",
-         f"FY27E–FY28E: coal runs at ~70% (FY27 YTD level) and the energy balance is +{bal[0]:.0f} and +{bal[1]:.0f}bn units – no shortage over the year, only at the evening peak",
+         f"FY27E–FY28E: coal runs at ~70% (FY27 YTD level), partly because the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}; the energy balance is +{bal[0]:.0f} and +{bal[1]:.0f}bn units – the shortage is only at the evening peak",
          f"From FY30E the coal PLF needed falls below 63% – coal becomes an evening and monsoon-season resource, with lower average utilisation",
          f"This leans on our solar PLF rising to 23%; at the FY27E level ({pct(mv(202,'FY27'),1)}) the FY31E coal PLF needed would be ~{pct(mv(26,'FY31')+avg2(122,'FY31')*(mv(202,'FY31')-mv(202,'FY27'))/(1-0.073)/avg2(116,'FY31'),0)}"],
         SRC_M, note="Demand-supply model rows 24, 26, 196 and 259-270. Coal PLF required = PLF at which coal closes the energy balance after aux consumption (7.3%).")
+
+
+def nuclear_roadmap(B):
+    N = [x for x in D['nuclear'] if x.get('unit')]
+    ours32 = mv(120, 'FY32') / 1000
+    yrs_needed = (100 - 22.48) / (2047 - 2032)
+    hist_rate = (8.78 - 5.78) / 10
+    rows = [['NPCIL', 'Kudankulam 3–6 (Russian VVER)', '4,000', 'Under construction; our dates FY31E–FY34E'],
+            ['NPCIL', 'RAPP-8 (700MW PHWR)', '700', 'Under construction; FY28E'],
+            ['NPCIL', 'Gorakhpur 1–2, Kaiga 5–6 (fleet-mode PHWR)', '2,800', 'Under construction; FY36E–FY37E'],
+            ['ASHVINI (NPCIL 51%, NTPC 49%)', 'Mahi Banswara 1–4 (700MW PHWR)', '2,800', 'Excavation consent for units 1–2; first concrete expected ~Aug-27'],
+            ['NTPC (own)', 'Sites in Bihar (Banka), MP (Basai), Odisha (Nabarangpur)', '~30,000 by 2047', 'Feasibility studies done; global consultancy EoI for PWR technology (Aug-26)'],
+            ['Private (captive)', '220MW Bharat Small Reactors', '–', 'NPCIL RFP (deadline Mar-26); six industrial groups responded']]
+    B.slide('Nuclear', 'Capacity',
+        "Nuclear Roadmap – the government targets 22.5GW by FY32 and 100GW by 2047; NTPC is the new builder, but its plants come only after FY35",
+        [{'kind': 'bar', 'title': 'Nuclear Capacity: Today, Plans and Our Estimate, GW', 'cats': ['FY26 actual', 'FY32 – govt plan', 'FY32E – our estimate', '2047 – govt target'],
+          'series': [('Capacity, GW', [8.78, 22.48, ours32, 100])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'table', 'title': 'Who Is Building India\'s Nuclear Capacity', 'header': ['Builder', 'Projects', 'MW', 'Status'], 'rows': rows}],
+        [f"DAE plans 22.5GW by 2031-32 (15.2GW of it PHWRs); we expect {ours32:.1f}GW by FY32E as Kudankulam 3–6 and the fleet-mode 700MW units run years behind official dates",
+         f"Reaching 100GW by 2047 needs ~{yrs_needed:.0f}GW a year after FY32, against ~{hist_rate:.1f}GW a year added over FY16–FY26",
+         "NTPC holds 49% of ASHVINI (Mahi Banswara, 4x700MW) and is planning ~30GW on its own; feasibility studies are done for sites in Bihar, Madhya Pradesh and Odisha",
+         "The SHANTI Act (Dec-25) replaces the Atomic Energy Act and the nuclear liability law, allowing private and foreign participation (private equity capped at 49%); NPCIL's 220MW small-reactor RFP drew six industrial groups"],
+        'Source: Department of Atomic Energy (PIB), NPCIL, NTPC, AERB, Avendus Spark Research', layout='2stack',
+        note="DAE target: PIB (Parliament reply, Jul-2025). NTPC plans and ASHVINI status: company releases and press (Jun-Aug 2026). SHANTI Act 2025 and draft rules (Aug-2026). Our estimate: demand-supply model row 120.")

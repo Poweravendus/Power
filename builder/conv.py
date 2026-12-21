@@ -73,17 +73,21 @@ def part_conv(B):
     mos = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar']
     def fyser(y):
         return [hm.get(f"{mm}-{(y-1 if i < 9 else y):02d}") / 1000 if hm.get(f"{mm}-{(y-1 if i < 9 else y):02d}") else None for i, mm in enumerate(mos)]
+    RAIN = {'FY15': 0.88, 'FY16': 0.86, 'FY17': 0.97, 'FY18': 0.95, 'FY19': 0.91, 'FY20': 1.10, 'FY21': 1.09, 'FY22': 0.99, 'FY23': 1.06, 'FY24': 0.94, 'FY25': 1.08, 'FY26': 1.08, '8MFY27': 0.87}
+    hcats = hf + ['8MFY27']
     B.slide('Hydro', 'Renewables',
-        f"Hydro Generation – record {hv[-2]:.0f}bn units in FY26 on a strong monsoon; 8MFY27 output down {pct(-hg[-1],0)} YoY",
-        [{'kind': 'barline', 'title': 'Hydro Generation (bn units) and YoY Growth', 'cats': hf + ['8MFY27'],
-          'series': [('Hydro generation, bn units', hv), ('YoY growth, %', hg, 'line')], 'line_min': -0.6, 'line_max': 0.4},
+        f"Hydro Generation – a weak 2026 monsoon (87% of normal, worst since 2015) cut 8MFY27 hydro output {pct(-hg[-1],0)}; reservoirs are at 59% vs a 75% normal",
+        [{'kind': 'barline', 'title': 'Hydro Generation (bn units) and Monsoon Rainfall (% of long-period average)', 'cats': hcats,
+          'series': [('Hydro generation, bn units', hv), ('Monsoon rainfall, % of LPA', [RAIN[c] for c in hcats], 'line')], 'line_min': -0.9, 'line_max': 1.2, 'vmax': 320,
+          'highlight': {'from': '8MFY27', 'to': '8MFY27', 'label': 'Monsoon 87% of normal'}},
          {'kind': 'bar', 'title': 'Monthly Hydro Generation – FY25 vs FY26 vs FY27, bn units', 'cats': mos,
           'series': [('FY25', fyser(25)), ('FY26', fyser(26)), ('FY27', fyser(27))], 'fmt': '0.0', 'colors': ['A5A5A5', '0EAFE2', '336699'], 'label_series': ['FY27']}],
-        [f"Hydro output is driven by the monsoon: FY24 (weak monsoon) fell {pct(-hg[-4],0)}, while FY26 hit a record {hv[-2]:.0f}bn units (+{pct(hg[-2],0)})",
-         f"8MFY27 hydro generation is {pct(-hg[-1],0)} lower YoY – every monsoon month from Jun'26 was below FY26 levels",
-         f"Hydro capacity has grown slowly – {OUT['cap']['Hydro'][-1]:.0f}GW in Oct'26 vs {OUT['cap']['Hydro'][0]:.0f}GW in FY16 – so year-to-year swings are mostly rainfall",
-         "With southern reservoirs at just 51% of the 10-year normal (all-India 79%, Dec'26), hydro output should stay weak through the rest of FY27 – supportive for coal PLFs and evening prices"],
-        'Source: Central Electricity Authority, Central Water Commission, Avendus Spark Research', note='Large hydro (>25MW) as reported by CEA. Reservoir levels from Avendus Spark Strategy (Dec-26).')
+        [f"Hydro output follows the monsoon: FY24 (2023 monsoon 94% of normal) fell {pct(-hg[-4],0)}, FY26 (108%) set a record {hv[-2]:.0f}bn units, and 8MFY27 (87%) is down {pct(-hg[-1],0)}",
+         "The 2026 monsoon delivered 759mm against a normal of 869mm; June was ~40% short, and the South, East and Northeast were hit hardest (Karnataka –30%, Andhra –25%, Arunachal –44%)",
+         "Reservoirs hold 59% of capacity (Dec-26) vs a 10-year normal of 75% and 87% a year ago; southern reservoirs are at 36%, so hydro stays weak until the 2027 monsoon",
+         "Lower hydro is why coal ran at ~70% in FY27 and why evening shortages returned; our model takes FY27E hydro PLF 16% below FY26 and back to the 5-year average from FY28E"],
+        'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',
+        note="Large hydro (>25MW) as reported by CEA. Monsoon rainfall: IMD end-of-season statements (Jun-Sep, all-India, % of LPA); FY = monsoon of that year (FY27 = 2026). Reservoirs: CWC bulletin via Avendus Spark Strategy (Dec-26).")
     # nuclear
     ny = F('Generation', 18); nm = M('Generation', 18); npl = M('PLFs', 13)
     nf = [f"FY{y}" for y in range(16, 27)]
@@ -97,6 +101,5 @@ def part_conv(B):
           'series': [('Nuclear capacity, GW', OUT['cap']['Nuclear'])], 'fmt': '0.0'}],
         [f"India's nuclear capacity is {OUT['cap']['Nuclear'][-1]:.1f}GW (~2% of capacity) but contributes ~3% of generation thanks to high PLFs",
          f"~2GW of new 700MW PHWR units were added in FY24–FY26; generation rose {pct(c/p-1,0)} in 8MFY27 as new units stabilised",
-         "The government targets 100GW by 2047; the 2025 law opens the sector to private players",
          "The project pipeline (under construction / sanctioned units) is not yet in our database"],
         'Source: Central Electricity Authority, NPCIL, Avendus Spark Research', note='Nuclear PLF from CEA (PLFs row 13), FY = average of monthly values.')

@@ -25,11 +25,11 @@ def part_auctions(B):
     stor = [(sum(T[k].get(y, 0) for k in ['Solar + ESS', 'Hybrid + ESS', 'Standalone ESS', 'FDRE', 'RTC', 'Peak Power Supply'])) / 1000 / t for y, t in zip(Y, tot)]
     B.slide('Renewable Auctions', 'Auctions',
         f"RE Awarding – {tot[-1]:.0f}GW awarded in 8MFY27 after {tot[-2]:.0f}GW in FY26; {pct(stor[-1],0)} of awards now carry storage or round-the-clock obligations",
-        [{'kind': 'stacked', 'title': 'Renewable Capacity Awarded by Tender Type, GW', 'cats': cats,
-          'series': ser, 'colors': [c for *_, c in groups], 'fmt': '0.0', 'label_series': ['Vanilla Solar', 'Standalone BESS', 'Hybrid']},
+        [{'kind': 'stacked', 'totals': True, 'title': 'Renewable Capacity Awarded by Tender Type, GW', 'cats': cats,
+          'series': ser, 'colors': [c for *_, c in groups], 'fmt': '0.0;-0.0;;', 'label_series': ['Vanilla Solar', 'Standalone BESS', 'Hybrid']},
          {'kind': 'bar', 'title': 'Share of Storage-linked / Firm Tenders (FDRE, RTC, Peak, RE+ESS, Standalone BESS) in Awards, %', 'cats': cats,
           'series': [('Storage-linked / firm share', stor)], 'fmt': '0%'}],
-        [f"Awards peaked at ~{max(tot):.0f}GW in FY24–FY25 and slowed to {tot[-2]:.0f}GW in FY26 as agencies focused on clearing the unsigned-PPA backlog",
+        [f"Awards peaked at ~{max(tot):.0f}GW in FY24–FY25 and slowed to {tot[-2]:.0f}GW in FY26 as agencies slowed new tenders while earlier awards waited for signed PPAs",
          f"The mix has shifted sharply: plain solar awards fell from {ser[0][1][5]:.0f}GW in FY24 to {ser[0][1][7]:.1f}GW in FY26; standalone BESS rose to {ser[5][1][7]:.1f}GW",
          f"In 8MFY27, RTC tenders ({T['RTC'].get(2027,0)/1000:.1f}GW), standalone BESS ({T['Standalone ESS'].get(2027,0)/1000:.1f}GW) and solar+ESS ({T['Solar + ESS'].get(2027,0)/1000:.1f}GW) dominate",
          "DISCOMs now want firm, dispatchable power, not daytime-only solar"],
@@ -43,8 +43,8 @@ def part_auctions(B):
     tar = lambda c: [RB.tariff(c, y) for y in ty]
     B.slide('Renewable Auctions', 'Auctions',
         "RE Auction Tariffs – solar tariffs have bottomed out; wind, FDRE, RTC and solar+storage tariffs are moving up as buyers pay for firm power",
-        [{'kind': 'stacked', 'title': 'Renewable Capacity Awarded by Agency, GW', 'cats': cats,
-          'series': [(nm, [AG[k].get(y, 0) / 1000 for y in Y]) for k, nm, _ in ags], 'colors': [c for *_, c in ags], 'fmt': '0.0', 'label_series': ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']},
+        [{'kind': 'stacked', 'totals': True, 'title': 'Renewable Capacity Awarded by Agency, GW', 'cats': cats,
+          'series': [(nm, [AG[k].get(y, 0) / 1000 for y in Y]) for k, nm, _ in ags], 'colors': [c for *_, c in ags], 'fmt': '0.0;-0.0;;', 'label_series': ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']},
          {'kind': 'bar', 'title': 'Capacity-weighted Auction Tariff by Tender Type, Rs/kWh', 'cats': ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS'],
           'series': [(RB.lab(y), [RB.tariff(t_, y) for t_ in ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS']]) for y in (2024, 2025, 2026, 2027)],
           'fmt': '0.00', 'colors': ['D9D9D9', 'A5A5A5', '75A3D1', '336699'], 'gap': 80}],
@@ -69,8 +69,7 @@ def part_auctions(B):
           'series': [('GW won', [v / 1000 for _, v in y27][::-1])], 'fmt': '0.0'}],
         [f"Since FY21, {ctot/1000:.0f}GW has been awarded; the top-10 developers hold ~{sum(v for _,v in cum[:10])/ctot*100:.0f}%, the rest is spread across many smaller bidders – a fragmented market",
          f"8MFY27 winners are led by Adani ({y27[0][1]/1000:.2f}GW, mostly RTC for MSEDCL/WBSEDCL), NLC ({y27[1][1]/1000:.1f}GW) and Coal India ({y27[2][1]/1000:.1f}GW)",
-         "PSUs (NTPC, NLC, SJVN, NHPC, Coal India) together are a large share of recent awards",
-         "Several large private developers (ReNew, Avaada, Tata Power) have slowed bidding, prioritising execution of existing backlogs"],
+         "PSUs (NTPC, NLC, SJVN, NHPC, Coal India) together are a large share of recent awards"],
         SRC_BIDS, layout='2side', note="Developer names as normalised in bids master col F; 'Others' catch-all (34GW) excluded from ranking.")
 
 
@@ -87,10 +86,10 @@ def part_bess(B):
             AGs.setdefault(a, {}).setdefault(r['fy'], 0); AGs[a][r['fy']] += r['mw']
     B.slide('Storage', 'Renewables',
         f"BESS Awards – standalone BESS awards rose to {sa[3]:.1f}GW / {mwh[2026]/1000:.0f}GWh in FY26 and {sa[4]:.1f}GW / {mwh[2027]/1000:.1f}GWh in 8MFY27; state agencies now lead",
-        [{'kind': 'stacked', 'title': 'Storage Awarded – Standalone BESS and Storage inside RE Projects, GW', 'cats': cats,
-          'series': [('Standalone BESS', sa), ('Storage in RE+ESS / FDRE projects', [stor_cx[y] / 1000 for y in Y])], 'colors': ['336699', 'FFC000'], 'fmt': '0.0'},
-         {'kind': 'stacked', 'title': 'Standalone BESS Awarded by Agency, GW', 'cats': cats,
-          'series': [(a, [AGs.get(a, {}).get(y, 0) / 1000 for y in Y]) for a in ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']], 'colors': ['336699', 'FFC000', '0EAFE2'], 'fmt': '0.0'}],
+        [{'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded – Standalone BESS and Storage inside RE Projects, GW', 'cats': cats,
+          'series': [('Standalone BESS', sa), ('Storage in RE+ESS / FDRE projects', [stor_cx[y] / 1000 for y in Y])], 'colors': ['336699', 'FFC000'], 'fmt': '0.0;-0.0;;'},
+         {'kind': 'stacked', 'totals': True, 'title': 'Standalone BESS Awarded by Agency, GW', 'cats': cats,
+          'series': [(a, [AGs.get(a, {}).get(y, 0) / 1000 for y in Y]) for a in ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']], 'colors': ['336699', 'FFC000', '0EAFE2'], 'fmt': '0.0;-0.0;;'}],
         [f"Standalone BESS awards: {sa[2]:.1f}GW in FY25, {sa[3]:.1f}GW in FY26 and {sa[4]:.1f}GW in 8MFY27; mostly 2-hour systems, with more 4-hour tenders in FY27",
          f"Storage bundled into RE projects (solar+ESS, FDRE, peak) adds another {stor_cx[2026]/1000:.1f}GW (FY26) and {stor_cx[2027]/1000:.1f}GW (8MFY27)",
          "State agencies (GUVNL, MSEDCL, PSPCL, WBSEDCL, TGGENCO, UPPCL etc.) now account for most standalone BESS awards, using VGF support",
@@ -100,16 +99,14 @@ def part_bess(B):
     op_fy = ['FY24', 'FY25', 'FY26', '8MFY27']; op_cum = [0.138, 0.178, 3.352, 16.934]
     owners = [('ACME', 6.635), ('Adani Green', 6.632), ('Pace Digitek', 0.975), ('IndiGrid', 0.900), ('Juniper', 0.695), ('Others', 16.930 - 6.635 - 6.632 - 0.975 - 0.900 - 0.695)]
     B.slide('Storage', 'Renewables',
-        "BESS Tariffs and Execution – 2-hour BESS tariffs fell to ~Rs2.0 lakh/MW/month in FY26; commissioned BESS jumped to ~17GWh by Nov'26, led by ACME and Adani Green",
+        "BESS Tariffs – 2-hour tariffs fell to ~Rs2.0 lakh/MW/month in FY26 (Rs2.5 lakh in 8MFY27); evening storage now costs ~Rs3.6–4.5/kWh",
         [{'kind': 'bar', 'title': 'Standalone BESS Tariff (capacity-weighted), Rs lakh/MW/month', 'cats': ['FY24', 'FY25', 'FY26', '8MFY27'],
-          'series': [('2-hour', [4.50, 2.93, 2.00, 2.54]), ('4-hour', [None, 4.41, 3.82, 4.55])], 'fmt': '0.00', 'colors': ['336699', 'FFC000']},
-         {'kind': 'bar', 'title': 'India Commissioned BESS – Cumulative, GWh', 'cats': op_fy,
-          'series': [('Cumulative commissioned BESS, GWh', op_cum)], 'fmt': '0.0'}],
-        ["2-hour BESS tariffs fell from Rs2.9 lakh/MW/month (FY25) to Rs2.0 lakh (FY26) as battery cell prices fell and competition rose; 8MFY27 awards average Rs2.5 lakh",
+          'series': [('2-hour', [4.50, 2.93, 2.00, 2.54]), ('4-hour', [None, 4.41, 3.82, 4.55])], 'fmt': '0.00', 'colors': ['336699', 'FFC000']}],
+        ["2-hour BESS tariffs fell from Rs4.5 lakh/MW/month (FY24) to Rs2.9 lakh (FY25) and Rs2.0 lakh (FY26) as battery cell prices fell and competition rose; 8MFY27 awards average Rs2.5 lakh",
          "4-hour tariffs are Rs3.8–4.6 lakh/MW/month",
-         "Commissioned BESS rose from ~3.4GWh (Mar'26) to ~17GWh (Nov'26), led by ACME (~6.6GWh) and Adani Green's Khavda project (~6.6GWh)",
-         "About half of commissioned BESS sells into the merchant market, taking advantage of the solar–evening price spread"],
-        SRC_BIDS, note='BESS tariffs parsed from bids master col U (mixed text); bare-number units assumed Rs lakh/MW/month - to be confirmed. Commissioned BESS from BESS model Operational sheet (as of 1-Dec-26).')
+         f"At Rs2.0–2.5 lakh/MW/month, a 2-hour system cycling once a day for ~330 days costs ~Rs{2.0e5*12/(2*330*1000):.1f}–{2.5e5*12/(2*330*1000):.1f}/kWh of evening supply – about the day-evening price spread on IEX",
+         "That is why merchant and co-located storage (ACME, Adani Green) is being built alongside tender-linked projects"],
+        SRC_BIDS, layout='1', note='BESS tariffs parsed from bids master col U (mixed text); bare-number units assumed Rs lakh/MW/month - to be confirmed. Commissioned BESS from BESS model Operational sheet (as of 1-Dec-26).')
 
 
 def part_solar_wind(B):
@@ -125,10 +122,10 @@ def part_solar_wind(B):
     acats = fy[2:] + ['7MFY27']
     B.slide('Solar', 'Renewables',
         f"Solar Installations – a record {sum(a[-2] for a in add.values()):.0f}GW added in FY26; 7MFY27 additions of {sum(a[-1] for a in add.values()):.0f}GW with rooftop growing fastest",
-        [{'kind': 'stacked', 'title': 'Solar Installed Capacity by Category, GW', 'cats': cats,
-          'series': [(k, S[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0', 'label_series': ['Ground-mounted', 'Rooftop']},
-         {'kind': 'stacked', 'title': 'Solar Capacity Additions by Category, GW', 'cats': acats,
-          'series': [(k, add[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0.0', 'label_series': ['Ground-mounted', 'Rooftop']}],
+        [{'kind': 'stacked', 'totals': True, 'title': 'Solar Installed Capacity by Category, GW', 'cats': cats,
+          'series': [(k, S[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0;-0;;', 'label_series': ['Ground-mounted', 'Rooftop']},
+         {'kind': 'stacked', 'totals': True, 'title': 'Solar Capacity Additions by Category, GW', 'cats': acats,
+          'series': [(k, add[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0.0;-0.0;;', 'label_series': ['Ground-mounted', 'Rooftop']}],
         [f"Solar capacity reached {sum(S[k][-1] for k in rows):.0f}GW in Oct'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW",
          f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), as projects rushed to beat ALMM-II (domestic cells from Jun'26)",
          f"Rooftop is the fastest-growing segment: +{add['Rooftop'][-2]:.1f}GW in FY26 and +{add['Rooftop'][-1]:.1f}GW in 7MFY27, driven by PM Surya Ghar",
