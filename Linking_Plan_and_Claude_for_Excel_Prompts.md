@@ -83,15 +83,15 @@ Rules:
 
 ## C. Claude for Excel prompts (run in this order)
 
-Run Prompts 1-4 in order, each with the **target workbook active** and the named source workbooks open. Prompt 5 is a separate clean-up of your NTPC model. Before each prompt, save a backup.
+Claude for Excel edits only the workbook that is active, so there is one prompt per workbook. Run Prompts 1-4 in order, each with the **target workbook active** and the named source workbooks open. Prompt 5 is a separate clean-up of your NTPC model. Before each prompt, save a backup.
 
 ### Prompt 1 – CI_Database.xlsx (cut back-links)
 ```
 This workbook must not pull numbers from the demand-supply model or from other C&I files. Do the following and change no other cell:
-1. Sheet "Captive", cells AD17:AI18, AD21:AI22 and AD26:AI26 (30 cells) link to "India - Power Demand Supply Model_2.xlsx". Replace each with its current value (paste values). Add a cell note to AD17: "Was linked to demand-supply model; frozen 20-Dec-26. Source of truth: India_Power_Demand_Supply_Model.xlsx".
+1. Sheet "Captive", cells AD17:AI18, AD21:AI22 and AD26:AI26 (30 cells) read the utility capacity build-out from "India - Power Demand Supply Model_2.xlsx". Do NOT paste values (that would freeze old numbers). Instead change the link source to "India_Power_Demand_Supply_Model.xlsx" (Data > Edit Links > Change Source), so they read the reviewed model. These cells only read the model; nothing in them feeds back into it.
 2. Sheet "Solar & Wind Capacity", cells D91:J92 link to "C&I Database_ketan.xlsx". Paste values. Add a note to D91: "Frozen from C&I Database_ketan, 20-Dec-26".
 3. Sheet "Solar & Wind Capacity", cell J14 links to "India Power Sector_DataBase.xlsx". Paste value. Add a note: "Frozen; FY26 actual".
-4. Confirm the workbook has no external links left (Data > Edit Links should be empty), and list any you could not remove.
+4. Confirm the only external link left is "India_Power_Demand_Supply_Model.xlsx" (used by Captive rows 17-26), and list any other link you find.
 5. Do not change any value. Report the list of cells changed.
 ```
 
