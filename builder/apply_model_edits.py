@@ -24,19 +24,29 @@ def set_ext_cache(b, link, sheet, ref, value):
     if 't' in cell.attrib: del cell.attrib['t']
     v=_et.SubElement(cell,q('v')); v.text=repr(float(value))
     b.files[path]=_et.tostring(x, xml_declaration=True, encoding='UTF-8', standalone=True)
+sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad/link')
+import linktools as LT
 EDITS = json.load(open('/tmp/claude-0/s/825975579187/scratchpad/dsm/edits.json'))
 b = Book(SRC)
 blue = b.style(color='0000FF', fmt='#,##0')
 log = []
 for e in EDITS:
     if e.get('extcache'):
-        set_ext_cache(b, e['link'], e['xsheet'], e['cell'], e['new']); log.append(e); continue
+        if e.get('add_sheet'): LT.set_ext_cache(b, e['link'], e['xsheet'], e['cell'], e['new'], add_sheet=True)
+        else: set_ext_cache(b, e['link'], e['xsheet'], e['cell'], e['new'])
+        log.append(e); continue
+    if e.get('linktarget'):
+        e['old'] = LT.set_link_target(b, e['linktarget'], e['new']); log.append(e); continue
+    if e.get('freeze'):
+        fr = LT.freeze(b, e['sheet'], LT.cells_in(e['range'])); e['cell'] = e['range']; e['new'] = f'values ({len(fr)} cells)'; log.append(e); continue
     c = b.get_cell(e['sheet'], e['cell'])
     st = int(c.get('s')) if c is not None and c.get('s') else None
     if str(e['new']).startswith('='): kw = {'formula': e['new'][1:]}
     elif e.get('string'): kw = {'string': e['new']}
     else: kw = {'value': e['new']}
-    if e.get('note_style'):
+    if e.get('green'):
+        st = b.style(color='008000', fmt='#,##0_);(#,##0)')
+    elif e.get('note_style'):
         st = b.style(italic=True, color='7F7F7F')
     elif e.get('style_copy'):
         sc = b.get_cell(e['sheet'], e['style_copy']); st = int(sc.get('s')) if sc is not None and sc.get('s') else st
