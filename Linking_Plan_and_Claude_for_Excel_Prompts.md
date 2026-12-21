@@ -7,17 +7,16 @@ Prepared 20-Dec-2026. Covers the demand-supply model review (items 1–5 and par
 ## 0. What is in the zip (Power_Models_for_Linking.zip)
 Unzip everything into **one folder**, open all files in desktop Excel, then run the prompts in section C in order. The files are already renamed to the target names used in the prompts:
 
-| File in zip | Was |
-|---|---|
-| India_Power_Demand_Supply_Model.xlsx | India_Power_Demand_Supply_Model_v3.xlsx (reviewed copy of your model) |
-| India_Power_Sector_DataBase.xlsx | India_Power_Sector_DataBase_v2.xlsx (with RE_Hub, RE_CEA_UC) |
-| CI_Database.xlsx | CI_Database_1_v2.xlsx |
-| India_BESS_Database.xlsx | your India_BESS_Database_Model.xlsx (unchanged) |
-| Renewable_All_Bids_Master.xlsx | your file (unchanged) |
-| Renewables_Master.xlsx | your file (unchanged; retired after Prompt 2) |
-| NTPC.xlsx, JSW_Energy.xlsx, Torrent_Power.xlsx | your company models (unchanged) |
-| India Day-Wise Peak Demand.xlsx | your file (unchanged; name kept, the model's Monthly sheet links to it) |
-| Linking_Plan_and_Claude_for_Excel_Prompts.md | this guide |
+| File in zip | Was | Feeds |
+|---|---|---|
+| India_Power_Demand_Supply_Model.xlsx | India_Power_Demand_Supply_Model_v3.xlsx (reviewed copy of your model) | – (the target) |
+| India_Power_Sector_DataBase.xlsx | India_Power_Sector_DataBase_v2.xlsx (with RE_Hub, RE_CEA_UC) | Model: installed capacity, PLFs, solar and wind (RE_Hub) |
+| CI_Database.xlsx | CI_Database_1_v2.xlsx | Power DB RE_Hub (C&I solar and wind) |
+| India_BESS_Database.xlsx | your India_BESS_Database_Model.xlsx (unchanged) | Model: BESS additions |
+| India Day-Wise Peak Demand.xlsx | your file (unchanged; name kept) | Model: Monthly sheet |
+| Linking_Plan_and_Claude_for_Excel_Prompts.md | this guide | |
+
+Not included (they do not feed the model): NTPC / JSW / Torrent models (their unit dates are typed into the model, sources in its Change_Log), Renewable_All Bids Master and Renewables_Master (they only fed old award rows in the Power DB, which Prompt 2 freezes as values).
 
 When Excel asks to update links on opening, choose **Don't update** until the prompts have repointed them.
 
@@ -84,7 +83,7 @@ Rules:
 
 ## C. Claude for Excel prompts (run in this order)
 
-Run each prompt with the **target workbook active** and the named source workbooks open. Before each prompt, save a backup.
+Run Prompts 1-4 in order, each with the **target workbook active** and the named source workbooks open. Prompt 5 is a separate clean-up of your NTPC model. Before each prompt, save a backup.
 
 ### Prompt 1 – CI_Database.xlsx (cut back-links)
 ```
@@ -104,9 +103,9 @@ Sources open: CI_Database.xlsx. Change only these cells:
 3. Sheet "Renewables", cells AB62:AC63, AB65:AC66, AB68:AC68, AB71:AC72, AB74:AC75, AB77:AC77 link to "C&I Database.xlsx". Change the link source to "CI_Database.xlsx" (Data > Edit Links > Change Source). The referenced sheet and cells are the same ('Solar & Wind Capacity' column J/K).
 4. Sheet "RE_Hub": set F21:M21 to ='[CI_Database.xlsx]Captive'!AD46 … AK46 (FY27 to FY34, same column order), and F25:M25 to ='[CI_Database.xlsx]Captive'!AD47 … AK47. Keep the blue font, but make it green to mark a link.
 5. Sheet "Renewables", cells AD82:AI83 and AD114:AI115 (24 cells) link to "Renewables_Master.xlsx" (old award-lag inputs, now memo only). Paste values and add a note on AD82: "Frozen 20-Dec-26; RE build now in RE_Hub".
-5b. Sheet "Renewables", cells R82:AC83 and R114:AC114 link to "Renewable_All Bids Master.xlsx" (award history). Change the link source to "Renewable_All_Bids_Master.xlsx"; same sheet (Charts) and cells.
+5b. Sheet "Renewables", cells R82:AC83 and R114:AC114 link to "Renewable_All Bids Master.xlsx" (award history, memo only). Paste values and add a note on R82: "Frozen 20-Dec-26 from Renewable_All Bids Master".
 6. Check that RE_Hub F57:M57 (total solar) and F62:M62 (total wind) are unchanged from before you started (FY27 49,657 and 5,637). Report any difference.
-7. Report every cell changed and confirm the external links left on sheets Renewables/RE_Hub are only CI_Database.xlsx and Renewable_All_Bids_Master.xlsx. The workbook has ~265 other external links on other sheets (older plant-wise and company files): list them by file name, but do not change them in this step.
+7. Report every cell changed and confirm the only external link left on sheets Renewables/RE_Hub is CI_Database.xlsx. The workbook has ~265 other external links on other sheets (older plant-wise and company files): list them by file name, but do not change them in this step.
 ```
 
 ### Prompt 3 – India_Power_Demand_Supply_Model.xlsx (point at the hub and the BESS database)
@@ -138,13 +137,13 @@ Sources open: India_Power_Sector_DataBase.xlsx, India_BESS_Database.xlsx. Change
 Sheet "Operational": add one row for Adani Green Energy, Khavda, Gujarat, BESS, 3,510 MWh, commissioned 08-Dec-2026 (Reg 30 filing; AGEL total operational 10,142 MWh), Include = 1, Confidence = High, Source = "Adani Green Reg 30, 08-Dec-2026". Use the same formulas and formats as the row above for MW (= MWh / hours) and COD FY. Do not change "BESS Estimates" inputs. Report how the FY27 actual-to-date total changes.
 ```
 
-### Prompt 5 – NTPC.xlsx (parked clean-up)
+### Prompt 5 – NTPC.xlsx (parked clean-up; separate, not part of the model linking – run later with NTPC.xlsx open)
 ```
 Sheet "Assumptions_Subs & JV": delete or zero the unit rows for Patratu Phase II (rows 492–493) and Obra/Anpara-D JV with UPRVUNL (rows 498–501). Keep the Sinnar Thermal Plant rows (495–496) although they sit in the "Obra UPRVUNL" group. Check cell C18 (stake for the Obra UPRVUNL group): it is blank, so Sinnar's share may not flow into profit; tell me what it feeds before changing it. Confirm FY27–FY30 capacity and earnings are unchanged, and report FY31–FY32 changes.
 ```
 
-### Prompt 6 – Renewables_Master.xlsx
-After Prompt 2, nothing links to this file any more. Archive it; its award assumptions now sit in RE_Hub D34:M36.
+### Note – Renewables_Master.xlsx and Renewable_All Bids Master.xlsx
+After Prompt 2, nothing links to these files any more. Renewables_Master can be archived; its award assumptions now sit in RE_Hub D34:M36. The Bids Master stays your awards database (later: the "in CEA list" match for RE_Hub block D).
 
 ---
 
