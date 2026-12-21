@@ -113,8 +113,8 @@
   "trigger": "Dec and Jan collection rates, Maharashtra and Karnataka",
   "how": "lender updates, MFIN, CRIF; web search",
   "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "last_change": "2026-12-21",
+  "note": "21-Dec: Tata Capital MD (via Motilal) says rural repayment stress from drought shows around March 2027; Maharashtra worst, Karnataka and Telangana watched. Collection data still due."
  },
  {
   "id": "L2",
@@ -193,9 +193,9 @@
   "theme": "Europe+1",
   "trigger": "European contract announcements by Indian engineering, castings, chemicals, auto parts firms",
   "how": "searchDocuments 'European customer', getNews",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "building",
+  "last_change": "2026-12-21",
+  "note": "21-Dec: Belrise buys Spanish aerostructures maker Aercal for about Rs. 900 crore (EUR 90.8m). Not castings, but first big Indian move into EU supply chain since FTA signing."
  },
  {
   "id": "E4",
@@ -220,9 +220,9 @@
   "theme": "Spending",
   "trigger": "Brent crude above $100",
   "how": "daily price",
-  "status": "not yet",
-  "last_change": "2026-12-11",
-  "note": "Brent fell about 5% to about $85 on 11-Dec-2026, lowest since August, after a US House vote to curb the Iran war and a change of government in Israel. Risk of $100 receding."
+  "status": "building",
+  "last_change": "2026-12-21",
+  "note": "21-Dec: Brent above $90 again, about 10% up in 3 sessions (Iran tanker attacks, Houthis on Saudi). Building towards $100."
  },
  {
   "id": "S3",
@@ -239,8 +239,8 @@
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
   "status": "hit",
-  "last_change": "2026-12-14",
-  "note": "Nov CPI 6.17% (released 14-Dec-2026), above 6% for a second month; food 9.04%. Fed hiked 9-Dec. Raises odds of another RBI hike on 3-5 Feb 2027."
+  "last_change": "2026-12-21",
+  "note": "21-Dec: markets price 83% chance of a Fed hike on 27-Jan; US PCE on 23-Dec. Rupee 92.42, fourth daily fall. Canara Robeco sees 1-2 more RBI hikes (opinion)."
  },
  {
   "id": "C1",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-18",
-  "note": "Kotak Mahindra Bank says it will double its cybersecurity budget as AI-driven attacks rise (Business Standard, 15-Dec-2026). A budget, not yet an order to an Indian vendor. 17-Dec: RBI asked banks to strengthen cyber defences and hire specialists (Moneycontrol, RBI did not comment). Supervisory push, not yet a vendor order. 18-Dec: MeitY launched Cyber Security Innovation Challenge 2.0 for indigenous tools for enterprises and MSMEs. JPMorgan: $1 of cyber software creates $3 of IT services (opinion)."
+  "last_change": "2026-12-21",
+  "note": "21-Dec: after BoM fraud, watch for PSU bank security tenders. Bank of Baroda says it upgraded systems after a July-2026 incident. Earlier: MeitY CSIC 2.0, Kotak doubling budget."
  },
  {
   "id": "C3",
@@ -283,9 +283,9 @@
   "theme": "Cybersecurity",
   "trigger": "Global cyber stocks hold 3-Dec gains, or a major attack on an Indian bank",
   "how": "daily price and news",
-  "status": "building",
-  "last_change": "2026-12-17",
-  "note": "Microsoft said the 14-Dec Azure outage was a server software fault, not an attack; Kotak gave no cause. Cyber stocks still rising (Quick Heal +9% on 15-Dec). Not hit. 17-Dec: third Microsoft 365 outage in a week (Inc42); no attack reported."
+  "status": "hit",
+  "last_change": "2026-12-21",
+  "note": "HIT 21-Dec: Bank of Maharashtra Rs. 92.5 crore cyber fraud (14-17 Dec, filed 19-Dec; 1,113 transfers to 57 banks). PSU bank index -4.3% on 21-Dec. Bank says no material impact; funds restored to BCCI and state accounts."
  },
  {
   "id": "D1",
@@ -293,8 +293,8 @@
   "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
   "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
   "status": "hit",
-  "last_change": "2026-12-18",
-  "note": "Black Box $500m (Rs. 5,000 crore) US hyperscaler order, 14-Dec-2026; Aurionpro Rs. 350-400 crore data-centre orders (CEO, 14-Dec). 16-Dec: Nitin Fire Protection filed a purchase order for fire protection at an unnamed data-centre project (no value given). 17-Dec: Anarock says data centres and warehousing were 53% of 2026 real-estate investment. 18-Dec: HIT. Black Box won a second US hyperscaler order in a week: extra $140m (Rs. 1,400 crore) for a Texas data-centre programme, total engagement $270m; hiring about 400 in Texas. Nitin Fire filed another purchase order."
+  "last_change": "2026-12-21",
+  "note": "Hit 18-Dec. 21-Dec CNBC-TV18: Black Box CEO cites $500m and $140m orders from two different hyperscalers (differs from filings: check), may hire 1,000; data-centre share of revenue 20% now, 25-30% by year end."
  },
  {
   "id": "D2",
@@ -320,8 +320,8 @@
   "trigger": "Global AI-spending pullback (negative): Nvidia slide, data-centre builds paused for funding, hyperscaler capex cuts",
   "how": "getNews 'Nvidia', 'data centre funding', hyperscaler results",
   "status": "building",
-  "last_change": "2026-12-17",
-  "note": "16-Dec: Nvidia about 50% below peak; US indices gave up 2026 gains; Nscale paused a West Virginia data-centre build last week for lack of funding (Financial Express citing Reuters). Hit if a hyperscaler cuts its capex guidance. 17-Dec: Nasdaq futures +2%, Nvidia +5% pre-market after strong AI hardware demand updates; Accenture +7% on results. Eased, still building."
+  "last_change": "2026-12-21",
+  "note": "21-Dec: easing. Nvidia CDS spreads narrowing; CoreWeave CDS -124bp in a week. US Senate passed chip export-control bill (watch)."
  },
  {
   "id": "X1",
@@ -340,5 +340,23 @@
   "status": "not yet",
   "last_change": "2026-12-19",
   "note": "Watch for EU FTA chemical exports and US generic/CDMO plants."
+ },
+ {
+  "id": "SO1",
+  "theme": "Solar cells",
+  "trigger": "New rooftop solar scheme or PM Surya Ghar sign-ups reopen (Budget 1-Feb-2027)",
+  "how": "getNews 'Surya Ghar', budget",
+  "status": "not yet",
+  "last_change": "2026-12-21",
+  "note": "Portal stopped new sign-ups (ET 21-Dec); Jefferies expects a new scheme in Feb budget (opinion)."
+ },
+ {
+  "id": "SO2",
+  "theme": "Solar cells",
+  "trigger": "Cell prices and margins in Dec-quarter results (Premier, Waaree, Emmvee)",
+  "how": "results, concalls",
+  "status": "not yet",
+  "last_change": "2026-12-21",
+  "note": "Jefferies builds in 2 US cents per watt margin cut in FY28; cell capacity above 100 GW by 2H FY28."
  }
 ]

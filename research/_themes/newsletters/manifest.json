@@ -1,5 +1,15 @@
 [
  {
+  "type": "daily",
+  "date": "2026-12-21",
+  "id": "daily-2026-12-21",
+  "title": "Daily theme letter, Monday 21 December 2026",
+  "headline": "Bank cyber fraud hits trigger C5; solar cells become a watch call",
+  "html": "editions/daily-2026-12-21.html",
+  "pdf": "pdf/Daily_2026-12-21.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-21.md"
+ },
+ {
   "type": "weekly",
   "date": "2026-12-19",
   "id": "weekly-2026-12-19",
