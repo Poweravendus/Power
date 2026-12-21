@@ -189,18 +189,17 @@ def part_thermal(B, o):
     cpm = sorted(seen[p] / sum(float(y['mw']) for y in uc if y['project'] == p) for p in seen)
     med = statistics.median(cpm); q1, q3 = cpm[len(cpm) // 4], cpm[3 * len(cpm) // 4]
     nclt = sum(float(x['mw']) for x in uc if x['cea_status'].startswith('NCLT')) / 1000
+    import re as _re
+    exp_sh = sum(float(x['mw']) for x in ucu if _re.search(r'Exp|Stage|St-|Ph-?II|Phase|Ph\.|Extn|Extension|-II|-III|-IV', x['project'], _re.I)) / (tot_uc * 1000)
     B.slide('Thermal', 'Capacity',
-        f"The New Coal Build – {tot_uc:.1f}GW under construction, led by Adani ({dev['Adani Power']:.1f}GW) and NTPC ({dev['NTPC group']:.1f}GW); only {pre30:.0f}GW is due before FY30 and {fy30:.0f}GW lands in FY30 alone",
+        f"The New Coal Build – {tot_uc:.1f}GW under construction, led by Adani ({dev['Adani Power']:.1f}GW) and NTPC ({dev['NTPC group']:.1f}GW); state gencos are building {sum(sch['State']):.1f}GW",
         [{'kind': 'hbar', 'title': "Coal Capacity Under Construction by Developer, GW (CEA, Oct'26)", 'cats': [k for k, _ in devs],
-          'series': [('Under construction, GW', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40},
-         {'kind': 'stacked', 'title': 'Expected Commissioning of Under-construction Coal Capacity, GW', 'cats': fyl,
-          'series': [(s, sch[s]) for s in ('Central', 'State', 'Private')], 'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '0.0', 'totals': True,
-          'label_series': [], 'highlight': {'from': 'FY30', 'to': 'FY30', 'label': f"{fy30:.0f}GW due in FY30"}}],
+          'series': [('Under construction, GW', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
         [f"Central {sum(sch['Central']):.1f}GW, state {sum(sch['State']):.1f}GW, private {sum(sch['Private']):.1f}GW; another {nclt:.1f}GW of stalled plants revived through insolvency is not counted",
          f"Government target: 105GW of new coal by FY36 – 21GW commissioned since Apr'23, 47.5GW building, 16GW awarded, 22.8GW identified (Jul'26)",
          f"New plants cost a median Rs{med:.0f}cr/MW (middle half Rs{q1:.0f}–{q3:.0f}cr/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh",
-         f"Only {pre30:.0f}GW is due in FY27–FY29 while the evening peak grows ~10GW a year; most new coal arrives around FY30 – and history says it will slip"],
-        SRC, note="CEA Broad Status of Thermal Power Projects (as on 31-Oct-2026): 51,780MW under construction; excludes 4,845MW NCLT-resolved projects and 2,260MW on hold. Expected year = CEA anticipated trial-run date. Cost = latest project cost / project MW. Plan status: Lok Sabha Q.783 (23-Jul-2026). Anuppur tariff: Adani Power release on the MPPMCL award.")
+         f"Every unit is a 660–800MW supercritical or ultra-supercritical set; ~{pct(exp_sh,0)} of the capacity is a new stage or extension at an existing plant, where land, water and coal links are already in place"],
+        SRC, layout='1', note="CEA Broad Status of Thermal Power Projects (as on 31-Oct-2026): 51,780MW under construction; excludes 4,845MW NCLT-resolved projects and 2,260MW on hold. Expected year = CEA anticipated trial-run date. Cost = latest project cost / project MW. Plan status: Lok Sabha Q.783 (23-Jul-2026). Anuppur tariff: Adani Power release on the MPPMCL award.")
 
     # ============ 8. Coal supply and fuel cost ============
     import datetime

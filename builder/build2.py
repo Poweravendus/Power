@@ -1,0 +1,44 @@
+"""Full industry deck: Parts 1-3 plus later block. Wraps build.py's sections and adds the outlook slides."""
+import sys
+sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad')
+import build as BL
+from build import Builder, part12, part_trans, part_markets
+BL.Builder.DIVIDERS['Outlook'] = 'Demand–Supply Outlook'
+import importlib, outlook as OL
+
+def capture(B, fn, *a):
+    buf = []; orig = B.slide
+    B.slide = lambda *x, **k: buf.append((x, k))
+    fn(*a); B.slide = orig
+    return buf
+
+B = Builder('/tmp/claude-0/s/825975579187/scratchpad/out/deck_full.pptx', '/tmp/claude-0/s/825975579187/scratchpad/out/deck_full_data.xlsx')
+part12(B)
+from thermal import part_thermal
+from data12 import OUT, M, MON, idx
+part_thermal(B, OUT)
+OL.coal_outlook(B)
+from conv import part_conv, fy_plf
+OL.gas_slide(B, OUT, fy_plf, M, MON, idx)
+cv = capture(B, part_conv, B)
+for a, k in cv:
+    if a[0] == 'Hydro': B.slide(*a, **k)
+OL.hydro_uc(B); OL.psp(B); OL.hydro_outlook(B)
+for a, k in cv:
+    if a[0] == 'Nuclear':
+        a = list(a); a[4] = [c for c in a[4] if 'not yet in our database' not in c]
+        B.slide(*a, **k)
+OL.nuclear_outlook(B)
+REm = importlib.import_module('re_slides')
+sw = capture(B, REm.part_solar_wind, B)
+for a, k in sw:
+    if a[0] == 'Solar': B.slide(*a, **k)
+OL.solar_plf(B)
+for a, k in sw:
+    if a[0] == 'Wind': B.slide(*a, **k)
+REm.part_auctions(B); OL.re_pipeline(B); OL.re_outlook(B)
+REm.part_bess(B); OL.bess_commissioned(B); OL.bess_outlook(B)
+OL.p3_demand(B); OL.p3_capacity(B); OL.p3_evening(B); OL.p3_daytime(B); OL.p3_energy(B)
+REm.part_mfg(B); part_trans(B); part_markets(B)
+B.save()
+print('slides', B.n)
