@@ -433,7 +433,7 @@ def p3_daytime(B):
           'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': 'Thin evening margin'}}],
         [f"In solar hours, supply exceeds the peak by {day[1]:.0f}–{max(day):.0f}GW in every year – even after storage charging is taken out",
          f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY30E) only because storage grows from {(mv(125,'FY28')+mv(126,'FY28'))/1000:.0f}GW to {(mv(125,'FY30')+mv(126,'FY30'))/1000:.0f}GW (BESS {D['bess_est2']['35']['vals']['FY28E']/1000:.0f}GWh to {D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh)",
-         "Moving daytime solar into the evening is the cheapest new capacity: the Rs4–5/kWh day-evening price spread on IEX already pays for 2–4 hour storage",
+         "IEX prices show the same gap: in FY27 YTD, non-solar hours averaged Rs7.05/kWh against Rs2.12/kWh in solar hours",
          "If storage slips by a year, the evening deficit runs into FY30E; if it comes faster, FY28E–FY29E tightness eases"],
         SRC_M, note="Demand-supply model rows 4, 5, 21 (solar hours) and 37, 38, 42 (evening); storage = rows 125 + 126. Solar-hour supply is net of storage charging.")
 

@@ -42,7 +42,7 @@ for a, k in sw:
             import rebids as _RB; OL.wind_demand(B, _RB)
 OL.wind_wtg(B)
 REm.part_auctions(B); OL.re_pipeline(B); OL.re_outlook(B)
-OL.bess_awards(B); OL.bess_tariffs(B); OL.bess_commissioned(B); OL.bess_outlook(B)
+OL.bess_awards(B); OL.bess_commissioned(B); OL.bess_outlook(B)
 OL.p3_demand(B); OL.p3_capacity(B); OL.p3_daytime(B); OL.p3_energy(B)
 REm.part_mfg(B); part_trans(B); part_markets(B)
 B.save()
