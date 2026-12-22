@@ -172,14 +172,14 @@ def nuclear_outlook(B):
     by31 = sum(x['mw'] for x in N if int(x['fy'][2:]) <= 30) / 1000
     tot = sum(x['mw'] for x in N) / 1000
     B.slide('Nuclear', 'Capacity',
-        f"Nuclear Outlook – {tot:.1f}GW of units are under construction, but only RAPP-8 ({by31:.1f}GW) arrives by FY30E; capacity reaches {mv(120,'FY30')/1000:.1f}GW",
+        f"Nuclear Outlook – of ~6.6GW under construction, only RAPP-8 (0.7GW) arrives by FY30E; capacity reaches {mv(120,'FY30')/1000:.1f}GW and nuclear stays ~1% of capacity",
         [{'kind': 'bar', 'title': 'Nuclear Installed Capacity, GW (year end)', 'cats': cats, 'series': [('Nuclear capacity, GW', ser(120, fl))], 'fmt': '0.0', 'gap': 50,
-          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E"}},
-         {'kind': 'table', 'title': 'Nuclear Units Under Construction', 'header': ['Unit', 'MW', 'Official date', 'Expected'], 'rows': rows}],
-        ["A parliamentary committee (2026) puts Kudankulam 3–4 at 2030, against NPCIL's 2027 target, with physical progress at 81% (Jan-26); we expect RAPP-8 (officially Mar'27) in FY28",
-         "Only RAPP-8 (700MW, FY28E) falls within FY30E; Kudankulam 3–6 (4GW, Russian VVERs) follow after FY30",
-         "The 700MW fleet-mode units at Gorakhpur, Kaiga and Mahi Banswara are due only in the mid-2030s, so nuclear stays ~1–2% of capacity"],
-        'Source: Central Electricity Authority, NPCIL, Parliamentary Committee report, media reports, Avendus Spark Research', layout='2stack',
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E"}}],
+        [f"Capacity rose from {mv(120,'FY16')/1000:.1f}GW (FY16) to {mv(120,'FY26')/1000:.1f}GW (FY26) – ~0.3GW a year; FY27E–FY30E adds only RAPP-8",
+         "Kudankulam 3–6 (4GW) and Gorakhpur 1–2 (1.4GW) come after FY30; Mahi Banswara and the other sanctioned units after FY32",
+         f"Nuclear generation stays at ~{mv(263,'FY28')/1000:.0f}–{mv(263,'FY30')/1000:.0f}bn units a year (~2–3% of India's power) at a ~75% PLF",
+         "At the evening peak nuclear provides ~6–7GW of steady supply – useful, but it does not change the FY28–FY29 balance"],
+        'Source: Central Electricity Authority, NPCIL, Parliamentary Committee report, media reports, Avendus Spark Research', layout='1',
         note="Kudankulam 3-4: Parliamentary Committee report via The Federal (2026). Demand-supply model row 120 and nuclear unit list ('Under Construction Power Plants' rows 173-183). Official dates from CEA/NPCIL.")
 
 
@@ -432,3 +432,79 @@ def nuclear_roadmap(B):
          "The SHANTI Act (Dec-25) replaces the Atomic Energy Act and the nuclear liability law, allowing private and foreign participation (private equity capped at 49%); NPCIL's 220MW small-reactor RFP drew six industrial groups"],
         'Source: Department of Atomic Energy (PIB), NPCIL, NTPC, AERB, Avendus Spark Research', layout='2stack',
         note="DAE target: PIB (Parliament reply, Jul-2025). NTPC plans and ASHVINI status: company releases and press (Jun-Aug 2026). SHANTI Act 2025 and draft rules (Aug-2026). Our estimate: demand-supply model row 120.")
+
+
+# ================================================================== Nuclear section (rebuilt 22-Dec-2026)
+SRC_NUC = 'Source: DAE (PIB), NPCIL, Parliament replies, NTPC, media reports, Avendus Spark Research'
+
+def nuclear_track(B):
+    proj = [('Kakrapar-3', 'Dec-15', 'Jan-21 (grid)', 5.1), ('Kakrapar-4', 'Dec-15', 'Feb-24 (grid)', 8.2),
+            ('RAPP-7', 'Dec-16', 'Apr-25 (commercial)', 8.3), ('PFBR Kalpakkam', '2010', 'Apr-26 (criticality only)', 16.3)]
+    rows = [[p, o, a, f"{d:.0f}"] for p, o, a, d in proj] + [['Kudankulam 3–4', '–', "NPCIL: 2027; parliamentary committee: 2030", '–']]
+    B.slide('Nuclear', 'Capacity',
+        "Nuclear Track Record – every recent unit has arrived 5–16 years late: Kakrapar 3–4 and RAPP-7 by 5–8 years, the fast breeder at Kalpakkam by 16",
+        [{'kind': 'hbar', 'title': 'Delay vs Original Completion Date, Years', 'cats': [p for p, *_ in proj][::-1],
+          'series': [('Delay, years', [d for *_, d in proj][::-1])], 'fmt': '0', 'gap': 50, 'colors': [NAVY]},
+         {'kind': 'table', 'title': 'Recent Nuclear Units: Original vs Actual', 'header': ['Unit', 'Original date', 'Actual / latest', 'Years late'], 'rows': rows}],
+        ["Kakrapar 3–4 (first concrete Nov-10 and Mar-11) were due in Dec-15; they reached the grid in Jan-21 and Feb-24",
+         "RAPP-7 was due in Dec-16 and began commercial operation in Apr-25; the 500MW fast breeder (started 2004, due 2010) reached first criticality only in Apr-26",
+         "NPCIL has blamed late domestic supply of large equipment such as steam generators, the nuclear liability issue and post-Fukushima safety reviews",
+         "Kudankulam 3–4 (2GW) shows the gap persists: NPCIL targets 2027, while a parliamentary committee (2026) puts it at 2030"],
+        SRC_NUC, layout='2stack',
+        note="Original dates: MoSPI project implementation status report (Jan-Mar 2014). Actual: World Nuclear Association reactor database (grid connection), PIB (RAPP-7 commercial operation Apr-25; PFBR criticality 6-Apr-26). Causes: NPCIL statement (Jul-2016) via World Nuclear Industry Status Report. Kudankulam 3-4: Parliamentary Committee report via The Federal (2026). Delay = actual minus original date.")
+
+
+def nuclear_plan(B):
+    ours30 = mv(120, 'FY30') / 1000
+    rows = [['Under construction', 'RAPP-8', '700', "Officially Mar'27", 'FY28E'],
+            ['', 'Kudankulam 3–4 (VVER)', '2,000', 'NPCIL 2027; parl. committee 2030', 'After FY30'],
+            ['', 'Kudankulam 5–6 (VVER)', '2,000', 'Under construction', 'After FY30'],
+            ['', 'PFBR Kalpakkam', '500', "Criticality Apr-26; completion targeted Dec-26", 'Upside'],
+            ['', 'Gorakhpur 1–2 (PHWR)', '1,400', 'Under construction', 'Mid-2030s'],
+            ['Sanctioned', 'Mahi Banswara 1–4 (ASHVINI)', '2,800', "First concrete ~Aug-27; first unit Nov-32 (NTPC)", 'After FY32'],
+            ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Early works', 'After FY32']]
+    B.slide('Nuclear', 'Capacity',
+        f"Nuclear Plan vs Reality – the 22.5GW plan for FY32 needs every unit under construction and sanctioned to finish on time; we see {ours30:.1f}GW by FY30E",
+        [{'kind': 'stacked', 'title': 'Nuclear Capacity: DAE Plan for FY32 vs Our Estimate for FY30E, GW', 'cats': ['DAE plan, FY32', 'Our estimate, FY30E'],
+          'series': [('Operating (Nov-26)', [8.78, 8.78]), ('Under construction', [6.6, ours30 - 8.78]), ('Sanctioned, not yet built', [7.1, 0])],
+          'colors': [NAVY, LB, GRY], 'fmt': '0.0;-0.0;;', 'totals': True, 'gap': 80},
+         {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest status', 'Our view'], 'rows': rows,
+          'widths': [1.2, 2.3, 0.7, 2.8, 1.0]}],
+        ["DAE plans 22.5GW by 2031-32: today's 8.8GW, ~6.6GW under construction and ~7GW sanctioned fleet-mode 700MW units – i.e. ~13.7GW more in about five years",
+         "India added ~3GW of nuclear in the past decade (FY16–FY26); the plan needs roughly four times that pace",
+         "Even NTPC's own schedule for Mahi Banswara – part of the plan – has its first unit synchronising in Nov-32, after FY32, with the rest six months apart",
+         f"We expect only RAPP-8 by FY30E ({ours30:.1f}GW); the fast breeder (500MW) is upside if it moves from criticality to full power on schedule"],
+        SRC_NUC, layout='2stack',
+        note="DAE target 22,480MW by 2031-32: PIB (Parliament reply, Jul-2025). Under construction 6.6GW (8 reactors) and sanctioned fleet-mode units: PIB/DAE replies and World Nuclear Association. Mahi Banswara timeline: NTPC (Q4FY26 disclosure, May-26). Our estimate: demand-supply model row 120 (PFBR not included).")
+
+
+def nuclear_ntpc(B):
+    rows = [['Mahi Banswara (ASHVINI: NPCIL 51%, NTPC 49%)', '4 x 700MW PHWR; Rs420bn', "Excavation consent Mar-26; nuclear island EPC tender (~Rs280bn) Jul-26; first concrete ~Aug-27; first unit Nov-32"],
+            ['NTPC Parmanu Urja Nigam (100% NTPC)', 'Own fleet; target 30GW by FY47', 'Feasibility studies done in Bihar, MP and Odisha; global consultancy EoI for PWR technology (Aug-26)'],
+            ['Technology partners', 'Large PWRs and SMRs', 'NDAs with Rosatom and EDF (Jan-26) for large PWRs; talks with Holtec on SMRs; evaluating a stake in Clean Core Thorium'],
+            ['Private sector', '220MW Bharat Small Reactors', "NPCIL RFP for captive reactors (deadline Mar-26); SHANTI Act (Dec-25) lets private companies build, own and operate plants"]]
+    B.slide('Nuclear', 'Capacity',
+        "New Builders – NTPC is the first builder outside NPCIL (Mahi Banswara, 2.8GW) and targets 30GW by FY47; the SHANTI Act opens the door to private players",
+        [{'kind': 'table', 'title': "NTPC's Nuclear Plans and the Opening to Private Players", 'header': ['Initiative', 'Scale', 'Status (Dec-26)'], 'rows': rows,
+          'widths': [2.2, 1.6, 4.0], 'font': 9}],
+        ["NTPC's first plant is Mahi Banswara (2.8GW, ~Rs420bn) through ASHVINI; power is already tied up with Rajasthan, Gujarat, Chhattisgarh and Andhra Pradesh",
+         "The ~Rs280bn nuclear island tender (Jul-26) is the largest ever for India's 700MW reactors – a large order for heavy engineering and EPC firms",
+         "NTPC targets 30GW of the national 100GW by FY47 and has set up a separate subsidiary, but its first unit comes in Nov-32: this is a 2030s story",
+         "The SHANTI Act (passed Dec-25) ends NPCIL's monopoly on building and running plants; the government keeps the fuel cycle, waste and security"],
+        SRC_NUC, layout='1',
+        note="NTPC: annual report FY26, Q4FY26 and Aug-26 disclosures (Mahi Banswara milestones, Rs42,000cr cost, customer consents, 30GW by FY47, NPUNL). Tender: Business Standard / ET (15-Jul-26). Partners: Economic Times, Powerline, Outlook Business (Jan-26). BSR RFP: World Nuclear News. SHANTI Act: World Nuclear News, Deccan Herald (Dec-25).")
+
+
+def nuclear_econ(B):
+    data = [('Kakrapar 3–4 (sanctioned)', 16580 / 1400), ('Fleet-mode 10 x 700MW (2017 sanction)', 105000 / 7000),
+            ('Mahi Banswara 1–4 (2025)', 42000 / 2800), ('PFBR Kalpakkam (revised)', 8181 / 500), ('Kudankulam 3–4 (sanctioned)', 39849 / 2000)]
+    B.slide('Nuclear', 'Capacity',
+        "Nuclear Economics – new 700MW reactors cost ~Rs150mn/MW (Russian units ~Rs200mn/MW) vs ~Rs120mn/MW for coal; build time is the bigger constraint",
+        [{'kind': 'hbar', 'title': 'Capital Cost of Nuclear Projects, Rs mn per MW', 'cats': [k for k, _ in data][::-1],
+          'series': [('Rs mn per MW', [v * 10 for _, v in data][::-1])], 'fmt': '0', 'gap': 50, 'colors': [NAVY]}],
+        ["Indigenous 700MW reactors cost ~Rs120–150mn/MW: Kakrapar 3–4 were sanctioned at Rs166bn for 1.4GW and the ten fleet-mode units at Rs1,050bn for 7GW",
+         "Mahi Banswara (~Rs420bn for 2.8GW) is in line with the fleet sanction at ~Rs150mn/MW; imported Russian units at Kudankulam cost ~Rs200mn/MW",
+         "That is 1.2–1.7x a new coal plant (~Rs120mn/MW), but nuclear runs at 75–85% PLF with little exposure to imported fuel prices",
+         "The bigger cost is time: at 10–15 years from approval to power, interest during construction and slippage drive the final tariff"],
+        SRC_NUC, layout='1',
+        note="Kakrapar 3-4 Rs16,580cr and Kudankulam 3-4 Rs39,849cr sanctioned costs: Parliament reply (Rajya Sabha). Fleet mode Rs1,05,000cr (PIB, Jun-2017). Mahi Banswara Rs42,000cr (NTPC annual report FY26). PFBR revised cost Rs8,181cr (The Wire, Apr-26). New coal Rs120mn/MW: CEA project costs (slide on new coal build). Converted at Rs1cr = Rs10mn.")

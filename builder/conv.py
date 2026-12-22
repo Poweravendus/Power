@@ -101,5 +101,7 @@ def part_conv(B):
           'series': [('Nuclear capacity, GW', OUT['cap']['Nuclear'])], 'fmt': '0.0'}],
         [f"India's nuclear capacity is {OUT['cap']['Nuclear'][-1]:.1f}GW (~2% of capacity) but contributes ~3% of generation thanks to high PLFs",
          f"~2GW of new 700MW PHWR units were added in FY24–FY26; generation rose {pct(c/p-1,0)} in 8MFY27 as new units stabilised",
+         "The fleet is 24 reactors at seven sites (Tarapur, Rawatbhata, Kalpakkam, Narora, Kakrapar, Kaiga, Kudankulam); NPCIL hit a record ~8.1GW running at once in 2026",
+         "Nuclear runs round the clock, so it is one of the few sources fully available at the evening peak",
          "The project pipeline (under construction / sanctioned units) is not yet in our database"],
         'Source: Central Electricity Authority, NPCIL, Avendus Spark Research', note='Nuclear PLF from CEA (PLFs row 13), FY = average of monthly values.')
