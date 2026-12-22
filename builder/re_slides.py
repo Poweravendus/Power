@@ -99,12 +99,12 @@ def part_bess(B):
     op_fy = ['FY24', 'FY25', 'FY26', '8MFY27']; op_cum = [0.138, 0.178, 3.352, 16.934]
     owners = [('ACME', 6.635), ('Adani Green', 6.632), ('Pace Digitek', 0.975), ('IndiGrid', 0.900), ('Juniper', 0.695), ('Others', 16.930 - 6.635 - 6.632 - 0.975 - 0.900 - 0.695)]
     B.slide('Storage', 'Renewables',
-        "BESS Tariffs – 2-hour tariffs fell to ~Rs2.0 lakh/MW/month in FY26 (Rs2.5 lakh in 8MFY27); evening storage now costs ~Rs3.6–4.5/kWh",
-        [{'kind': 'bar', 'title': 'Standalone BESS Tariff (capacity-weighted), Rs lakh/MW/month', 'cats': ['FY24', 'FY25', 'FY26', '8MFY27'],
-          'series': [('2-hour', [4.50, 2.93, 2.00, 2.54]), ('4-hour', [None, 4.41, 3.82, 4.55])], 'fmt': '0.00', 'colors': ['336699', 'FFC000']}],
-        ["2-hour BESS tariffs fell from Rs4.5 lakh/MW/month (FY24) to Rs2.9 lakh (FY25) and Rs2.0 lakh (FY26) as battery cell prices fell and competition rose; 8MFY27 awards average Rs2.5 lakh",
-         "4-hour tariffs are Rs3.8–4.6 lakh/MW/month",
-         f"At Rs2.0–2.5 lakh/MW/month, a 2-hour system cycling once a day for ~330 days costs ~Rs{2.0e5*12/(2*330*1000):.1f}–{2.5e5*12/(2*330*1000):.1f}/kWh of evening supply – about the day-evening price spread on IEX",
+        "BESS Tariffs – 2-hour tariffs fell to ~Rs0.20mn/MW/month in FY26 (Rs0.25mn in 8MFY27); evening storage now costs ~Rs3.6–4.5/kWh",
+        [{'kind': 'bar', 'title': 'Standalone BESS Tariff (capacity-weighted), Rs mn/MW/month', 'cats': ['FY24', 'FY25', 'FY26', '8MFY27'],
+          'series': [('2-hour', [0.450, 0.293, 0.200, 0.254]), ('4-hour', [None, 0.441, 0.382, 0.455])], 'fmt': '0.00', 'colors': ['336699', 'FFC000']}],
+        ["2-hour BESS tariffs fell from Rs0.45mn/MW/month (FY24) to Rs0.29mn (FY25) and Rs0.20mn (FY26) as battery cell prices fell and competition rose; 8MFY27 awards average Rs0.25mn",
+         "4-hour tariffs are Rs0.38–0.46mn/MW/month",
+         f"At Rs0.20–0.25mn/MW/month, a 2-hour system cycling once a day for ~330 days costs ~Rs{2.0e5*12/(2*330*1000):.1f}–{2.5e5*12/(2*330*1000):.1f}/kWh of evening supply – about the day-evening price spread on IEX",
          "That is why merchant and co-located storage (ACME, Adani Green) is being built alongside tender-linked projects"],
         SRC_BIDS, layout='1', note='BESS tariffs parsed from bids master col U (mixed text); bare-number units assumed Rs lakh/MW/month - to be confirmed. Commissioned BESS from BESS model Operational sheet (as of 1-Dec-26).')
 

@@ -228,7 +228,7 @@ def part_trans(B):
     tc = [r['FY'] if r['FY'] != 'FY27' else '8MFY27' for r in tb]
     tot = lambda r: float(r['Total_Rsbn'])
     B.slide('Transmission', 'Transmission',
-        "TBCB Awards – Rs1.1tn awarded in 8MFY27 after a slow FY26; Power Grid has won ~57% by value, Adani Energy Solutions ~15%",
+        "TBCB Awards – Rs1,128bn awarded in 8MFY27 after a slow FY26; Power Grid has won ~57% by value, Adani Energy Solutions ~15%",
         [{'kind': 'stacked', 'title': 'TBCB Projects Awarded by Developer, Rs bn (estimated project cost)', 'cats': tc,
           'series': [(nm, [float(r[k + '_Rsbn']) for r in tb]) for k, nm, _ in devs], 'colors': [c for *_, c in devs], 'fmt': '#,##0', 'label_series': ['Power Grid', 'Adani Energy Solutions']},
          {'kind': 'stacked', 'vmax': 1.0, 'title': 'Market Share in TBCB Awards by Value, %', 'cats': tc,
@@ -236,7 +236,7 @@ def part_trans(B):
         [f"TBCB awards peaked at Rs1,567bn in FY25 (46 projects), fell to Rs436bn in FY26 and have rebounded to Rs1,128bn in 8MFY27 (24 projects)",
          "Power Grid has won 57% of FY27 awards by value, including the Barmer-II 6GW HVDC (Rs250bn, Sep'26); Adani Energy Solutions 15%",
          "Under-construction HVDC links: Khavda V-A (PGCIL, Rs330bn), Bhadla–Fatehpur (AESL, Rs250bn), Khavda V-C (AESL, Rs180bn, VSC) and Barmer-II (PGCIL)",
-         "Planned HVDC pipeline of ~Rs3.3tn, incl. the 60GW Rajasthan HVDC programme (~Rs2.45tn)"],
+         "Planned HVDC pipeline of ~Rs3,300bn, incl. the 60GW Rajasthan HVDC programme (~Rs2,450bn)"],
         SRC_TR, note='Values are NCT/BPC estimated project cost, not winning bid values. Names normalised (PGCIL/Power Grid; Adani Transmission/AESL; Sterlite/Resonia). 8MFY27 to 19-Nov-26.')
 
 
