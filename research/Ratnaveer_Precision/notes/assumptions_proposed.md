@@ -85,3 +85,28 @@ Most likely, below guidance. Model: `RATNAVEER_Model_v1.xlsx`, Assumptions sheet
 - **Target:** 27x FY29E EPS (plain average trailing P/E of six SS tube and long-product peers, StockScans 22-Dec-2026) = **Rs.475, +15% on Rs.411.65: BUY by the rule, only just.**
 - **Cross-checks:** own 3-year median 19.3x = Rs.339 (-18%, SELL); 27x on R&D-expensed EPS = Rs.336; 16x EV/EBITDA = Rs.500; 2.8x book = Rs.450.
 - **The investor decides the multiple and how to treat the R&D capitalisation.**
+
+## v2 (22-Dec-2026): base CCL case moved about halfway to management
+- **Why:** v1 cut line timing, utilisation, price and margin separately. Stacked, the four cuts assumed everything goes wrong at once: each alone was worth Rs.55-80 a share, together about Rs.385 (notes/halfway_cases.json). The investor asked us to choose the best base.
+- **Changed:**
+  - CCL utilisation 65% / 80% / 85% in FY28E-FY30E (v1: 55% / 65% / 75%);
+  - price Rs.2,000 per sheet in FY27E-FY29E, Rs.1,900 in FY30E (v1: Rs.1,800 to 1,400);
+  - CCL EBITDA margin 15% / 20% / 20% (v1: 12% / 16% / 17%). 20% is management's own earlier guidance.
+- **Kept:**
+  - line delays (each line about 3 months late; line 1 has already slipped);
+  - SS assumptions;
+  - R&D capitalisation, with the expensed EPS shown as the quality check.
+- **Model fix:** interest is now charged on the opening revolver balance.
+- **Result (RATNAVEER_Model_v2.xlsx):**
+  - FY29E revenue Rs.2,714 crore (CCL Rs.993 crore), EBITDA margin 14.2%, EPS Rs.26.87;
+  - target 27x = Rs.725, +76% on Rs.411.65, BUY.
+- **Cross-checks:**
+  - own 19.3x median Rs.519 (+26%);
+  - R&D expensed Rs.586 (+42%);
+  - EV/EBITDA Rs.685;
+  - P/BV Rs.481.
+- **Range:**
+  - CCL fails: Rs.236;
+  - one-year delay: Rs.413;
+  - Rs.947 per sheet: Rs.468;
+  - management's CCL case: Rs.1,514.

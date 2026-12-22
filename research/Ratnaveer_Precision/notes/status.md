@@ -23,3 +23,15 @@
 - The investor to set the multiple (27x peer average vs 19.3x own median) and decide how to treat capitalised R&D.
 - Bloomberg CMP and peer multiples; the reason for the 22-Dec fall.
 - Management answers on CCL customers, price per sheet, line dates and the R&D asset.
+
+## 22-Dec-2026: v2
+- The investor asked whether we were too conservative and told us to choose the best base.
+- We moved the CCL base about halfway to management on price, utilisation and margin, and kept the delays.
+- Fixed: no interest was charged on the revolver.
+- Files:
+  - RATNAVEER_Model_v2.xlsx (scripts/build_model_v2.py, 0 formula errors, checks 0);
+  - Ratnaveer_Note_v2.docx (scripts/build_note_v2.py, 5 pages, checked);
+  - sensitivities re-run (notes/qfm_sensitivities.json; v1 kept as qfm_sensitivities_v1.json).
+  - v1 files are kept unchanged.
+- Target Rs.725 (27x FY29E EPS Rs.26.87), +76%, BUY. Own-median cross-check Rs.519; R&D-expensed Rs.586.
+- Lower circuit 22-Dec: no company news found (notes/lower_circuit_2026-12-22.md).
