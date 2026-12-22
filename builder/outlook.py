@@ -19,7 +19,7 @@ def ser(r, fl, k=1000): return [(mv(r, f) or 0) / k for f in fl]
 def avg2(r, f):
     p = f'FY{int(f[2:]) - 1:02d}'
     return ((mv(r, f) or 0) + (mv(r, p) or 0)) / 2
-HIST = fys(16, 26); FC = fys(27, 31); ALL = HIST + FC
+HIST = fys(16, 26); FC = fys(27, 30); ALL = HIST + FC
 C = [lab(f) for f in ALL]
 
 
@@ -29,22 +29,23 @@ def coal_outlook(B):
     add = D['coal_add']
     addv = {s: [float(add[s].get(f) or 0) for f in FC] for s in ('Central', 'State', 'Private')}
     tot = [sum(addv[s][i] for s in addv) for i in range(len(FC))]
-    c26, c31 = mv(116, 'FY26') / 1000, mv(116, 'FY31') / 1000
+    c26, c31 = mv(116, 'FY26') / 1000, mv(116, 'FY30') / 1000
     eve = [mv(40, f) / 1000 for f in FC]
     early, late = sum(tot[:3]), sum(tot[3:])
-    sh26 = mv(259, 'FY26') / mv(270, 'FY26'); sh31 = mv(259, 'FY31') / mv(270, 'FY31')
+    sh26 = mv(259, 'FY26') / mv(270, 'FY26'); sh31 = mv(259, 'FY30') / mv(270, 'FY30')
+    after30 = sum(float(D['coal_add'][s_].get(f) or 0) for s_ in ('Central', 'State', 'Private') for f in ('FY31', 'FY32', 'FY33', 'FY34'))
     B.slide('Thermal', 'Capacity',
-        f"Coal Outlook – capacity to rise from {c26:.0f}GW (FY26) to {c31:.0f}GW by FY31E; only ~{early/3:.1f}GW a year arrives in FY27E–FY29E, then {late:.0f}GW in FY30E–FY31E",
+        f"Coal Outlook – capacity rises from {c26:.0f}GW (FY26) to {c31:.0f}GW by FY30E; only ~{early/3:.1f}GW a year arrives in FY27E–FY29E before {late:.0f}GW lands in FY30E",
         [{'kind': 'stacked', 'title': 'Coal & Lignite Capacity by Sector, GW (year end)', 'cats': C,
           'series': [(s, ser(r, ALL)) for s, r, _ in sec], 'colors': [c for *_, c in sec], 'fmt': '0', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': f"+{c31-c26:.0f}GW in FY27E–FY31E"}},
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{c31-c26:.0f}GW in FY27E–FY30E"}},
          {'kind': 'stacked', 'title': 'Coal & Lignite Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in FC],
           'series': [(s, addv[s]) for s, *_ in sec], 'colors': [c for *_, c in sec], 'fmt': '0.0;-0.0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY30E', 'to': 'FY31E', 'label': f"{late:.0f}GW in two years"}}],
-        [f"By FY31E, central PSUs add {sum(addv['Central']):.1f}GW, state gencos {sum(addv['State']):.1f}GW and private developers {sum(addv['Private']):.1f}GW, including 3.7GW of stalled plants revived through insolvency",
+          'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': f"~{early/3:.1f}GW a year"}}],
+        [f"By FY30E, central PSUs add {sum(addv['Central']):.1f}GW, state gencos {sum(addv['State']):.1f}GW and private developers {sum(addv['Private']):.1f}GW, including 3.7GW of stalled plants revived through insolvency",
          f"FY27E–FY29E add {early:.1f}GW in all, while the evening peak grows ~{sum(eve[:3])/3:.0f}GW a year – new coal covers less than a third of the rise",
-         f"FY30E–FY31E bring {late:.0f}GW, mostly NTPC and Adani units; on India's record (52% of target delivered since FY18), some of this will slip into FY32",
-         f"Coal falls from {pct(mv(159,'FY26'),0)} of capacity in FY26 to {pct(mv(159,'FY31'),0)} in FY31E, but still generates {pct(sh31,0)} of India's power (FY26: {pct(sh26,0)})"],
+         f"FY30E brings {late:.0f}GW, mostly NTPC and Adani units, and a further ~{after30:.0f}GW of under-construction and announced coal is due after FY30; on India's record (52% of target delivered since FY18), some of it will slip",
+         f"Coal runs at ~70% in FY27E–FY28E while new capacity lags demand; as new units and storage arrive, the PLF needed eases to ~{pct(mv(26,'FY30'),0)} by FY30E"],
         SRC_CEA, note="Demand-supply model (21-Dec-2026), 'Model with Storage' rows 113-116 and UC sheet rows 196-199. Our date = CEA Broad Status (Oct-26) anticipated date + 3 months; NCLT revivals and company-announced units on company timelines. Capacity net of retirements.")
 
 
@@ -59,7 +60,7 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
     i25 = [r['month'] for r in G].index('2025M11')
     fuel = jp[-1] * 7.0 * 88 / 1000          # Rs/kWh at 7,000 Btu/kWh heat rate, Rs88/USD
     B.slide('Thermal', 'Capacity',
-        f"Gas-based Power – ~19GW of gas plants ran at ~{pct(gp[-1],0)} PLF in 8MFY27; imported gas has turned dear again (Japan LNG ${jp[-1]:.0f}/MMBtu, Europe ${eu[-1]:.0f} in Nov'26), so gas stays a peak-month backstop",
+        f"Gas – ~19GW running at ~{pct(gp[-1],0)} PLF; LNG at ${jp[-1]:.0f}/MMBtu (Europe ${eu[-1]:.0f}) keeps gas a peak-month backstop",
         [{'kind': 'barline', 'title': 'Gas Capacity (GW) and PLF (%)', 'cats': cats,
           'series': [('Gas capacity, GW', gc), ('PLF, %', gp, 'line')], 'fmt': '0.0', 'line_min': -0.5, 'line_max': 0.3},
          {'kind': 'line', 'title': 'Imported Gas Prices, USD/MMBtu (monthly)', 'cats': mcat,
@@ -80,13 +81,14 @@ def _ffy(f): return f'FY{int(f[2:]):02d}' if f else None
 def hydro_uc(B):
     H = [x for x in D['hydro'] if x['mw']]
     tot = sum(x['mw'] for x in H) / 1000
-    yrs = fys(27, 34)
-    add = {s: [sum(x['mw'] for x in H if x['sector'] == s and x['fy'] == f) / 1000 for f in yrs] for s in ('Central', 'State', 'Private')}
-    by31 = sum(x['mw'] for x in H if x['fy'] and int(x['fy'][2:]) <= 31) / 1000
+    yrs = fys(27, 30)
+    add = {s: [sum(x['mw'] for x in H if x['sector'] == s and x['fy'] == f) / 1000 for f in yrs] + [sum(x['mw'] for x in H if x['sector'] == s and x['fy'] and int(x['fy'][2:]) > 30) / 1000] for s in ('Central', 'State', 'Private')}
+    by31 = sum(x['mw'] for x in H if x['fy'] and int(x['fy'][2:]) <= 30) / 1000
     plant = collections.defaultdict(lambda: [0, ''])
     for x in H:
         n = x['plant'].split('(')[0].strip().replace('Multipurpose Project', '').strip()
         plant[n][0] += x['mw']; plant[n][1] = max(plant[n][1], x['fy'] or '')
+    yl = lambda f: f + 'E' if int(f[2:]) <= 30 else 'after FY30'
     top = sorted(plant.items(), key=lambda kv: kv[1][0])[-12:]
     sl = []
     for x in H:
@@ -96,11 +98,11 @@ def hydro_uc(B):
     cen = sum(x['mw'] for x in H if x['sector'] == 'Central') / 1000
     sub = sum(x['mw'] for x in H if 'Subansiri' in x['plant']) / 1000
     B.slide('Hydro', 'Renewables',
-        f"Hydro Pipeline – {tot:.1f}GW under construction, but only {by31:.1f}GW arrives by FY31E; the big Himalayan projects (Dibang, Teesta VI, Tato-II) come later",
-        [{'kind': 'stacked', 'title': 'Hydro Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs],
+        f"Hydro Pipeline – {tot:.1f}GW under construction, but only {by31:.1f}GW arrives by FY30E; the big Himalayan projects (Dibang, Teesta VI, Tato-II) come later",
+        [{'kind': 'stacked', 'title': 'Hydro Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs] + ['After FY30'],
           'series': [(s, add[s]) for s in add], 'colors': [NAVY, LB, AMB], 'fmt': '0.0;-0.0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': f"{by31:.1f}GW by FY31E"}},
-         {'kind': 'hbar', 'title': 'Largest Hydro Projects Under Construction, GW (expected year of completion)', 'cats': [f"{k} ({v[1]}E)" for k, v in top],
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{by31:.1f}GW by FY30E"}},
+         {'kind': 'hbar', 'title': 'Largest Hydro Projects Under Construction, GW (expected year of completion)', 'cats': [f"{k} ({yl(v[1])})" for k, v in top],
           'series': [('Capacity, GW', [v[0] / 1000 for _, v in top])], 'fmt': '0.00', 'gap': 40}],
         [f"Central PSUs (NHPC, NEEPCO, SJVN, THDC, NTPC, CVPPL) build {cen:.1f}GW of the {tot:.1f}GW; state utilities and one private project make up the rest",
          f"Near-term additions are small: the last {sub*1000:.0f}MW of Subansiri Lower, Kiru, Pakal Dul and Polavaram account for most of FY27E–FY29E",
@@ -112,18 +114,18 @@ def hydro_uc(B):
 def psp(B):
     P = [x for x in D['psp'] if x['mw']]
     tot = sum(x['mw'] for x in P) / 1000
-    yrs = fys(27, 34)
-    add = {s: [sum(x['mw'] for x in P if x['sector'] == s and x['fy'] == f) / 1000 for f in yrs] for s in ('Central', 'State', 'Private')}
+    yrs = fys(27, 30)
+    add = {s: [sum(x['mw'] for x in P if x['sector'] == s and x['fy'] == f) / 1000 for f in yrs] + [sum(x['mw'] for x in P if x['sector'] == s and x['fy'] and int(x['fy'][2:]) > 30) / 1000] for s in ('Central', 'State', 'Private')}
     priv = sum(x['mw'] for x in P if x['sector'] == 'Private') / 1000
-    by31 = sum(x['mw'] for x in P if x['fy'] and int(x['fy'][2:]) <= 31) / 1000
-    f3031 = sum(x['mw'] for x in P if x['fy'] in ('FY30', 'FY31')) / 1000
+    by31 = sum(x['mw'] for x in P if x['fy'] and int(x['fy'][2:]) <= 30) / 1000
+    f3031 = sum(x['mw'] for x in P if x['fy'] == 'FY30') / 1000
     B.slide('Hydro', 'Renewables',
-        f"Pumped Storage – {tot:.1f}GW in our pipeline vs 7.4GW operating today; {f3031:.1f}GW of it lands in FY30E–FY31E, led by private developers",
+        f"Pumped Storage – {tot:.1f}GW in our pipeline vs 7.4GW operating today; {by31:.1f}GW of it arrives by FY30E ({f3031:.1f}GW in FY30E alone), led by private developers",
         [{'kind': 'bar', 'title': "Pumped Storage Projects by CEA Stage, GW (Nov'26)", 'cats': ['In operation', 'Under construction', 'DPR concurred', 'Survey & investigation'],
           'series': [('Capacity, GW', [7.43, 16.82, 10.40, 84.0])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
-         {'kind': 'stacked', 'title': 'Pumped Storage Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs],
+         {'kind': 'stacked', 'title': 'Pumped Storage Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs] + ['After FY30'],
           'series': [(s, add[s]) for s in add], 'colors': [NAVY, LB, AMB], 'fmt': '0.0;-0.0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY30E', 'to': 'FY31E', 'label': f"{f3031:.1f}GW in FY30E–FY31E"}}],
+          'highlight': {'from': 'FY30E', 'to': 'FY30E', 'label': f"{f3031:.1f}GW in FY30E"}}],
         ["CEA counts 12 pumped storage projects (16.8GW) under construction; our list adds the last Tehri unit and two advanced private projects (Shirawta 1.8GW, Kandhaura 1.5GW)",
          f"Private developers hold {priv:.1f}GW of the {tot:.1f}GW: Torrent (Karjat 3GW), Greenko (Gandhi Sagar 1.9GW, Saundatti 1.6GW), Tata Power (Bhivpuri, Shirawta), JSW (Bhavali, Kandhaura) and Adani Green (Tarali)",
          f"Only {by31 - f3031:.1f}GW comes before FY30E: most projects are off-river designs that need new reservoirs and are still early in construction",
@@ -134,19 +136,19 @@ def psp(B):
 def hydro_outlook(B):
     hy = ser(119, ALL); ps = ser(125, ALL)
     hist_ps = [p if f >= 'FY27' else p for p, f in zip(ps, ALL)]
-    eh = [avg2(119, f) * mv(229, f) / 1000 for f in fys(26, 31)]
-    ep = [avg2(125, f) / 1000 for f in fys(26, 31)]
+    eh = [avg2(119, f) * mv(229, f) / 1000 for f in fys(26, 30)]
+    ep = [avg2(125, f) / 1000 for f in fys(26, 30)]
     t26, t31 = hy[ALL.index('FY26')] + ps[ALL.index('FY26')], hy[-1] + ps[-1]
     B.slide('Hydro', 'Renewables',
-        f"Hydro & Pumped Storage Outlook – {t26:.0f}GW (FY26) to {t31:.0f}GW by FY31E; pumped storage adds ~{ps[-1]-ps[ALL.index('FY27')]:.0f}GW, mostly in FY30E–FY31E",
+        f"Hydro & Pumped Storage Outlook – {t26:.0f}GW (FY26) to {t31:.0f}GW by FY30E; pumped storage adds ~{ps[-1]-ps[ALL.index('FY27')]:.0f}GW, mostly in FY30E",
         [{'kind': 'stacked', 'title': 'Hydro and Pumped Storage Capacity, GW (year end)', 'cats': C,
           'series': [('Hydro', hy), ('Pumped storage', hist_ps)], 'colors': [NAVY, LB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': f"+{t31-t26:.0f}GW by FY31E"}},
-         {'kind': 'stacked', 'title': 'Hydro and Pumped Storage Available at the Evening Peak, GW', 'cats': [lab(f) for f in fys(26, 31)],
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{t31-t26:.0f}GW by FY30E"}},
+         {'kind': 'stacked', 'title': 'Hydro and Pumped Storage Available at the Evening Peak, GW', 'cats': [lab(f) for f in fys(26, 30)],
           'series': [('Hydro (57% of capacity)', eh), ('Pumped storage (100%)', ep)], 'colors': [NAVY, LB], 'fmt': '0', 'totals': True, 'label_series': []}],
-        [f"Hydro capacity rises ~{(hy[-1]-hy[ALL.index('FY27')])/4:.1f}GW a year to FY31E; from FY27, 3.8GW of older pumped storage plants that mostly run as conventional hydro are shown within hydro, which explains the FY27 step",
-         f"Pumped storage grows from {ps[ALL.index('FY27')]:.1f}GW (FY27E) to {ps[-1]:.1f}GW (FY31E); FY30E alone adds {ps[ALL.index('FY30')]-ps[ALL.index('FY29')]:.1f}GW",
-         f"At the evening peak, hydro and pumped storage together provide ~{eh[0]+ep[0]:.0f}GW today and ~{eh[-1]+ep[-1]:.0f}GW by FY31E",
+        [f"Hydro capacity rises ~{(hy[-1]-hy[ALL.index('FY27')])/3:.1f}GW a year to FY30E; from FY27, 3.8GW of older pumped storage plants that mostly run as conventional hydro are shown within hydro, which explains the FY27 step",
+         f"Pumped storage grows from {ps[ALL.index('FY27')]:.1f}GW (FY27E) to {ps[-1]:.1f}GW (FY30E); FY30E alone adds {ps[ALL.index('FY30')]-ps[ALL.index('FY29')]:.1f}GW",
+         f"At the evening peak, hydro and pumped storage together provide ~{eh[0]+ep[0]:.0f}GW today and ~{eh[-1]+ep[-1]:.0f}GW by FY30E",
          f"Hydro energy output depends on the monsoon: FY27E output is {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)} below FY26 after the weak 2026 monsoon and should recover in FY28E with a normal monsoon"],
         SRC_CEA, note="Demand-supply model rows 119 (hydro), 125 (pumped storage), 229 (hydro evening factor 56.9%), 262 (hydro generation). Evening availability uses the average of opening and closing capacity.")
 
@@ -154,24 +156,24 @@ def hydro_outlook(B):
 # ------------------------------------------------------------------ Nuclear
 def nuclear_outlook(B):
     N = [x for x in D['nuclear'] if x.get('unit')]
-    fl = fys(16, 31); cats = [lab(f) for f in fl]
+    fl = fys(16, 30); cats = [lab(f) for f in fl]
     rows = []
     for x in sorted(N, key=lambda x: x['our']):
         if int(x['fy'][2:]) > 34: continue
         a = dt.date.fromisoformat(x['cea'][:10])
-        rows.append([f"{x['plant'].split(' NPP')[0].split(' Atomic')[0]} – {x['unit']}", f"{x['mw']:,.0f}", a.strftime("%b'%y"), x['fy'] + 'E'])
+        rows.append([f"{x['plant'].split(' NPP')[0].split(' Atomic')[0]} – {x['unit']}", f"{x['mw']:,.0f}", a.strftime("%b'%y"), x['fy'] + 'E' if int(x['fy'][2:]) <= 30 else 'After FY30'])
     late = [x for x in N if int(x['fy'][2:]) > 34]
-    rows.append([f"Gorakhpur, Kaiga, Mahi Banswara – {len(late)} x 700MW", f"{sum(x['mw'] for x in late):,.0f}", "Mar'33–Mar'34", "FY36E–FY37E"])
-    by31 = sum(x['mw'] for x in N if int(x['fy'][2:]) <= 31) / 1000
+    rows.append([f"Gorakhpur, Kaiga, Mahi Banswara – {len(late)} x 700MW", f"{sum(x['mw'] for x in late):,.0f}", "Mar'33–Mar'34", "After FY30"])
+    by31 = sum(x['mw'] for x in N if int(x['fy'][2:]) <= 30) / 1000
     tot = sum(x['mw'] for x in N) / 1000
     B.slide('Nuclear', 'Capacity',
-        f"Nuclear Outlook – {tot:.1f}GW of units are under construction, but we expect only {by31:.1f}GW by FY31E (RAPP-8 and Kudankulam-3); capacity reaches {mv(120,'FY31')/1000:.1f}GW",
+        f"Nuclear Outlook – {tot:.1f}GW of units are under construction, but only RAPP-8 ({by31:.1f}GW) arrives by FY30E; capacity reaches {mv(120,'FY30')/1000:.1f}GW",
         [{'kind': 'bar', 'title': 'Nuclear Installed Capacity, GW (year end)', 'cats': cats, 'series': [('Nuclear capacity, GW', ser(120, fl))], 'fmt': '0.0', 'gap': 50,
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': f"{mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY31')/1000:.1f}GW by FY31E"}},
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E"}},
          {'kind': 'table', 'title': 'Nuclear Units Under Construction', 'header': ['Unit', 'MW', 'Official date', 'Expected'], 'rows': rows}],
-        ["NPCIL's official dates have slipped repeatedly: RAPP-8 (officially Mar'27) is realistically an FY28 unit and Kudankulam-3 (officially Sep'27) an FY31 unit",
-         f"Only RAPP-8 (700MW, FY28E) and Kudankulam-3 (1GW, FY31E) fall within FY31E; Kudankulam-4 follows in FY32E",
-         "The 700MW fleet-mode units at Gorakhpur, Kaiga and Mahi Banswara are due only after FY35, so nuclear stays ~2% of capacity"],
+        ["NPCIL's official dates have slipped repeatedly: RAPP-8 (officially Mar'27) is realistically an FY28 unit, and Kudankulam-3 (officially Sep'27) is unlikely before FY30 is out",
+         "Only RAPP-8 (700MW, FY28E) falls within FY30E; Kudankulam 3–6 (4GW, Russian VVERs) follow after FY30",
+         "The 700MW fleet-mode units at Gorakhpur, Kaiga and Mahi Banswara are due only in the mid-2030s, so nuclear stays ~1–2% of capacity"],
         'Source: Central Electricity Authority, NPCIL, Avendus Spark Research', layout='2stack',
         note="Demand-supply model row 120 and nuclear unit list ('Under Construction Power Plants' rows 173-183). Official dates from CEA/NPCIL.")
 
@@ -198,8 +200,8 @@ def solar_plf(B):
 # ------------------------------------------------------------------ RE pipeline and outlook
 def re_pipeline(B, RB=None):
     U = D['re_uc']; bt = U['by_type_fy']; ty = U['by_type']
-    yrs = fys(27, 32)
-    v = {t: [bt.get(f'{t}|{f}', 0) / 1000 for f in yrs] for t in ('Solar', 'Hybrid', 'Wind')}
+    yrs = fys(27, 30) + ['After FY30']
+    v = {t: [bt.get(f'{t}|{f}', 0) / 1000 for f in yrs[:-1]] + [sum(bt.get(f'{t}|FY{y}', 0) for y in range(31, 40)) / 1000] for t in ('Solar', 'Hybrid', 'Wind')}
     tot_uc = sum(t[2] for t in ty.values()) / 1000; tot_aw = sum(t[0] for t in ty.values()) / 1000; tot_cm = sum(t[1] for t in ty.values()) / 1000
     due2 = sum(v[t][0] + v[t][1] for t in v)
     rm = D['re_model']
@@ -223,24 +225,24 @@ def re_pipeline(B, RB=None):
 
 def re_outlook(B):
     rm = D['re_model']
-    yrs = fys(27, 31)
+    yrs = fys(27, 30)
     seg = [('Utility ground-mounted', '38', AMB), ('C&I ground-mounted', '39', ORG), ('Rooftop – residential', '40', NAVY), ('Rooftop – C&I', '41', LB), ('KUSUM', '42', GRN)]
     sv = {n: [rm[k][f] / 1000 for f in yrs] for n, k, _ in seg}
     hist = {'FY24': 15.0, 'FY25': 23.8, 'FY26': 44.6}
-    sol_add = [(mv(181, f) or 0) / 1000 for f in fys(17, 31)]
-    win_add = [(mv(180, f) or 0) / 1000 for f in fys(17, 31)]
-    s26, s31 = mv(122, 'FY26') / 1000, mv(122, 'FY31') / 1000; w26, w31 = mv(121, 'FY26') / 1000, mv(121, 'FY31') / 1000
+    sol_add = [(mv(181, f) or 0) / 1000 for f in fys(17, 30)]
+    win_add = [(mv(180, f) or 0) / 1000 for f in fys(17, 30)]
+    s26, s31 = mv(122, 'FY26') / 1000, mv(122, 'FY30') / 1000; w26, w31 = mv(121, 'FY26') / 1000, mv(121, 'FY30') / 1000
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Outlook – solar from {s26:.0f}GW (FY26) to {s31:.0f}GW and wind from {w26:.0f}GW to {w31:.0f}GW by FY31E; solar additions settle at ~{sum(sol_add[-4:])/4:.0f}GW a year, wind at ~{sum(win_add[-3:])/3:.0f}GW",
+        f"RE Outlook – solar from {s26:.0f}GW (FY26) to {s31:.0f}GW and wind from {w26:.0f}GW to {w31:.0f}GW by FY30E; solar additions rise to ~{sol_add[-1]:.0f}GW a year and wind to ~{win_add[-1]:.0f}GW",
         [{'kind': 'stacked', 'title': 'Solar Capacity Additions by Segment, GW', 'cats': [lab(f) for f in yrs],
           'series': [(n, sv[n]) for n, *_ in seg], 'colors': [c for *_, c in seg], 'fmt': '0', 'totals': True, 'label_series': []},
-         {'kind': 'bar', 'title': 'Solar and Wind Capacity Additions, GW', 'cats': [lab(f) for f in fys(17, 31)],
+         {'kind': 'bar', 'title': 'Solar and Wind Capacity Additions, GW', 'cats': [lab(f) for f in fys(17, 30)],
           'series': [('Solar', sol_add), ('Wind', win_add)], 'fmt': '0', 'colors': [AMB, LB], 'gap': 40,
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': 'Our estimates'}}],
-        [f"Utility solar additions rise from {sv['Utility ground-mounted'][0]:.0f}GW in FY27E to {sv['Utility ground-mounted'][-1]:.0f}GW in FY31E as the CEA pipeline and newer awards are built",
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': 'Our estimates'}}],
+        [f"Utility solar additions rise from {sv['Utility ground-mounted'][0]:.0f}GW in FY27E to {sv['Utility ground-mounted'][-1]:.0f}GW in FY30E as the CEA pipeline and newer awards are built",
          f"Rooftop slows from {sv['Rooftop – residential'][0]:.1f}GW (FY27E, PM Surya Ghar peak) to 5GW a year; C&I ground-mounted holds at 10GW a year and KUSUM tapers",
-         f"Wind additions rise from {win_add[-5]:.1f}GW (FY27E) to ~{win_add[-1]:.0f}GW a year as hybrid and FDRE projects (0.3x wind per contracted MW) are built",
-         f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY31'),0)} by FY31E as new tracker-based utility plants dominate; each 1pt of fleet PLF is worth ~{avg2(122,'FY31')*0.01*8.76/1000:.0f}bn units in FY31E"],
+         f"Wind additions rise from {win_add[-4]:.1f}GW (FY27E) to ~{win_add[-1]:.0f}GW a year as hybrid and FDRE projects (0.3x wind per contracted MW) are built",
+         f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY30'),0)} by FY30E as new tracker-based utility plants dominate; each 1pt of fleet PLF is worth ~{avg2(122,'FY30')*0.01*8.76/1000:.0f}bn units in FY30E"],
         SRC_M, note="Power DB 'RE Model' (CEA pipeline + awards, build rate 29%-50% solar, 27%-35% wind) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
 
 
@@ -272,16 +274,17 @@ def bess_commissioned(B):
 
 def bess_outlook(B):
     e = D['bess_est']; gw = [x / 1000 for x in e['19'][2:]]; gwh = [x / 1000 for x in e['35'][2:]]
-    cats = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY31E', 'FY32E']
-    adani = [x / 1000 for x in e['17'][2:]]
+    cats = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
+    gw, gwh, adani_full = gw[:7], gwh[:7], None
+    adani = [x / 1000 for x in e['17'][2:]][:7]
     exa = [g - a for g, a in zip(gw, adani)]
     B.slide('Storage', 'Renewables',
-        f"BESS Outlook – {gw[3]:.1f}GW by FY27E, {gw[6]:.0f}GW by FY30E and {gw[8]:.0f}GW by FY32E; in energy terms ({gwh[6]:.0f}GWh by FY30E) this is ~{pct(gwh[6]/208.25,0)} of CEA's requirement",
+        f"BESS Outlook – {gw[3]:.1f}GW by FY27E rising to {gw[6]:.0f}GW by FY30E; in energy terms ({gwh[6]:.0f}GWh by FY30E) this is ~{pct(gwh[6]/208.25,0)} of CEA's requirement",
         [{'kind': 'stacked', 'title': 'BESS Installed Capacity, GW (year end)', 'cats': cats,
           'series': [('Tender-linked and merchant', exa), ('Adani Green (own projects)', adani)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Pipeline arrives late'}},
-         {'kind': 'bar', 'title': 'BESS Energy Capacity: Our Estimate vs CEA Requirement, GWh', 'cats': ['FY27', 'FY30', 'FY32'],
-          'series': [('Our estimate', [gwh[3], gwh[6], gwh[8]]), ('CEA (NEP / optimal mix)', [34.72, 208.25, 236.22])], 'fmt': '0', 'colors': [NAVY, GRY]}],
+         {'kind': 'bar', 'title': 'BESS Energy Capacity: Our Estimate vs CEA Requirement, GWh', 'cats': ['FY27', 'FY30'],
+          'series': [('Our estimate', [gwh[3], gwh[6]]), ('CEA (NEP / optimal mix)', [34.72, 208.25])], 'fmt': '0', 'colors': [NAVY, GRY], 'gap': 80}],
         [f"Additions follow named projects: {gw[4]-gw[3]:.1f}GW in FY28E (standalone and hybrid under construction plus Adani) and ~{(gw[6]-gw[4])/2:.0f}GW a year in FY29E–FY30E as FY26–FY27 awards are built",
          f"In GW we are above CEA's FY30 plan (41.7GW) only because of Adani's own ~{adani[6]:.0f}GW; excluding it, we are in line ({exa[6]:.0f}GW)",
          f"In GWh we are below CEA: {pct(gwh[3]/34.72,0)} of the FY27 target and {pct(gwh[6]/208.25,0)} of FY30 – most projects are 2–4 hour systems, against CEA's 4–5 hours",
@@ -292,22 +295,22 @@ def bess_outlook(B):
 
 # ------------------------------------------------------------------ Part 3
 def p3_demand(B):
-    fl = fys(16, 31); cats = [lab(f) for f in fl]
+    fl = fys(16, 30); cats = [lab(f) for f in fl]
     en = [mv(6, f) / 1000 for f in fl]; g = [en[i] / en[i - 1] - 1 if i else (mv(15, fl[0]) or None) for i in range(len(en))]
-    fl2 = fys(20, 31); c2 = [lab(f) for f in fl2]
+    fl2 = fys(20, 30); c2 = [lab(f) for f in fl2]
     EVE = {'FY20': 182.591, 'FY21': 179.382, 'FY22': 190.417, 'FY23': 201.724, 'FY24': 221.037, 'FY25': 235.679}   # Grid-India day-wise, highest non-solar-hour demand
     sp = [mv(4, f) / 1000 for f in fl2]; ns = [mv(37, f) / 1000 if mv(37, f) else EVE[f] for f in fl2]
     B.slide('Outlook', 'Demand',
-        f"Demand Outlook – energy demand grows {pct(mv(15,'FY27'),0)} in FY27E and 7% a year after, reaching {en[-1]/1000:.1f}tn units by FY31E; the evening peak rises ~{(ns[-1]-ns[c2.index('FY27E')])/4:.0f}GW a year to {ns[-1]:.0f}GW",
+        f"Demand Outlook – energy demand grows {pct(mv(15,'FY27'),0)} in FY27E and 7% a year after, reaching {en[-1]/1000:.1f}tn units by FY30E; the evening peak rises ~{(ns[-1]-ns[c2.index('FY27E')])/3:.0f}GW a year to {ns[-1]:.0f}GW",
         [{'kind': 'barline', 'title': 'Energy Demand (bn units) and YoY Growth', 'cats': cats,
           'series': [('Energy demand, bn units', en), ('YoY growth, %', g, 'line')], 'fmt': '#,##0', 'line_min': -0.3, 'line_max': 0.15,
-          'highlight': {'from': 'FY27E', 'to': 'FY31E', 'label': '7% a year'}},
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': '7% a year'}},
          {'kind': 'line', 'title': 'Peak Demand: Solar Hours vs Non-solar (Evening) Hours, GW', 'cats': c2,
           'series': [('Solar-hour peak', sp), ('Evening peak', ns)], 'fmt': '0', 'colors': [AMB, NAVY], 'clean': True, 'show_vaxis': True, 'vmin': 150}],
         [f"FY27E energy demand of {en[fl.index('FY27')]:,.0f}bn units (+{pct(mv(15,'FY27'),0)}) reflects 8MFY27 actuals: a hot, dry year on a weak FY26 base",
          "Energy and peak demand grow ~7% a year from FY28E – above the 10-year average (~5%) on industry, cooling, data centres and EVs",
-         f"The evening peak rises from {ns[c2.index('FY27E')]:.0f}GW (FY27E) to {ns[-1]:.0f}GW (FY31E): ~{ns[-1]-ns[c2.index('FY27E')]:.0f}GW of new demand after sunset",
-         f"Every 1pp of extra growth a year from FY28E adds ~{ns[c2.index('FY27E')]*(1.08**4-1.07**4):.0f}GW to the FY31E evening peak – the single biggest swing factor in the balance"],
+         f"The evening peak rises from {ns[c2.index('FY27E')]:.0f}GW (FY27E) to {ns[-1]:.0f}GW (FY30E): ~{ns[-1]-ns[c2.index('FY27E')]:.0f}GW of new demand after sunset",
+         f"Every 1pp of extra growth a year from FY28E adds ~{ns[c2.index('FY27E')]*(1.08**3-1.07**3):.0f}GW to the FY30E evening peak – the single biggest swing factor in the balance"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research',
         note="Demand-supply model rows 4, 6, 15, 37. History: CEA energy requirement; non-solar peak from Grid-India day-wise data (from FY20).")
 
@@ -316,25 +319,25 @@ SRC_ORDER = [('Coal & lignite', 116, NAVY), ('Gas', 117, GRY), ('Hydro', 119, LB
              ('Other RE', 123, 'BFBFBF'), ('Pumped storage', 125, '1F4E79'), ('BESS', 126, ORG)]
 
 def p3_capacity(B):
-    fl = fys(16, 31); cats = [lab(f) for f in fl]
+    fl = fys(16, 30); cats = [lab(f) for f in fl]
     tot = lambda f: sum(mv(r, f) or 0 for _, r, _ in SRC_ORDER)
     ad = {n: [((mv(r, f) or 0) - (mv(r, f'FY{int(f[2:])-1:02d}') or 0)) / 1000 for f in FC] for n, r, _ in SRC_ORDER}
     hadd = [sum(float(D['hydro_add'][s].get(f) or 0) for s in ('Central', 'State', 'Private')) for f in FC]
     padd = [sum(float(D['psp_add'][s].get(f) or 0) for s in ('Central', 'State', 'Private')) / 1000 for f in FC]
     ad['Hydro'] = hadd; ad['Pumped storage'] = padd
     nf26 = 1 - (mv(116, 'FY26') + mv(117, 'FY26') + (mv(118, 'FY26') or 0)) / tot('FY26')
-    nf31 = 1 - (mv(116, 'FY31') + mv(117, 'FY31') + (mv(118, 'FY31') or 0)) / tot('FY31')
+    nf31 = 1 - (mv(116, 'FY30') + mv(117, 'FY30') + (mv(118, 'FY30') or 0)) / tot('FY30')
     B.slide('Outlook', 'Capacity',
-        f"Capacity Outlook – India's capacity (incl. storage) rises from {tot('FY26')/1000:.0f}GW to {tot('FY31')/1000:.0f}GW by FY31E; solar is {pct(sum(ad['Solar'])/sum(sum(v) for v in ad.values()),0)} of additions and non-fossil reaches {pct(nf31,0)}",
+        f"Capacity Outlook – India's capacity (incl. storage) rises from {tot('FY26')/1000:.0f}GW to {tot('FY30')/1000:.0f}GW by FY30E; solar is {pct(sum(ad['Solar'])/sum(sum(v) for v in ad.values()),0)} of additions and non-fossil reaches {pct(nf31,0)}",
         [{'kind': 'stacked', 'title': 'Installed Capacity by Source incl. Storage, GW (year end)', 'cats': cats,
           'series': [(n, ser(r, fl)) for n, r, _ in SRC_ORDER], 'colors': [c for *_, c in SRC_ORDER], 'fmt': '0', 'totals': True, 'labels': False},
          {'kind': 'stacked', 'title': 'Net Capacity Additions by Source, GW', 'cats': [lab(f) for f in FC],
           'series': [(n, ad[n]) for n, *_ in SRC_ORDER if any(abs(x) > 0.05 for x in ad[n])], 'colors': [c for n, r, c in SRC_ORDER if any(abs(x) > 0.05 for x in ad[n])],
           'fmt': '0;-0;;', 'totals': True, 'label_series': ['Solar', 'BESS', 'Coal & lignite', 'Wind']}],
-        [f"Additions run at ~{sum(sum(v) for v in ad.values())/5:.0f}GW a year in FY27E–FY31E (FY26: {(tot('FY26')-tot('FY25'))/1000:.0f}GW), led by solar (~{sum(ad['Solar'])/5:.0f}GW a year) and wind (~{sum(ad['Wind'])/5:.0f}GW)",
-         f"Firm capacity grows far more slowly: coal +{sum(ad['Coal & lignite']):.0f}GW, hydro +{sum(ad['Hydro']):.0f}GW and nuclear +{sum(ad['Nuclear']):.1f}GW over five years",
+        [f"Additions run at ~{sum(sum(v) for v in ad.values())/4:.0f}GW a year in FY27E–FY30E (FY26: {(tot('FY26')-tot('FY25'))/1000:.0f}GW), led by solar (~{sum(ad['Solar'])/4:.0f}GW a year) and wind (~{sum(ad['Wind'])/4:.0f}GW)",
+         f"Firm capacity grows far more slowly: coal +{sum(ad['Coal & lignite']):.0f}GW, hydro +{sum(ad['Hydro']):.0f}GW and nuclear +{sum(ad['Nuclear']):.1f}GW over four years",
          f"Storage is the fastest-growing source: BESS +{sum(ad['BESS']):.0f}GW and pumped storage +{sum(ad['Pumped storage']):.0f}GW, together {pct((sum(ad['BESS'])+sum(ad['Pumped storage']))/sum(sum(v) for v in ad.values()),0)} of additions",
-         f"Non-fossil capacity rises from {pct(nf26,0)} (FY26) to {pct(nf31,0)} (FY31E), counting storage"],
+         f"Non-fossil capacity rises from {pct(nf26,0)} (FY26) to {pct(nf31,0)} (FY30E), counting storage"],
         SRC_M, note="Demand-supply model rows 116-126 (pumped storage FY27 onward excludes 3.8GW of older plants counted in hydro). Net additions = change in year-end capacity.")
 
 
@@ -364,7 +367,7 @@ def p3_evening(B):
 
 
 def p3_daytime(B):
-    fl = fys(26, 31); cats = [lab(f) for f in fl]
+    fl = fys(26, 30); cats = [lab(f) for f in fl]
     day = [mv(21, f) / 1000 for f in fl]; eve = [mv(42, f) / 1000 for f in fl]
     dd = [mv(4, f) / 1000 for f in fl]; ds = [mv(5, f) / 1000 for f in fl]
     sto = [(mv(125, f) + mv(126, f)) / 1000 for f in fl]
@@ -376,49 +379,49 @@ def p3_daytime(B):
           'series': [('Solar hours', day), ('Evening', eve)], 'fmt': '0.0', 'colors': [AMB, NAVY],
           'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': 'Thin evening margin'}}],
         [f"In solar hours, supply exceeds the peak by {day[1]:.0f}–{max(day):.0f}GW in every year – even after storage charging is taken out",
-         f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY31E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
+         f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY30E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
          "Moving daytime solar into the evening is the cheapest new capacity: the Rs4–5/kWh day-evening price spread on IEX already pays for 2–4 hour storage",
          "If storage slips by a year, the evening deficit runs into FY30E; if it comes faster, FY28E–FY29E tightness eases"],
         SRC_M, note="Demand-supply model rows 4, 5, 21 (solar hours) and 37, 38, 42 (evening); storage = rows 125 + 126. Solar-hour supply is net of storage charging.")
 
 
 def p3_energy(B):
-    fl = fys(16, 31); cats = [lab(f) for f in fl]
+    fl = fys(16, 30); cats = [lab(f) for f in fl]
     G = [('Coal & lignite', 259, NAVY), ('Gas', 260, GRY), ('Hydro', 262, LB), ('Nuclear', 263, PUR), ('Wind', 264, GRN), ('Solar', 265, AMB), ('Other RE', 266, 'BFBFBF')]
     gser = {n: ser(r, fl) for n, r, _ in G}
     plf = [mv(196, f) for f in fl]; req = [mv(26, f) if f >= 'FY27' else None for f in fl]
-    fl5 = fys(27, 31)
+    fl5 = fys(27, 30)
     bal = [mv(24, f) / 1000 for f in fl5]
     B.slide('Outlook', 'Capacity',
-        f"Energy Balance and Coal – coal must run at 69–70% in FY27E–FY28E to meet demand; as solar scales up, the coal PLF needed falls to ~{pct(mv(26,'FY31'),0)} by FY31E",
+        f"Energy Balance and Coal – coal must run at 69–70% in FY27E–FY28E to meet demand; as solar scales up, the coal PLF needed falls to ~{pct(mv(26,'FY30'),0)} by FY30E",
         [{'kind': 'stacked', 'title': 'Generation by Source, bn units', 'cats': cats,
           'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']},
          {'kind': 'line', 'title': 'Coal & Lignite PLF: Actual / Assumed vs Required to Meet Demand, %', 'cats': cats,
           'series': [('Coal PLF (actual / assumed)', plf), ('Coal PLF required', req)], 'fmt': '0%', 'colors': [NAVY, RED], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8}],
-        [f"Coal generation stays at ~{mv(259,'FY28')/1e6:.2f}–{mv(259,'FY31')/1e6:.2f}tn units, but its share falls from {pct(mv(259,'FY26')/mv(270,'FY26'),0)} (FY26) to {pct(mv(259,'FY31')/mv(270,'FY31'),0)} (FY31E) as solar generation rises ~{mv(265,'FY31')/mv(265,'FY26'):.0f}x",
+        [f"Coal generation stays at ~{mv(259,'FY28')/1e6:.2f}–{mv(259,'FY30')/1e6:.2f}tn units, but its share falls from {pct(mv(259,'FY26')/mv(270,'FY26'),0)} (FY26) to {pct(mv(259,'FY30')/mv(270,'FY30'),0)} (FY30E) as solar generation rises ~{mv(265,'FY30')/mv(265,'FY26'):.0f}x",
          f"FY27E–FY28E: coal runs at ~70% (FY27 YTD level), partly because the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}; the energy balance is +{bal[0]:.0f} and +{bal[1]:.0f}bn units – the shortage is only at the evening peak",
-         f"From FY30E the coal PLF needed falls below 63% – coal becomes an evening and monsoon-season resource, with lower average utilisation",
-         f"If solar fleet PLF stayed at the FY27E level ({pct(mv(202,'FY27'),1)}), the FY31E coal PLF needed would be ~{pct(mv(26,'FY31')+avg2(122,'FY31')*(mv(202,'FY31')-mv(202,'FY27'))/(1-0.073)/avg2(116,'FY31'),0)}"],
+         f"By FY30E the coal PLF needed falls to ~62% – coal becomes an evening and monsoon-season resource, with lower average utilisation",
+         f"If solar fleet PLF stayed at the FY27E level ({pct(mv(202,'FY27'),1)}), the FY30E coal PLF needed would be ~{pct(mv(26,'FY30')+avg2(122,'FY30')*(mv(202,'FY30')-mv(202,'FY27'))/(1-0.073)/avg2(116,'FY30'),0)}"],
         SRC_M, note="Demand-supply model rows 24, 26, 196 and 259-270. Coal PLF required = PLF at which coal closes the energy balance after aux consumption (7.3%).")
 
 
 def nuclear_roadmap(B):
     N = [x for x in D['nuclear'] if x.get('unit')]
-    ours32 = mv(120, 'FY32') / 1000
+    ours32 = mv(120, 'FY30') / 1000
     yrs_needed = (100 - 22.48) / (2047 - 2032)
     hist_rate = (8.78 - 5.78) / 10
-    rows = [['NPCIL', 'Kudankulam 3–6 (Russian VVER)', '4,000', 'Under construction; expected FY31E–FY34E'],
+    rows = [['NPCIL', 'Kudankulam 3–6 (Russian VVER)', '4,000', 'Under construction; expected after FY30'],
             ['NPCIL', 'RAPP-8 (700MW PHWR)', '700', 'Under construction; FY28E'],
-            ['NPCIL', 'Gorakhpur 1–2, Kaiga 5–6 (fleet-mode PHWR)', '2,800', 'Under construction; FY36E–FY37E'],
+            ['NPCIL', 'Gorakhpur 1–2, Kaiga 5–6 (fleet-mode PHWR)', '2,800', 'Under construction; mid-2030s'],
             ['ASHVINI (NPCIL 51%, NTPC 49%)', 'Mahi Banswara 1–4 (700MW PHWR)', '2,800', 'Excavation consent for units 1–2; first concrete expected ~Aug-27'],
             ['NTPC (own)', 'Sites in Bihar (Banka), MP (Basai), Odisha (Nabarangpur)', '~30,000 by 2047', 'Feasibility studies done; global consultancy EoI for PWR technology (Aug-26)'],
             ['Private (captive)', '220MW Bharat Small Reactors', '–', 'NPCIL RFP (deadline Mar-26); six industrial groups responded']]
     B.slide('Nuclear', 'Capacity',
         "Nuclear Roadmap – the government targets 22.5GW by FY32 and 100GW by 2047; NTPC is the new builder, but its plants come only after FY35",
-        [{'kind': 'bar', 'title': 'Nuclear Capacity: Today, Plans and Our Estimate, GW', 'cats': ['FY26 actual', 'FY32 – govt plan', 'FY32E – our estimate', '2047 – govt target'],
-          'series': [('Capacity, GW', [8.78, 22.48, ours32, 100])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+        [{'kind': 'bar', 'title': 'Nuclear Capacity: Today, Plans and Our Estimate, GW', 'cats': ['FY26 actual', 'FY30E – our estimate', 'FY32 – govt plan', '2047 – govt target'],
+          'series': [('Capacity, GW', [8.78, ours32, 22.48, 100])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'table', 'title': 'Who Is Building India\'s Nuclear Capacity', 'header': ['Builder', 'Projects', 'MW', 'Status'], 'rows': rows}],
-        [f"DAE plans 22.5GW by 2031-32 (15.2GW of it PHWRs); we expect {ours32:.1f}GW by FY32E as Kudankulam 3–6 and the fleet-mode 700MW units run years behind official dates",
+        [f"DAE plans 22.5GW by 2031-32 (15.2GW of it PHWRs); we expect only {ours32:.1f}GW by FY30E, as Kudankulam 3–6 and the fleet-mode 700MW units run years behind official dates",
          f"Reaching 100GW by 2047 needs ~{yrs_needed:.0f}GW a year after FY32, against ~{hist_rate:.1f}GW a year added over FY16–FY26",
          "NTPC holds 49% of ASHVINI (Mahi Banswara, 4x700MW) and is planning ~30GW on its own; feasibility studies are done for sites in Bihar, Madhya Pradesh and Odisha",
          "The SHANTI Act (Dec-25) replaces the Atomic Energy Act and the nuclear liability law, allowing private and foreign participation (private equity capped at 49%); NPCIL's 220MW small-reactor RFP drew six industrial groups"],
