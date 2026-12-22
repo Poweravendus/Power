@@ -46,7 +46,7 @@ OL.re_award(B); OL.re_complex(B); OL.re_tariffs(B); OL.re_pipeline(B); OL.re_del
 OL.bess_awards(B); OL.bess_commissioned(B); OL.bess_outlook(B)
 OL.p3_base(B); OL.p3_table(B); OL.p3_scen(B); OL.cap_additions(B); OL.p3_energy(B)
 sys.path.append('/home/user/Power/builder'); import firm_power_slide as FP; FP.firm_power(B)
-import mfg_user_slides as MU; MU.mfg_demand_capacity(B); MU.mfg_players(B); REm.part_mfg(B); part_trans(B, header_only=True) if 'header_only' in part_trans.__code__.co_varnames else None; OL.trans_execution(B); OL.trans_tbcb(B); OL.trans_outlook(B); import iex_slides as IX; IX.part_iex(B)
+import mfg_user_slides as MU; MU.mfg_demand_capacity(B); MU.mfg_dcr_p33(B); REm.part_mfg(B); part_trans(B, header_only=True) if 'header_only' in part_trans.__code__.co_varnames else None; OL.trans_execution(B); OL.trans_tbcb(B); OL.trans_outlook(B); import iex_slides as IX; IX.part_iex(B)
 B.save()
 import postfix; print('date runs fixed', postfix.run(B.out_pptx))
 print('slides', B.n)

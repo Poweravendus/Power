@@ -215,33 +215,48 @@ def part_solar_wind(B):
 
 
 def part_mfg(B):
-    wm = WB['Solar Module Sold (MW)']; wc = WB['Solar Cell Sold (MW)']
-    months = [f"{m}-{y}" for y in ('25', '26') for m in ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']][:22]
-    mod = [wm.cell(76, c).value for c in range(2, 24)]
-    cel = [wc.cell(22, c).value for c in range(2, 24)]
-    mp = [(wm.cell(r, 1).value, wm.cell(r, 3).value, wm.cell(r, 6).value) for r in range(100, 113)]
-    cp = [(wc.cell(r, 1).value, wc.cell(r, 3).value, wc.cell(r, 6).value) for r in range(44, 53)]
-    mt = (wm.cell(114, 2).value, wm.cell(114, 3).value, wm.cell(114, 5).value, wm.cell(114, 6).value)
-    ct = (wc.cell(54, 2).value, wc.cell(54, 3).value, wc.cell(54, 5).value, wc.cell(54, 6).value)
+    """DCR sales from the user's NISE file (Solar_modules_and_cells, recalculated copy), Jan-25 to Nov-26."""
+    import openpyxl
+    W = openpyxl.load_workbook('/home/user/Power/builder/cache/dcr_sales_recalc.xlsx', data_only=True)
+    wm, wc = W['Solar Module Sold (MW)'], W['Solar Cell Sold (MW)']
+    def find(ws, label, start=1):
+        return next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or '').strip().upper() == label.upper())
+    mtot, ctot = find(wm, 'TOTAL'), find(wc, 'TOTAL')
+    mfy, cfy = find(wm, 'Player', 90), find(wc, 'Player', 40)          # fiscal-year tables
+    mfy_t, cfy_t = find(wm, 'Total', mfy), find(wc, 'Total', cfy)
+    ncol = max(c for c in range(2, 40) if isinstance(wm.cell(mtot, c).value, (int, float)))
+    months = [f"{m}-{y}" for y in ('25', '26') for m in ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']][:ncol - 1]
+    nm = len([x for x in months if x.endswith('26') and x[:3] not in ('Jan', 'Feb', 'Mar')])
+    P = f'{nm}MFY27'; P0 = f'{nm}MFY26'
+    mod = [wm.cell(mtot, c).value for c in range(2, ncol + 1)]
+    cel = [wc.cell(ctot, c).value for c in range(2, ncol + 1)]
+    mt = tuple(wm.cell(mfy_t, c).value for c in (2, 3, 5, 6)); ct = tuple(wc.cell(cfy_t, c).value for c in (2, 3, 5, 6))
+    mp = [(wm.cell(r, 1).value, wm.cell(r, 6).value or 0) for r in range(mfy + 1, mfy_t) if wm.cell(r, 1).value != 'Others']
+    cp = [(wc.cell(r, 1).value, wc.cell(r, 6).value or 0) for r in range(cfy + 1, cfy_t) if wc.cell(r, 1).value != 'Others']
+    mo_ = wm.cell(mfy_t - 1, 6).value or 0
+    mp.sort(key=lambda x: x[1]); cp.sort(key=lambda x: x[1])
     B.slide('Manufacturing', 'Renewables',
-        f"DCR Solar Manufacturing – domestic-content module sales up {pct(mt[3]/mt[2]-1,0)} and cell sales up {ct[3]/ct[2]:.1f}x YoY in 7MFY27 as ALMM-II (cells) kicks in",
+        f"DCR Solar Manufacturing – domestic-content module sales up {pct(mt[3]/mt[2]-1,0)} and cell sales up {ct[3]/ct[2]:.1f}x YoY in {P} as ALMM-II (cells) kicks in",
         [{'kind': 'bar', 'title': 'DCR Module and Cell Sales, MW (monthly)', 'cats': months,
           'series': [('DCR modules sold', mod), ('DCR cells sold', cel)], 'fmt': '#,##0', 'colors': ['336699', 'FFC000'], 'label_series': ['DCR cells sold']},
-         {'kind': 'bar', 'title': 'DCR Module and Cell Sales – FY25, FY26, 7MFY26, 7MFY27 (GW)', 'cats': ['FY25', 'FY26', '7MFY26', '7MFY27'],
+         {'kind': 'bar', 'title': f'DCR Module and Cell Sales – FY25, FY26, {P0}, {P} (GW)', 'cats': ['FY25', 'FY26', P0, P],
           'series': [('Modules', [x / 1000 for x in mt]), ('Cells', [x / 1000 for x in ct])], 'fmt': '0.0', 'colors': ['336699', 'FFC000']}],
-        [f"DCR module sales rose from {mt[0]/1000:.1f}GW (FY25) to {mt[1]/1000:.1f}GW (FY26); 7MFY27 sales are {mt[3]/1000:.1f}GW (+{pct(mt[3]/mt[2]-1,0)} YoY)",
-         f"DCR cell sales grew faster: {ct[1]/1000:.1f}GW in FY26 and {ct[3]/1000:.1f}GW in 7MFY27 ({ct[3]/ct[2]:.1f}x YoY) – monthly cell sales now exceed 1GW",
+        [f"DCR module sales rose from {mt[0]/1000:.1f}GW (FY25) to {mt[1]/1000:.1f}GW (FY26); {P} sales are {mt[3]/1000:.1f}GW (+{pct(mt[3]/mt[2]-1,0)} YoY)",
+         f"DCR cell sales grew faster: {ct[1]/1000:.1f}GW in FY26 and {ct[3]/1000:.1f}GW in {P} ({ct[3]/ct[2]:.1f}x YoY) – monthly cell sales now run at ~1GW",
          "ALMM List-II (domestic cells) applies to projects from Jun'26, so DCR cell demand is set to rise sharply",
          "Domestic cell capacity (30GW in FY26) is far below module capacity (172GW), so DCR modules sell at a premium until new cell lines ramp up"],
-        SRC_DCR, note="DCR sales per NISE DCR portal (Solar Module Sold / Solar Cell Sold sheets). FY26 modules 17,348MW here vs 16,190MW in DCR sheet - this sheet used. 7M = Apr-Oct.")
+        SRC_DCR, note=f"DCR sales per NISE DCR portal (user file Solar_modules_and_cells, Jan-25 to {months[-1]}); fiscal-year tables in the same sheets. {P} = Apr-{months[-1]}.")
+    top3 = lambda L: ', '.join(f"{n} ({v:,.0f}MW)" for n, v in L[::-1][:3])
     B.slide('Manufacturing', 'Renewables',
-        "DCR Market Share – Waaree, Adani and Premier lead 7MFY27 module sales; Premier, Tata Power and Jupiter lead cells",
-        [{'kind': 'hbar', 'title': 'DCR Module Sales by Manufacturer – 7MFY27, MW', 'cats': [k for k, _, _ in sorted(mp, key=lambda x: x[2])],
-          'series': [('7MFY27', [v for _, _, v in sorted(mp, key=lambda x: x[2])])], 'fmt': '#,##0'},
-         {'kind': 'hbar', 'title': 'DCR Cell Sales by Manufacturer – 7MFY27, MW', 'cats': [k for k, _, _ in sorted(cp, key=lambda x: x[2])],
-          'series': [('7MFY27', [v for _, _, v in sorted(cp, key=lambda x: x[2])])], 'fmt': '#,##0', 'colors': ['FFC000']}],
-        [f"Module sales: Waaree ({mp[3][2]:,.0f}MW), Adani ({mp[1][2]:,.0f}MW) and Premier ({mp[4][2]:,.0f}MW) lead 7MFY27; Tata Power fell to {mp[0][2]:,.0f}MW from {mp[0][1]:,.0f}MW in FY26",
-         f"Cell sales: Premier ({cp[0][2]:,.0f}MW), Tata Power ({cp[4][2]:,.0f}MW) and Jupiter ({cp[3][2]:,.0f}MW) lead; Emmvee ramped up to {cp[8][2]:,.0f}MW",
+        f"DCR Market Share – {', '.join(n for n, _ in mp[::-1][:2])} and {mp[-3][0]} lead {P} module sales; {', '.join(n for n, _ in cp[::-1][:2])} and {cp[-3][0]} lead cells",
+        [{'kind': 'hbar', 'title': f'DCR Module Sales by Manufacturer – {P}, MW', 'cats': [k for k, _ in mp],
+          'series': [(P, [v for _, v in mp])], 'fmt': '#,##0'},
+         {'kind': 'hbar', 'title': f'DCR Cell Sales by Manufacturer – {P}, MW', 'cats': [k for k, _ in cp],
+          'series': [(P, [v for _, v in cp])], 'fmt': '#,##0', 'colors': ['FFC000']}],
+        [f"Module sales: {top3(mp)} lead {P}",
+         f"Cell sales: {top3(cp)} lead",
          "Integrated players (Adani, Tata, Premier, Waaree, ReNew) use most of their cells captively – external cell sales understate their output",
-         f"'Others' (many smaller makers) are ~{wm.cell(113, 6).value/mt[3]*100:.0f}% of module sales – a fragmented, oversupplied segment"],
-        SRC_DCR, layout='2side', note='Rows 100-113 (modules) and 44-53 (cells) of the Solar Module/Cell Sold sheets. Others excluded from charts.')
+         f"'Others' (many smaller makers) are ~{mo_/mt[3]*100:.0f}% of module sales – a fragmented, oversupplied segment"],
+        SRC_DCR, layout='2side', note='Fiscal-year tables of the Solar Module/Cell Sold sheets (user NISE file). Others = balancing figure.')
+
+

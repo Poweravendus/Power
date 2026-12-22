@@ -581,7 +581,7 @@ class Deck:
             tb.text_frame.paragraphs[0].alignment = 2
             y = Emu(y + int(0.035 * self.H)); h = Emu(h - int(0.035 * self.H))
         nr, nc = len(rows) + 1, len(header)
-        rh = min(int(h / nr), int(spec.get('max_row', 0.032) * self.H))
+        rh = min(int(h / nr), int(spec.get('max_row', 0.045) * self.H))
         gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(rh * nr))
         t = gt.table
         tblPr = t._tbl.tblPr
@@ -592,7 +592,9 @@ class Deck:
         if widths:
             tot = sum(widths)
             for i, wd in enumerate(widths): t.columns[i].width = Emu(int(w * wd / tot))
-        fs = spec.get('font', 7)
+        # readable tables: at least 9pt, but never more than the row height allows on one line
+        fs = max(spec.get('font', 7), 9)
+        fs = round(min(fs, max(7.5, rh / 12700 * 0.6)) * 2) / 2
         for r in range(nr):
             t.rows[r].height = Emu(rh)
             for c in range(nc):

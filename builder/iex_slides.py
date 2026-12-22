@@ -77,29 +77,54 @@ def volumes(B):
 
 # ------------------------------------------------------------------ 2. liquidity: buy vs sell bids
 def liquidity(B):
-    D = T('T_DAM_FY'); R = T('T_RTM_FY'); DM = T('T_DAM_Monthly'); RM = {r['Month']: r for r in T('T_RTM_Monthly')}
-    d24, d26, d27 = row('T_DAM_FY', 'FY24'), row('T_DAM_FY', 'FY26'), row('T_DAM_FY', '8MFY27')
-    r24, r26, r27 = row('T_RTM_FY', 'FY24'), row('T_RTM_FY', 'FY26'), row('T_RTM_FY', '8MFY27')
-    sep, octo = next(r for r in DM if r['Month'] == 'Sep-26'), next(r for r in DM if r['Month'] == 'Oct-26')
-    nov = next(r for r in DM if r['Month'] == 'Nov-26')
-    sol_unc = d27['Solar-hour sell bids bn units'] - d27['Solar-hour cleared bn units']
-    bars = lambda X: [('Buy bids', [r['Buy bids bn units'] for r in X]), ('Sell bids', [r['Sell bids bn units'] for r in X]), ('Cleared volume', [r['Cleared bn units'] for r in X])]
-    mc = [mdate(r['Month']) for r in DM]
+    """Sell/buy bid ratio drives the price: plenty of sell bids = cheap power, buyers outbidding = expensive power."""
+    D = T('T_DAM_FY'); DM = T('T_DAM_Monthly')
+    d26, d27, d23 = row('T_DAM_FY', 'FY26'), row('T_DAM_FY', '8MFY27'), row('T_DAM_FY', 'FY23')
+    M = [r for r in DM if mdate(r['Month']) >= mdate('Apr-24')]
+    sep, octo, nov = (next(r for r in DM if r['Month'] == m) for m in ('Sep-26', 'Oct-26', 'Nov-26'))
+    rs = lambda r, k: r[k + ' sell bids bn units'] / r[k + ' buy bids bn units']
     B.slide(SEC, ICON,
-        f"Liquidity – DAM sell bids reached {d26['Sell/buy x']:.1f}x buy bids in FY26, leaving {d26['Uncleared sell bn units']:.0f}bn units unsold; in 8MFY27 buyers outbid sellers ({d27['Sell/buy x']:.2f}x) as Sep–Oct'26 shortages hit",
-        [{'kind': 'bar', 'title': 'IEX DAM – Buy Bids, Sell Bids and Cleared Volume, bn units', 'cats': [r['FY'] for r in D], 'series': bars(D),
-          'colors': [NAVY, AMB, LB], 'fmt': '0', 'gap': 60},
-         {'kind': 'bar', 'title': 'IEX RTM – Buy Bids, Sell Bids and Cleared Volume, bn units', 'cats': [r['FY'] for r in R], 'series': bars(R),
-          'colors': [NAVY, AMB, LB], 'fmt': '0', 'gap': 60},
-         {'kind': 'line', 'title': 'Uncleared Sell Bids (sell bids less cleared volume), bn units a month', 'cats': mc,
-          'series': [('DAM', [r['Uncleared sell MU'] / 1000 for r in DM]), ('RTM', [RM[r['Month']]['Uncleared sell MU'] / 1000 if r['Month'] in RM else None for r in DM])],
-          'colors': [NAVY, LB], 'fmt': '0', 'clean': True, 'show_vaxis': True, 'vmin': 0, 'date_major': 12,
-          'highlight': {'from': str(mdate('Sep-26')), 'to': str(mdate('Oct-26')), 'label': "Sep–Oct'26"}}],
-        [f"DAM sell bids rose from {d24['Sell bids bn units']:.0f}bn units in FY24 to {d26['Sell bids bn units']:.0f}bn units in FY26, but cleared volume only went from {d24['Cleared bn units']:.0f} to {d26['Cleared bn units']:.0f}bn units; RTM sell bids rose from {r24['Sell bids bn units']:.0f} to {r26['Sell bids bn units']:.0f}bn units",
-         f"Most unsold power is daytime: in 8MFY27, {sol_unc:.0f}bn units of the {d27['Uncleared sell bn units']:.0f}bn units of uncleared DAM sell bids were in solar hours (09–17h)",
-         f"Sep–Oct'26 flipped the market: DAM buy bids hit {sep['Buy bids MU'] / 1000:.0f}bn and {octo['Buy bids MU'] / 1000:.0f}bn units against sell bids of {sep['Sell bids MU'] / 1000:.0f}bn and {octo['Sell bids MU'] / 1000:.0f}bn units",
-         f"Nov'26 is back to sell bids at {nov['Sell/buy x']:.1f}x buy bids; RTM followed the same pattern ({r27['Sell/buy x']:.2f}x in 8MFY27 vs {r26['Sell/buy x']:.1f}x in FY26)"],
-        SRC, layout='top2b1', note="IEX 15-minute block data (dam/rtm market-snapshot), volumes MW/4 = MWh. Uncleared sell bids = sell bids - cleared volume. Solar hours = 09:00-17:00 blocks. RTM starts Jun-2020 (FY21 = 10 months). Sheets T_DAM_FY, T_RTM_FY, T_DAM_Monthly, T_RTM_Monthly.")
+        f"Bids Drive Prices – when sell bids ran at {d26['Sell/buy x']:.1f}x buy bids in FY26 the DAM averaged Rs{d26['Avg price Rs/kWh']:.1f}/kWh; in 8MFY27 buyers outbid sellers ({d27['Sell/buy x']:.2f}x) and the price rose to Rs{d27['Avg price Rs/kWh']:.1f}",
+        [{'kind': 'barline', 'title': 'IEX DAM – Sell Bids / Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['FY'] for r in D],
+          'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in D]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in D], 'line')],
+          'fmt': '0.00', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 7, 'vmin': 0, 'vmax': 2.2},
+         {'kind': 'barline', 'title': 'IEX DAM by Month – Sell Bids / Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['Month'] for r in M],
+          'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in M]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in M], 'line')],
+          'fmt': '0.0', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 10, 'vmin': 0, 'vmax': 3, 'labels': False, 'line_labels': False, 'show_vaxis': True,
+          'highlight': {'from': 'Sep-26', 'to': 'Oct-26', 'label': "Sep–Oct'26"}},
+         {'kind': 'bar', 'title': 'IEX DAM – Sell Bids / Buy Bids in Solar (09–17h) vs Non-solar Hours, x', 'cats': [r['FY'] for r in D],
+          'series': [('Solar hours', [rs(r, 'Solar-hour') for r in D]), ('Non-solar hours', [rs(r, 'Non-solar') for r in D])],
+          'fmt': '0.0', 'colors': [AMB, NAVY], 'gap': 60}],
+        [f"The price follows the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 the most ({d26['Sell/buy x']:.1f}x) and the lowest in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
+         f"Sep–Oct'26 flipped the market: buy bids of {sep['Buy bids MU']/1000:.0f}bn and {octo['Buy bids MU']/1000:.0f}bn units met sell bids of {sep['Sell bids MU']/1000:.0f}bn and {octo['Sell bids MU']/1000:.0f}bn, and prices averaged Rs{sep['Avg price Rs/kWh']:.1f} and Rs{octo['Avg price Rs/kWh']:.1f}/kWh",
+         f"The split is by time of day: in solar hours sellers still offer {rs(d27, 'Solar-hour'):.1f}x what buyers want, but outside them only {rs(d27, 'Non-solar'):.2f}x – evenings are short of power",
+         f"Nov'26 eased to {nov['Sell/buy x']:.1f}x as demand cooled; a hot, dry year keeps evening prices high"],
+        SRC, layout='top2b1', note="IEX DAM 15-minute block data (dam/market-snapshot): sell/buy = total sell bids / total purchase bids (MWh). Average price = simple average of 15-minute MCPs. Solar hours = 09:00-17:00 blocks.")
+
+
+def cap_blocks(B):
+    """Merchant year: blocks clearing at the Rs10/kWh cap."""
+    import json
+    C = json.load(open('/tmp/claude-0/s/825975579187/scratchpad/iexdata/cap_blocks.json'))
+    ks = ['8MFY25', '8MFY26', '8MFY27']
+    hrs = [f'{h:02d}h' for h in range(24)]
+    capH = lambda k: [C[k]['capH'].get(str(h), 0) for h in range(24)]
+    c26, c27 = C['8MFY26'], C['8MFY27']
+    night = sum(capH('8MFY27')[h] for h in range(0, 8)); eve = sum(capH('8MFY27')[h] for h in range(17, 24))
+    B.slide(SEC, ICON,
+        f"Merchant Year – {c27['cap']:,} DAM blocks cleared at the Rs10/kWh cap in 8MFY27, {c27['cap']/c26['cap']:.1f}x 8MFY26; sellers earned Rs{c27['revcap_bn']:.0f}bn on power sold at the cap vs Rs{c26['revcap_bn']:.0f}bn a year earlier",
+        [{'kind': 'bar', 'title': 'IEX DAM – 15-minute Blocks Cleared at the Rs10/kWh Cap (Apr–Nov)', 'cats': ks,
+          'series': [('Blocks at cap', [C[k]['cap'] for k in ks])], 'fmt': '#,##0', 'colors': [NAVY], 'gap': 80},
+         {'kind': 'bar', 'title': 'Volume Sold at the Cap (bn units) and Its Value (Rs bn), Apr–Nov', 'cats': ks,
+          'series': [('Volume at cap, bn units', [C[k]['volcap_bn'] for k in ks]), ('Value at cap, Rs bn', [C[k]['revcap_bn'] for k in ks])],
+          'fmt': '0.0', 'colors': [LB, AMB], 'gap': 80},
+         {'kind': 'bar', 'title': 'IEX DAM Blocks at the Cap by Hour of Day – 8MFY26 vs 8MFY27', 'cats': hrs,
+          'series': [('8MFY26', capH('8MFY26')), ('8MFY27', capH('8MFY27'))], 'fmt': '0', 'colors': [GRY, NAVY], 'labels': False, 'show_vaxis': True}],
+        [f"{c27['cap']/c27['blocks']*100:.0f}% of all DAM blocks in 8MFY27 cleared at the Rs10 cap, against {c26['cap']/c26['blocks']*100:.0f}% a year earlier",
+         f"The cap now binds through the night as well as the evening: {night:,} cap blocks fell between midnight and 8am and {eve:,} between 5pm and midnight; in solar hours almost none",
+         f"Power sold at the cap rose to {c27['volcap_bn']:.1f}bn units ({c27['volcap_bn']/c27['vol_bn']*100:.0f}% of DAM volume), worth Rs{c27['revcap_bn']:.0f}bn – {c27['revcap_bn']/c27['rev_bn']*100:.0f}% of all DAM value",
+         "Merchant and short-term sellers with evening capacity (coal, gas, hydro, storage) gained most; buyers hit the cap and went unserved"],
+        SRC, layout='top2b1', note="IEX DAM 15-minute data (R_DAM_15min in IEX_Market_Database.xlsx), Apr-Nov of each year. Cap = MCP >= Rs9,999/MWh (price ceiling Rs10/kWh). Volume = scheduled MW / 4; value = volume x MCP.")
 
 
 # ------------------------------------------------------------------ 3. prices
@@ -241,4 +266,4 @@ def igx(B):
 
 
 def part_iex(B):
-    volumes(B); liquidity(B); prices(B); hourly(B); splitting(B); green(B); igx(B)
+    volumes(B); liquidity(B); cap_blocks(B); hourly(B); igx(B)

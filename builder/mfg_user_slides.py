@@ -73,3 +73,54 @@ def mfg_players(B):
         SRC, layout='2side',
         note="Solar_Demand_Supply.xlsx Supply sheet (user model) rows 25-43 (cells) and 46-56 (ingot-wafer); updates logged in its Change_Log sheet (ALMM List-II Rev-15, 26-Nov-2026; company filings). "
              "ALMM-II for open access / net metering: MNRE OM 16-Dec-2026.")
+
+
+def mfg_dcr_p33(B):
+    """Dec-25 report page-33 format: DCR demand-supply table + top cell and ingot-wafer players."""
+    wb = openpyxl.load_workbook(RECALC, data_only=True); X = wb['DCR Demand Supply']
+    v = lambda r, c: X.cell(r, c).value
+    f1 = lambda x: '-' if x is None or abs(x) < 0.05 else (f'{x:.0f}' if abs(x) >= 10 else f'{x:.1f}')
+    cols = range(3, 9)                                     # FY25..FY30E
+    rows, bold, fill = [], [], {}
+    def add(label, r, fmt=f1, b=False, fl=None):
+        rows.append([label] + [fmt(v(r, c)) if v(r, c) is not None else '' for c in cols])
+        if b: bold.append(len(rows) - 1)
+        if fl: fill[len(rows) - 1] = fl
+    rows.append(['DCR demand – AC'] + [''] * 6); fill[0] = 'ADC1D6'; bold.append(0)
+    add('  Rooftop & PM-KUSUM', 9); add('  C&I', 10); add('  Utility scale', 11); add('Total', 12, b=True)
+    add('Conversion factor (DC/AC)', 14, fmt=lambda x: f'{x:.1f}x')
+    add('Total India demand – DC (a)', 20, b=True, fl='ADC1D6')
+    rows.append(['Supply – end of year'] + [''] * 6); fill[len(rows) - 1] = 'ADC1D6'; bold.append(len(rows) - 1)
+    add('  TOPCon cells', 23); add('  Non-TOPCon cells', 24); add('Total India supply (b)', 25, b=True)
+    add('Avg TOPCon capacity available', 30); add('Utilisation', 31, fmt=lambda x: f'{x*100:.0f}%')
+    add('Actual TOPCon supply (c)', 32, b=True)
+    add('Net deficit (a – c)', 34, b=True, fl='FFC000')
+    d = {y: v(34, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
+    dem = {y: v(20, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
+    # players table (right)
+    def block(r0, title):
+        out = [[title, 'FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY30E %']]
+        r = r0 + 1
+        while X.cell(r, 2).value:
+            nm = str(X.cell(r, 2).value).replace(' Ltd', '').replace(' Enterprises', '').replace(' International', '').replace('Vikram solar', 'Vikram Solar').strip()
+            out.append([nm] + [f1(X.cell(r, c).value) for c in range(3, 10)] + [f"{(X.cell(r, 10).value or 0)*100:.0f}%"]); r += 1
+        return out
+    cell_b = block(38, 'Cell top players'); r_w = 38 + len(cell_b) + 1
+    wafer_b = block(r_w, 'Ingot & wafer top players')
+    prow = cell_b[1:] ; wrow = wafer_b[1:]
+    right = prow + [wafer_b[0]] + wrow
+    hdr2 = cell_b[0]
+    fills2 = {len(prow) - 1: '336699', len(prow): '336699', len(right) - 1: '336699'}
+    B.slide('Manufacturing', 'Renewables',
+        f"DCR Demand–Supply – with domestic cells assumed mandatory for all projects from FY28E, demand jumps to {dem['FY28E']:.0f}GW DC and the cell shortfall peaks at ~{d['FY28E']:.0f}GW, closing to ~{d['FY30E']:.0f}GW by FY30E as new TOPCon lines ramp up",
+        [{'kind': 'table', 'title': 'DCR Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
+          'widths': [2.6, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], 'font': 9, 'max_row': 0.045, 'bold_rows': tuple(bold), 'fill_rows': fill},
+         {'kind': 'table', 'title': 'Top Cell and Ingot-Wafer Players, GW (year end)', 'header': hdr2, 'rows': right,
+          'widths': [1.9] + [0.62] * 7 + [0.8], 'font': 8.5, 'max_row': 0.045, 'bold_rows': (len(prow) - 1, len(prow), len(right) - 1), 'fill_rows': fills2}],
+        [f"Today only rooftop and PM-KUSUM projects must use domestic cells; we assume C&I and utility projects follow from FY28E",
+         f"Effective TOPCon supply is the average of opening and closing capacity at 70% utilisation, as new lines take time to stabilise",
+         f"Shortfall of ~{d['FY27E']:.0f}GW in FY27E and ~{d['FY28E']:.0f}GW in FY28E supports domestic-cell prices; it narrows to ~{d['FY30E']:.0f}GW by FY30E as Reliance, Waaree, Vikram and Avaada ramp up",
+         "Wafers stay the gap: ingot-wafer capacity is 2.5GW today against 30GW of cells"],
+        SRC, layout='2side',
+        note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply' (linked to its Demand and Supply sheets). Non-TOPCon (PERC) capacity per ALMM List-II, held flat. "
+             "Rooftop includes residential and C&I rooftop; PM-KUSUM in off-grid. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
