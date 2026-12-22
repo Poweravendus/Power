@@ -1,5 +1,7 @@
 # Daily scan for reason-based ideas (TRIAL)
 
+**Not in use (22-Dec-2026): the user does not want a daily list. Kept as the scoring reference; the history test in REASON_TEST_SPEC.md comes first.**
+
 Started 22-Dec-2026. Purpose: catch stocks that move, or should move, on a reason (order, approval, deal, policy, theme news) before results show it.
 Status: a trial list. The scores and cut-offs below are judgement, not proven. They change only when the look-back by reason type or the log gives evidence, never to make one past winner fit.
 Skip the letter section if the user has asked to hold it.
