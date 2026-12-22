@@ -35,7 +35,11 @@ for a, k in sw:
     if a[0] == 'Solar': B.slide(*a, **k)
 OL.solar_plf(B); OL.re_developers(B); OL.re_grid(B)
 for a, k in sw:
-    if a[0] == 'Wind': B.slide(*a, **k)
+    if a[0] == 'Wind':
+        B.slide(*a, **k); _wn = globals().get('_wn', 0) + 1; globals()['_wn'] = _wn
+        if _wn == 1: OL.wind_potential(B)
+        if _wn == 2:
+            import rebids as _RB; OL.wind_demand(B, _RB)
 OL.wind_wtg(B)
 REm.part_auctions(B); OL.re_pipeline(B); OL.re_outlook(B)
 OL.bess_awards(B); OL.bess_tariffs(B); OL.bess_commissioned(B); OL.bess_outlook(B)

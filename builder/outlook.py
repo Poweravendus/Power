@@ -604,13 +604,66 @@ def re_grid(B):
 def wind_wtg(B):
     B.slide('Wind', 'Renewables',
         "Wind Turbine Supply – India can make ~24GW of turbines a year against ~6GW of installations; Suzlon (6GW) and Inox (4.4GW) hold order books of ~1.7 years of today's market",
-        [{'kind': 'bar', 'title': 'Wind Turbine Manufacturing Capacity vs Installations, GW', 'cats': ['Domestic WTG manufacturing capacity (per year)', 'Wind added FY26', 'Wind added 7MFY27'],
-          'series': [('GW', [24.0, 6.1, 3.4])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+        [{'kind': 'bar', 'title': 'Wind Turbine Manufacturing Capacity vs Installations, GW', 'cats': ['Domestic WTG manufacturing capacity (per year)', 'Wind added FY26', 'Wind added 8MFY27'],
+          'series': [('GW', [24.0, 6.1, 3.7])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'bar', 'title': 'Order Book of the Two Largest Indian Turbine Makers, GW', 'cats': ['Suzlon (Q2FY27)', 'Inox Wind (Jul-26)'],
           'series': [('Order book, GW', [6.0, 4.4])], 'fmt': '0.0', 'colors': [LB], 'gap': 80}],
-        ["India has ~24GW a year of domestic turbine manufacturing capacity, about four times the record ~6GW installed in FY26 – turbines are not the constraint",
-         "Suzlon has a 6GW+ order book (78% from PSU and C&I customers) and delivered a record 710MW in Q2FY27; Inox Wind has ~4.4GW of orders and 2.5GW a year of capacity",
-         "Turbines are getting bigger – Suzlon's 5MW S175 and Inox's 4.45MW platform – which lifts output per site and lowers cost per unit",
-         "The binding constraints are land, right of way and transmission, not equipment"],
+        ["India can make ~24GW of turbines a year (Suzlon ~4.5GW, Inox Wind ~2.5GW), about four times FY26's record ~6GW of installations – turbines are not the constraint",
+         "Suzlon has a 6GW+ order book (78% from PSU and C&I customers) and delivered a record 710MW in Q2FY27; Inox Wind has ~4.4GW of orders",
+         "Turbines are getting bigger – Suzlon's 5MW S175 and Inox's 4.45MW platform – lifting output per site and lowering cost per unit",
+         "MNRE's local-content rule for wind (ALMM, Jul-25) requires Indian-made nacelles, blades, towers and key parts after a grace period; Envision, Adani and Suzlon commissioned the most wind in FY26"],
         'Source: Company filings, PIB, MNRE, Avendus Spark Research',
-        note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land).")
+        note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land). Suzlon capacity ~4.5GW: Suzlon annual report FY26 / Q1FY27 presentation. ALMM wind (31-Jul-25, six components, grandfathering 18m C&I / 36m IPP): MNRE order, as described in Suzlon filings. Top three OEMs by FY26 commissioning: JMK Research FY2026 report card (no shares published).")
+
+
+# ================================================================== Wind deep-dive (22-Dec-2026, from Sep-2023 deck gap review; India only)
+NIWE150 = [('Rajasthan', 284.25), ('Gujarat', 180.79), ('Maharashtra', 173.86), ('Karnataka', 169.25), ('Andhra Pradesh', 123.33),
+           ('Tamil Nadu', 95.11), ('Madhya Pradesh', 55.37), ('Telangana', 54.75)]
+NIWE150_TOT = 1163.86
+
+
+def wind_potential(B):
+    import csv
+    st = {r['State']: float(r['Wind']) / 1000 for r in csv.DictReader(open('/home/user/Power/builder/statewise_RE_2026-11.csv'))}
+    inst = [st.get(n, 0) for n, _ in NIWE150]; pot = [p for _, p in NIWE150]
+    tap = [i / p for i, p in zip(inst, pot)]; tot_i = st['Total (MW)']
+    order = sorted(range(len(NIWE150)), key=lambda i: -tap[i])
+    B.slide('Wind', 'Renewables',
+        f"Wind Potential – India has tapped only ~{tot_i/NIWE150_TOT*100:.0f}% of its {NIWE150_TOT:,.0f}GW onshore wind potential; Tamil Nadu and Gujarat are ~10–13% used, Rajasthan – the largest resource – only ~2%",
+        [{'kind': 'bar', 'title': "Wind Potential at 150m Hub Height vs Installed Capacity (Nov'26), GW", 'cats': [n for n, _ in NIWE150],
+          'series': [('Potential (NIWE, 150m)', pot), ('Installed', inst)], 'fmt': '0', 'colors': [GRY, LB]},
+         {'kind': 'bar', 'title': 'Share of Wind Potential Already Installed, %', 'cats': [NIWE150[i][0] for i in order],
+          'series': [('Installed / potential', [tap[i] for i in order])], 'fmt': '0.0%', 'colors': [NAVY], 'gap': 60}],
+        [f"NIWE puts India's onshore wind potential at {NIWE150_TOT:,.0f}GW at 150m hub height (696GW at 120m); {tot_i:.1f}GW is installed, about {tot_i/NIWE150_TOT*100:.0f}%",
+         f"Eight states hold ~98% of the potential; Tamil Nadu ({tap[5]*100:.0f}% used) and Gujarat ({tap[1]*100:.0f}%) are the most developed",
+         f"Rajasthan has the largest potential ({pot[0]:.0f}GW) but only {inst[0]:.1f}GW installed ({tap[0]*100:.0f}%); Maharashtra, Andhra Pradesh and Telangana are also largely untapped",
+         "Taller towers and bigger rotors raise the usable resource – potential rises ~70% from 120m to 150m hub height – so land and evacuation, not wind, limit growth"],
+        'Source: NIWE, MNRE, Avendus Spark Research',
+        note="Potential: NIWE Wind Potential Atlas (150m hub height), as cited by MNRE/PIB: Rajasthan 284.25, Gujarat 180.79, Maharashtra 173.86, Karnataka 169.25, Andhra Pradesh 123.33, Tamil Nadu 95.11, Madhya Pradesh 55.37, Telangana 54.75GW; India 1,163.86GW (120m: 695.5GW). Installed: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv).")
+
+
+def wind_demand(B, RB):
+    from collections import defaultdict
+    yrs = list(range(2019, 2028)); cats = [RB.lab(y) for y in yrs]
+    plain = defaultdict(float); cx = defaultdict(float)
+    for r in RB.ROWS:
+        if r['fy'] is None: continue
+        if r['ctype'] == 'Wind': plain[r['fy']] += r['mw'] / 1000
+        elif r['ctype'] in ('Hybrid', 'Hybrid + ESS', 'FDRE', 'RTC', 'Peak Power Supply'): cx[r['fy']] += r['mw'] / 1000
+    pw = [plain[y] for y in yrs]; ew = [0.3 * cx[y] for y in yrs]; tw = [a + b for a, b in zip(pw, ew)]
+    s, t = RB.share(lambda r: r['ctype'] == 'Wind', tuple(range(2021, 2028)))
+    NM = {'Jsw Energy': 'JSW Energy', 'Sjvn': 'SJVN', 'Nlc': 'NLC', 'Kpi Green Energy': 'KPI Green', 'Renew': 'ReNew'}
+    top = [(NM.get(k, k), v / 1000) for k, v in s if k not in ('Others', 'Unattributed')][:8]
+    i24, i25, i26, i27 = (yrs.index(y) for y in (2024, 2025, 2026, 2027))
+    B.slide('Wind', 'Renewables',
+        f"Wind Demand – counting the wind inside hybrid, FDRE and RTC awards, we estimate ~{tw[i25]:.0f}GW of wind was awarded in FY25 and ~{tw[i27]:.0f}GW in 8MFY27, well above plain wind auctions",
+        [{'kind': 'stacked', 'totals': True, 'title': 'Wind Awarded: Plain Wind Auctions + Estimated Wind inside Hybrid / FDRE / RTC Awards, GW', 'cats': cats,
+          'series': [('Plain wind auctions', pw), ('Wind inside hybrid / FDRE / RTC (our estimate)', ew)], 'colors': [LB, NAVY], 'fmt': '0.0;-0.0;;'},
+         {'kind': 'hbar', 'title': f'Top Developers in Plain Wind Auctions, FY21–8MFY27, GW (total {t/1000:.1f}GW)', 'cats': [k for k, _ in top][::-1],
+          'series': [('GW won', [v for _, v in top][::-1])], 'fmt': '0.0', 'gap': 40, 'colors': [LB]}],
+        [f"Since FY20, plain wind auctions have stayed at ~2–4GW a year ({pw[i26]:.1f}GW in FY26, {pw[i27]:.1f}GW in 8MFY27)",
+         f"Most new wind now comes inside hybrid, FDRE and RTC awards: we estimate ~{ew[i24]:.1f}GW in FY24 and ~{ew[i25]:.1f}GW in FY25, when those tenders peaked, and ~{ew[i27]:.1f}GW in 8MFY27",
+         f"JSW Energy has won the most plain wind capacity since FY21 ({top[0][1]:.1f}GW, ~{top[0][1]*1000/t*100:.0f}%); the rest is spread across many developers",
+         "These awards feed installations two to three years later – the FY24–FY25 awarding peak is what supports higher wind additions in FY28E–FY30E"],
+        'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
+        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in the Power DB 'RE Model' (row 55); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
