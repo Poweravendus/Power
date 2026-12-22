@@ -79,6 +79,17 @@ def part_bess(B):
     mwh = {2023: 4000, 2024: 500, 2025: 6450, 2026: 21300, 2027: 11572}
     stor_cx = {2023: 125, 2024: 3137, 2025: 7785, 2026: 6315, 2027: 3220}
     sa = [T['Standalone ESS'].get(y, 0) / 1000 for y in Y]
+    from bess_hours import hours as _hrs
+    re_gwh = {y: 0.0 for y in Y}; re_unst = {y: 0.0 for y in Y}
+    for r in RB.ROWS:
+        if r['fy'] in Y and r['ctype'] != 'Standalone ESS' and r['stor']:
+            try: smw = float(r['stor'])
+            except (TypeError, ValueError): continue
+            h = _hrs(r['scheme'])
+            if h: re_gwh[r['fy']] += smw * h / 1000
+            else: re_unst[r['fy']] += smw / 1000
+    sa_gwh = sum(mwh.values()) / 1000; re_gwh_t = sum(re_gwh.values()); unst = sum(re_unst.values())
+    tot_gw = sum(sa) + sum(stor_cx.values()) / 1000
     AGs = {}
     for r in RB.ROWS:
         if r['ctype'] == 'Standalone ESS' and r['fy'] in Y:
@@ -88,13 +99,13 @@ def part_bess(B):
         f"BESS Awards – standalone BESS awards rose to {sa[3]:.1f}GW / {mwh[2026]/1000:.0f}GWh in FY26 and {sa[4]:.1f}GW / {mwh[2027]/1000:.1f}GWh in 8MFY27; state agencies now lead",
         [{'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded – Standalone BESS and Storage inside RE Projects, GW', 'cats': cats,
           'series': [('Standalone BESS', sa), ('Storage in RE+ESS / FDRE projects', [stor_cx[y] / 1000 for y in Y])], 'colors': ['336699', 'FFC000'], 'fmt': '0.0;-0.0;;'},
-         {'kind': 'stacked', 'totals': True, 'title': 'Standalone BESS Awarded by Agency, GW', 'cats': cats,
-          'series': [(a, [AGs.get(a, {}).get(y, 0) / 1000 for y in Y]) for a in ['SECI', 'NTPC, NHPC, SJVN etc.', 'State agencies']], 'colors': ['336699', 'FFC000', '0EAFE2'], 'fmt': '0.0;-0.0;;'}],
-        [f"Standalone BESS awards: {sa[2]:.1f}GW in FY25, {sa[3]:.1f}GW in FY26 and {sa[4]:.1f}GW in 8MFY27; mostly 2-hour systems, with more 4-hour tenders in FY27",
-         f"Storage bundled into RE projects (solar+ESS, FDRE, peak) adds another {stor_cx[2026]/1000:.1f}GW (FY26) and {stor_cx[2027]/1000:.1f}GW (8MFY27)",
-         "State agencies (GUVNL, MSEDCL, PSPCL, WBSEDCL etc.) win most standalone awards, backed by central viability-gap funding (VGF) for 30GWh; a new Rs145bn VGF scheme (Nov-26) adds 30GWh of BESS and 60GWh of pumped storage to FY31",
-         "~133GWh of storage has been awarded in tenders (incl. RE+storage), against ~20GWh commissioned in India so far (Dec-26)"],
-        SRC_BIDS.replace(', Avendus', ', Ministry of Power, Avendus'), note='MWh parsed from tender names (not a column in bids master). Storage-in-RE MW from bids col L; FY25 may include a duplicated 2GW SECI award. VGF: Ministry of Power second tranche 30GWh, Rs54bn (10-Jun-25, PV magazine India / Business Standard); Cabinet approval 4-Nov-26 of Rs14,500cr VGF for 92GWh (30GWh BESS, 60GWh PSP, 2GWh other; FY27-FY31; 40% DCR for BESS) (PM India / DD News / PV magazine). ~20GWh commissioned: slide on BESS commissioning (CEA + Adani Green 8-Dec-26 disclosure).')
+         {'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded, GWh (where the tender states the duration)', 'cats': cats,
+          'series': [('Standalone BESS', [mwh[y] / 1000 for y in Y]), ('Storage in RE+ESS / FDRE projects', [re_gwh[y] for y in Y])], 'colors': ['336699', 'FFC000'], 'fmt': '0.0;-0.0;;'}],
+        [f"Standalone BESS awards: {sa[2]:.1f}GW / {mwh[2025]/1000:.1f}GWh in FY25, {sa[3]:.1f}GW / {mwh[2026]/1000:.1f}GWh in FY26 and {sa[4]:.1f}GW / {mwh[2027]/1000:.1f}GWh in 8MFY27 – about {mwh[2027]/1000/sa[4]:.1f} hours on average",
+         f"Storage inside RE projects (solar+ESS, FDRE, peak) adds {stor_cx[2026]/1000:.1f}GW / {re_gwh[2026]:.0f}GWh (FY26) and {stor_cx[2027]/1000:.1f}GW / {re_gwh[2027]:.0f}GWh (8MFY27) – mostly 4-hour systems",
+         f"State agencies won {AGs['State agencies'].get(2026,0)/1000:.1f} of {sa[3]:.1f}GW of standalone awards in FY26 and {AGs['State agencies'].get(2027,0)/1000:.1f} of {sa[4]:.1f}GW in 8MFY27, with central viability-gap funding; a new Rs145bn scheme (Nov-26) funds 30GWh of BESS and 60GWh of pumped storage to FY31",
+         f"Since FY23, ~{tot_gw:.0f}GW / {sa_gwh + re_gwh_t:.0f}GWh has been awarded (+{unst:.1f}GW with no stated duration), against 5.3GW / 16.9GWh commissioned by 1-Dec-26"],
+        SRC_BIDS.replace(', Avendus', ', Ministry of Power, Avendus'), note='MWh parsed from tender names (not a column in bids master); storage-in-RE GWh = storage MW (bids col L) x hours stated in the tender name (builder/bess_hours.py), tenders with no stated duration excluded from GWh, shown in GW only. Storage-in-RE MW from bids col L; FY25 may include a duplicated 2GW SECI award. VGF: Ministry of Power second tranche 30GWh, Rs54bn (10-Jun-25, PV magazine India / Business Standard); Cabinet approval 4-Nov-26 of Rs14,500cr VGF for 92GWh (30GWh BESS, 60GWh PSP, 2GWh other; FY27-FY31; 40% DCR for BESS) (PM India / DD News / PV magazine). ~20GWh commissioned: slide on BESS commissioning (CEA + Adani Green 8-Dec-26 disclosure).')
     # tariffs + execution
     op_fy = ['FY24', 'FY25', 'FY26', '8MFY27']; op_cum = [0.138, 0.178, 3.352, 16.934]
     owners = [('ACME', 6.635), ('Adani Green', 6.632), ('Pace Digitek', 0.975), ('IndiGrid', 0.900), ('Juniper', 0.695), ('Others', 16.930 - 6.635 - 6.632 - 0.975 - 0.900 - 0.695)]
@@ -103,9 +114,9 @@ def part_bess(B):
         [{'kind': 'bar', 'title': 'Standalone BESS Tariff (capacity-weighted), Rs mn/MW/month', 'cats': ['FY24', 'FY25', 'FY26', '8MFY27'],
           'series': [('2-hour', [0.450, 0.293, 0.200, 0.254]), ('4-hour', [None, 0.441, 0.382, 0.455])], 'fmt': '0.00', 'colors': ['336699', 'FFC000']}],
         ["2-hour tariffs fell from Rs0.45mn/MW/month (FY24) to Rs0.20mn (FY26); 8MFY27 awards average Rs0.25mn",
-         "4-hour tariffs are Rs0.38–0.46mn/MW/month",
-         f"At Rs0.20–0.25mn/MW/month, a 2-hour system cycling once a day for ~330 days costs ~Rs{2.0e5*12/(2*330*1000):.1f}–{2.5e5*12/(2*330*1000):.1f}/kWh of evening supply – below the 8MFY27 IEX spread of ~Rs4.9/kWh between non-solar (Rs7.05) and solar hours (Rs2.12)",
-         "Storage is also being built at RE plants: Adani Green's Khavda BESS (25-year contract with a private buyer) also eases curtailment; ACME's lets its FDRE projects start supplying"],
+         "4-hour tariffs are Rs0.38–0.46mn/MW/month – per MWh of storage, about the same as 2-hour (~Rs0.10–0.12mn/MWh/month)",
+         f"At Rs0.20–0.25mn/MW/month, a 2-hour system cycling once a day for ~330 days costs ~Rs{2.0e5*12/(2*330*1000):.1f}–{2.5e5*12/(2*330*1000):.1f}/kWh of evening supply, below the 8MFY27 IEX spread of ~Rs4.9/kWh (non-solar Rs7.05 vs solar hours Rs2.12)",
+         "Storage is also built at RE plants: Adani's Khavda BESS (25-year contract) eases curtailment; ACME's lets FDRE projects start supplying"],
         SRC_BIDS, layout='1', note='BESS tariffs parsed from bids master col U (mixed text); bare-number units assumed Rs lakh/MW/month - to be confirmed. IEX spread: IEX DAM 8MFY27 average, non-solar hours Rs7.05 vs solar hours (09-17) Rs2.12 (IEX Prices slide data). Adani Khavda BESS 25-yr fixed PPA with private player: Adani Green Oct-26 filing; curtailment: Adani Green Q2FY27 results. ACME: Q2FY27 presentation (BESS enables partial commissioning of ~1.9GW). Commissioned BESS from BESS model Operational sheet (as of 1-Dec-26).')
 
 
