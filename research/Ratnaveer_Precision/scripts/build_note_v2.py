@@ -26,6 +26,7 @@ cr = lambda x: x / 10.0
 f0 = lambda x: f'{x:,.0f}' if x >= 0 else f'({-x:,.0f})'; f1 = lambda x: f'{x:,.1f}' if x >= 0 else f'({-x:,.1f})'; f2 = lambda x: f'{x:,.2f}'; pc = lambda x: f'{x * 100:.1f}%'
 CMP = va['C2'].value; TP = va['C35'].value; UP = va['C37'].value; EPS29 = va['C34'].value; RATING = va['C38'].value
 MCAP = va['C5'].value / 10; PE = va['C33'].value; OWN = va['C41'].value; ADJ = va['C42'].value
+so = wb['SOTP']; SOTP = so['C20'].value; SOTP_UP = so['C22'].value; SOTP_RT = so['C23'].value
 B = S['base']['tp']
 tp = lambda k: f"Rs.{S[k]['tp']:,.0f}"
 dl = lambda k: f"{S[k]['tp'] - B:+,.0f}"
@@ -34,7 +35,7 @@ dl = lambda k: f"{S[k]['tp'] - B:+,.0f}"
 ph = json.load(open(f'{BASE}/notes/price_history_weekly_since_listing_screener_2026-12-22.json'))
 px = [v for v in ph['datasets'] if v['metric'] == 'Price'][0]['values']
 dts = [datetime.strptime(a, '%Y-%m-%d') for a, _ in px]; pr = [float(b) for _, b in px]
-fig, ax = plt.subplots(figsize=(6.3, 1.8), dpi=200)
+fig, ax = plt.subplots(figsize=(6.3, 1.4), dpi=200)
 ax.plot(dts, pr, color='#1F4E79', lw=1.2)
 ax.axhline(98, color='#A6A6A6', lw=0.6, ls='--')
 ax.set_ylim(40, 560)
@@ -59,8 +60,8 @@ for j, w in enumerate(KW):
     kt.columns[j].width = Cm(w)
 key = [[('Name', 1), ('Ratnaveer Precision Engineering Ltd (NSE: RATNAVEER)', 0), None, None, ('Date', 1), ('22-Dec-26', 0)],
        [('Sector', 1), ('Stainless steel products; copper clad laminates', 0), None, None, ('Author', 1), ('Dheeraj Kripalani', 0)],
-       [('Current Market Price (Rs)', 1), (f'{CMP:,.2f}', 0), ('Market Cap (Rs Crore)', 1), (f'{MCAP:,.0f}', 0), ('Rating', 1), (RATING, 0)],
-       [('Target Price (Rs)', 1), (f'{TP:,.0f}', 0), ('Basis', 1), (f'{PE:.0f}x FY29E EPS', 0), ('Upside', 1), (f'{UP*100:.0f}%', 0)],
+       [('Current Market Price (Rs)', 1), (f'{CMP:,.2f}', 0), ('Market Cap (Rs Crore)', 1), (f'{MCAP:,.0f}', 0), ('Rating', 1), (SOTP_RT, 0)],
+       [('Target Price (Rs)', 1), (f'{SOTP:,.0f}', 0), ('Basis', 1), ('SOTP, FY29E EV/EBITDA', 0), ('Upside', 1), (f'{SOTP_UP*100:.0f}%', 0)],
        [('Reason for Report: Initiating Coverage', 1), None, None, None, None, None]]
 for i, row_ in enumerate(key):
     for j, val in enumerate(row_):
@@ -219,7 +220,8 @@ r.heading('Our Outlook (Investment Thesis), Valuation and Target Price')
 r.bullet('The SS business is real but ordinary:', 'tonnes doubled, but margins are thin, cash flow negative and reported profit leans on capitalised R&D.', tick=True)
 r.bullet('CCL is a genuine opportunity with an unproven executor:', 'the timing, price per sheet and margin are all being promoted well above what the company itself said a month earlier.', tick=True)
 r.bullet('Our case:', f'EPS Rs.{g(75,"FY27E"):.2f} / {g(75,"FY28E"):.2f} / {EPS29:.2f} in FY27E-FY29E, with CCL at Rs.{cr(g(9,"FY29E")):,.0f} crore of FY29E revenue (management: Rs.2,005 crore).', tick=True)
-r.bullet(f'Target Rs.{TP:,.0f}, {RATING}:', f'{PE:.0f}x FY29E EPS (the plain peer average), {UP*100:+.0f}%. Cross-checks: own median P/E (19.3x) Rs.{OWN:,.0f} ({OWN/CMP-1:+.0%}); R&D expensed Rs.{ADJ:,.0f} ({ADJ/CMP-1:+.0%}). The upside is almost all CCL: if CCL fails the value is {tp("ccl_fails")}.', tick=True)
+r.bullet(f'Target Rs.{SOTP:,.0f}, {SOTP_RT} (sum of the parts):', f'SS at 16x FY29E EV/EBITDA (the peer average) and CCL at 15x with a 25% discount until the plant runs, less net debt: {SOTP_UP*100:+.0f}%. The single 27x P/E on group EPS (Rs.{TP:,.0f}) treats CCL earnings like proven SS earnings; we now value them separately.', tick=True)
+r.bullet(f'Cross-check: 27x P/E Rs.{TP:,.0f}, {RATING}:', f'{PE:.0f}x FY29E EPS (the plain peer average), {UP*100:+.0f}%. Cross-checks: own median P/E (19.3x) Rs.{OWN:,.0f} ({OWN/CMP-1:+.0%}); R&D expensed Rs.{ADJ:,.0f} ({ADJ/CMP-1:+.0%}). The upside is almost all CCL: if CCL fails the value is {tp("ccl_fails")}.', tick=True)
 r.caption('Valuation matrix, FY29E (Rs. per share)')
 r.table([['Method', 'Low', 'Base', 'High', 'At CMP'],
          [f'P/E ({va["A11"].value}x / {va["A12"].value}x / {va["A13"].value}x)', f0(va['I11'].value), f0(va['I12'].value), f0(va['I13'].value), f'{va["I10"].value:.1f}x'],
@@ -227,13 +229,22 @@ r.table([['Method', 'Low', 'Base', 'High', 'At CMP'],
          [f'P/BV ({va["A26"].value}x / {va["A27"].value}x / {va["A28"].value}x)', f0(va['I26'].value), f0(va['I27'].value), f0(va['I28'].value), f'{va["I25"].value:.1f}x']],
         [5.6, 2.4, 2.4, 2.4, 2.4], bold_rows=(1,))
 r.note('Source: RATNAVEER_Model_v2.xlsx, Valuation sheet. Peer averages: P/E 27x, EV/EBITDA 16x, P/BV 2.8x. Per-share values on 87.7 mn diluted shares.')
+r.caption('Sum of the parts, FY29E (primary)')
+r.table([['Business', 'FY29E EBITDA (Rs. cr)', 'EV/EBITDA (x)', 'Discount', 'Value (Rs. cr)', 'Per share (Rs.)'],
+         ['Stainless steel', f1(so['C5'].value/10), f"{so['C6'].value:.0f}", '-', f0(so['C7'].value/10), f0(so['C7'].value/so['C19'].value)],
+         ['Copper clad laminates', f1(so['C10'].value/10), f"{so['C11'].value:.0f}", f"{so['C12'].value*100:.0f}%", f0(so['C13'].value/10), f0(so['C25'].value)],
+         ['Less: net debt (Mar-28E)', '', '', '', f0(-so['C17'].value/10), f0(-so['C17'].value/so['C19'].value)],
+         ['Equity value', '', '', '', f0(so['C18'].value/10), f0(SOTP)]],
+        [4.4, 2.6, 2.0, 1.7, 2.3, 2.0], bold_rows=(4,))
+r.note('Source: RATNAVEER_Model_v2.xlsx, SOTP sheet. 87.7 mn diluted shares. No listed Indian CCL maker; global makers re-rated from about 15-20x to 40-80x P/E in 2025-26 on AI demand (A-shares; industry report, low confidence). CCL at 10x / 20x: Rs.492 / Rs.662.')
+r.bullet('What the price pays for CCL:', f"SS alone is worth about Rs.{so['C24'].value:,.0f} a share, so the CMP pays only about Rs.{so['C26'].value:,.0f} for CCL: about {so['C27'].value:.0f}x its FY29E EBITDA.")
 r.sub('What is priced in')
 r.bullet('The market is not paying for management\'s plan, or even ours:', f'Rs.{CMP:,.0f} is {va["I10"].value:.0f}x our FY29E EPS and only {CMP/S["ccl_mgmt_case"]["eps29"]:.0f}x the EPS management\'s CCL case implies. At 27x the price needs FY29E EPS of Rs.{va["C44"].value:.1f}, {va["C44"].value/EPS29-1:+.0%} vs our case.')
 r.bullet('So the price assumes CCL is about a year late or much smaller:', f'a one-year delay gives {tp("ccl_delay_1yr")}; Rs.947 per sheet (the old plan) {tp("ccl_price_low_947")}; a 10% CCL margin {tp("ccl_margin_10")}; failure {tp("ccl_fails")}.')
 r.bullet('The upside needs management to be right:', f'its price alone {tp("ccl_price_mgmt_2531")}; its margin alone {tp("ccl_margin_mgmt")}; its whole CCL case {tp("ccl_mgmt_case")}.')
 r.sub('Share price')
 r.bullet('Up four-fold in nine months, then a 20% fall:', 'Rs.131 at end-March 2026, Rs.264 rights issue in September, Rs.515 on 21-Dec after the CCL targets, Rs.411.65 at the lower circuit on 22-Dec with no company news. 630 bulk and block deals in 13 months, mostly trading desks (StockScans).')
-d.add_picture(CHART, width=Cm(15.0)); d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+d.add_picture(CHART, width=Cm(12.5)); d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 r.note('Share price since listing (Screener weekly closes; last point is the 22-Dec-2026 close).')
 
 # 13
@@ -243,14 +254,11 @@ r.bullet('CCL price cycle:', f'the 2026 laminate spike can reverse; Rs.1,200 per
 r.bullet('Accounting:', 'R&D raw material capitalised (AR26 note 61 p.207; AR25 note 61A p.151); dies and tools Rs.83 crore capitalised in FY25; revenue booked on dispatch "which may precede transfer of control" (AR26 note 24.3 p.191); unexplained tax credit and an auditor emphasis on tax (AR26 note 18.2 p.188; Q2FY27 review p.3).')
 r.bullet('Cash and working capital:', 'receivables +166% and an ageing table that does not reconcile (AR26 note 10.1 p.182); advances to suppliers Rs.170 crore (note 14 p.183); negative CFO; equity raised 3x cumulative profit.')
 r.bullet('Governance and disclosure:', 'MD is also CFO; promoter took warrants at Rs.143-159 but skipped the rights at Rs.264 (LOF p.20); guidance changed within days; conflicting capacity, product and employee data (AR26 p.2, 9, 10; LOF p.27-31).')
-r.bullet('SS margin:', f'1 point lower gives {tp("ss_margin_minus1")} ({dl("ss_margin_minus1")}); metal-price falls hit inventory.')
 r.bullet('Stock:', 'speculative trading, a 20% lower circuit on 22-Dec without an explanation; dilution from 3.8 mn warrants at Rs.159.')
 r.sub('Questions for management')
 for qq in ['Who are the CCL customers behind "50% of capacity", at what price per sheet and for how long?',
-           'Firm dates and funding for CCL lines 2-5, and the subsidy amount and timing.',
            'What physically is the Rs.56 crore of raw material capitalised as R&D in FY26, and why is it not a cost?',
-           'Why are receivables and supplier advances growing far faster than sales, and when does operating cash flow turn positive?',
-           'What takes the SS margin from 9.4% (Q2FY27) to the guided 12-13%?']:
+           'Why are receivables and supplier advances growing far faster than sales, and when does operating cash flow turn positive?']:
     r.bullet('', qq)
 r.save(OUT)
 print('saved', OUT)

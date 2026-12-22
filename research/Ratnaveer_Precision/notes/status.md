@@ -35,3 +35,19 @@
   - v1 files are kept unchanged.
 - Target Rs.725 (27x FY29E EPS Rs.26.87), +76%, BUY. Own-median cross-check Rs.519; R&D-expensed Rs.586.
 - Lower circuit 22-Dec: no company news found (notes/lower_circuit_2026-12-22.md).
+
+## 22-Dec-2026: sum of the parts (investor's request)
+- SOTP sheet added to RATNAVEER_Model_v2.xlsx (scripts/add_sotp.py; run after build_model_v2.py). 0 formula errors.
+- Method:
+  - stainless steel at 16x FY29E EV/EBITDA (peer average);
+  - CCL at 15x with a 25% execution discount until the plant runs;
+  - less Mar-28E net debt;
+  - 87.7 mn diluted shares.
+- Result: Rs.577 a share, +40%, BUY. This is now the primary target. 27x P/E (Rs.725) is a cross-check.
+- SS alone: Rs.322 a share. The CMP pays about Rs.89 for CCL (about 4x its FY29E EBITDA).
+- Grid (CCL multiple; execution discount 0% / 25% / 50%):
+  - 10x: Rs.549 / 492 / 435;
+  - 15x: Rs.662 / 577 / 492;
+  - 20x: Rs.775 / 662 / 549;
+  - 25x: Rs.888 / 747 / 605.
+- Note v2 updated: key-information table on SOTP; SOTP table and "what the price pays for CCL" added; 5 pages.
