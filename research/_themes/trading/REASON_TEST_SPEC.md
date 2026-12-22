@@ -20,3 +20,10 @@ Written 22-Dec-2026, before any price was looked up for the events. Question: af
 **A type "works" only if** it has 20 or more cases, a positive median and average after costs, and more than half beat the index, in BOTH periods. Under 20 cases in a period = no answer.
 
 **Known gaps:** delisted companies are missing from StockScans, which flatters results. Weekly closes hide the first-day move. Announcements in a window overlap, so they share the same market mood.
+
+## Changes made 22-Dec-2026, still before any event price was looked up
+
+1. **Sales floor.** The company must have had sales of Rs. 100 crore or more in the last financial year before the announcement. Reason: "newest first" pulled in many tiny SME names nobody could trade at size. Sales known at the time are used on purpose. Filtering on today's index members would have picked companies that later grew.
+2. **Target raised to 5 per window for approvals and acquisitions.** At 3 per window neither could reach the 20 cases a period that the pass rule needs, so the test could never have given an answer. Order of work: orders, then approvals, then acquisitions.
+3. **If a window has fewer than 5 cases,** extend it to the 20th of the same month, then stop.
+4. **Values** are used as filed, including tax where only that figure is given. In a joint venture, only the company's own share counts. Orders stated only in MW, tiers or units are skipped as having no value.
