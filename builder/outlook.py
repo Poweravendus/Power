@@ -63,7 +63,7 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
     mcat = [dt.date(int(r['month'][:4]), int(r['month'][5:]), 1) for r in G]
     jkm = [f_(r, 'JKM_spot') for r in G]; ttf = [f_(r, 'TTF') for r in G]; hh = [f_(r, 'HenryHub') for r in G]; jlc = [f_(r, 'Japan_LNG_contract_WB') for r in G]
     i25 = [r['month'] for r in G].index('2025-11')
-    fx, hr = 88, 7.0
+    fx, hr = 93.63, 7.0   # Nov-26 Rs/USD, US Federal Reserve H.10 (FRED EXINUS)
     spot_cost = jkm[-1] * hr * fx / 1000; term_cost = jlc[-1] * hr * fx / 1000
     B.slide('Thermal', 'Capacity',
         f"Gas – ~19GW running at ~{pct(gp[-1],0)} PLF; spot LNG has jumped to ${jkm[-1]:.0f}/MMBtu (JKM, Nov'26), so gas power costs Rs{term_cost:.0f}–{spot_cost:.0f}/kWh and stays a peak-month backstop",
@@ -78,7 +78,7 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
          f"Fuel alone costs a gas plant ~Rs{term_cost:.0f}/kWh on term LNG and ~Rs{spot_cost:.0f}/kWh on spot cargoes – above the ~Rs7/kWh average evening price on IEX and the Rs10/kWh price cap, so gas runs only when directed",
          "MoP kept ~10GW of gas on standby for summer 2026 evenings; with no new gas plants being built, gas remains a ~10GW evening backstop, not a growing source"],
         'Source: Bloomberg, World Bank (Pink Sheet), Central Electricity Authority, IEX, Avendus Spark Research',
-        note="Gas PLF: CEA (PLFs row 17), FY = average of monthly values. Prices: Bloomberg (AJKMM1 OECM Index JKM M1 swap, TTFUM1 Index Dutch TTF in USD/MMBtu, NGUSHHUB Index Henry Hub), monthly averages to Nov-26; Japan LNG import price from World Bank Pink Sheet (Dec-2026). Fuel cost = price x 7,000 Btu/kWh x Rs88/USD (excl. regas and transport). MoP summer 2026 directions (PIB, Mar-26).")
+        note="Gas PLF: CEA (PLFs row 17), FY = average of monthly values. Prices: Bloomberg (AJKMM1 OECM Index JKM M1 swap, TTFUM1 Index Dutch TTF in USD/MMBtu, NGUSHHUB Index Henry Hub), monthly averages to Nov-26; Japan LNG import price from World Bank Pink Sheet (Dec-2026). Fuel cost = price x 7,000 Btu/kWh x Rs93.63/USD (Nov-26, US Fed H.10) (excl. regas and transport). MoP summer 2026 directions (PIB, Mar-26).")
 
 
 # ------------------------------------------------------------------ Hydro & PSP
@@ -1089,7 +1089,7 @@ def exec_summary(B):
         ['Demand', "Flat FY26 (+0.8%) then +11.7% in 8MFY27 on heat and a weak monsoon; record peak of 271GW (May'26). We expect ~7% a year from FY28E"],
         ['The evening problem', "All-day deficits are ~0%, but there were evening shortages on 167 of 244 days in 8MFY27 (up to 7.7GW); spare firm capacity above the evening peak has fallen from 100GW (FY20) to 56GW"],
         ['Coal', "Still 70% of generation and ~75% of the evening peak; PLF back to ~69%. 51.8GW is under construction, but only ~26GW arrives by FY30E"],
-        ['Hydro, nuclear, gas', "Hydro output fell 14% in 8MFY27 after a weak monsoon; nuclear rises from 8.8GW to 12.0GW by FY30E; gas stays a ~10GW peak backstop at Rs10–18/kWh"],
+        ['Hydro, nuclear, gas', "Hydro output fell 14% in 8MFY27 after a weak monsoon; nuclear rises from 8.8GW to 12.0GW by FY30E; gas stays a ~10GW peak backstop at Rs11–19/kWh"],
         ['Renewables', "A record 45GW of solar in FY26; solar reaches ~384GW by FY30E. Awards fell to 23GW in FY26 as ~44GW lacks signed PSAs; complex and storage tenders are now 74% of awards"],
         ['Storage', "133GWh of BESS awarded vs 20.5GWh commissioned; we expect 170GWh by FY30E (82% of CEA's requirement) and 12.6GW of pumped storage"],
         ['Demand–supply', f"Evening shortfall of {-bal['FY27']:.1f}GW ({sh['FY27']:.1f}%) in FY27E and {-bal['FY28']:.1f}GW ({sh['FY28']:.1f}%) in FY28E; surplus of {bal['FY29']:.1f}GW in FY29E and {bal['FY30']:.0f}GW in FY30E as storage arrives"],

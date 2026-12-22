@@ -65,7 +65,7 @@ def mfg_dcr(B):
     cs, ms = act['DCR cells sold (NISE)'], act['DCR modules sold (NISE)']
     B.slide('Manufacturing', 'Renewables',
         f"DCR Cells – domestic-cell demand rises to {afy['FY28E']:.0f}GW DC by FY28E against {cfy['FY28E']:.0f}GW of effective TOPCon/HJT supply; the gap closes to ~{dfy['FY30E']:.0f}GW by FY30E",
-        [{'kind': 'table', 'title': 'DCR Demand–Supply, GW', 'header': ['GW'] + YRS, 'rows': rows, 'font': 6.5,
+        [{'kind': 'table', 'title': 'DCR Demand–Supply, GW', 'header': ['GW'] + YRS, 'rows': rows, 'font': 7.5, 'max_row': 0.04,
           'widths': [3.2, 1, 1, 1, 1, 1, 1], 'bold_rows': (4, 6, 10, 16, 17), 'fill_rows': sec, 'bold_last': True},
          {'kind': 'bar', 'title': 'DCR Demand (DC) vs Effective TOPCon/HJT Cell Supply, GW', 'cats': YRS,
           'series': [('DCR demand – DC', a), ('Effective TOPCon/HJT supply', c)],
@@ -110,8 +110,8 @@ def mfg_players(B):
     w = [2.6, 1, 1, 1, 1, 1, 1, 1, 1.3]
     B.slide('Manufacturing', 'Renewables',
         f"Cell and Wafer Players – cell capacity grows from {ct[2]:.0f}GW (FY26) to {ct[4]:.0f}GW by FY28E; ingot-wafer capacity is only {it[2]:.1f}GW today and reaches {it[6]:.0f}GW by FY30E",
-        [{'kind': 'table', 'title': 'Cell Capacity – Top Players, GW (year end)', 'header': head, 'rows': crow, 'widths': w, 'font': 6.5, 'bold_last': True},
-         {'kind': 'table', 'title': 'Ingot & Wafer Capacity – Top Players, GW (year end)', 'header': head, 'rows': irow, 'widths': w, 'font': 6.5, 'bold_last': True}],
+        [{'kind': 'table', 'title': 'Cell Capacity – Top Players, GW (year end)', 'header': head, 'rows': crow, 'widths': w, 'font': 8, 'max_row': 0.05, 'bold_last': True},
+         {'kind': 'table', 'title': 'Ingot & Wafer Capacity – Top Players, GW (year end)', 'header': head, 'rows': irow, 'widths': w, 'font': 8, 'max_row': 0.05, 'bold_last': True}],
         [f"ALMM List-II (domestic cells) reached 49GW enlisted in Nov-26 from 13GW in the first list (Jul-25); Avaada (7.1GW), Waaree (5.3GW) and Tata Power (4.8GW) are the largest",
          f"Cell capacity rises to {ct[6]:.0f}GW by FY30E; Reliance (20GW), Waaree (15.4GW), Vikram (12GW) and Avaada (12GW) together hold ~{sum(float(r[7]) for r in crow[:4])/ct[6]*100:.0f}%",
          f"Adani's 2GW plant and a Reliance pilot line are the only ingot-wafer capacity today; Waaree (10GW Nagpur, FY28), Tata Power (10GW), Vikram (9GW, FY29) and Emmvee (9GW, FY29–30) are building",
