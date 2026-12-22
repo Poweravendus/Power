@@ -201,7 +201,7 @@ def part_solar_wind(B):
     fyser = lambda y: [(wm.get(f"{mm}-{(y-1 if i < 9 else y):02d}") or 0) / 1000 or None for i, mm in enumerate(mos)]
     Yw = list(range(2018, 2028))
     B.slide('Wind', 'Renewables',
-        "Wind Generation and Auctions – wind output peaks in the monsoon (Jun–Aug); wind awards steady at 2–4GW a year, with tariffs rising to ~Rs3.9/kWh",
+        "Wind Generation and Auctions – ~62% of wind output comes in May–Sep; wind awards steady at 2–4GW a year, with tariffs rising to ~Rs3.9/kWh",
         [{'kind': 'bar', 'title': 'Monthly Wind Generation – FY25 vs FY26 vs FY27, bn units', 'cats': mos,
           'series': [('FY25', fyser(25)), ('FY26', fyser(26)), ('FY27', fyser(27))], 'fmt': '0.0', 'colors': ['A5A5A5', '0EAFE2', '336699'], 'label_series': ['FY27']},
          {'kind': 'barline', 'title': 'Vanilla Wind Awarded (GW) and Weighted Tariff (Rs/kWh)', 'cats': [RB.lab(y) for y in Yw],

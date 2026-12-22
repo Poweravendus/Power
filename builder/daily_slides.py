@@ -38,7 +38,7 @@ def part_daily(B):
          {'kind': 'bar', 'highlight': {'from': 'FY23', 'to': '8MFY27', 'label': f"Evening peak up from {F['FY23'][1]:.0f}GW (FY23) to {n27:.0f}GW"}, 'title': 'Peak Demand by FY – Solar vs Non-solar Hours, GW', 'cats': list(F),
           'series': [('Solar hours', [v[0] for v in F.values()]), ('Non-solar hours', [v[1] for v in F.values()])],
           'fmt': '0', 'colors': ['FFC000', '336699']}],
-        [f"Since FY21 the daily peak has come in solar hours (FY26: {s26:.0f}GW vs {n26:.0f}GW non-solar), led by daytime AC and farm pumping; ~35GW of rooftop solar also means the true daytime peak is higher than grid data shows",
+        [f"Since FY21 the daily peak has come in solar hours (FY26: {s26:.0f}GW vs {n26:.0f}GW non-solar), led by daytime AC and farm pumping; ~39GW of rooftop solar also means the true daytime peak is higher than grid data shows",
          f"In 8MFY27 the non-solar peak rose to a record {n27:.0f}GW (+{pct(n27/n26-1,0)} over FY26), while the solar-hour peak rose to {s27:.0f}GW (+{pct(s27/s26-1,0)})",
          f"On {MAGG[(2026,4)]['non_higher_days']} days in Apr'26 and {MAGG[(2026,7)]['non_higher_days']} days in Jul'26 the evening peak exceeded the daytime peak",
          "Solar can meet the daytime peak; the non-solar peak has to be met by coal, hydro, gas and storage – this is the real capacity constraint"],

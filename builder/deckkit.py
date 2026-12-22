@@ -581,7 +581,7 @@ class Deck:
             tb.text_frame.paragraphs[0].alignment = 2
             y = Emu(y + int(0.035 * self.H)); h = Emu(h - int(0.035 * self.H))
         nr, nc = len(rows) + 1, len(header)
-        rh = min(int(h / nr), int(0.032 * self.H))
+        rh = min(int(h / nr), int(spec.get('max_row', 0.032) * self.H))
         gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(rh * nr))
         t = gt.table
         tblPr = t._tbl.tblPr

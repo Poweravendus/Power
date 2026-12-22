@@ -63,7 +63,7 @@ def volumes(B):
     B.slide(SEC, ICON,
         f"Exchange Volumes – IEX power volume grew from {V[0]['Total']:.0f}bn units in FY20 to {f26['Total']:.0f}bn units in FY26; the real-time market is now {pct(f27['RTM share'])} of volume and has overtaken the day-ahead market",
         [{'kind': 'stacked', 'title': 'IEX Electricity Volume by Market, bn units', 'cats': cats,
-          'series': [('Day-ahead (DAM)', g('DAM')), ('Real-time (RTM)', g('RTM')), ('Green day-ahead (GDAM)', g('GDAM')), ('Term-ahead (TAM + GTAM)', tam), ('High-price DAM', g('HP-DAM'))],
+          'series': [('Day-ahead (DAM)', g('DAM')), ('Real-time (RTM)', [x or None for x in g('RTM')]), ('Green day-ahead (GDAM)', g('GDAM')), ('Term-ahead (TAM + GTAM)', tam), ('High-price DAM', g('HP-DAM'))],
           'colors': [NAVY, LB, GRN, AMB, GRY], 'fmt': '0', 'totals': True, 'label_series': ['Day-ahead (DAM)', 'Real-time (RTM)'],
           'highlight': {'from': 'FY21', 'to': 'FY26', 'label': f"RTM {f26['RTM'] / V[1]['RTM']:.0f}x from FY21 to FY26"}},
          {'kind': 'line', 'title': 'Share of IEX Electricity Volume by Market, %', 'cats': cats, 'series': shares,
@@ -124,7 +124,7 @@ def prices(B):
           'colors': [NAVY, LB], 'fmt': '0', 'clean': True, 'show_vaxis': True, 'vmin': 0, 'date_major': 12}],
         [f"Solar-hour DAM prices fell from Rs{d23['Solar-hour avg Rs/kWh']:.1f}/kWh in FY23 to Rs{d26['Solar-hour avg Rs/kWh']:.1f} in FY26 and stay at Rs{d27['Solar-hour avg Rs/kWh']:.1f} in 8MFY27",
          f"Non-solar prices went the other way: Rs{d26['Non-solar avg Rs/kWh']:.1f}/kWh in FY26 to Rs{d27['Non-solar avg Rs/kWh']:.1f} in 8MFY27, the highest in the series; RTM shows the same split (Rs{r27['Solar-hour avg Rs/kWh']:.1f} vs Rs{r27['Non-solar avg Rs/kWh']:.1f})",
-         f"{d27['Blocks at cap']:,} DAM blocks cleared at the Rs10 cap in 8MFY27 vs {d26['Blocks at cap']:,} in all of FY26; {mo(cap_m['Month'])} had {cap_m['Blocks at cap (>=Rs9.999)']:,} of {cap_m['Blocks']:,} blocks at the cap; {pct(d27['Cap blocks in non-solar hours'] / d27['Blocks at cap'])} were outside solar hours",
+         f"{d27['Blocks at cap']:,} DAM blocks cleared at the Rs10 cap in 8MFY27 vs {d26['Blocks at cap']:,} in all of FY26; {mo(cap_m['Month'])} had {cap_m['Blocks at cap (>=Rs9.999)']:,} of {cap_m['Blocks']:,} blocks at the cap; {pct(d27['Cap blocks in non-solar hours'] / d27['Blocks at cap'])} of 8MFY27 cap blocks were outside solar hours",
          f"At the other end, {d27['Blocks below Rs2']:,} blocks cleared below Rs2/kWh in 8MFY27 ({lo_m['Blocks below Rs2']:,} in {mo(lo_m['Month'])}); {pct(d27['Below-Rs2 blocks in solar hours'] / d27['Blocks below Rs2'])} of them were in solar hours"],
         SRC, layout='top2b1', note="IEX 15-minute DAM blocks; average = simple average of block MCPs (matches IEX monthly average). Cap blocks = MCP >= Rs9,999/MWh. Monthly prices from dam/rtm market-snapshot?interval=MONTHLY. Sheets T_DAM_FY, T_DAM_Monthly, T_Prices_Monthly.")
 
@@ -154,34 +154,32 @@ def hourly(B):
 
 # ------------------------------------------------------------------ 5. market splitting
 def splitting(B):
-    S = T('T_Market_Split_Monthly'); A = T('T_Area_Prices_FY')
-    fy = lambda f: [r for r in S if r['FY'] == f]
-    avg = lambda rows, c: sum(r[c] * r['Blocks'] for r in rows) / sum(r['Blocks'] for r in rows)
+    S = T('T_Market_Split_Monthly'); A = {r['Bid area']: r for r in T('T_Area_Prices_FY')}
     fys = []
     for r in S:
         if r['FY'] not in fys: fys.append(r['FY'])
-    sh = {f: avg(fy(f), 'Share of blocks split') for f in fys}
-    sp = {f: avg(fy(f), 'Avg max-min spread Rs/kWh (all blocks)') for f in fys}
-    pk = max(S, key=lambda r: r['Avg max-min spread Rs/kWh (all blocks)'])
+    fy = lambda f: [r for r in S if r['FY'] == f]
+    nb = lambda f: sum(r['Blocks'] for r in fy(f))
+    ns = lambda f: sum(r['Blocks'] * r['Share of blocks split'] for r in fy(f))
+    sh = {f: ns(f) / nb(f) for f in fys}
+    sp = {f: (sum(r['Blocks'] * r['Share of blocks split'] * r['Avg spread in split blocks Rs/kWh'] for r in fy(f)) / ns(f)) if ns(f) else 0 for f in fys}
+    pk = max(S, key=lambda r: r['Share of blocks split'])
+    nz = sum(1 for r in S if r['Share of blocks split'] > 0)
+    reps = [('North (N2)', 'N2', NAVY), ('South (S1)', 'S1', AMB), ('West, East, North-East (W1)', 'W1', LB)]
+    hi = lambda a, f: A[a][f'{f} share of split blocks where highest']
     last = '8MFY27'
-    prem = sorted(((r['Bid area'], r[f'{last} avg premium to all-India MCP Rs/kWh'], r['Region']) for r in A), key=lambda x: x[1])
-    hi = sorted(A, key=lambda r: -r[f'{last} share of split blocks where highest'])
-    reg = {}
-    for r in A: reg.setdefault(r['Region'], []).append(r[f'{last} avg premium to all-India MCP Rs/kWh'])
-    regavg = sorted(((k, sum(v) / len(v)) for k, v in reg.items()), key=lambda x: -x[1])
-    days27 = avg(fy(last), 'Share of days with a split')
     B.slide(SEC, ICON,
-        f"Market Splitting – transmission limits split IEX DAM prices in {pct(sh[last])} of 15-minute blocks in 8MFY27 (vs {pct(sh[fys[0]])} in FY23); {regavg[0][0]} cleared at the highest prices",
-        [{'kind': 'barline', 'title': 'IEX DAM – Share of 15-min Blocks with a Price Split (%) and Average Max–Min Area Price Spread (Rs/kWh)', 'cats': [r['Month'] for r in S],
-          'series': [('Average max–min spread, Rs/kWh', [r['Avg max-min spread Rs/kWh (all blocks)'] for r in S]), ('Share of blocks split, %', [r['Share of blocks split'] for r in S], 'line')],
-          'fmt': '0.0', 'labels': False, 'line_labels': False, 'show_vaxis': True, 'line_min': 0, 'line_max': 1.0, 'line_colors': [AMB], 'colors': [NAVY], 'tick_skip': 6, 'gap': 40},
-         {'kind': 'hbar', 'title': f'IEX DAM – Average Area Price Premium to All-India Price by Bid Area, Rs/kWh ({last})', 'cats': [f"{a} ({rg})" for a, _, rg in prem],
-          'series': [('Premium, Rs/kWh', [p for _, p, _ in prem])], 'fmt': '0.00', 'colors': [NAVY], 'gap': 40}],
-        [f"The share of blocks with a split went from {pct(sh[fys[0]])} in FY23 to {pct(sh['FY26'])} in FY26 and {pct(sh[last])} in 8MFY27; {pct(days27)} of days in 8MFY27 had at least one split block",
-         f"The average gap between the highest and lowest bid-area price was Rs{sp[last]:.2f}/kWh in 8MFY27 vs Rs{sp['FY26']:.2f} in FY26; the widest month was {mo(pk['Month'])} at Rs{pk['Avg max-min spread Rs/kWh (all blocks)']:.2f}",
-         f"{regavg[0][0]} bid areas averaged Rs{regavg[0][1]:.2f}/kWh above the all-India price in 8MFY27 and {regavg[-1][0]} Rs{-regavg[-1][1]:.2f} below it; {hi[0]['Bid area']} ({hi[0]['Region']}) was the highest-priced area in {pct(hi[0][f'{last} share of split blocks where highest'])} of split blocks",
-         "Each split means cheaper power could not flow to where it was needed – a direct case for more inter-regional transmission"],
-        SRC, layout='2stack', note="IEX dam/area-price for the 13 bid areas (A1-A2 North-East, E1-E2 East, N1-N3 North, S1-S3 South, W1-W3 West), 15-minute blocks from Apr-2022. Split = max-min area price > Rs1/MWh in a block. Premium = area price - all-India unconstrained MCP, averaged over all blocks. Sheets T_Market_Split_Monthly, T_Area_Prices_FY.")
+        f"Market Splitting – the DAM split into regional prices in only {pct(sh[last], 1)} of 15-minute blocks in 8MFY27 ({pct(sh['FY25'], 1)} in FY25); when it splits, the price gap averages Rs{sp[last]:.1f}–{sp['FY25']:.1f}/kWh",
+        [{'kind': 'barline', 'title': 'IEX DAM – Share of 15-minute Blocks with a Regional Price Split (%) and Average Price Gap in Those Blocks (Rs/kWh)', 'cats': [r['Month'] for r in S],
+          'series': [('Share of blocks split, %', [r['Share of blocks split'] for r in S]), ('Max–min area price gap in split blocks, Rs/kWh', [r['Avg spread in split blocks Rs/kWh'] or None for r in S], 'line')],
+          'fmt': '0%', 'labels': False, 'line_labels': False, 'show_vaxis': True, 'line_fmt': '0.0', 'line_min': 0, 'line_max': 5, 'line_colors': [AMB], 'colors': [NAVY], 'tick_skip': 6, 'gap': 40},
+         {'kind': 'bar', 'title': 'Share of Split Blocks in Which Each Region Had the Highest DAM Price, %', 'cats': fys,
+          'series': [(n, [hi(a, f) for f in fys]) for n, a, _ in reps], 'colors': [c for *_, c in reps], 'fmt': '0%', 'gap': 60}],
+        [f"Splits happen in bursts: {nz} of the {len(S)} months since Apr'22 had any, and the most was {pct(pk['Share of blocks split'])} of blocks in {mo(pk['Month'])}",
+         f"The share of split blocks was {pct(sh['FY23'], 1)} in FY23, {pct(sh['FY24'], 1)} in FY24, {pct(sh['FY25'], 1)} in FY25, {pct(sh['FY26'], 1)} in FY26 and {pct(sh[last], 1)} in 8MFY27",
+         f"The North was the high-price region in {pct(hi('N2', 'FY25'))} of split blocks in FY25 and {pct(hi('N2', 'FY26'))} in FY26; in FY24 it was the low-price region ({pct(A['N2']['FY24 share of split blocks where lowest'])} of split blocks)",
+         f"Because splits are rare, area prices averaged within Rs0.05/kWh of the all-India price in every year; so congestion adds little to the average buyer's cost"],
+        SRC, layout='2stack', note="IEX dam/area-price for the 13 bid areas (A1-A2 North-East, E1-E2 East, N1-N3 North, S1-S3 South, W1-W3 West), 15-minute blocks from Apr-2022. Split = max-min area price > Rs1/MWh in a block. 'Highest' counts ties, so shares can add to more than 100%. W1 stands for West, East and North-East, which priced together in almost all blocks. Sheets T_Market_Split_Monthly, T_Area_Prices_FY.")
 
 
 # ------------------------------------------------------------------ 6. green markets
@@ -196,7 +194,7 @@ def green(B):
         f"Green Markets – GDAM cleared {g26['GDAM cleared bn units']:.1f}bn units in FY26 ({pct(g26['GDAM cleared bn units'] / V['FY26']['Total'])} of IEX volume) at Rs{s26['GDAM solar hrs'] - s26['DAM solar hrs']:.1f}–{s26['GDAM non-solar'] - s26['DAM non-solar']:.1f}/kWh over DAM; buyers bid {g27['GDAM buy bids bn units'] / g27['GDAM sell bids bn units']:.0f}x the green power on offer in 8MFY27",
         [{'kind': 'barline', 'title': 'GDAM Cleared Volume (bn units) and Share of IEX Volume (%)', 'cats': cats,
           'series': [('GDAM cleared, bn units', [r['GDAM cleared bn units'] for r in G]), ('Share of IEX volume, %', [r['GDAM cleared bn units'] / V[r['FY']]['Total'] for r in G], 'line')],
-          'fmt': '0.0', 'colors': [GRN], 'line_colors': [NAVY], 'line_fmt': '0%', 'line_min': -0.25, 'line_max': 0.10},
+          'fmt': '0.0', 'colors': [GRN], 'line_colors': [NAVY], 'line_fmt': '0%', 'line_min': -0.5, 'line_max': 0.085},
          {'kind': 'bar', 'title': 'GDAM Premium to DAM (simple average price), Rs/kWh', 'cats': [r['FY'] for r in GS],
           'series': [('Solar hours (09–17h)', [r['GDAM solar hrs'] - r['DAM solar hrs'] for r in GS]), ('Non-solar hours', [r['GDAM non-solar'] - r['DAM non-solar'] for r in GS])],
           'colors': [AMB, NAVY], 'fmt': '0.0', 'gap': 60},

@@ -81,7 +81,7 @@ def part_supply(B, o):
           'series': [(k, [max(0, v) / t for v, t in zip(ad[k] + [ytd8[k]], tot_y)]) for k, _ in k2], 'colors': [x for _, x in k2], 'fmt': '0%',
           'label_series': ['Coal & Lignite', 'Solar'], 'gap': 40,
           'highlight': {'from': 'FY22', 'to': '8MFY27', 'label': f"Solar is {pct(min(sol_sh[5:]),0)}–{pct(max(sol_sh[5:]),0)} of additions since FY22"}}],
-        [f"FY26 additions: solar {ad['Solar'][-1]:.0f}GW, coal {ad['Coal & Lignite'][-1]:.1f}GW net, wind {ad['Wind'][-1]:.1f}GW, hydro {ad['Hydro'][-1]:.1f}GW; 8MFY27: solar {ytd8['Solar']:.0f}GW, coal {ytd8['Coal & Lignite']:.1f}GW",
+        [f"FY26 additions: solar {ad['Solar'][-1]:.0f}GW, coal {ad['Coal & Lignite'][-1]:.1f}GW net, wind {ad['Wind'][-1]:.1f}GW, hydro {ad['Hydro'][-1]:.1f}GW; 8MFY27: solar {ytd8['Solar']:.0f}GW, coal {ytd8['Coal & Lignite']:.1f}GW net (3.7GW commissioned)",
          f"Solar has been {pct(min(sol_sh[5:]),0)}–{pct(max(sol_sh[5:]),0)} of each year's additions since FY22; coal, hydro and nuclear together were only {pct(firm_sh,0)} of FY20–26 additions",
          "The government's coal target has been raised twice: from 80GW by FY32, to 97GW by FY35 and now 105GW by FY36",
          "51.8GW of thermal is under construction (CEA, Oct'26), but only ~15GW is scheduled before FY30; ~20GW is due in FY30 alone"],
