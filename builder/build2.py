@@ -44,7 +44,7 @@ OL.wind_wtg(B)
 OL.re_award(B); OL.re_complex(B); OL.re_tariffs(B); OL.re_pipeline(B); OL.re_delays(B); OL.solar_segments(B); OL.re_capacity_outlook(B)
 OL.bess_awards(B); OL.bess_commissioned(B); OL.bess_outlook(B)
 OL.p3_base(B); OL.p3_table(B); OL.p3_scen(B); OL.cap_additions(B); OL.p3_energy(B)
-REm.part_mfg(B); part_trans(B); part_markets(B)
+REm.part_mfg(B); part_trans(B, header_only=True) if 'header_only' in part_trans.__code__.co_varnames else None; OL.trans_execution(B); OL.trans_tbcb(B); OL.trans_outlook(B); part_markets(B)
 B.save()
 print('slides', B.n)
 import subprocess

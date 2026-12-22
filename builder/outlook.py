@@ -984,3 +984,99 @@ def re_capacity_outlook(B):
          f"Pumped storage ~{f30(125):.0f}GW vs 19GW; BESS ~{f30(126):.0f}GW / {D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh vs 42GW / 208GWh"],
         'Source: Central Electricity Authority, MNRE, Avendus Spark Research',
         note="Demand-supply model rows 121-126 (FY27E-FY30E our estimates); BESS GWh from India BESS Database 'BESS Estimates' row 35. CEA Optimal Generation Capacity Mix 2029-30 (Apr-2023): solar 292.6GW, wind 99.9GW; BESS 41.65GW / 208.25GWh and total storage 60.63GW (pumped storage ~19GW) per the BESS Database 'CEA' sheet.")
+
+
+# ================================================================== Transmission update (3 slides) – 22-Dec-2026
+_TR = '/home/user/Power/builder/trans/'
+SRC_TR = 'Source: Central Electricity Authority, CERC, company filings, Avendus Spark Research'
+
+
+def _tr_annual():
+    import csv
+    R = list(csv.DictReader(open(_TR + 'trans_target_vs_achievement_annual.csv')))
+    out = []
+    for r in R:
+        lab = 'Apr-Oct 26' if r['FY'].startswith('YTD') else r['FY']
+        out.append((lab, float(r['lines_target_ckm']), float(r['lines_achieved_ckm']), float(r['ss_target_MVA']), float(r['ss_achieved_MVA'])))
+    return out
+
+
+def trans_execution(B):
+    A = [x for x in _tr_annual() if x[0] in fys(16, 26) or x[0] == 'Apr-Oct 26']
+    cats = [x[0] for x in A]
+    lt = [x[1] / 1000 for x in A]; la = [x[2] / 1000 for x in A]; st = [x[3] / 1000 for x in A]; sa = [x[4] / 1000 for x in A]
+    lp = [a / t for a, t in zip(la, lt)]; sp = [a / t for a, t in zip(sa, st)]
+    i26 = cats.index('FY26')
+    l3 = sum(la[i26 - 2:i26 + 1]) / sum(lt[i26 - 2:i26 + 1]); s3 = sum(sa[i26 - 2:i26 + 1]) / sum(st[i26 - 2:i26 + 1])
+    B.slide('Transmission', 'Transmission',
+        f"Transmission Execution – line additions keep missing targets ({lp[-1]*100:.0f}% of target in Apr–Oct 26, {lp[i26]*100:.0f}% in FY26) while substations do better ({sp[-1]*100:.0f}%); land and right of way remain the main hold-up",
+        [{'kind': 'barline', 'title': "Transmission Lines (220kV and above): Target vs Achieved, '000 ckm; Achievement, % (RHS)", 'cats': cats,
+          'series': [('Target', lt), ('Achieved', la), ('Achieved, % of target (RHS)', lp, 'line')], 'fmt': '0.0', 'colors': [GRY, NAVY, AMB], 'line_fmt': '0%', 'line_min': -1.5, 'line_max': 1.3},
+         {'kind': 'barline', 'title': 'Substation Capacity (220kV and above): Target vs Achieved, GVA; Achievement, % (RHS)', 'cats': cats,
+          'series': [('Target', st), ('Achieved', sa), ('Achieved, % of target (RHS)', sp, 'line')], 'fmt': '0', 'colors': [GRY, LB, AMB], 'line_fmt': '0%', 'line_min': -1.5, 'line_max': 1.3}],
+        [f"Over FY24–FY26 India built only {l3*100:.0f}% of its line-addition target and {s3*100:.0f}% of its substation target",
+         f"FY26: {la[i26]*1000:,.0f} ckm of lines ({lp[i26]*100:.0f}% of target) and a record {sa[i26]:.0f} GVA of substations ({sp[i26]*100:.0f}%); Apr–Oct 26: {la[-1]*1000:,.0f} ckm ({lp[-1]*100:.0f}%) and {sa[-1]:.0f} GVA ({sp[-1]*100:.0f}%)",
+         "Substations sit on land bought outright; lines need right of way from many landowners, plus forest and Great Indian Bustard clearances – which is why lines lag",
+         "The Ministry of Power raised corridor compensation to 30–60% of land value (Jun-24 to Dec-25), but states adopt the guidelines unevenly"],
+        SRC_TR, layout='2stack',
+        note="Transmission Master: Monthly!B85:U92 (annual FY08-FY26) and monthly rows Jan-24..Oct-26 for Apr-Oct 26 (the Monthly!H column 'YTDFY27' is stale = Apr-Jun 26; recomputed). FY26 MVA target 126,007 per Monthly!U90 (Monthly!G67 sums to 152,002 - to be reconciled). RoW: Ministry of Power guidelines Jun-24 to Dec-25 as summarised in Avendus Spark 'Power Transmission' thematic (28-Aug-26, p21).")
+
+
+def trans_tbcb(B):
+    import csv
+    R = {r['FY']: r for r in csv.DictReader(open(_TR + 'tbcb_awards_by_fy_recomputed.csv'))}
+    fl = fys(15, 27)
+    dev = [('Power Grid', 'PGCIL_Rsbn', NAVY), ('Adani Energy Solutions', 'Adani (AESL)_Rsbn', AMB), ('Resonia (Sterlite)', 'Sterlite/Resonia_Rsbn', LB),
+           ('IndiGrid', 'Indigrid Limited_Rsbn', GRN), ('Tata Power', 'Tata Power_Rsbn', ORG), ('Apraava', 'Apraava Energy_Rsbn', '4D4D4D'), ('Others', 'Others_Rsbn', GRY)]
+    cats = [f if f != 'FY27' else '8MFY27' for f in fl]
+    ser = [(n, [float(R[f][k]) for f in fl]) for n, k, _ in dev]
+    tot = [float(R[f]['Total_Rsbn']) for f in fl]
+    sl = fys(23, 27)
+    share = [(n, [float(R[f][k]) / float(R[f]['Total_Rsbn']) for f in sl]) for n, k, _ in dev]
+    p27 = float(R['FY27']['PGCIL_Rsbn']); a27 = float(R['FY27']['Adani (AESL)_Rsbn']); t27 = float(R['FY27']['Total_Rsbn'])
+    top4 = sum(float(R['FY27'][k]) for _, k, _ in dev[:4]) / t27
+    B.slide('Transmission', 'Transmission',
+        f"TBCB Awarding – Rs{t27:,.0f}bn of transmission projects awarded in 8MFY27, already 2.6x FY26 and above our ~Rs790bn a year average; Power Grid won {p27/t27*100:.0f}% by value",
+        [{'kind': 'stacked', 'totals': True, 'title': 'Transmission Projects Awarded under TBCB, by Developer, Rs bn (estimated project cost)', 'cats': cats,
+          'series': ser, 'colors': [c for *_, c in dev], 'fmt': '0;-0;;', 'label_series': ['Power Grid', 'Adani Energy Solutions']},
+         {'kind': 'stacked100', 'title': 'Market Share in TBCB Awards by Value, %', 'cats': [f if f != 'FY27' else '8MFY27' for f in sl],
+          'series': share, 'colors': [c for *_, c in dev], 'fmt': '0%;-0%;;'}],
+        [f"8MFY27 awards of Rs{t27:,.0f}bn (24 projects) follow Rs{float(R['FY26']['Total_Rsbn']):,.0f}bn in FY26 and a record Rs{float(R['FY25']['Total_Rsbn']):,.0f}bn in FY25",
+         f"Power Grid won Rs{p27:,.0f}bn ({p27/t27*100:.0f}%) and Adani Energy Solutions Rs{a27:,.0f}bn ({a27/t27*100:.0f}%); the top four took {top4*100:.0f}%",
+         "The largest single award was Power Grid's Barmer-II HVDC link for Rajasthan renewables (Rs250bn, Sep-26)",
+         "Values are estimated project costs set by the bid process coordinators, not the winning tariffs"],
+        'Source: CEA, RECPDCL, PFCCL, company filings, Avendus Spark Research', layout='2stack',
+        note="Transmission Master 'Bids' sheet (195 projects, Oct-08 to 19-Nov-26), developer names normalised (Power Grid = PGCIL; Adani Energy Solutions = Adani Transmission; Resonia = Sterlite Power) - the model's Summary sheet still misclassifies two Nov-26 awards (PGCIL Rs20.3bn, AESL Rs41.2bn) under Others pending the user's approval to fix. Values = estimated cost (Bids col G), Rs bn. ~Rs790bn a year: Avendus Spark 'Power Transmission' thematic (28-Aug-26). Barmer-II: Bids row 185 (Sep-26, PGCIL, Rs249.7bn).")
+
+
+def trans_outlook(B):
+    import openpyxl
+    wb = openpyxl.load_workbook('/tmp/claude-0/s/825975579187/scratchpad/db/Transmission_Master.xlsx', data_only=True, read_only=True)
+    sm = list(wb['Summary'].iter_rows(min_row=3, max_row=13, min_col=24, max_col=45, values_only=True))
+    hdr = sm[0]; totrow = sm[10]
+    hist = {h: v for h, v in zip(hdr, totrow) if isinstance(h, str)}
+    cap = list(wb['Capacity'].iter_rows(min_row=1, max_row=270, min_col=2, max_col=32, values_only=True))
+    ch = cap[1]
+    lines = {h: v for h, v in zip(ch, cap[108]) if isinstance(h, str)}
+    mva = {h: v for h, v in zip(ch, cap[267]) if isinstance(h, str)}
+    import csv
+    R = {r['FY']: float(r['Total_Rsbn']) for r in csv.DictReader(open(_TR + 'tbcb_awards_by_fy_recomputed.csv'))}
+    hcats = fys(18, 26); ecats = ['FY27E', 'FY28E', 'FY29E', 'FY30E']
+    aw = [R[f] for f in hcats] + [hist[c] for c in ecats]
+    acats = hcats + ecats
+    nc = fys(19, 26) + ecats
+    lv = [(lines.get(c) or 0) / 1000 for c in nc]; mv_ = [(mva.get(c) or 0) / 1000 for c in nc]
+    avg4 = sum(hist[c] for c in ecats) / 4
+    B.slide('Transmission', 'Transmission',
+        f"Transmission Outlook – we expect ~Rs{avg4:,.0f}bn a year of TBCB awards in FY27E–FY30E (Rs{hist['FY27E']:,.0f}bn in FY27E), and line additions to rise to ~21–22k ckm a year in FY28E–FY30E from 12k ckm in FY26",
+        [{'kind': 'bar', 'title': 'TBCB Awarding, Rs bn (FY27E–FY30E: our estimates)', 'cats': acats,
+          'series': [('TBCB awards', aw)], 'fmt': '#,##0', 'colors': [NAVY], 'gap': 50,
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': 'Our estimates'}},
+         {'kind': 'barline', 'title': "Transmission Line Additions ('000 ckm) and Substation Additions (GVA, RHS)", 'cats': nc,
+          'series': [("Line additions, '000 ckm", lv), ('Substation additions, GVA (RHS)', mv_, 'line')], 'fmt': '0.0', 'colors': [LB, AMB], 'line_fmt': '0', 'line_min': -150, 'line_max': 230}],
+        [f"FY27E awards of Rs{hist['FY27E']:,.0f}bn include the Rs{R['FY27']:,.0f}bn already awarded by Nov-26; we expect Rs{hist['FY28E']:,.0f}bn in FY28E, easing to Rs{hist['FY30E']:,.0f}bn by FY30E",
+         "CEA's FY27–36 plan needs ~Rs7.9tn of transmission investment and 137,500 ckm of lines; ~70% of it was still to be awarded as of Aug-26",
+         f"Line additions rise from {lv[nc.index('FY26')]*1000:,.0f} ckm (FY26) to ~{lv[-3]*1000:,.0f} ckm in FY28E; substation additions from {mv_[nc.index('FY26')]:.0f} GVA to ~{mv_[nc.index('FY28E')]:.0f} GVA",
+         "Inter-state lines grow faster than intra-state, favouring Power Grid and private developers (Adani Energy Solutions, Resonia, IndiGrid)"],
+        SRC_TR, layout='2stack',
+        note="Estimates from the user's Transmission Master: TBCB awards Summary row 13 (cols AM:AP = FY27E-FY30E); line additions Capacity row 109, substation additions Capacity row 268 (cols W:Z = FY27E-FY30E). History of awards recomputed from Bids (names normalised). CEA plan Rs7.9tn / 137,500 ckm and ~70% yet to be awarded: 'FY27-36 Plan' sheet and Avendus Spark 'Power Transmission' thematic (28-Aug-26).")
