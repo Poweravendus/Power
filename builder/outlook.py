@@ -667,3 +667,102 @@ def wind_demand(B, RB):
          "These awards feed installations two to three years later – the FY24–FY25 awarding peak is what supports higher wind additions in FY28E–FY30E"],
         'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
         note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in the Power DB 'RE Model' (row 55); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
+
+
+# ================================================================== Part 3 in the user's Dec-25 format (pages 15-17), 22-Dec-2026
+def _nsp(f):
+    """non-solar peak demand and available evening supply (GW); history before FY24 = all-day peak (CEA)."""
+    if int(f[2:]) >= 24:
+        return mv(37, f) / 1000, mv(38, f) / 1000
+    return mv(4, f) / 1000, mv(5, f) / 1000
+
+
+def _defpct(d, a): return (d - a) / d   # positive = shortage, negative = surplus
+
+
+def p3_base(B):
+    gl = fys(8, 30); dl = fys(6, 30)
+    g = [mv(13, f) for f in gl]
+    nd = [_nsp(f) for f in dl]
+    dem = [d for d, _ in nd]; met = [min(d, a) for d, a in nd]; dfc = [_defpct(d, a) for d, a in nd]
+    bl = fys(25, 30)
+    e = {f: _defpct(*_nsp(f)) for f in FC}
+    eg = {f: (mv(38, f) - mv(37, f)) / 1000 for f in FC}
+    B.slide('Outlook', 'Demand Supply',
+        f"India Power Demand Supply FY27–30E (base case) – after a ~10% jump in FY27E, we expect peak demand to grow ~7% a year; evenings stay short by ~1% in FY27E–FY28E before storage brings a surplus from FY29E",
+        [{'kind': 'line', 'title': 'Peak Demand Growth, %', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', g)], 'fmt': '0%', 'colors': [NAVY], 'labels': False, 'show_vaxis': True},
+         {'kind': 'bar', 'title': 'India Peak Demand, GW', 'cats': [lab(f) for f in bl],
+          'series': [('Solar hours', [mv(4, f) / 1000 for f in bl]), ('Non-solar hours', [mv(37, f) / 1000 for f in bl])], 'fmt': '0', 'colors': [NAVY, LB]},
+         {'kind': 'barline', 'title': 'India – Peak Demand during Non-Solar Hours (all-day peak before FY24), GW; Deficit, %', 'cats': [lab(f) for f in dl],
+          'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Deficit, % (RHS)', dfc, 'line')],
+          'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB], 'line_fmt': '0%', 'line_min': -0.6, 'line_max': 0.2, 'labels': False}],
+        [f"Peak demand rose ~{mv(13,'FY27')*100:.0f}% in FY27E (271GW in May'26) in a hot, dry year; from FY28E we assume ~7% a year, above the 10-year average of ~{mv(17,'FY26')*100:.0f}%",
+         f"The evening (non-solar) peak rises from {mv(37,'FY27')/1000:.0f}GW (FY27E) to {mv(37,'FY30')/1000:.0f}GW (FY30E), while evening supply grows from {mv(38,'FY27')/1000:.0f}GW to {mv(38,'FY30')/1000:.0f}GW",
+         f"Evening shortfall of {abs(eg['FY27']):.1f}GW ({e['FY27']*100:.1f}%) in FY27E and {abs(eg['FY28']):.1f}GW ({e['FY28']*100:.1f}%) in FY28E; surplus of {eg['FY29']:.1f}GW in FY29E and {eg['FY30']:.0f}GW in FY30E as storage arrives",
+         "Solar hours are in surplus every year – the constraint is only after sunset"],
+        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='top2b1',
+        note="Demand-supply model (user file) rows 13 (peak growth), 4 (solar-hour peak), 37/38 (non-solar peak demand / evening supply available), 42 (balance). History before FY24 = all-day peak demand and peak met (CEA, rows 4-5). Peak demand met = lower of demand and evening supply; deficit % = (demand - supply) / demand, negative = surplus.")
+
+
+def p3_table(B):
+    cols = fys(25, 30)
+    pc = lambda x: f"{x*100:.0f}%" if x is not None else ''
+    gw = lambda x: f"{x/1000:,.0f}" if x is not None else ''
+    rows, bold, fill = [], [], {}
+    def sec(t): fill[len(rows)] = 'ADC1D6'; bold.append(len(rows)); rows.append([t] + [''] * len(cols))
+    rows.append(['Peak demand – non-solar hours, GW'] + [gw(mv(37, f)) for f in cols]); bold.append(0)
+    rows.append(['YoY growth, %'] + [pc((mv(37, f) / mv(37, f'FY{int(f[2:])-1:02d}') - 1)) if mv(37, f'FY{int(f[2:])-1:02d}') else '' for f in cols])
+    sec('Installed capacity (year end), GW')
+    cap = [('Coal + lignite', 116), ('Gas', 117), ('Hydro', 119), ('Wind', 121), ('Solar', 122), ('Nuclear', 120), ('Pumped storage', 125), ('BESS', 126)]
+    for n, r in cap: rows.append([n] + [gw(mv(r, f)) for f in cols])
+    sec('Availability at the evening peak, % of capacity')
+    fac = [('Coal – central', 223), ('Coal – state', 224), ('Coal – private', 225), ('Coal + lignite (blended)', 226), ('Gas', 227), ('Hydro', 229), ('Wind', 231), ('Solar', 232), ('Nuclear', 230)]
+    for n, r in fac: rows.append([n] + [pc(mv(r, f)) for f in cols])
+    rows.append(['Pumped storage / BESS'] + ['100%'] * len(cols))
+    sec('Effective capacity at the evening peak, GW')
+    eff = [('Coal + lignite', 116, 226), ('Gas', 117, 227), ('Hydro', 119, 229), ('Wind', 121, 231), ('Nuclear', 120, 230)]
+    for n, r, k in eff: rows.append([n] + [f"{avg2(r, f)*mv(k, f)/1000:,.0f}" for f in cols])
+    rows.append(['Pumped storage + BESS'] + [f"{(avg2(125, f)+avg2(126, f))/1000:,.0f}" for f in cols])
+    rows.append(['Evening supply available, GW'] + [gw(mv(38, f)) for f in cols]); bold.append(len(rows) - 1)
+    rows.append(['Evening balance, GW (negative = shortfall)'] + [f"{mv(42, f)/1000:,.1f}" for f in cols]); bold.append(len(rows) - 1)
+    rows.append(['Balance, % of demand'] + [f"{mv(42, f)/mv(37, f)*100:.1f}%" for f in cols])
+    B.slide('Outlook', 'Demand Supply',
+        "India Power Demand Supply Model – Base Case, Non-Solar Hours: coal must stay ~71–74% available at the evening peak, and storage decides whether evenings balance",
+        [{'kind': 'table', 'title': '', 'header': ['GW / %'] + [lab(f) for f in cols], 'rows': rows, 'widths': [3.2] + [1] * len(cols), 'font': 7,
+          'align': [1] + [3] * len(cols), 'bold_rows': bold, 'fill_rows': fill}],
+        [f"Coal provides ~{avg2(116,'FY28')*mv(226,'FY28')/mv(38,'FY28')*100:.0f}% of evening supply in FY28E; each 1pt of coal availability is worth ~{avg2(116,'FY28')/100000:.1f}GW",
+         f"Storage (pumped storage + BESS) rises from {(avg2(125,'FY27')+avg2(126,'FY27'))/1000:.0f}GW to {(avg2(125,'FY30')+avg2(126,'FY30'))/1000:.0f}GW of evening supply by FY30E – the swing factor in the balance",
+         "Solar adds nothing at the evening peak; wind and hydro are counted at their historical evening availability"],
+        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='1',
+        note="Demand-supply model (user file): capacity rows 116-126, evening factors rows 223-233, evening supply row 38, balance row 42. Effective capacity = average of opening and closing capacity x evening factor (model method); storage at 100% of MW.")
+
+
+def p3_scen(B):
+    gl = fys(8, 30); dl = fys(16, 30)
+    base27 = mv(37, 'FY27') / 1000
+    out = {}
+    for name, g in (('Bull', 0.08), ('Bear', 0.06)):
+        dem, met, dfc, gr = [], [], [], []
+        for f in gl: gr.append(mv(13, f) if int(f[2:]) <= 27 else g)
+        for f in dl:
+            d, a = _nsp(f)
+            if int(f[2:]) >= 28: d = base27 * (1 + g) ** (int(f[2:]) - 27)
+            dem.append(d); met.append(min(d, a)); dfc.append(_defpct(d, a))
+        out[name] = (gr, dem, met, dfc)
+    bd, bed = out['Bull'][3], out['Bear'][3]
+    i = {f: dl.index(f) for f in ('FY28', 'FY29', 'FY30')}
+    def charts(name, g, col):
+        gr, dem, met, dfc = out[name]
+        return [{'kind': 'line', 'title': f'{name} case – peak demand growth ~{g}% a year from FY28E', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', gr)], 'fmt': '0%', 'colors': [col], 'labels': False, 'show_vaxis': True},
+                {'kind': 'barline', 'title': f'{name} case – non-solar peak demand vs supply, GW; deficit, %', 'cats': [lab(f) for f in dl],
+                 'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Deficit, % (RHS)', dfc, 'line')], 'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB],
+                 'line_fmt': '0%', 'line_min': -0.3, 'line_max': 0.15, 'labels': False}]
+    B.slide('Outlook', 'Demand Supply',
+        f"Demand Supply FY28–30E – Bull and Bear Case: at ~8% growth evenings stay short through FY29E; at ~6% they swing to a {abs(bed[i['FY30']])*100:.0f}% surplus by FY30E",
+        charts('Bull', 8, GRN) + charts('Bear', 6, RED),
+        [f"Bull case (~8% a year from FY28E): evening shortfall of {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
+         f"Base case (~7%): shortfall of ~1.4% in FY28E, surplus from FY29E",
+         f"Bear case (~6%): shortfall of only {bed[i['FY28']]*100:.1f}% in FY28E, then surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for thermal and merchant players",
+         "Supply is held at the base case in all three; only demand growth from FY28E changes"],
+        'Source: Avendus Spark Research', layout='4grid',
+        note="Scenarios: non-solar peak demand from FY28E = FY27E base (row 37) x (1+g)^n with g = 8% (bull) / 6% (bear); evening supply = base case row 38. History before FY24 = all-day peak and peak met (CEA).")
