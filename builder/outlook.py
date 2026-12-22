@@ -438,44 +438,47 @@ def nuclear_roadmap(B):
 SRC_NUC = 'Source: DAE (PIB), NPCIL, Parliament replies, NTPC, media reports, Avendus Spark Research'
 
 def nuclear_track(B):
-    proj = [('Kakrapar-3', 'Dec-15', 'Jan-21 (grid)', 5.1), ('Kakrapar-4', 'Dec-15', 'Feb-24 (grid)', 8.2),
-            ('RAPP-7', 'Dec-16', 'Apr-25 (commercial)', 8.3), ('PFBR Kalpakkam', '2010', 'Apr-26 (criticality only)', 16.3)]
-    rows = [[p, o, a, f"{d:.0f}"] for p, o, a, d in proj] + [['Kudankulam 3–4', '–', "NPCIL: 2027; parliamentary committee: 2030", '–']]
+    rows = [['Kakrapar-3 (700MW)', 'Dec-15', 'Jan-21', '5', 'Late supply of large domestic equipment (steam generators); suppliers wary of the 2010 liability law; post-Fukushima reviews'],
+            ['Kakrapar-4 (700MW)', 'Dec-15', 'Feb-24', '8', 'Same causes; first units of the new 700MW design, built one after the other'],
+            ['RAPP-7 (700MW)', 'Dec-16', 'Apr-25', '8', 'Same equipment and liability issues; late financial sanction'],
+            ['PFBR (500MW)', '2010', 'Apr-26*', '16', 'First-of-a-kind fast breeder: sodium circuit problems and design changes at each stage; post-tsunami redesign; weak procurement (CAG)'],
+            ['Kudankulam 3–4 (2GW)', '~2023', '2027–30', '4–7', 'Covid, then the Russia-Ukraine war: sanctions, payment and shipping problems for Russian equipment; cost up 73%'],
+            ['Gorakhpur 1–2 (1.4GW)', '2025 (unit 1)', '~2031–32', '6–7', 'Little site work in 2014–21 (land, approvals), Covid, and poor soil needing ground improvement before construction']]
     B.slide('Nuclear', 'Capacity',
-        "Nuclear Track Record – every recent unit has arrived 5–16 years late: Kakrapar 3–4 and RAPP-7 by 5–8 years, the fast breeder at Kalpakkam by 16",
-        [{'kind': 'hbar', 'title': 'Delay vs Original Completion Date, Years', 'cats': [p for p, *_ in proj][::-1],
-          'series': [('Delay, years', [d for *_, d in proj][::-1])], 'fmt': '0', 'gap': 50, 'colors': [NAVY]},
-         {'kind': 'table', 'title': 'Recent Nuclear Units: Original vs Actual', 'header': ['Unit', 'Original date', 'Actual / latest', 'Years late'], 'rows': rows}],
-        ["Kakrapar 3–4 (first concrete Nov-10 and Mar-11) were due in Dec-15; they reached the grid in Jan-21 and Feb-24",
-         "RAPP-7 was due in Dec-16 and began commercial operation in Apr-25; the 500MW fast breeder (started 2004, due 2010) reached first criticality only in Apr-26",
-         "NPCIL has blamed late domestic supply of large equipment such as steam generators, the nuclear liability issue and post-Fukushima safety reviews",
-         "Kudankulam 3–4 (2GW) shows the gap persists: NPCIL targets 2027, while a parliamentary committee (2026) puts it at 2030"],
+        "Why Nuclear Runs Late – recent projects slipped 5–16 years on equipment supply, the liability law, new technology and geopolitics",
+        [{'kind': 'table', 'title': 'Recent Nuclear Projects: Original vs Actual Date and Why They Slipped', 'header': ['Project', 'Original', 'Actual / latest', 'Years late', 'Why it slipped'],
+          'rows': rows, 'widths': [1.5, 0.8, 0.9, 0.6, 4.6], 'font': 9, 'align': [1, 2, 2, 2, 1]},
+         {'kind': 'hbar', 'title': 'Years Late vs Original Schedule (mid-point where a range)', 'cats': ['Gorakhpur 1–2', 'Kudankulam 3–4', 'PFBR', 'RAPP-7', 'Kakrapar-4', 'Kakrapar-3'],
+          'series': [('Years late', [6.5, 5.5, 16, 8, 8, 5])], 'fmt': '0', 'gap': 40, 'colors': [NAVY]}],
+        ["Equipment: NPCIL blamed late Indian supply of steam generators and other large components for Kakrapar 3–4 and RAPP-7",
+         "Liability: the 2010 liability law made suppliers wary and still leaves Jaitapur (EDF) and Kovvada (Westinghouse) without contracts",
+         "New technology: the fast breeder's sodium systems needed design changes at each stage (CAG); its cost rose from Rs34.9bn to ~Rs81.8bn",
+         "Geopolitics and sites: sanctions on Russia disrupted Kudankulam 3–4 supplies and payments; Gorakhpur lost years to land, approvals and soil"],
         SRC_NUC, layout='2stack',
-        note="Original dates: MoSPI project implementation status report (Jan-Mar 2014). Actual: World Nuclear Association reactor database (grid connection), PIB (RAPP-7 commercial operation Apr-25; PFBR criticality 6-Apr-26). Causes: NPCIL statement (Jul-2016) via World Nuclear Industry Status Report. Kudankulam 3-4: Parliamentary Committee report via The Federal (2026). Delay = actual minus original date.")
+        note="*PFBR: first criticality only (6-Apr-26). Original dates: MoSPI project status report (Jan-Mar 2014). Actual: WNA, PIB. Causes: NPCIL statement (Jul-2016, via WNISR); CAG report on BHAVINI (2015); Parliament reply on PFBR design (2020); S&P Global (Aug-26) and Lok Sabha (Mar-2022) on Kudankulam; WNN and PIB on Gorakhpur. Kudankulam 3-4 original date approximate (construction start 2017, ~6-year build). Detail: Nuclear_Database.xlsx, sheet Nuc_Delays.")
 
 
 def nuclear_plan(B):
-    ours30 = mv(120, 'FY30') / 1000
-    rows = [['Under construction', 'RAPP-8', '700', "Officially Mar'27", 'FY28E'],
-            ['', 'Kudankulam 3–4 (VVER)', '2,000', 'NPCIL 2027; parl. committee 2030', 'After FY30'],
-            ['', 'Kudankulam 5–6 (VVER)', '2,000', 'Under construction', 'After FY30'],
-            ['', 'PFBR Kalpakkam', '500', "Criticality Apr-26; completion targeted Dec-26", 'Upside'],
-            ['', 'Gorakhpur 1–2 (PHWR)', '1,400', 'Under construction', 'Mid-2030s'],
-            ['Sanctioned', 'Mahi Banswara 1–4 (ASHVINI)', '2,800', "First concrete ~Aug-27; first unit Nov-32 (NTPC)", 'After FY32'],
-            ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Early works', 'After FY32']]
+    rows = [['Operating', '24 reactors', '8,780', 'Running (Nov-26)'],
+            ['Under construction', 'RAPP-8', '700', "Officially Mar'27"],
+            ['', 'PFBR Kalpakkam', '500', 'Criticality Apr-26; completion targeted Dec-26'],
+            ['', 'Kudankulam 3–4', '2,000', 'Minister: 2026-27; parliamentary committee: 2030'],
+            ['', 'Kudankulam 5–6', '2,000', 'Minister: 2030'],
+            ['', 'Gorakhpur 1–2', '1,400', '1st pour Aug-26; ~6 years to completion (DAE)'],
+            ['Sanctioned', 'Mahi Banswara 1–4', '2,800', 'Unit 1 sync Nov-32 (NTPC); others 6 months apart'],
+            ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Pre-project / early works']]
     B.slide('Nuclear', 'Capacity',
-        f"Nuclear Plan vs Reality – the 22.5GW plan for FY32 needs every unit under construction and sanctioned to finish on time; we see {ours30:.1f}GW by FY30E",
-        [{'kind': 'stacked', 'title': 'Nuclear Capacity: DAE Plan for FY32 vs Our Estimate for FY30E, GW', 'cats': ['DAE plan, FY32', 'Our estimate, FY30E'],
-          'series': [('Operating (Nov-26)', [8.78, 8.78]), ('Under construction', [6.6, ours30 - 8.78]), ('Sanctioned, not yet built', [7.1, 0])],
-          'colors': [NAVY, LB, GRY], 'fmt': '0.0;-0.0;;', 'totals': True, 'gap': 80},
-         {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest status', 'Our view'], 'rows': rows,
-          'widths': [1.2, 2.3, 0.7, 2.8, 1.0]}],
-        ["DAE plans 22.5GW by 2031-32: today's 8.8GW, ~6.6GW under construction and ~7GW sanctioned fleet-mode 700MW units – i.e. ~13.7GW more in about five years",
-         "India added ~3GW of nuclear in the past decade (FY16–FY26); the plan needs roughly four times that pace",
-         "Even NTPC's own schedule for Mahi Banswara – part of the plan – has its first unit synchronising in Nov-32, after FY32, with the rest six months apart",
-         f"We expect only RAPP-8 by FY30E ({ours30:.1f}GW); the fast breeder (500MW) is upside if it moves from criticality to full power on schedule"],
+        "Nuclear Plan vs Reality – the 22.5GW plan for FY32 needs ~13.7GW in five years; official milestones already put ~8GW of it after FY32",
+        [{'kind': 'bar', 'title': 'DAE Plan for 2031-32: Building Blocks, GW', 'cats': ['Operating (Nov-26)', 'Under construction', 'Sanctioned, not yet built', 'DAE plan, FY32'],
+          'series': [('GW', [8.78, 6.6, 7.1, 22.48])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest status'], 'rows': rows,
+          'widths': [1.3, 2.4, 0.7, 3.4], 'font': 9, 'align': [1, 1, 3, 1]}],
+        ["DAE plans 22.5GW by 2031-32: today's 8.8GW plus every unit under construction (~6.6GW) and every sanctioned fleet-mode unit (~7GW)",
+         "That is ~13.7GW in about five years, against ~3GW added in the past decade (FY16–FY26)",
+         "NTPC's own schedule has Mahi Banswara's first unit synchronising in Nov-32, and Gorakhpur 1–2 need ~6 years from their Aug-26 first pour; with the other sanctioned units yet to start, ~8GW falls after FY32",
+         "The units that can count by FY32 are RAPP-8, the fast breeder and Kudankulam 3–6 – if Kudankulam's Russian supply chain holds"],
         SRC_NUC, layout='2stack',
-        note="DAE target 22,480MW by 2031-32: PIB (Parliament reply, Jul-2025). Under construction 6.6GW (8 reactors) and sanctioned fleet-mode units: PIB/DAE replies and World Nuclear Association. Mahi Banswara timeline: NTPC (Q4FY26 disclosure, May-26). Our estimate: demand-supply model row 120 (PFBR not included).")
+        note="DAE target 22,480MW: PIB (Parliament reply, Jul-2025). Unit status: CEA, PIB/DAE replies (Feb-26 and Aug-26), NTPC Q4FY26 disclosure, World Nuclear News. ~8GW after FY32 = Mahi Banswara 2.8GW + Gorakhpur 1-2 1.4GW + Kaiga 5-6, Gorakhpur 3-4, Chutka 1-2 4.2GW. Detail: Nuclear_Database.xlsx.")
 
 
 def nuclear_ntpc(B):
