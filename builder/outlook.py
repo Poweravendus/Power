@@ -1107,3 +1107,66 @@ def exec_summary(B):
          "Execution is the risk to supply: thermal has delivered 52% of target since FY18, 31% of RE under construction is late, and lines run at 63% of target"],
         'Source: Central Electricity Authority, MNRE, Grid-India, IEX, company filings, Avendus Spark Research', layout='1',
         note="Summary of the slides that follow; FY27E-FY30E balance from demand-supply model rows 37 and 42 (non-solar hours).")
+
+
+# ------------------------------------------------------------------ Key takeaways (topic-wise, Sep-23 'Summary of Thoughts' format)
+def key_takeaways(B):
+    fl = fys(27, 30)
+    bal = {f: mv(42, f) / 1000 for f in fl}; dem = {f: mv(37, f) / 1000 for f in fl}
+    sh = {f: -bal[f] / dem[f] * 100 for f in fl}
+    SRC_ = 'Source: Central Electricity Authority, MNRE, Grid-India, IEX, CERC, company filings, Avendus Spark Research'
+    s1 = [
+        ('Power Demand', 'Demand', [
+            "FY26 demand grew only 0.8% in a mild, wet year; 8MFY27 has rebounded 11.7% on heat and a failed monsoon – ~5.5% a year on a two-year basis, close to the ~5% trend",
+            "Peak demand hit a record 271GW (May'26) and the evening (non-solar) peak a record 256GW",
+            "We expect peak demand to grow ~7% a year from FY28E; cooling, farm load and industry drive it, while data centres and EVs are still only ~5% of demand growth"]),
+        ('Evening Shortage & Coal', 'Capacity', [
+            "All-day deficits are ~0%, but evenings were short on 167 of 244 days in 8MFY27 (up to 7.7GW); spare firm capacity above the evening peak fell from 100GW (FY20) to 56GW",
+            "Coal still makes ~70% of India's power; its PLF is back to ~69% (54% in FY21) and the evening peak is now 1.11x coal capacity",
+            "51.8GW of coal is under construction, but only ~26GW arrives by FY30E – India has delivered just 52% of its thermal targets since FY18"]),
+        ('Gas, Hydro & Pumped Storage', 'Capacity', [
+            "Gas: ~19GW running at ~16% PLF; at spot LNG of $28/MMBtu gas power costs Rs11–19/kWh in fuel alone – a peak-month backstop only",
+            "Hydro output fell 14% in 8MFY27 after the weakest monsoon since 2015; reservoirs are at 59% vs a 75% normal",
+            "Pumped storage adds 12.6GW by FY30E (7.8GW in FY30E alone), led by private developers"]),
+        ('Nuclear', 'Distribution', [
+            "8.8GW today at ~84% PLF; RAPP-8, the fast breeder and Kudankulam 3–4 take it to 12.0GW by FY30E",
+            "The government's 22.5GW-by-FY32 plan needs ~13.7GW in five years vs ~3GW in the past decade; recent projects slipped 5–16 years",
+            "NTPC (Mahi Banswara, 2.8GW) and the SHANTI Act open the sector to new builders – a 2030s story"]),
+    ]
+    s2 = [
+        ('Solar', 'Renewables', [
+            "A record 45GW added in FY26 and 30GW in 8MFY27; rooftop capacity has doubled since Mar'25 to 38.5GW on PM Surya Ghar",
+            "In FY26 solar was 28% of capacity but 9% of generation, and Rajasthan curtails >4GW at midday as lines lag",
+            "We expect ~49GW in FY27E rising to ~65GW a year, taking solar to ~384GW by FY30E"]),
+        ('Wind', 'Renewables', [
+            "59.8GW installed – only ~5% of India's 1,164GW onshore potential; FY26 added 6.1GW, the most since FY17",
+            "Most new wind now comes inside hybrid, FDRE and RTC awards (~10GW in FY25); plain wind tariffs have risen to Rs3.85/kWh",
+            "Turbine supply (~24GW a year) is not the constraint – land and evacuation are"]),
+        ('RE Auctions & Execution', 'Auctions', [
+            "Awards fell from ~47GW (FY24) to 23GW (FY26) as ~44GW waits for signed power sale agreements; storage-linked and complex tenders are 74% of 8MFY27 awards",
+            "Buyers pay up for firm power: RTC Rs5.61/kWh and solar+storage Rs4.46/kWh vs Rs2.79/kWh for plain solar (8MFY27)",
+            "138GW is under construction but 31% is already late; we expect less than half of the 105GW developers plan for FY27–FY28"]),
+        ('Battery Storage', 'Renewables', [
+            "133GWh awarded vs 20.5GWh commissioned; 17.1GWh came in FY27 so far, led by Adani Green and ACME",
+            "We expect 170GWh by FY30E, ~82% of CEA's 208GWh requirement; grid connectivity and unsigned agreements are the main risks"]),
+    ]
+    s3 = [
+        ('Demand–Supply Outlook', 'Demand', [
+            f"Evenings stay short by {-bal['FY27']:.1f}GW ({sh['FY27']:.1f}%) in FY27E and {-bal['FY28']:.1f}GW ({sh['FY28']:.1f}%) in FY28E; storage brings a surplus of {bal['FY29']:.1f}GW in FY29E and {bal['FY30']:.0f}GW in FY30E",
+            "At ~8% demand growth evenings stay short through FY29E; at ~6% they swing to a 7% surplus by FY30E",
+            "New coal is signed at Rs5.3–6.3/kWh, in line with round-the-clock renewables (~Rs5.4/kWh) – firm power is costly whichever way it comes"]),
+        ('Solar Manufacturing', 'Renewables', [
+            "Module capacity of 249GW in FY27E is ~3.6x India's module demand – stand-alone module makers are the most exposed",
+            "With domestic cells mandatory for all projects from FY28E, cell demand jumps to 78GW DC and the shortfall peaks at ~24GW before closing by FY30E",
+            "Wafers stay the gap: 2.5GW of ingot-wafer capacity today against 30GW of cells"]),
+        ('Transmission', 'Transmission', [
+            "Lines were built at only 63% of target in Apr–Oct'26 (79% in FY26) – right of way is the hold-up; substations do better",
+            "TBCB awards of Rs1,128bn in 8MFY27 (Power Grid 57%); we expect ~Rs1,039bn a year in FY27E–FY30E"]),
+        ('Power Markets – IEX & IGX', 'Demand', [
+            "Prices follow the sell/buy ratio: sell bids at 1.7x buy bids meant Rs3.9/kWh in FY26; buyers outbidding sellers (0.85x) meant Rs5.4/kWh in 8MFY27",
+            "7,991 DAM blocks cleared at the Rs10 cap in 8MFY27 (2.7x), worth Rs59bn – a merchant year; midday power still clears at ~Rs2/kWh",
+            "IEX is selling 22.3% of IGX in an IPO to meet PNGRB's ownership cap"]),
+    ]
+    B.thoughts('Key Takeaways', 'Key Takeaways (1/3) – India has enough power by day but not after sunset; coal, hydro and gas are stretched at the evening peak', s1, SRC_)
+    B.thoughts('Key Takeaways', 'Key Takeaways (2/3) – renewables keep growing fast, but awards, grid and storage now decide how much firm power they deliver', s2, SRC_)
+    B.thoughts('Key Takeaways', f"Key Takeaways (3/3) – evenings stay short through FY28E (up to {sh['FY28']:.1f}%) until storage scales up from FY29E; merchant sellers gain meanwhile", s3, SRC_)

@@ -108,6 +108,60 @@ class Deck:
         s.shapes.title.text = title
         return s
 
+    # ---------- topic-wise summary slide (Sep-23 'Summary of Thoughts' format) ----------
+    def thoughts(self, headline, rows, source):
+        """rows: list of (label, icon, [bullets]); grey home-plate label with icon on the left, bordered bullet box on the right."""
+        from pptx.enum.shapes import MSO_SHAPE
+        s = self.prs.slides.add_slide(self.layout)
+        for ph in list(s.placeholders):
+            ph._element.getparent().remove(ph._element)
+        for sh in self.proto.shapes:
+            if sh.is_placeholder: self._copy_shape(self.proto, sh, s)
+        head = [sh for sh in s.shapes if sh.name.startswith('Text Placeholder')][0]
+        self._set_text(head, [headline])
+        top, bottom = 0.165, 0.925
+        n = len(rows); gap = 0.012; h = (bottom - top - gap * (n - 1)) / n
+        for i, (label, icon, bullets) in enumerate(rows):
+            y = top + i * (h + gap)
+            x, y_, w, hh = self.E(0.015, y, 0.165, h)
+            chev = s.shapes.add_shape(MSO_SHAPE.PENTAGON, x, y_, w, hh)
+            chev.fill.solid(); chev.fill.fore_color.rgb = RGBColor.from_string('7F7F7F'); chev.line.fill.background()
+            tf = chev.text_frame; tf.word_wrap = True
+            tf.margin_left = Emu(45720); tf.margin_right = Emu(int(hh * 0.45)); tf.margin_bottom = Emu(36000)
+            from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+            tf.vertical_anchor = MSO_ANCHOR.BOTTOM
+            p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+            r = p.add_run(); r.text = label; r.font.size = Pt(9); r.font.bold = True; r.font.color.rgb = RGBColor(255, 255, 255)
+            # icon from the section slides, scaled into the top of the label
+            src = self.prs.slides[ICON_SRC.get(icon, 31)]
+            for sh in src.shapes:
+                fx, fy = sh.left / self.W, sh.top / self.H
+                if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
+                    self._copy_shape(src, sh, s)
+                    ic = s.shapes[-1]
+                    side = int(min(hh * 0.5, w * 0.4))
+                    ic.width = ic.height = Emu(side)
+                    ic.left = Emu(int(x + (w * 0.9 - side) / 2)); ic.top = Emu(int(y_ + hh * 0.06))
+            bx, by, bw, bh = self.E(0.19, y, 0.795, h)
+            box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, bx, by, bw, bh)
+            box.fill.solid(); box.fill.fore_color.rgb = RGBColor.from_string('E4ECF5')
+            box.line.color.rgb = RGBColor.from_string(NAVY); box.line.width = Pt(1)
+            tf = box.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf.margin_left = Emu(91440); tf.margin_right = Emu(91440); tf.margin_top = tf.margin_bottom = Emu(27432)
+            for j, b in enumerate(bullets):
+                p = tf.paragraphs[0] if j == 0 else tf.add_paragraph()
+                pPr = p._p.get_or_add_pPr(); pPr.set('marL', '171450'); pPr.set('indent', '-171450')
+                bu = etree.SubElement(pPr, qn('a:buFont')); bu.set('typeface', 'Wingdings')
+                ch = etree.SubElement(pPr, qn('a:buChar')); ch.set('char', '\u00a7')
+                r = p.add_run(); r.text = b; r.font.size = Pt(11); r.font.color.rgb = RGBColor(0, 0, 0)
+                p.alignment = PP_ALIGN.LEFT; p.space_after = Pt(3)
+        src_tb = [sh for sh in self.proto.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9]
+        if src_tb:
+            el = self._copy_shape(self.proto, src_tb[0], s)
+            tb = [sh for sh in s.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9][-1]
+            self._set_text(tb, [source])
+        return s
+
     # ---------- public: add a content slide ----------
     def add(self, section, icon, headline, charts, comments, source, layout='2stack'):
         s = self.prs.slides.add_slide(self.layout)

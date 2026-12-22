@@ -19,6 +19,20 @@ class Builder:
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets – IEX'}
 
+    def thoughts(self, section, headline, rows, source):
+        if section != getattr(self, '_last_section', None):
+            self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1
+            self._last_section = section
+        self.n += 1; self.page = getattr(self, 'page', 0) + 1
+        self.d.thoughts(headline, rows, source)
+        ws = self.wb.create_sheet(f"P{self.page:02d}")
+        ws['A1'] = f"Page {self.page}: {headline}"; ws['A1'].font = Font(bold=True); ws['A2'] = source
+        r = 4
+        for label, _, bullets in rows:
+            ws.cell(r, 1, label).font = Font(bold=True)
+            for b in bullets: ws.cell(r, 2, b); r += 1
+            r += 1
+
     def slide(self, section, icon, headline, charts, comments, source, layout='2stack', note=None):
         if getattr(self, 'buffering', False):
             self.buffer.append((section, icon, headline, charts, comments, source, layout, note)); return
