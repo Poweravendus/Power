@@ -4,9 +4,9 @@
   "theme": "Steady power",
   "trigger": "BHEL and L&T coal unit orders",
   "how": "Exchange filings, getNews BHEL/LT 'order'",
-  "status": "not yet",
-  "last_change": "2026-12-11",
-  "note": "No coal unit order yet. BHEL won Rs. 2,000-2,500 crore gas turbine export order from Dangote (Nigeria), signed 11-Dec-2026: related, not the trigger."
+  "status": "building",
+  "last_change": "2026-12-22",
+  "note": "22-Dec: L&T buys MHI out of its boiler and turbine JVs for Rs. 662 crore (full ownership). Signals L&T expects coal unit work; not an order yet."
  },
  {
   "id": "P2",
@@ -221,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "building",
-  "last_change": "2026-12-21",
-  "note": "21-Dec: Brent above $90 again, about 10% up in 3 sessions (Iran tanker attacks, Houthis on Saudi). Building towards $100."
+  "last_change": "2026-12-22",
+  "note": "22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
  },
  {
   "id": "S3",
@@ -248,8 +248,8 @@
   "trigger": "RBI circular adopting the Q-SAFE quantum-safe plan with binding dates",
   "how": "RBI notifications",
   "status": "building",
-  "last_change": "2026-12-13",
-  "note": "RBI panel report 9-Dec-2026: CBOM, board policy; deadlines Dec-2027/28/29; vendor CBOM in procurement from FY28."
+  "last_change": "2026-12-22",
+  "note": "22-Dec: no Q-SAFE circular yet; RBI response so far is fraud tools (MuleHunter.ai) and inspections."
  },
  {
   "id": "C2",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-21",
-  "note": "21-Dec: after BoM fraud, watch for PSU bank security tenders. Bank of Baroda says it upgraded systems after a July-2026 incident. Earlier: MeitY CSIC 2.0, Kotak doubling budget."
+  "last_change": "2026-12-22",
+  "note": "22-Dec: Finance Ministry working with RBI and IBA on bank safeguards after BoM fraud (Business Today); no tender yet. More incidents: Bank of India overseas apps (Kenya 19-Dec, Uganda 21-Dec), Welspun group server, Shree Renuka."
  },
  {
   "id": "C3",
@@ -311,8 +311,8 @@
   "trigger": "Final ABS notification (vs draft), cost per bike, and supplier orders/capacity (Endurance, Bosch, Studds)",
   "how": "MoRTH notifications, getNews, company commentary",
   "status": "building",
-  "last_change": "2026-12-15",
-  "note": "Draft issued Dec-2026 for 1-Apr-2028; minister says no dilution (15-Dec)."
+  "last_change": "2026-12-22",
+  "note": "22-Dec: Endurance (NDTV Profit) says proposed rule: ABS on new models from 1-Apr-2028, existing models Oct-2028; Rs. 250 crore capex for 3.2m units. Still draft."
  },
  {
   "id": "D3",
@@ -337,9 +337,9 @@
   "theme": "Process equipment",
   "trigger": "Pharma CDMO, peptide and specialty chemical capex announcements (new plants, EU-linked chemical orders)",
   "how": "searchDocuments Press Release 'capex', 'CDMO'; getNews",
-  "status": "not yet",
-  "last_change": "2026-12-19",
-  "note": "Watch for EU FTA chemical exports and US generic/CDMO plants."
+  "status": "building",
+  "last_change": "2026-12-22",
+  "note": "22-Dec: Syngene says US BIOSECURE Act is moving enquiries from China to India (CNBC-TV18); Financial Express lists engineering suppliers with pharma/peptide orders up to 60% in a month."
  },
  {
   "id": "SO1",

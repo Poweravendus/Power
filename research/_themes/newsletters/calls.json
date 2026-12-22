@@ -27,15 +27,15 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "POWERMECH": 2417.6,
-     "THERMAX": 2709.1,
-     "KSB": 610.35,
-     "RATNAMANI": 2179.8
+     "POWERMECH": 2357.4,
+     "THERMAX": 2705.2,
+     "KSB": 604.35,
+     "RATNAMANI": 2150.3
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -64,13 +64,13 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "ONESOURCE": 1352.4,
-     "SHAILY": 3851.2
+     "ONESOURCE": 1315.5,
+     "SHAILY": 3829.9
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -103,15 +103,15 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "LTF": 263.95,
-     "UJJIVANSFB": 50.77,
-     "SATIN": 245.25,
-     "CREDITACC": 903.1
+     "LTF": 260.0,
+     "UJJIVANSFB": 50.11,
+     "SATIN": 245.4,
+     "CREDITACC": 887.4
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -140,13 +140,13 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "NELCAST": 214.36,
-     "MENONBE": 398.25
+     "NELCAST": 214.64,
+     "MENONBE": 374.75
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -175,13 +175,13 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "HEROMOTOCO": 5314.0,
-     "MARUTI": 13639.0
+     "HEROMOTOCO": 5276.5,
+     "MARUTI": 13625.0
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -208,12 +208,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "Nifty IT": 32741.8
+     "Nifty IT": 32772.1
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -240,12 +240,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "POWERMECH": 2417.6
+     "POWERMECH": 2357.4
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -272,12 +272,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "LTF": 263.95
+     "LTF": 260.0
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -304,12 +304,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "UJJIVANSFB": 50.77
+     "UJJIVANSFB": 50.11
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -336,12 +336,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "THERMAX": 2709.1
+     "THERMAX": 2705.2
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -368,12 +368,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "KSB": 610.35
+     "KSB": 604.35
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -400,12 +400,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "RATNAMANI": 2179.8
+     "RATNAMANI": 2150.3
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -432,12 +432,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "SATIN": 245.25
+     "SATIN": 245.4
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -464,12 +464,12 @@
    "due_3m": "2027-03-04",
    "due_6m": "2027-06-04",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "ONESOURCE": 1352.4
+     "ONESOURCE": 1315.5
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -506,17 +506,17 @@
    "due_3m": "2027-03-11",
    "due_6m": "2027-06-11",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "EMUDHRA": 611.35,
-     "QUICKHEAL": 286.52,
-     "TECHD": 641.9,
-     "IVALUE": 315.72,
-     "SAKSOFT": 149.88,
-     "TAC": 281.4
+     "EMUDHRA": 641.9,
+     "QUICKHEAL": 272.2,
+     "TECHD": 673.95,
+     "IVALUE": 321.28,
+     "SAKSOFT": 152.21,
+     "TAC": 295.45
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -547,14 +547,14 @@
    "due_3m": "2027-03-14",
    "due_6m": "2027-06-14",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "BBOX": 1122.6,
-     "AURIONPRO": 571.35,
-     "SETL": 549.15
+     "BBOX": 1120.1,
+     "AURIONPRO": 556.75,
+     "SETL": 564.35
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    },
    "check_3m": null,
    "check_6m": null,
@@ -589,14 +589,14 @@
    "status": "open",
    "note": "Seen 14-Dec (draft ABS rule) and 15-Dec (Gadkari rejects pushback; Nomura/CLSA see 6-7% price rise). Entry after a 19-20% one-week run in Endurance; no chase.",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "ENDURANCE": 2861.7,
-     "STUDDS": 457.95,
-     "BOSCHLTD": 56600.0
+     "ENDURANCE": 2919.2,
+     "STUDDS": 454.0,
+     "BOSCHLTD": 54735.0
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    }
   },
   {
@@ -627,14 +627,14 @@
    "status": "open",
    "note": "Top industry group 16-18 Dec (three dailies). Reason found in GMM Q2 FY27 call (5-Nov-2026): record order intake, more than double q/q, from pharma CDMO, peptides, petrochem, fertiliser, defence; India plant full; glass-lined prices rising. Entry after 30-35% one-week runs in HLE and SETL: no chase. SETL is also in N2.",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "GMMPFAUDLR": 1594.6,
-     "HLEGLAS": 523.5,
-     "SETL": 549.15
+     "GMMPFAUDLR": 1566.5,
+     "HLEGLAS": 515.45,
+     "SETL": 564.35
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    }
   },
   {
@@ -665,14 +665,14 @@
    "status": "open",
    "note": "Seen in two dailies (18-Dec, 21-Dec). Local-cell rule (DCR/ALMM List-II) kept for 31-Dec-2026 (MNRE 16-Dec). But PM Surya Ghar portal stopped new sign-ups and cell prices expected to fall in FY28, so stocks fell 13-17% in a month. Watch, not buy: needs a new rooftop scheme (Feb budget) or proof margins hold.",
    "latest": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "prices": {
-     "PREMIERENE": 693.2,
-     "WAAREEENER": 2000.0,
-     "EMMVEE": 223.8
+     "PREMIERENE": 697.25,
+     "WAAREEENER": 1923.5,
+     "EMMVEE": 225.0
     },
-    "nifty": 25562.55,
-    "smallcap": 18001.8
+    "nifty": 25465.2,
+    "smallcap": 17815.45
    }
   }
  ]
