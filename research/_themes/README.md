@@ -14,6 +14,7 @@
 - `RADAR_v1_2026-12-05.md`: first radar (12 themes, power-heavy). Kept for reference.
 - `word_tracker_2026-12-05.md`: how often theme words appear in Indian filings, this year vs last year.
 - `data/`: raw tables (word tracker, price returns) behind the radar.
+- `trading/RULEBOOK_v0.1.md` and `trading/BACKTEST_PROPOSAL.md`: draft theme trading rules, stress test and backtest plan (22-Dec-2026). Not approved for real money, not wired into the radar or letters.
 - `themes/<nn>_<theme>/README.md`: one file per theme with the five sections below. Radar themes carry a short reading pack (3-6 documents); thermal and nuclear point to the pilot folder for the full set.
 - `themes/PILOT_firm_power_supply_chain/`: the pilot, split into separate files and taken further.
 
