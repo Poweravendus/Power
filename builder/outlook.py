@@ -210,7 +210,7 @@ def re_pipeline(B, RB=None):
     tot_uc = sum(t[2] for t in ty.values()) / 1000; tot_aw = sum(t[0] for t in ty.values()) / 1000; tot_cm = sum(t[1] for t in ty.values()) / 1000
     due2 = sum(v[t][0] + v[t][1] for t in v)
     rm = D['re_model']
-    built27 = (rm['29']['FY27'] + rm['68']['FY27']) / 1000; due27s = rm['16']['FY27'] / 1000 + rm['56']['FY27'] / 1000
+    built27 = (rm['29']['FY27'] + rm['68']['FY27']) / 1000; due27s = rm['16']['FY27'] / 1000 + rm['56']['FY27'] / 1000; due27c = sum(v[t][0] for t in v)
     st = U['state']; top2 = st[0][1] + st[1][1]
     B.slide('Renewable Auctions', 'Auctions',
         f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction (CEA, Sep'26); developers expect {due2:.0f}GW in FY27–FY28, we expect less than half of that",
@@ -222,9 +222,9 @@ def re_pipeline(B, RB=None):
           'colors': [NAVY, AMB], 'fmt': '0', 'label_series': ['Under construction']}],
         [f"CEA tracks {U['n']} utility projects: {tot_aw:.0f}GW awarded, {tot_cm:.0f}GW already commissioned and {tot_uc:.0f}GW still being built (solar {ty['Solar'][2]/1000:.0f}GW, hybrid {ty['Hybrid'][2]/1000:.0f}GW, wind {ty['Wind'][2]/1000:.0f}GW)",
          f"Rajasthan and Gujarat hold {top2/1000:.0f}GW ({pct(top2/(tot_uc*1000),0)}) of it – where transmission and land are the binding constraints",
-         f"Developer dates are optimistic: only ~{built27:.0f}GW of utility solar and wind is likely in FY27E against {due27s:.0f}GW due (incl. hybrid oversizing); ~40–45GW of awarded RE still has no signed PPA (MNRE, ICRA), and developers such as NHPC and Tata Power cite transmission connectivity for delays",
-         "New awards join the pipeline two years after award; complex (FDRE, RTC, solar+storage) tenders are now the bulk, with 1.5x solar and 0.3x wind per contracted MW"],
-        'Source: CEA (Quarterly report on under-construction RE projects, Sep-2026), MNRE, ICRA, company filings, Avendus Spark Research',
+         f"Developer dates are optimistic: we expect ~{built27:.0f}GW of utility solar and wind in FY27E against {due27s:.0f}GW due (the {due27c:.0f}GW in the chart, with hybrids at their full solar and wind size); ~44GW of awards lack signed power sale agreements and developers cite grid delays",
+         "Most awards since FY25 are complex tenders (FDRE, RTC, solar+storage) that combine solar, wind and storage to deliver firm power"],
+        'Source: CEA, MNRE, Ministry of Power, company filings, Avendus Spark Research',
         note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). Build rates and oversizing: Power DB 'RE Model' sheet rows 13-30 and 53-69.")
 
 
@@ -246,8 +246,8 @@ def re_outlook(B):
           'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': 'Our estimates'}}],
         [f"Utility solar additions rise from {sv['Utility ground-mounted'][0]:.0f}GW in FY27E to {sv['Utility ground-mounted'][-1]:.0f}GW in FY30E as the CEA pipeline and newer awards are built",
          f"Rooftop slows from {sv['Rooftop – residential'][0]:.1f}GW (FY27E, PM Surya Ghar peak) to 5GW a year; C&I ground-mounted holds at 10GW a year and KUSUM tapers",
-         f"Wind additions rise from {win_add[-4]:.1f}GW (FY27E) to ~{win_add[-1]:.0f}GW a year as hybrid and FDRE projects (0.3x wind per contracted MW) are built",
-         f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY30'),0)} by FY30E as new tracker-based utility plants dominate; each 1pt of fleet PLF is worth ~{avg2(122,'FY30')*0.01*8.76/1000:.0f}bn units in FY30E"],
+         f"Wind additions rise from {win_add[-4]:.1f}GW (FY27E) to ~{win_add[-1]:.0f}GW a year as hybrid and FDRE projects are built",
+         f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY30'),0)} by FY30E as large utility plants make up most additions; each 1pt of fleet PLF is worth ~{avg2(122,'FY30')*0.01*8.76/1000:.0f}bn units in FY30E"],
         SRC_M, note="Power DB 'RE Model' (CEA pipeline + awards, build rate 29%-50% solar, 27%-35% wind) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
 
 

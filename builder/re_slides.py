@@ -29,10 +29,10 @@ def part_auctions(B):
           'series': ser, 'colors': [c for *_, c in groups], 'fmt': '0.0;-0.0;;', 'label_series': ['Vanilla Solar', 'Standalone BESS', 'Hybrid']},
          {'kind': 'bar', 'title': 'Share of Storage-linked / Firm Tenders (FDRE, RTC, Peak, RE+ESS, Standalone BESS) in Awards, %', 'cats': cats,
           'series': [('Storage-linked / firm share', stor)], 'fmt': '0%'}],
-        [f"Awards peaked at ~{max(tot):.0f}GW in FY24–FY25 and slowed to {tot[-2]:.0f}GW in FY26 as agencies slowed new tenders while earlier awards waited for signed PPAs",
+        [f"Awards peaked at ~{max(tot):.0f}GW in FY24–FY25 and slowed to {tot[-2]:.0f}GW in FY26 as agencies slowed new tenders; ~44GW of earlier awards still await signed power sale agreements (Ministry of Power)",
          f"The mix has shifted sharply: plain solar awards fell from {ser[0][1][5]:.0f}GW in FY24 to {ser[0][1][7]:.1f}GW in FY26; standalone BESS rose to {ser[5][1][7]:.1f}GW",
          f"In 8MFY27, RTC tenders ({T['RTC'].get(2027,0)/1000:.1f}GW), standalone BESS ({T['Standalone ESS'].get(2027,0)/1000:.1f}GW) and solar+ESS ({T['Solar + ESS'].get(2027,0)/1000:.1f}GW) dominate",
-         "DISCOMs now want firm, dispatchable power, not daytime-only solar"],
+         "Buyers need power at the evening peak, when solar is absent – so storage-linked tenders are now most of what is awarded"],
         SRC_BIDS, note='Award year = FY of LoA (bids master col Y). FY25 Solar+ESS may include a duplicated 2GW SECI auction (rows 3-7 vs 11-15) - to be confirmed. 8MFY27 = Apr-Nov 2026.')
     # agency
     AG = RB.AG
@@ -49,7 +49,7 @@ def part_auctions(B):
           'series': [(RB.lab(y), [RB.tariff(t_, y) for t_ in ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS']]) for y in (2024, 2025, 2026, 2027)],
           'fmt': '0.00', 'colors': ['D9D9D9', 'A5A5A5', '75A3D1', '336699'], 'gap': 80}],
         [f"State agencies awarded {AG['States'].get(2027,0)/1000:.1f}GW in 8MFY27 – more than SECI and the central PSUs together – led by RTC and BESS tenders",
-         f"Solar tariffs fell to Rs{RB.tariff('Solar',2026):.2f}/kWh in FY26; 8MFY27 awards average Rs{RB.tariff('Solar',2027):.2f}/kWh as ALMM-II (domestic cells) raises costs",
+         f"Solar tariffs fell to Rs{RB.tariff('Solar',2026):.2f}/kWh in FY26; 8MFY27 awards average Rs{RB.tariff('Solar',2027):.2f}/kWh, after domestic-cell rules (ALMM-II) took effect in Jun'26",
          f"Wind tariffs have risen steadily, from Rs{RB.tariff('Wind',2024):.2f} in FY24 to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
          f"Solar+ESS tariffs: Rs{RB.tariff('Solar + ESS',2025):.2f}/kWh in FY25 and Rs{RB.tariff('Solar + ESS',2027):.2f}/kWh in 8MFY27; RTC awards at Rs{RB.tariff('RTC',2027):.2f}/kWh"],
         SRC_BIDS, note='Tariff = capacity-weighted average of awards with a numeric Rs/kWh tariff (1-12). Years without awards left blank. RTC 8MFY27 covers 3.8GW of 5.55GW priced.')
@@ -69,7 +69,7 @@ def part_auctions(B):
           'series': [('GW won', [v / 1000 for _, v in y27][::-1])], 'fmt': '0.0'}],
         [f"Since FY21, {ctot/1000:.0f}GW has been awarded; the top-10 developers hold ~{sum(v for _,v in cum[:10])/ctot*100:.0f}%, the rest is spread across many smaller bidders – a fragmented market",
          f"8MFY27 winners are led by Adani ({y27[0][1]/1000:.2f}GW, mostly RTC for MSEDCL/WBSEDCL), NLC ({y27[1][1]/1000:.1f}GW) and Coal India ({y27[2][1]/1000:.1f}GW)",
-         "PSUs (NTPC, NLC, SJVN, NHPC, Coal India) together are a large share of recent awards"],
+         (lambda ps: f"PSUs ({', '.join(k for k, _ in ps)}) won {sum(v for _, v in ps)/1000:.1f}GW in 8MFY27, about {sum(v for _, v in ps)/t27*100:.0f}% of awards – coal and thermal PSUs are now among the largest winners")([(k, v) for k, v in RB.share(lambda r: True, (2027,))[0] if NAMES.get(k, k) in ('NTPC', 'NLC', 'SJVN', 'NHPC', 'Coal India', 'NTPC Green')])],
         SRC_BIDS, layout='2side', note="Developer names as normalised in bids master col F; 'Others' catch-all (34GW) excluded from ranking.")
 
 
