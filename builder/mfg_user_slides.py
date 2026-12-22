@@ -26,7 +26,7 @@ def mfg_demand_capacity(B):
     i = {c: k for k, c in enumerate(cats)}
     x27 = mcap[i['FY27E']] / mdem[i['FY27E']]
     B.slide('Manufacturing', 'Renewables',
-        f"Solar Manufacturing – module capacity of {mcap[i['FY27E']]:.0f}GW in FY27E is {x27:.1f}x India's module demand of {mdem[i['FY27E']]:.0f}GW; cell capacity overtakes demand by end-FY27E, wafers stay short",
+        f"Solar Manufacturing – module capacity of {mcap[i['FY27E']]:.0f}GW in FY27E is {x27:.1f}x India's module demand of {mdem[i['FY27E']]:.0f}GW; cell capacity catches up with demand by end-FY27E, wafers stay short",
         [{'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity Additions by Segment, GW (AC)', 'cats': cats,
           'series': [(n, add[n]) for n, _, _ in seg], 'colors': [c for _, _, c in seg], 'fmt': '0;-0;;'},
          {'kind': 'bar', 'title': 'Module, Cell and Ingot-Wafer Capacity (year end) vs Module Demand (DC), GW', 'cats': cats,
@@ -34,7 +34,7 @@ def mfg_demand_capacity(B):
           'fmt': '0;-0;;', 'colors': [NAVY, LB, DG, AMB]}],
         [f"Solar additions rise from {tot[i['FY26']]:.0f}GW in FY26 to {tot[i['FY27E']]:.0f}GW in FY27E and {tot[i['FY30E']]:.0f}GW in FY30E; at a 1.4x DC/AC ratio India needs {mdem[i['FY27E']]:.0f}–{mdem[i['FY30E']]:.0f}GW of modules a year",
          f"Module capacity rose from {mcap[i['FY24']]:.0f}GW (FY24) to {mcap[i['FY26']]:.0f}GW (FY26) and reaches {mcap[i['FY30E']]:.0f}GW by FY30E – about 3x domestic demand; module plants ran at an estimated 35–40% utilisation in Jun'26",
-         f"Cell capacity rises from {ccap[i['FY26']]:.0f}GW (FY26) to {ccap[i['FY27E']]:.0f}GW (FY27E) and {ccap[i['FY28E']]:.0f}GW (FY28E), passing module demand by end-FY27E; new lines take time to ramp up",
+         f"Cell capacity rises from {ccap[i['FY26']]:.0f}GW (FY26) to {ccap[i['FY27E']]:.0f}GW (FY27E) and {ccap[i['FY28E']]:.0f}GW (FY28E), in line with module demand by end-FY27E and well above it from FY28E; new lines take 6–12 months to ramp up",
          f"Ingot-wafer capacity is only {wcap[i['FY26']]:.1f}GW today and reaches {wcap[i['FY30E']]:.0f}GW by FY30E – wafers remain the import dependence"],
         SRC, layout='2stack',
         note="Solar_Demand_Supply.xlsx (user model): Demand rows 10-14 (FY27E-FY30E linked to India_Power_Demand_Supply_Model.xlsx 'Under Construction Power Plants' rows 224-229), "
