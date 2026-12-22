@@ -369,12 +369,12 @@ def p3_daytime(B):
     dd = [mv(4, f) / 1000 for f in fl]; ds = [mv(5, f) / 1000 for f in fl]
     sto = [(mv(125, f) + mv(126, f)) / 1000 for f in fl]
     B.slide('Outlook', 'Capacity',
-        f"Peak Balance – solar hours are in surplus every year, but evenings are {abs(eve[2]):.1f}GW and {abs(eve[3]):.1f}GW short in FY28E–FY29E until storage scales up",
+        f"Peak Balance – solar hours are in surplus every year, but evenings stay tight: {abs(eve[2]):.1f}GW short in FY28E and only {eve[3]:.1f}GW spare in FY29E, before storage brings a surplus from FY30E",
         [{'kind': 'bar', 'title': 'Peak Demand vs Supply Available in Solar Hours, GW', 'cats': cats,
           'series': [('Solar-hour peak demand', dd), ('Supply available', ds)], 'fmt': '0', 'colors': [GRY, AMB]},
          {'kind': 'bar', 'title': 'Peak Balance: Solar Hours vs Evening, GW', 'cats': cats,
           'series': [('Solar hours', day), ('Evening', eve)], 'fmt': '0.0', 'colors': [AMB, NAVY],
-          'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Daytime surplus, evening deficit'}}],
+          'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': 'Thin evening margin'}}],
         [f"In solar hours, supply exceeds the peak by {day[1]:.0f}–{max(day):.0f}GW in every year – even after storage charging is taken out",
          f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY31E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
          "Moving daytime solar into the evening is the cheapest new capacity: the Rs4–5/kWh day-evening price spread on IEX already pays for 2–4 hour storage",

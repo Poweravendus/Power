@@ -65,6 +65,13 @@ for rr in (223,224,225,228,229,230,231,233):
 ns=m.get_cell(W,'AK223').get('s')
 m.set_cell(W,'AK210',string='<< Solar-hour peak: original method (solar 55%, 58% from FY29; coal = evening coal less 3-5 pts; gas 7%, hydro 39.6%, wind 20%, nuclear 73%)',style=ns)
 m.set_cell(W,'AK223',string='<< Evening peak: original factors (coal by sector with annual steps, hydro 57%, wind 47%); gas 50% (row 227)',style=ns)
+# Option B (22-Dec-26): evening coal availability eases 1 pt a year to FY31, then flat (was -4/-2 pt steps)
+for rr in (223,224,225):
+    for c in COLS8[1:]:
+        step='-1%' if c in ('AD','AE','AF','AG') else ''
+        m.set_cell(W,f'{c}{rr}',formula=f'{prevc(c)}{rr}{step}',style=pct)
+m.set_cell(W,'AK223',string='<< Evening peak: coal by sector FY27 as original, then -1 pt a year to FY31 and flat (tight market keeps plants available); hydro 57%, wind 47%; gas 50% (row 227)',style=ns)
+rows.append(('Model with Storage AD223:AJ225','Central -4/-4/-2, State -2/-2/-2, Private -4/-2/-2 pt steps','-1 pt a year FY28-FY31 for each sector, flat after','User call (Option B): coal stays available at the evening peak in tight years; FY06-10 coal PLF was 74-79%'))
 rows.append(('Model with Storage AC223:AJ231 (evening)','Grid-controller 2022 factors with annual steps','Original factors kept (evening and solar-hour); only gas evening changed to 50%','Original model peak factors retained'))
 
 
