@@ -1,0 +1,25 @@
+# Ratnaveer Precision Engineering: status
+
+## 22-Dec-2026: v1 (full run on our proposed assumptions; investor new to the sector)
+- **Model:** RATNAVEER_Model_v1.xlsx (FinSumm, Assumptions, Financials, Qtrly, Valuation), built by scripts/build_model_v1.py. Two businesses: stainless steel (tonnes x Rs./kg) and copper clad laminates (lines x sheets x utilisation x Rs./sheet).
+- **Note:** Ratnaveer_Note_v1.docx (5 pages, 13 sections incl. Products, Value Chain, Moat, "what is priced in", price chart since listing), built by scripts/build_note_v1.py.
+- **Notes:** evidence.md (red flags with pages), brief.md (sector explained from basics), assumptions_proposed.md (not yet agreed), questions_for_management.md (21 questions, ranked), qfm_sensitivities.json, final_check_2026-12-22.md; price, P/E and Screener data files.
+- **Result:**
+  - FY27E-FY29E revenue Rs.1,335 / 1,748 / 2,326 crore;
+  - EBITDA margin 9.9% / 10.7% / 12.2%;
+  - EPS Rs.9.87 / 10.88 / 17.58 (R&D expensed: Rs.4.62 / 5.87 / 12.43).
+- **Target:** 27x FY29E EPS (plain average of six SS tube and long-product peers) = Rs.475, +15% on Rs.411.65 (22-Dec, lower circuit): BUY by the rule, by 0.3 points.
+- **Cross-checks:** own 3-year median P/E 19.3x = Rs.339 (SELL); R&D expensed Rs.336 (SELL); 16x EV/EBITDA Rs.500; 2.8x book Rs.450.
+- **Sensitivities (target):** CCL one-year delay Rs.323; CCL fails Rs.236; Rs.947/sheet Rs.387; 10% CCL margin Rs.385; SS margin -1 point Rs.432; management CCL case Rs.1,514; management everything Rs.1,697.
+- **Main red flags:** R&D capitalisation of raw material (75% of FY26 PBT); negative CFO with receivables +166% and supplier advances 3x; Rs.800 crore equity raised in three years; guidance re-set upwards within days; promoter took warrants at Rs.143-159 but skipped the rights at Rs.264; speculative trading and a 20% fall on 22-Dec with no news.
+
+## Decisions (22-Dec-2026, ours, for the investor to review)
+- Used consolidated numbers; FY24 from AR25 comparatives.
+- Used the LOF capacity and product tables where company sources conflict.
+- Kept R&D capitalisation in reported earnings (peer P/Es are on reported earnings) but show adjusted EPS beside it.
+- Diluted share count (87.73 mn) for per-share values.
+
+## Open
+- The investor to set the multiple (27x peer average vs 19.3x own median) and decide how to treat capitalised R&D.
+- Bloomberg CMP and peer multiples; the reason for the 22-Dec fall.
+- Management answers on CCL customers, price per sheet, line dates and the R&D asset.
