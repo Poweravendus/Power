@@ -28,7 +28,7 @@ for a, k in cv:
     if a[0] == 'Nuclear':
         a = list(a); a[4] = [c for c in a[4] if 'not yet in our database' not in c]
         B.slide(*a, **k)
-OL.nuclear_track(B); OL.nuclear_plan(B); OL.nuclear_ntpc(B); OL.nuclear_econ(B)
+OL.nuclear_track(B); OL.nuclear_plan(B); OL.nuclear_ntpc(B); OL.nuclear_econ(B); OL.nuclear_outlook(B)
 REm = importlib.import_module('re_slides')
 sw = capture(B, REm.part_solar_wind, B)
 for a, k in sw:

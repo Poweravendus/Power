@@ -172,14 +172,14 @@ def nuclear_outlook(B):
     by31 = sum(x['mw'] for x in N if int(x['fy'][2:]) <= 30) / 1000
     tot = sum(x['mw'] for x in N) / 1000
     B.slide('Nuclear', 'Capacity',
-        f"Nuclear Outlook – of ~6.6GW under construction, only RAPP-8 (0.7GW) arrives by FY30E; capacity reaches {mv(120,'FY30')/1000:.1f}GW and nuclear stays ~1% of capacity",
+        f"Nuclear Outlook – RAPP-8 and the fast breeder (FY28E) and Kudankulam 3–4 (FY29E–FY30E) take capacity from {mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E",
         [{'kind': 'bar', 'title': 'Nuclear Installed Capacity, GW (year end)', 'cats': cats, 'series': [('Nuclear capacity, GW', ser(120, fl))], 'fmt': '0.0', 'gap': 50,
-          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E"}}],
-        [f"Capacity rose from {mv(120,'FY16')/1000:.1f}GW (FY16) to {mv(120,'FY26')/1000:.1f}GW (FY26) – ~0.3GW a year; FY27E–FY30E adds only RAPP-8",
-         "Kudankulam 3–6 (4GW) and Gorakhpur 1–2 (1.4GW) come after FY30; Mahi Banswara and the other sanctioned units after FY32",
-         f"Nuclear generation stays at ~{mv(263,'FY28')/1000:.0f}–{mv(263,'FY30')/1000:.0f}bn units a year (~2–3% of India's power) at a ~75% PLF",
-         "At the evening peak nuclear provides ~6–7GW of steady supply – useful, but it does not change the FY28–FY29 balance"],
-        'Source: Central Electricity Authority, NPCIL, Parliamentary Committee report, media reports, Avendus Spark Research', layout='1',
+          'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{(mv(120,'FY30')-mv(120,'FY26'))/1000:.1f}GW in four years"}}],
+        [f"FY27E–FY30E adds {(mv(120,'FY30')-mv(120,'FY26'))/1000:.1f}GW (~{(mv(120,'FY30')-mv(120,'FY26'))/4000:.1f}GW a year), against ~0.3GW a year over FY16–FY26: RAPP-8 (0.7GW) and the fast breeder (0.5GW) in FY28E, Kudankulam-3 in FY29E and Kudankulam-4 in FY30E",
+         "Kudankulam 3–4 are expected between the minister's 2026-27 target and the parliamentary committee's 2030; Kudankulam 5–6, Gorakhpur and Mahi Banswara come after FY30",
+         f"Generation rises to ~{mv(263,'FY30')/1000:.0f}bn units by FY30E (FY26: {mv(263,'FY26')/1000:.0f}bn units), still ~{pct(mv(263,'FY30')/mv(270,'FY30'),0)} of India's power",
+         f"At the evening peak nuclear provides ~{avg2(120,'FY30')*mv(230,'FY30')/1000:.0f}GW of steady supply by FY30E – helpful, but small next to coal and storage"],
+        'Source: CEA, NPCIL, Parliamentary Committee report, media reports, Avendus Spark Research', layout='1',
         note="Kudankulam 3-4: Parliamentary Committee report via The Federal (2026). Demand-supply model row 120 and nuclear unit list ('Under Construction Power Plants' rows 173-183). Official dates from CEA/NPCIL.")
 
 

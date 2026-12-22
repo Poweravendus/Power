@@ -75,8 +75,8 @@ pipe = [
  ['NTPC own fleet (NPUNL)', 'Bihar, MP, Odisha (sites studied)', 'PWR / SMR', 30000, 'NTPC', '', 'Target 30GW by FY47', 'FY35+', 'NDAs with Rosatom, EDF; SMR talks with Holtec'],
 ]
 sheet('Nuc_Pipeline', 'India - nuclear pipeline: under construction, sanctioned and proposed',
-      "Source: CEA, DAE (PIB, Parliament replies), NPCIL, NTPC disclosures, World Nuclear News, S&P Global. 'Proposed expected FY' (blue) = for discussion with the user before it enters the demand-supply model.",
-      ['Unit', 'Location', 'Type / MW', 'MW', 'Owner', 'Construction start', 'Official / latest date', 'Proposed expected FY', 'Notes'], pipe,
+      "Source: CEA, DAE (PIB, Parliament replies), NPCIL, NTPC disclosures, World Nuclear News, S&P Global. 'Expected FY' (blue) = used in the demand-supply model (approved 22-Dec-2026).",
+      ['Unit', 'Location', 'Type / MW', 'MW', 'Owner', 'Construction start', 'Official / latest date', 'Expected FY (in model)', 'Notes'], pipe,
       [18, 22, 18, 8, 20, 16, 30, 12, 36], num_cols=(3,), input_cols=(7,), sec_rows=(0, 9, 14))
 
 # 3. Delays and causes

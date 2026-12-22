@@ -98,6 +98,29 @@ ak=m.get_cell(W,'AK185')
 m.set_cell(W,'AK185',string='<< Row 185 FY27-FY32 from India BESS Database (BESS Estimates row 51); FY33-FY34 typed',style=ak.get('s') if ak is not None else None)
 rows.append(('Model with Storage AD185',"='[3]BESS Estimates'!H51+5000","='[3]BESS Estimates'!H51",'FY28 BESS +5,000 MW calibration removed; BESS purely from BESS Database'))
 
+
+# Nuclear (22-Dec-26, user approved): PFBR added FY28; Kudankulam 3 FY29, 4 FY30 (buffer 12 months on CEA dates instead of 36)
+from openpyxl.formula.translate import Translator as _Tr
+from openpyxl.utils import get_column_letter as _gl
+import re as _re2
+UCS2='Under Construction Power Plants'
+_ucf=_ox.load_workbook(SRC)[UCS2]
+for ci in range(13, 33):
+    col=_gl(ci); v=_ucf[f'{col}183'].value
+    if isinstance(v,str) and v.startswith('='):
+        m.set_cell(UCS2,f'{col}184',formula=_Tr(v,origin=f'{col}183').translate_formula(f'{col}184')[1:],style=m.get_cell(UCS2,f'{col}183').get('s'))
+for col,val in (('B','Central'),('C','Tamil Nadu'),('D','BHAVINI'),('E','Prototype Fast Breeder Reactor, Kalpakkam'),('G','PFBR')):
+    m.set_cell(UCS2,f'{col}184',string=val,style=m.get_cell(UCS2,f'{col}183').get('s'))
+m.set_cell(UCS2,'H184',value=500,style=m.get_cell(UCS2,'H183').get('s'))
+import datetime as _dt
+m.set_cell(UCS2,'K184',value=(_dt.date(2026,12,31)-_dt.date(1899,12,30)).days,style=m.get_cell(UCS2,'K183').get('s'))
+m.set_cell(UCS2,'L184',formula='K184+30*9',style=m.get_cell(UCS2,'L183').get('s'))
+m.set_cell(UCS2,'L174',formula='K174+30*12',style=m.get_cell(UCS2,'L174').get('s'))
+m.set_cell(UCS2,'L175',formula='K175+30*12',style=m.get_cell(UCS2,'L175').get('s'))
+for ci in range(7, 15):
+    col=_gl(ci); v=_ucf[f'{col}261'].value
+    if isinstance(v,str): m.set_cell(UCS2,f'{col}261',formula=_re2.sub(r'([A-Z]+)173:([A-Z]+)183', r'\g<1>173:\g<2>184', v[1:]),style=m.get_cell(UCS2,f'{col}261').get('s'))
+rows.append(('UC L174:L175, row 184, row 261','KKNPP-3/4 CEA+36 months (FY31/FY32); PFBR not in list','KKNPP-3 FY29, KKNPP-4 FY30 (CEA+12 months); PFBR 500MW FY28 (completion target Dec-26 + 9 months)','User approved: nuclear dates from Nuclear_Database (minister 2026-27, parl. committee 2030; PFBR criticality Apr-26)'))
 # ---------- Clean-up (21-Dec-26) ----------
 import re as _re
 _o=_ox.load_workbook('/tmp/claude-0/s/825975579187/scratchpad/dsm/m.xlsx',data_only=True)['Model without Storage']
