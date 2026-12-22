@@ -459,27 +459,26 @@ def nuclear_track(B):
 
 
 def nuclear_plan(B):
-    ours32 = mv(120, 'FY32') / 1000; ours30 = mv(120, 'FY30') / 1000
     rows = [['Operating', '24 reactors', '8,780', 'Running (Nov-26)'],
-            ['Under construction', 'RAPP-8', '700', 'We expect FY28'],
-            ['', 'PFBR Kalpakkam', '500', 'Criticality Apr-26; we expect FY28'],
-            ['', 'Kudankulam 3–4', '2,000', 'Commissioning work under way; we expect FY29–FY30'],
-            ['', 'Kudankulam 5–6', '2,000', 'Under construction; after FY30'],
+            ['Under construction', 'RAPP-8', '700', "Officially Mar'27"],
+            ['', 'PFBR Kalpakkam', '500', 'Criticality Apr-26; completion targeted Dec-26'],
+            ['', 'Kudankulam 3–4', '2,000', 'Commissioning work under way; target 2026-27'],
+            ['', 'Kudankulam 5–6', '2,000', 'Target 2030'],
             ['', 'Gorakhpur 1–2', '1,400', 'First pour Aug-26; ~6 years to complete'],
             ['Sanctioned', 'Mahi Banswara 1–4', '2,800', 'First unit Nov-32 (NTPC); others six months apart'],
-            ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Not started; after FY32']]
+            ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Pre-project / early works']]
     B.slide('Nuclear', 'Capacity',
-        f"Nuclear Plan vs Reality – the 22.5GW plan for FY32 needs ~13.7GW in five years; we expect {ours30:.0f}GW by FY30E",
-        [{'kind': 'bar', 'title': 'Nuclear Capacity: Government Plan vs Our Estimate, GW', 'cats': ['Operating (Nov-26)', '+ Under construction', '+ Sanctioned', 'Govt plan, FY32', 'Our estimate, FY30E'],
-          'series': [('GW', [8.78, 6.6, 7.1, 22.48, ours30])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 50},
-         {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest status / our view'], 'rows': rows,
+        "Government Nuclear Plan – 22.5GW by FY32 means ~13.7GW in five years: every unit under construction plus all ten sanctioned 700MW units",
+        [{'kind': 'bar', 'title': 'Government Plan for 2031-32: Building Blocks, GW', 'cats': ['Operating (Nov-26)', '+ Under construction', '+ Sanctioned', 'Plan, FY32'],
+          'series': [('GW', [8.78, 6.6, 7.1, 22.48])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest official status'], 'rows': rows,
           'widths': [1.3, 2.4, 0.7, 3.4], 'font': 9, 'align': [1, 1, 3, 1]}],
-        ["The government's 22.5GW plan for FY32 needs today's 8.8GW plus every unit under construction (~6.6GW) and every sanctioned 700MW unit (~7GW)",
-         "That is ~13.7GW in about five years, against ~3GW added in the past decade (FY16–FY26)",
-         f"We expect {ours30:.0f}GW by FY30E from RAPP-8, the fast breeder and Kudankulam 3–4; Mahi Banswara's first unit comes only in Nov-32 and Gorakhpur 1–2 need ~6 years from their Aug-26 first pour",
-         "The rest of the sanctioned fleet (Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2) has not started, so a large part of the plan cannot be ready by FY32"],
+        ["The plan for 2031-32 is today's 8.8GW, plus ~6.6GW under construction (RAPP-8, the fast breeder, Kudankulam 3–6, Gorakhpur 1–2) and ~7GW of sanctioned 700MW fleet-mode units",
+         "Delivering it means ~13.7GW in about five years, against ~3GW added in the past decade (FY16–FY26)",
+         "The fleet-mode units are the stretch: Mahi Banswara's first unit is scheduled for Nov-32, Gorakhpur 1–2 need ~6 years from their Aug-26 first pour, and Kaiga 5–6, Gorakhpur 3–4 and Chutka 1–2 have yet to start",
+         "Beyond FY32, the 100GW target for 2047 rests on NTPC, private players under the SHANTI Act and small reactors"],
         SRC_NUC, layout='2stack',
-        note="DAE target 22,480MW: PIB (Parliament reply, Jul-2025). Unit status: CEA, PIB/DAE replies (Feb-26 and Aug-26), NTPC Q4FY26 disclosure, World Nuclear News. ~8GW after FY32 = Mahi Banswara 2.8GW + Gorakhpur 1-2 1.4GW + Kaiga 5-6, Gorakhpur 3-4, Chutka 1-2 4.2GW. Detail: Nuclear_Database.xlsx.")
+        note="Plan 22,480MW by 2031-32: PIB (Parliament reply, Jul-2025). Unit status: CEA, PIB/DAE replies (Feb-26 and Aug-26), NTPC Q4FY26 disclosure (Mahi Banswara), World Nuclear News (Gorakhpur). Detail: Nuclear_Database.xlsx, sheets Nuc_Plan and Nuc_Pipeline.")
 
 
 def nuclear_ntpc(B):
