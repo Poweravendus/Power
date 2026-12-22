@@ -270,7 +270,7 @@ def bess_commissioned(B):
          {'kind': 'hbar', 'title': 'BESS Commissioned by Developer, MWh (cumulative)', 'cats': [k for k, _ in devs],
           'series': [('Commissioned, MWh', [v for _, v in devs])], 'fmt': '#,##0', 'gap': 40}],
         [f"Project-level commissioning reached {mwh27:,.0f}MWh in FY27 to date, against {fy.get(2026,[0,0])[1]:,.0f}MWh in FY26",
-         f"Adani Green's co-located merchant storage at Khavda ({grp['Adani Green']/1000:.1f}GWh) and ACME's FDRE and merchant projects ({grp['ACME Solar']/1000:.1f}GWh) make up {pct((grp['Adani Green']+grp['ACME Solar'])/sum(grp.values()),0)} of what is commissioned; standalone tender projects (IndiGrid, Pace Digitek) are only starting",
+         f"Adani Green's storage at its Khavda RE park ({grp['Adani Green']/1000:.1f}GWh) and ACME's FDRE and solar+storage projects ({grp['ACME Solar']/1000:.1f}GWh) make up {pct((grp['Adani Green']+grp['ACME Solar'])/sum(grp.values()),0)} of what is commissioned; standalone tender projects (IndiGrid, Pace Digitek) are only starting",
          "Adani Green commissioned another 3.5GWh at Khavda on 8-Dec-26 (AGEL ~10GWh in all), taking India to ~20GWh",
          f"Average duration is ~{sum(float(o[8] or 0) for o in ops)/max(1,sum(float(o[10] or 0) for o in ops)):.1f} hours – enough for the 2–3 hour evening peak but not for overnight supply"],
         'Source: CEA, company disclosures (Reg. 30 filings), Avendus Spark Research',
@@ -290,10 +290,10 @@ def bess_outlook(B):
           'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Pipeline arrives late'}},
          {'kind': 'bar', 'title': 'BESS Energy Capacity: Our Estimate vs CEA Requirement, GWh', 'cats': ['FY27', 'FY30'],
           'series': [('Our estimate', [gwh[3], gwh[6]]), ('CEA (NEP / optimal mix)', [34.72, 208.25])], 'fmt': '0', 'colors': [NAVY, GRY], 'gap': 80}],
-        [f"Additions follow named projects: {gw[4]-gw[3]:.1f}GW in FY28E (standalone and hybrid under construction plus Adani) and ~{(gw[6]-gw[4])/2:.0f}GW a year in FY29E–FY30E as FY26–FY27 awards are built",
+        [f"We expect {gw[4]-gw[3]:.1f}GW of additions in FY28E, from storage already under construction and Adani's Khavda build-out, and ~{(gw[6]-gw[4])/2:.0f}GW a year in FY29E–FY30E as FY26–FY27 awards are built",
          f"In GW we are above CEA's FY30 plan (41.7GW) only because of Adani's own ~{adani[6]:.0f}GW; excluding it, we are in line ({exa[6]:.0f}GW)",
          f"In GWh we are below CEA: {pct(gwh[3]/34.72,0)} of the FY27 target and {pct(gwh[6]/208.25,0)} of FY30 – most projects are 2–4 hour systems, against CEA's 4–5 hours",
-         "Risk is to the downside: PPA signing has lagged awards, and Adani's ~10GWh a year is a run-rate, not a project list"],
+         "Risk is to the downside: grid connectivity and unsigned agreements have already delayed RE projects, and Adani's future additions depend on its own plans rather than awarded tenders"],
         'Source: CEA (NEP 2022-32, Optimal Generation Mix 2029-30), India BESS Database, Avendus Spark Research',
         note="India BESS Database, 'BESS Estimates' rows 17-19 (MW) and 33-35 (MWh); CEA requirement from the 'CEA' sheet. Model row 126 uses the same MW.")
 
