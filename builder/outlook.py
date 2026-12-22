@@ -53,26 +53,28 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
     import csv
     fys_ = list(range(17, 28)); cats = [f"FY{y}" for y in fys_[:-1]] + ['8MFY27']
     gp = fy_plf('PLFs', 17, fys_)
-    gc = [OUT['cap']['Gas'][i] for i in range(1, 11)] + [19.144]          # 8MFY27: CEA Nov-26 (19.1GW after ~1GW was removed from the list)
-    G = [r for r in csv.DictReader(open('/tmp/claude-0/s/825975579187/scratchpad/gasdata/wb_gas_monthly.csv')) if r['month'] >= '2019M04']
+    gc = [OUT['cap']['Gas'][i] for i in range(1, 11)] + [19.144]          # 8MFY27: CEA Nov-26 (19.1GW)
+    G = [r for r in csv.DictReader(open('/tmp/claude-0/s/825975579187/scratchpad/gasdata/gas_prices_bbg.csv')) if r['month'] >= '2019-04' and r['JKM_spot']]
+    f_ = lambda r, k: float(r[k]) if r[k] else None
     mcat = [dt.date(int(r['month'][:4]), int(r['month'][5:]), 1) for r in G]
-    eu = [float(r['Natural gas, Europe']) for r in G]; jp = [float(r['Liquefied natural gas, Japan']) for r in G]; us = [float(r['Natural gas, US']) for r in G]
-    i25 = [r['month'] for r in G].index('2025M11')
-    fuel = jp[-1] * 7.0 * 88 / 1000          # Rs/kWh at 7,000 Btu/kWh heat rate, Rs88/USD
+    jkm = [f_(r, 'JKM_spot') for r in G]; ttf = [f_(r, 'TTF') for r in G]; hh = [f_(r, 'HenryHub') for r in G]; jlc = [f_(r, 'Japan_LNG_contract_WB') for r in G]
+    i25 = [r['month'] for r in G].index('2025-11')
+    fx, hr = 88, 7.0
+    spot_cost = jkm[-1] * hr * fx / 1000; term_cost = jlc[-1] * hr * fx / 1000
     B.slide('Thermal', 'Capacity',
-        f"Gas – ~19GW running at ~{pct(gp[-1],0)} PLF; LNG at ${jp[-1]:.0f}/MMBtu (Europe ${eu[-1]:.0f}) keeps gas a peak-month backstop",
+        f"Gas – ~19GW running at ~{pct(gp[-1],0)} PLF; spot LNG has jumped to ${jkm[-1]:.0f}/MMBtu (JKM, Nov'26), so gas power costs Rs{term_cost:.0f}–{spot_cost:.0f}/kWh and stays a peak-month backstop",
         [{'kind': 'barline', 'title': 'Gas Capacity (GW) and PLF (%)', 'cats': cats,
           'series': [('Gas capacity, GW', gc), ('PLF, %', gp, 'line')], 'fmt': '0.0', 'line_min': -0.5, 'line_max': 0.3},
-         {'kind': 'line', 'title': 'Imported Gas Prices, USD/MMBtu (monthly)', 'cats': mcat,
-          'series': [('LNG, Japan (contract)', jp), ('Natural gas, Europe', eu), ('Natural gas, US (Henry Hub)', us)], 'fmt': '0', 'colors': [NAVY, AMB, GRY],
-          'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 70, 'date_major': 12,
-          'highlight': {'from': str(mcat[i25]), 'to': str(mcat[-1]), 'label': f"Europe ${eu[i25]:.0f} to ${eu[-1]:.0f} in a year"}}],
+         {'kind': 'line', 'title': 'Gas and LNG Prices, USD/MMBtu (monthly average)', 'cats': mcat,
+          'series': [('Asia spot LNG (JKM)', jkm), ('Japan LNG import (term contracts)', jlc), ('Europe (Dutch TTF)', ttf), ('US (Henry Hub)', hh)],
+          'fmt': '0', 'colors': [NAVY, LB, AMB, GRY], 'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 70, 'date_major': 12,
+          'highlight': {'from': str(mcat[i25]), 'to': str(mcat[-1]), 'label': f"JKM ${jkm[i25]:.0f} to ${jkm[-1]:.0f} in a year"}}],
         [f"Gas PLF fell from ~23% in FY17–FY21 to 13–15% in FY23–FY26; it is ~{pct(gp[-1],0)} in 8MFY27 as plants were run for the summer and evening peaks",
-         f"Imported gas has risen sharply over the past year: Europe ${eu[i25]:.0f} to ${eu[-1]:.0f}/MMBtu and Japan LNG ${jp[i25]:.0f} to ${jp[-1]:.0f}/MMBtu (Nov'25 to Nov'26)",
-         f"At ~${jp[-1]:.0f}/MMBtu, fuel alone costs a gas plant ~Rs{fuel:.0f}/kWh – above the ~Rs7/kWh average evening price on IEX in 8MFY27, so plants run only when directed or in the highest-priced hours",
-         "MoP kept ~10GW of gas on standby for summer 2026 evenings; no new gas plants are being built, so gas remains a ~10GW evening backstop rather than a growing source"],
-        'Source: Central Electricity Authority, World Bank (Pink Sheet), IEX, Avendus Spark Research',
-        note="Gas PLF: CEA (PLFs row 17), FY = average of monthly values. Prices: World Bank Commodity Price Data (Pink Sheet, Dec-2026), monthly. Fuel cost = Japan LNG price x 7,000 Btu/kWh heat rate x Rs88/USD (excludes regasification and transport). MoP summer 2026 directions (PIB, Mar-26).")
+         f"Asian spot LNG (JKM) rose from ${jkm[i25]:.0f} to ${jkm[-1]:.0f}/MMBtu between Nov'25 and Nov'26, in line with Europe (TTF ${ttf[-1]:.0f}); term LNG on oil-linked contracts is ~${jlc[-1]:.0f}/MMBtu",
+         f"Fuel alone costs a gas plant ~Rs{term_cost:.0f}/kWh on term LNG and ~Rs{spot_cost:.0f}/kWh on spot cargoes – above the ~Rs7/kWh average evening price on IEX and the Rs10/kWh price cap, so gas runs only when directed",
+         "MoP kept ~10GW of gas on standby for summer 2026 evenings; with no new gas plants being built, gas remains a ~10GW evening backstop, not a growing source"],
+        'Source: Bloomberg, World Bank (Pink Sheet), Central Electricity Authority, IEX, Avendus Spark Research',
+        note="Gas PLF: CEA (PLFs row 17), FY = average of monthly values. Prices: Bloomberg (AJKMM1 OECM Index JKM M1 swap, TTFUM1 Index Dutch TTF in USD/MMBtu, NGUSHHUB Index Henry Hub), monthly averages to Nov-26; Japan LNG import price from World Bank Pink Sheet (Dec-2026). Fuel cost = price x 7,000 Btu/kWh x Rs88/USD (excl. regas and transport). MoP summer 2026 directions (PIB, Mar-26).")
 
 
 # ------------------------------------------------------------------ Hydro & PSP
