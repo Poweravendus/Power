@@ -65,7 +65,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </div>
 <div class="reader">
 <div class="list" id="list" aria-label="Letters"></div>
-<div class="pane"><div class="bar"><p id="cur">Loading letters</p><span><a id="pdf" href="#" target="_blank" rel="noopener" hidden>Open the PDF</a></span></div>
+<div class="pane"><div class="bar"><p id="cur">Loading letters</p><span><button id="pdf" class="btn" type="button" hidden>Download the PDF</button> <span class="note" id="pmsg" aria-live="polite"></span></span></div>
 <iframe id="frame" title="Selected letter"></iframe>
 <div class="empty" id="none" hidden>No letters of this kind yet. The first daily letter is due on Monday 7 December 2026 at 7 PM IST.</div></div>
 </div>
@@ -88,12 +88,13 @@ const fmtD=d=>{if(!d)return '';const [y,m,dd]=d.split('-').map(Number);return ne
 const pct=x=>x==null||isNaN(x)?'':(x>0?'+':'')+(x*100).toFixed(1)+'%';
 const cls=x=>x==null?'':x>=0?'pos':'neg';
 let eds=[],calls={calls:[]};
+let dl=null,curEd=null;const pmsg=document.getElementById('pmsg');
 const list=document.getElementById('list'),frame=document.getElementById('frame'),pdf=document.getElementById('pdf'),cur=document.getElementById('cur'),none=document.getElementById('none');
 function show(e){
   for(const b of list.querySelectorAll('.ed'))b.setAttribute('aria-current',b.dataset.id===e.id);
   frame.hidden=false;none.hidden=true;frame.src=e.html;
   cur.textContent=e.title+' · '+fmtD(e.date);
-  if(e.pdf){pdf.href=e.pdf;pdf.hidden=false}else pdf.hidden=true;
+  curEd=e;pmsg.textContent='';pdf.hidden=!(e.pdf&&dl);
   try{localStorage.setItem('cio-ed',e.id)}catch(_){}
 }
 function renderList(){
@@ -127,6 +128,20 @@ function tab(which){for(const [b,s] of[['t-letters','letters'],['t-calls','calls
 document.getElementById('t-letters').addEventListener('click',()=>tab('letters'));
 document.getElementById('t-calls').addEventListener('click',()=>tab('calls'));
 document.getElementById('kind').addEventListener('change',renderList);
+pdf.addEventListener('click',async()=>{
+  const e=curEd;if(!e||!e.pdf||!dl)return;
+  pdf.disabled=true;pmsg.textContent='Preparing the PDF';
+  try{
+    const r=await fetch(e.pdf);if(!r.ok)throw {code:'fetch'};
+    const blob=await r.blob();
+    await dl.save({filename:e.pdf.split('/').pop(),data:blob});
+    pmsg.textContent='Saved to your downloads';
+  }catch(err){
+    const c=err&&err.code;
+    pmsg.textContent=c==='declined'?'Download cancelled':c==='rate_limited'?'Please wait a moment and try again':c==='fetch'?'Could not load the PDF; try again':'Download is not available in this view; open the letter in a browser on a computer';
+  }finally{pdf.disabled=false}
+});
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(_){dl=null}if(dl&&curEd&&curEd.pdf)pdf.hidden=false})();
 document.getElementById('ckind').addEventListener('change',renderCalls);
 window.addEventListener('hashchange',()=>tab(location.hash==='#calls'?'calls':'letters'));
 Promise.all([fetch('manifest.json').then(r=>r.json()),fetch('calls.json').then(r=>r.json())]).then(([m,c])=>{eds=m;calls=c;renderList();renderCalls();tab(location.hash==='#calls'?'calls':'letters')}).catch(e=>{cur.textContent='Could not load the archive: '+e.message});
