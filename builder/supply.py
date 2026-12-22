@@ -162,7 +162,7 @@ def part_supply(B, o):
           'series': [('Share of capacity', re_cap), ('Share of generation', o['re_share_gen'])], 'fmt': '0%', 'colors': ['FFC000', '336699'], 'show_vaxis': True, 'vmin': 0, 'vmax': 0.5}],
         [f"Coal PLF tracks demand: {pct(plf['FY25']['All India'],0)} in FY25, {pct(plf['FY26']['All India'],0)} in FY26 (mild year, strong hydro) and ~{pct(ser_p[0][1][-1],0)} in 8MFY27",
          f"Private IPPs ({pct(plf['FY26']['Private IPP'],0)} in FY26) now run close to central plants ({pct(plf['FY26']['Central'],0)}) and well above state plants ({pct(plf['FY26']['State'],0)}) – up from {pct(plf['FY21']['Private IPP'],0)} in FY21",
-         f"Nuclear runs at ~{pct(p['Nuclear'][-1],0)} and hydro at ~{pct(p['Hydro'][-1],0)} (monsoon-driven); solar CUF on CEA data is ~{pct(p['Solar'][-1],0)} and wind ~{pct(p['Wind'][-1],0)}",
+         f"In FY26 nuclear ran at ~{pct(p['Nuclear'][-1],0)} and hydro at ~{pct(p['Hydro'][-1],0)} (monsoon-driven); solar CUF on CEA data is ~{pct(p['Solar'][-1],0)} and wind ~{pct(p['Wind'][-1],0)}",
          f"Because solar runs only ~{pct(p['Solar'][-1],0)} of the time, renewables at {pct(re_cap[-1],0)} of capacity produce only {pct(o['re_share_gen'][-1],0)} of power – each GW of solar replaces far less than a GW of coal"],
         SRC_CEA_MNRE, note="Coal PLF FY19-FY26: CEA Annual Reports (official); 8MFY27 = average of monthly PLFs Apr-Nov 2026 (PLFs sheet). CEA has not published plant availability (PAF) since FY18 (70.7%). Solar CUF understated as rooftop capacity is not fully captured in generation.")
 

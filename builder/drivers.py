@@ -94,7 +94,7 @@ def part_drivers(B, o):
            ['EVs on the road (mn)', f"~{ev_fy20/1e6:.1f}", f"{ev_fleet/1e6:.1f}", f"+{g(12,4)/1e6:.1f}", f"{pct(g_ev,0)} (sales)", f"+{ev_add:.1f}", pct(ev_sh, 1)],
            ['Data centres + EVs', '', '', '', '', f"+{dc_add+ev_add:.1f}", pct(dc_sh + ev_sh, 1)]]
     B.slide('Demand Drivers', 'Demand',
-        f"Emerging Loads – data centres (+{pct(g_dc,0)} a year) and EVs (+{pct(g_ev,0)}) are growing far faster than demand (+{pct(g_dem,0)}), but supplied only ~{pct(dc_sh+ev_sh,0)} (~{dc_add+ev_add:.0f}bn units) of India's {inc:.0f}bn-unit demand increase over FY20–26",
+        f"Emerging Loads – data centres (+{pct(g_dc,0)} a year) and EVs (+{pct(g_ev,0)}) are growing far faster than demand (+{pct(g_dem,0)}), but accounted for only ~{pct(dc_sh+ev_sh,0)} (~{dc_add+ev_add:.0f}bn units) of India's {inc:.0f}bn-unit demand increase over FY20–26",
         [{'kind': 'table', 'title': 'How demand moved, how emerging loads moved, and how much they added: FY20 vs FY26',
           'header': ['', 'FY20', 'FY26', 'Change', 'Growth (CAGR)', 'Added demand (bn units)', "Share of India's increase"],
           'rows': tbl, 'widths': [2.6, 1, 1, 1, 1.2, 1.4, 1.4], 'font': 9, 'align': [1, 3, 3, 3, 3, 3, 3], 'bold_last': True},
