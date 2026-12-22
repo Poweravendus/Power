@@ -252,53 +252,98 @@ def re_outlook(B):
 
 
 # ------------------------------------------------------------------ BESS
-def bess_commissioned(B):
-    ops = D['bess_ops']   # cols: player, owner, project, state, type, group, route, award, MWh, hours, MW, COD, COD FY, include, conf, source
-    ops = [o for o in ops if str(o[13]) == '1']
-    fy = collections.defaultdict(lambda: [0.0, 0.0]); dev = collections.defaultdict(float)
-    for o in ops:
-        f = int(o[12]); fy[f][0] += float(o[10] or 0); fy[f][1] += float(o[8] or 0); dev[o[1] or o[0]] += float(o[8] or 0)
-    yrs = sorted(fy); cats = [f'FY{y % 100:02d}' if y < 2027 else '8MFY27' for y in yrs]
-    devs = sorted(dev.items(), key=lambda kv: kv[1])[-10:]
-    devmw = collections.defaultdict(float)
-    for o in ops: devmw[o[1] or o[0]] += float(o[10] or 0)
-    tmw = sum(float(o[10] or 0) for o in ops); tmwh = sum(float(o[8] or 0) for o in ops)
-    grp = collections.defaultdict(float)
-    for o in ops: grp[o[1]] += float(o[8] or 0)
-    mw27, mwh27 = fy.get(2027, [0, 0])
+def _hist(r):
+    v = D['bess_hist'][str(r)]
+    return [(x or 0) / 1000 for x in v[2:7]]   # FY23, FY24, FY25, FY26, FY27YTD (GWh or GW)
+
+
+SRC_BESS = 'Source: SECI, NTPC, NHPC, SJVN, State agencies, Ministry of Power, company filings, Avendus Spark Research'
+
+
+def bess_awards(B):
+    cats = ['FY23', 'FY24', 'FY25', 'FY26', 'FY27YTD']
+    sa, sol, hyb, fd, pk, rtc, tot = (_hist(r) for r in (16, 17, 18, 19, 20, 21, 22))
+    re_ = [a + b + c + d + e for a, b, c, d, e in zip(sol, hyb, fd, pk, rtc)]
+    cen = _hist(100); stt = [t - c for t, c in zip(_hist(116), cen)]
+    allt = D['bess_hist']['22'][7] / 1000
+    pl = {D['bess_hist'][str(r)][0]: D['bess_hist'][str(r)] for r in range(39, 49)}
+    cum = sorted(((k, v[7] / 1000) for k, v in pl.items()), key=lambda kv: -kv[1])[:5]
+    y27 = sorted(((k, (v[6] or 0) / 1000) for k, v in pl.items()), key=lambda kv: -kv[1])[:2]
+    stl = sorted(((D['bess_hist'][str(r)][0], (D['bess_hist'][str(r)][6] or 0) / 1000) for r in range(101, 116)), key=lambda kv: -kv[1])[:2]
+    ops_t = sum(float(o[8] or 0) for o in D['bess_ops'] if o[0] != 'Total') / 1000
     B.slide('Storage', 'Renewables',
-        f"BESS Commissioning – {mwh27/1000:.1f}GWh ({mw27/1000:.1f}GW) commissioned in FY27 so far, more than all earlier years together; Adani's 3.5GWh Khavda block (Dec'26) is the largest single addition",
-        [{'kind': 'barline', 'title': 'BESS Commissioned (project level): Energy (MWh) and Power (MW)', 'cats': cats,
-          'series': [('Energy, MWh', [fy[y][1] for y in yrs]), ('Power, MW', [fy[y][0] for y in yrs], 'line')], 'fmt': '#,##0', 'line_fmt': '#,##0', 'line_min': -6000, 'line_max': 8000},
-         {'kind': 'hbar', 'title': 'BESS Commissioned by Developer, MWh (cumulative; MW in brackets)', 'cats': [f"{k} ({devmw[k]:,.0f}MW)" for k, _ in devs],
-          'series': [('Commissioned, MWh', [v for _, v in devs])], 'fmt': '#,##0', 'gap': 40}],
-        [f"Commissioning reached {mw27/1000:.1f}GW / {mwh27/1000:.1f}GWh in FY27 to date, against {fy.get(2026,[0,0])[0]/1000:.1f}GW / {fy.get(2026,[0,0])[1]/1000:.1f}GWh in FY26; India's total was {tmw/1000:.1f}GW / {tmwh/1000:.1f}GWh on 1-Dec-26",
-         f"Adani Green's storage at its Khavda RE park ({devmw['Adani Green']/1000:.1f}GW / {grp['Adani Green']/1000:.1f}GWh) and ACME's FDRE and solar+storage projects ({devmw['ACME Solar']/1000:.1f}GW / {grp['ACME Solar']/1000:.1f}GWh) make up {pct((grp['Adani Green']+grp['ACME Solar'])/sum(grp.values()),0)} of what is commissioned; standalone tender projects (IndiGrid, Pace Digitek) are only starting",
-         "Adani Green commissioned another 3.5GWh at Khavda on 8-Dec-26 (AGEL ~10GWh in all), taking India to ~20GWh",
-         f"Average duration is ~{sum(float(o[8] or 0) for o in ops)/max(1,sum(float(o[10] or 0) for o in ops)):.1f} hours – enough for the 2–3 hour evening peak but not for overnight supply"],
+        f"BESS Awards – storage awards rose from {tot[1]:.0f}GWh (FY24) to {tot[3]:.0f}GWh in FY26 and {tot[4]:.0f}GWh in FY27 YTD; {allt:.0f}GWh awarded in all, and state tenders now lead",
+        [{'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded by Tender Type, GWh', 'cats': cats,
+          'series': [('Standalone BESS', sa), ('Solar / hybrid + storage', [a + b for a, b in zip(sol, hyb)]), ('FDRE', fd), ('RTC and peak power', [a + b for a, b in zip(rtc, pk)])],
+          'colors': [NAVY, AMB, LB, ORG], 'fmt': '0.0;-0.0;;', 'label_series': []},
+         {'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded: Central (Pan-India) vs State Tenders, GWh', 'cats': cats,
+          'series': [('Central agencies (SECI, NTPC, NHPC, SJVN)', cen), ('State tenders', stt)], 'colors': [NAVY, LB], 'fmt': '0.0;-0.0;;'}],
+        [f"Standalone BESS: {sa[3]:.1f}GWh in FY26 and {sa[4]:.1f}GWh in FY27 YTD; storage inside RE projects (solar+storage, FDRE, RTC, peak) adds {re_[3]:.1f}GWh and {re_[4]:.1f}GWh",
+         f"State tenders took {stt[4]/tot[4]*100:.0f}% of FY27 YTD awards (from {stt[3]/tot[3]*100:.0f}% in FY26), led by {stl[0][0]} ({stl[0][1]:.1f}GWh) and {stl[1][0]} ({stl[1][1]:.1f}GWh), with central viability-gap funding; a new Rs145bn scheme (Nov-26) funds 30GWh of BESS and 60GWh of pumped storage to FY31",
+         f"Since FY22, {cum[0][0].upper() if cum[0][0]=='Acme' else cum[0][0]} has won the most ({cum[0][1]:.1f}GWh), followed by {cum[1][0]} ({cum[1][1]:.1f}), {cum[2][0]} ({cum[2][1]:.1f}) and {cum[3][0]} ({cum[3][1]:.1f}); in FY27 YTD, {y27[0][0]} ({y27[0][1]:.1f}GWh) and {y27[1][0]} ({y27[1][1]:.1f}GWh) lead",
+         f"{allt:.0f}GWh awarded against {ops_t:.1f}GWh commissioned by Dec-26 – most of the build-out is still ahead"],
+        SRC_BESS,
+        note="India BESS Database (user file), 'Historical Analysis': MWh by category rows 16-22, player MWh rows 39-50, state MWh rows 100-116 (Pan India = central agencies). FDRE/RTC awards without storage in the tender use the database's ratio (FDRE 2.46 / RTC 4.0 MWh per MW). VGF: Ministry of Power 30GWh (Jun-25); Cabinet 4-Nov-26 Rs14,500cr for 92GWh (30GWh BESS, 60GWh PSP, 2GWh other; FY27-FY31).")
+
+
+def bess_tariffs(B):
+    mw2 = [0.450, 0.293, 0.200, 0.254]; mw4 = [None, 0.441, 0.382, 0.455]
+    g2 = [x * 12 / 2 for x in mw2]; g4 = [x * 12 / 4 if x else None for x in mw4]
+    lo, hi = min(g2[2:] + g4[2:]), max(g2[2:] + g4[2:])
+    B.slide('Storage', 'Renewables',
+        f"BESS Tariffs – per GWh of storage, tariffs fell from Rs{g2[0]:.1f}bn a year (FY24) to Rs{lo:.1f}–{hi:.1f}bn; 2-hour and 4-hour systems now cost about the same per GWh",
+        [{'kind': 'bar', 'title': 'Standalone BESS Tariff per GWh of Storage, Rs bn/GWh/year (capacity-weighted)', 'cats': ['FY24', 'FY25', 'FY26', 'FY27YTD'],
+          'series': [('2-hour systems', g2), ('4-hour systems', g4)], 'fmt': '0.0', 'colors': [NAVY, AMB]}],
+        [f"2-hour systems: Rs{g2[0]:.1f}bn per GWh a year in FY24, Rs{g2[2]:.1f}bn in FY26 and Rs{g2[3]:.1f}bn in FY27 YTD",
+         f"4-hour systems: Rs{g4[1]:.1f}bn in FY25, Rs{g4[2]:.1f}bn in FY26 and Rs{g4[3]:.1f}bn in FY27 YTD – about the same as 2-hour per GWh, so longer storage now costs little extra",
+         f"At Rs{lo:.1f}–{hi:.1f}bn per GWh a year and one cycle a day for ~330 days, stored energy costs ~Rs{lo/0.33:.1f}–{hi/0.33:.1f}/kWh, below the FY27 YTD IEX spread of ~Rs4.9/kWh (non-solar Rs7.05 vs solar hours Rs2.12)",
+         "Storage is also built at RE plants: Adani's Khavda BESS (25-year contract) eases curtailment; ACME's lets FDRE projects start supplying"],
+        SRC_BESS, layout='1',
+        note="Tariffs from Renewable Bids Master col U (capacity-weighted, Rs mn/MW/month: 2h 0.450/0.293/0.200/0.254, 4h -/0.441/0.382/0.455; bare numbers read as Rs lakh/MW/month - to be confirmed). Converted to Rs bn per GWh per year = Rs mn/MW/month x 12 / hours. Cost per kWh = Rs bn/GWh/yr / 330 cycles. IEX: DAM 8MFY27 average. Adani Khavda 25-yr PPA with private player: Adani Green Oct-26 filing.")
+
+
+def bess_commissioned(B):
+    ops = [o for o in D['bess_ops'] if o[0] != 'Total']
+    fy = collections.defaultdict(float); dev = collections.defaultdict(float); mw = 0.0
+    for o in ops:
+        fy[int(o[12])] += float(o[8] or 0) / 1000; dev[o[1] or o[0]] += float(o[8] or 0) / 1000; mw += float(o[10] or 0)
+    yrs = [y for y in sorted(fy) if y >= 2024]; cats = [f'FY{y % 100:02d}' if y < 2027 else 'FY27YTD' for y in yrs]
+    devs = sorted(dev.items(), key=lambda kv: kv[1])[-10:]
+    tot = sum(fy.values()); top2 = dev['Adani Green'] + dev['ACME Solar']
+    B.slide('Storage', 'Renewables',
+        f"BESS Commissioning – {fy[2027]:.1f}GWh commissioned in FY27 so far, five times FY26's {fy[2026]:.1f}GWh; India now has {tot:.1f}GWh, led by Adani Green and ACME",
+        [{'kind': 'bar', 'title': 'BESS Commissioned by Year, GWh', 'cats': cats, 'series': [('Commissioned, GWh', [fy[y] for y in yrs])], 'fmt': '0.0;-0.0;;', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'hbar', 'title': 'BESS Commissioned by Developer, GWh (cumulative, Dec-26)', 'cats': [k for k, _ in devs],
+          'series': [('Commissioned, GWh', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
+        [f"{fy[2027]:.1f}GWh has been commissioned in FY27 to date, including Adani Green's 3.5GWh Khavda block (8-Dec-26), against {fy[2026]:.1f}GWh in FY26; India's total is {tot:.1f}GWh",
+         f"Adani Green ({dev['Adani Green']:.1f}GWh, at its Khavda RE park) and ACME ({dev['ACME Solar']:.1f}GWh) hold {top2/tot*100:.0f}% of it; standalone tender projects (Pace Digitek, IndiGrid) are only starting",
+         f"Systems average ~{tot*1000/mw:.1f} hours of storage – enough for the evening peak but not for overnight supply",
+         "Adani Green targets 50GWh of battery storage in the next five years, more than twice India's total today"],
         'Source: CEA, company disclosures (Reg. 30 filings), Avendus Spark Research',
-        note="India BESS Database, 'Operational' sheet (include = 1), commissioning to 1-Dec-2026; Adani Khavda (8-Dec-26) from AGEL disclosure, not yet in the sheet. FY27 = Apr-Nov 2026 plus early Dec.")
+        note="India BESS Database (user file), 'Operational' sheet incl. Adani Khavda 3,510MWh (8-Dec-26). Adani 50GWh target: Adani Green Q2FY27 results release.")
 
 
 def bess_outlook(B):
-    e = D['bess_est']; gw = [x / 1000 for x in e['19'][2:]]; gwh = [x / 1000 for x in e['35'][2:]]
+    v = lambda r: D['bess_est2'][str(r)]['vals']
+    cols = ['FY24A', 'FY25A', 'FY26A', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
     cats = ['FY24', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
-    gw, gwh, adani_full = gw[:7], gwh[:7], None
-    adani = [x / 1000 for x in e['17'][2:]][:7]
-    exa = [g - a for g, a in zip(gw, adani)]
+    ind = [v(35)[c] / 1000 for c in cols]; ad = [v(33)[c] / 1000 for c in cols]; oth = [a - b for a, b in zip(ind, ad)]
+    add = [v(67)[c] / 1000 for c in cols]
+    cea = {r[1][:4]: r for r in D['bess_cea2'] if r[1] and str(r[1]).startswith('FY')}
+    c27, c30 = cea['FY27'][3], cea['FY30'][3]
     B.slide('Storage', 'Renewables',
-        f"BESS Outlook – {gw[3]:.1f}GW / {gwh[3]:.0f}GWh by FY27E rising to {gw[6]:.0f}GW / {gwh[6]:.0f}GWh by FY30E; in energy terms this is ~{pct(gwh[6]/208.25,0)} of CEA's requirement",
-        [{'kind': 'stacked', 'title': 'BESS Installed Capacity, GW (year end)', 'cats': cats,
-          'series': [('Tender-linked and merchant', exa), ('Adani Green (own projects)', adani)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Pipeline arrives late'}},
+        f"BESS Outlook – from {ind[2]:.1f}GWh (FY26) to {ind[3]:.0f}GWh by FY27E and {ind[6]:.0f}GWh by FY30E, ~{ind[6]/c30*100:.0f}% of CEA's {c30:.0f}GWh requirement for FY30",
+        [{'kind': 'stacked', 'title': 'BESS Installed Energy Capacity, GWh (year end)', 'cats': cats,
+          'series': [('Tender-linked and merchant', oth), ('Adani Green (own projects)', ad)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
+          'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Awards get built'}},
          {'kind': 'bar', 'title': 'BESS Energy Capacity: Our Estimate vs CEA Requirement, GWh', 'cats': ['FY27', 'FY30'],
-          'series': [('Our estimate', [gwh[3], gwh[6]]), ('CEA (NEP / optimal mix)', [34.72, 208.25])], 'fmt': '0', 'colors': [NAVY, GRY], 'gap': 80}],
-        [f"We expect {gw[4]-gw[3]:.1f}GW / {gwh[4]-gwh[3]:.0f}GWh of additions in FY28E, from storage already under construction and Adani's Khavda build-out, and ~{(gw[6]-gw[4])/2:.0f}GW / ~{(gwh[6]-gwh[4])/2:.0f}GWh a year in FY29E–FY30E as FY26–FY27 awards are built",
-         f"In GW we are above CEA's FY30 plan (41.7GW) only because of Adani's own ~{adani[6]:.0f}GW; excluding it, we are in line ({exa[6]:.0f}GW)",
-         f"In GWh we are below CEA: {pct(gwh[3]/34.72,0)} of the FY27 target and {pct(gwh[6]/208.25,0)} of FY30 – most projects are 2–4 hour systems, against CEA's 4–5 hours",
+          'series': [('Our estimate', [ind[3], ind[6]]), ('CEA (NEP / optimal mix)', [c27, c30])], 'fmt': '0', 'colors': [NAVY, GRY], 'gap': 80}],
+        [f"We expect ~{add[4]:.0f}GWh of additions in FY28E and ~{add[5]:.0f}–{add[6]:.0f}GWh a year in FY29E–FY30E as FY26–FY27 awards are built",
+         f"Adani Green makes up {ad[6]:.0f}GWh of FY30E (~10GWh a year at Khavda); the other {oth[6]:.0f}GWh comes from awarded tenders and merchant projects",
+         f"We are below CEA: {ind[3]/c27*100:.0f}% of the FY27 requirement and {ind[6]/c30*100:.0f}% of FY30 – most projects are 2–4 hour systems, while CEA plans for 4–5 hours",
          "Risk is to the downside: grid connectivity and unsigned agreements have already delayed RE projects, and Adani's future additions depend on its own plans rather than awarded tenders"],
-        'Source: CEA (NEP 2022-32, Optimal Generation Mix 2029-30), India BESS Database, Avendus Spark Research',
-        note="India BESS Database, 'BESS Estimates' rows 17-19 (MW) and 33-35 (MWh); CEA requirement from the 'CEA' sheet. Model row 126 uses the same MW.")
+        'Source: CEA (NEP 2022-32, Optimal Generation Mix 2029-30), company filings, Avendus Spark Research',
+        note="India BESS Database (user file), 'BESS Estimates' rows 33-35 (installed MWh), 65-67 (additions MWh); CEA requirement from the 'CEA' sheet.")
 
 
 # ------------------------------------------------------------------ Part 3
@@ -342,7 +387,7 @@ def p3_capacity(B):
          {'kind': 'stacked', 'title': 'Net Capacity Additions by Source, GW', 'cats': [lab(f) for f in FC],
           'series': [(n, ad[n]) for n, *_ in SRC_ORDER if any(abs(x) > 0.05 for x in ad[n])], 'colors': [c for n, r, c in SRC_ORDER if any(abs(x) > 0.05 for x in ad[n])],
           'fmt': '0;-0;;', 'totals': True, 'label_series': ['Solar', 'BESS', 'Coal & lignite', 'Wind']}],
-        [f"Additions run at ~{sum(sum(v) for v in ad.values())/4:.0f}GW a year in FY27E–FY30E (FY26: {(tot('FY26')-tot('FY25'))/1000:.0f}GW), led by solar (~{sum(ad['Solar'])/4:.0f}GW a year) and wind (~{sum(ad['Wind'])/4:.0f}GW)",
+        [f"Additions run at ~{sum(sum(v) for v in ad.values())/4:.0f}GW a year in FY27E–FY30E (FY26: {(tot('FY26')-tot('FY25'))/1000:.0f}GW, on the same basis incl. storage), led by solar (~{sum(ad['Solar'])/4:.0f}GW a year) and wind (~{sum(ad['Wind'])/4:.0f}GW)",
          f"Firm capacity grows far more slowly: coal +{sum(ad['Coal & lignite']):.0f}GW, hydro +{sum(ad['Hydro']):.0f}GW and nuclear +{sum(ad['Nuclear']):.1f}GW over four years",
          f"Storage is the fastest-growing source: BESS +{sum(ad['BESS']):.0f}GW and pumped storage +{sum(ad['Pumped storage']):.0f}GW, together {pct((sum(ad['BESS'])+sum(ad['Pumped storage']))/sum(sum(v) for v in ad.values()),0)} of additions",
          f"Non-fossil capacity rises from {pct(nf26,0)} (FY26) to {pct(nf31,0)} (FY30E), counting storage"],
@@ -387,7 +432,7 @@ def p3_daytime(B):
           'series': [('Solar hours', day), ('Evening', eve)], 'fmt': '0.0', 'colors': [AMB, NAVY],
           'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': 'Thin evening margin'}}],
         [f"In solar hours, supply exceeds the peak by {day[1]:.0f}–{max(day):.0f}GW in every year – even after storage charging is taken out",
-         f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY30E) only because storage grows from {sto[1]:.0f}GW to {sto[-1]:.0f}GW",
+         f"Evenings swing from {abs(eve[2]):.1f}GW short (FY28E) to {eve[-1]:.0f}GW surplus (FY30E) only because storage grows from {(mv(125,'FY28')+mv(126,'FY28'))/1000:.0f}GW to {(mv(125,'FY30')+mv(126,'FY30'))/1000:.0f}GW (BESS {D['bess_est2']['35']['vals']['FY28E']/1000:.0f}GWh to {D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh)",
          "Moving daytime solar into the evening is the cheapest new capacity: the Rs4–5/kWh day-evening price spread on IEX already pays for 2–4 hour storage",
          "If storage slips by a year, the evening deficit runs into FY30E; if it comes faster, FY28E–FY29E tightness eases"],
         SRC_M, note="Demand-supply model rows 4, 5, 21 (solar hours) and 37, 38, 42 (evening); storage = rows 125 + 126. Solar-hour supply is net of storage charging.")
