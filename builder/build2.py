@@ -33,9 +33,10 @@ REm = importlib.import_module('re_slides')
 sw = capture(B, REm.part_solar_wind, B)
 for a, k in sw:
     if a[0] == 'Solar': B.slide(*a, **k)
-OL.solar_plf(B)
+OL.solar_plf(B); OL.re_developers(B); OL.re_grid(B)
 for a, k in sw:
     if a[0] == 'Wind': B.slide(*a, **k)
+OL.wind_wtg(B)
 REm.part_auctions(B); OL.re_pipeline(B); OL.re_outlook(B)
 REm.part_bess(B); OL.bess_commissioned(B); OL.bess_outlook(B)
 OL.p3_demand(B); OL.p3_capacity(B); OL.p3_daytime(B); OL.p3_energy(B)

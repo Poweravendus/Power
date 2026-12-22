@@ -190,14 +190,14 @@ def solar_plf(B):
     capsh = [mv(165, f) for f in fl]
     gensh = [mv(265, f) / mv(270, f) for f in fl]
     B.slide('Solar', 'Renewables',
-        f"Solar Generation – solar is {pct(capsh[-1],0)} of India's capacity but only {pct(gensh[-1],0)} of generation; the fleet runs at ~{pct(plf[-1],0)} PLF, well below the 20–25% CUF of new utility plants",
+        f"Solar Generation – solar is {pct(capsh[-1],0)} of India's capacity but only {pct(gensh[-1],0)} of generation; the fleet runs at ~{pct(plf[-1],0)} PLF, below what large utility plants achieve",
         [{'kind': 'barline', 'title': 'Solar Generation (bn units) and Fleet PLF (%)', 'cats': fl,
           'series': [('Solar generation, bn units', gen), ('Fleet PLF, %', plf, 'line')], 'fmt': '0', 'line_min': -0.3, 'line_max': 0.25},
          {'kind': 'bar', 'title': 'Solar Share of Installed Capacity vs Share of Generation, %', 'cats': fl,
           'series': [('Share of capacity', capsh), ('Share of generation', gensh)], 'fmt': '0%', 'colors': [AMB, NAVY], 'vmin': 0, 'vmax': 0.35}],
         [f"Solar generation rose from {gen[0]:.0f}bn units in FY17 to {gen[-1]:.0f}bn units in FY26; it now covers {pct(gensh[-1],0)} of India's generation",
-         f"Fleet PLF (generation / average capacity) is ~{pct(plf[-1],1)}: rooftop and KUSUM plants run at lower CUFs, capacity is counted at installation through the year, and some output is curtailed in Rajasthan",
-         "New utility plants with trackers and DC overloading reach 22–25% CUF, so the fleet PLF should rise as they dominate additions",
+         f"Fleet PLF (generation / average capacity) is ~{pct(plf[-1],1)}; part of the gap to new utility plants is curtailment – Rajasthan held back output from >4GW of commissioned plants in 2026",
+         "Large utility plants run higher than the fleet average – e.g. JSW Energy's solar portfolio at 19% PLF in Q2FY27, in the monsoon quarter",
          "Solar produces nothing after sunset, so each GW of solar adds energy but no evening-peak capacity – that is the job of storage"],
         SRC_M, note="Demand-supply model history: solar generation row 265, fleet PLF row 202, capacity share row 165; generation share = solar / gross generation (row 270).")
 
@@ -511,3 +511,58 @@ def nuclear_econ(B):
          "The bigger cost is time: at 10–15 years from approval to power, interest during construction and slippage drive the final tariff"],
         SRC_NUC, layout='1',
         note="Kakrapar 3-4 Rs16,580cr and Kudankulam 3-4 Rs39,849cr sanctioned costs: Parliament reply (Rajya Sabha). Fleet mode Rs1,05,000cr (PIB, Jun-2017). Mahi Banswara Rs42,000cr (NTPC annual report FY26). PFBR revised cost Rs8,181cr (The Wire, Apr-26). New coal Rs120mn/MW: CEA project costs (slide on new coal build). Converted at Rs1cr = Rs10mn.")
+
+
+# ================================================================== Solar & wind additions (22-Dec-2026)
+def re_developers(B):
+    dev = [('Adani Green', 20.8, "Sep'26"), ('ReNew', 12.8, "Mar'26"), ('NTPC Green', 11.1, "Sep'26"), ('JSW Energy', 7.4, "Sep'26"),
+           ('Tata Power', 7.2, "Sep'26"), ('ACME Solar', 4.9, "Oct'26"), ('Torrent Power', 2.3, "Sep'26")]
+    tot = 175.0 + 59.5
+    top = sum(v for _, v, _ in dev)
+    rows = [[n, f"{v:.1f}", d] for n, v, d in dev] + [['Top 7 together', f"{top:.1f}", f"{top/tot*100:.0f}% of India's {tot:.0f}GW"]]
+    B.slide('Solar', 'Renewables',
+        f"Who Builds Solar and Wind – the top seven developers own ~{top:.0f}GW, about {top/tot*100:.0f}% of India's {tot:.0f}GW; Adani Green alone runs 20.8GW, mostly at Khavda",
+        [{'kind': 'hbar', 'title': 'Operating Solar, Wind and Hybrid Capacity by Developer, GW', 'cats': [n for n, *_ in dev][::-1],
+          'series': [('Operating capacity, GW', [v for _, v, _ in dev][::-1])], 'fmt': '0.0', 'gap': 40, 'colors': [AMB]},
+         {'kind': 'table', 'title': 'Operating Capacity (latest disclosed)', 'header': ['Developer', 'GW', 'As of'], 'rows': rows,
+          'widths': [2.2, 0.8, 1.6], 'font': 9, 'align': [1, 3, 2], 'bold_last': True}],
+        ["Adani Green (20.8GW) is the largest by far; 10.8GW of it sits at Khavda in Gujarat, where it plans 30GW by 2029",
+         "ReNew (12.8GW) and NTPC Green (11.1GW) follow; NTPC Green crossed 11GW in Sep-26",
+         f"The rest of India's {tot:.0f}GW is spread across rooftop (~35GW), KUSUM, C&I/captive plants and many smaller IPPs (Avaada, Greenko, Juniper, Serentica and others)",
+         "The large developers are also the large storage builders (Adani 10GWh, ACME 5.2GWh of BESS), as new tenders demand firm power"],
+        'Source: Company filings, MNRE, Avendus Spark Research', layout='2side',
+        note="Operating capacity: Adani Green Q2FY27 results (20.76GW, Khavda 10.75GW); ReNew FY26 (12.6-12.8GW, Business Wire/PV magazine); NTPC Green Reg.30 disclosure 26-Sep-26 (11,059MW); JSW Energy Q2FY27 presentation (wind 3,125 + solar 2,426 + hybrid 1,857MW); Tata Power Q2FY27 presentation (solar 5,846 + wind 1,333MW); ACME Solar Q2FY27 (2,990MW operational + 1,920MW partly commissioned); Torrent Power Q2FY27 (solar 1,137 + wind 921 + hybrid 254MW). India solar 175GW + wind 59.5GW (MNRE, Oct-26).")
+
+
+def re_grid(B):
+    rows = [['Rajasthan curtailment', ">4GW of commissioned RE facing peak-hour restrictions; curtailment of up to ~51% in Mar'26 (developer losses ~Rs2.5bn)", 'Business Standard (Jan-26); Business India'],
+            ['Temporary connectivity', '~33% of recently commissioned RE evacuated under temporary GNA; only 12% of those projects on time, median delay >10 months', 'ICRA (Jul-26)'],
+            ['Adani Green', "5.1GW of SECI-contracted capacity selling in the open market pending long-term access to the ISTS", 'Adani Green Q2FY27 results'],
+            ['NHPC', "700MW of its 1GW CPSU solar programme pushed to Jan-27 and Nov-27 on connectivity issues", 'NHPC Q2FY27 filings'],
+            ['Unsigned PSAs', '~44GW of RE awarded by central agencies (Apr-23 to Sep-25) still without signed power sale agreements', 'Ministry of Power (Rajya Sabha reply)'],
+            ['New lines', "765kV corridor for ~20GW of Rajasthan RE commissioned (Oct-26); Khetri-Narela line added only ~0.6GW of margin", 'POWERGRID; SPDA / Grid-India']]
+    B.slide('Solar', 'Renewables',
+        "Grid Is the Bottleneck – plants are being built faster than the lines to carry their power: Rajasthan curtailed >4GW at peak in 2026 and a third of new RE runs on temporary connections",
+        [{'kind': 'table', 'title': 'Evidence of the Transmission Constraint (2026)', 'header': ['Issue', 'What is happening', 'Source'], 'rows': rows,
+          'widths': [1.5, 4.6, 1.9], 'font': 11, 'align': [1, 1, 1]}],
+        ["Rajasthan has more commissioned solar than the grid can evacuate at midday, so plants are told to back down – lost output that never shows up in generation data",
+         "A third of recently commissioned RE has only temporary grid access, and most connections came 10+ months late (ICRA)",
+         "Contracted capacity is not always deliverable: Adani Green sells 5.1GW of SECI-contracted power in the open market while it waits for long-term access",
+         "Batteries at the plant help: Adani Green says its Khavda BESS is easing curtailment by shifting midday output into the evening"],
+        'Source: ICRA, Grid-India, company filings, media reports, Avendus Spark Research', layout='1',
+        note="Business Standard 11-Jan-26 (Rajasthan curtailment >4GW); Business India (Mar-26 curtailment 51.5%, ~Rs250cr losses); ICRA via PV magazine India 8-Jul-26; Adani Green Q2FY27 results note 3; NHPC Q2FY27 earnings call (CPSU 600MW Gujarat Nov-27, 100MW AP Jan-27, connectivity); Ministry of Power Rajya Sabha reply (43,922MW awaiting PSAs, via PSU Watch); MVApulse (POWERGRID 765kV, Oct-26).")
+
+
+def wind_wtg(B):
+    B.slide('Wind', 'Renewables',
+        "Wind Turbine Supply – India can make ~24GW of turbines a year against ~6GW of installations; Suzlon (6GW) and Inox (4.4GW) hold order books of ~1.7 years of today's market",
+        [{'kind': 'bar', 'title': 'Wind Turbine Manufacturing Capacity vs Installations, GW', 'cats': ['Domestic WTG manufacturing capacity (per year)', 'Wind added FY26', 'Wind added 7MFY27'],
+          'series': [('GW', [24.0, 6.1, 3.4])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'bar', 'title': 'Order Book of the Two Largest Indian Turbine Makers, GW', 'cats': ['Suzlon (Q2FY27)', 'Inox Wind (Jul-26)'],
+          'series': [('Order book, GW', [6.0, 4.4])], 'fmt': '0.0', 'colors': [LB], 'gap': 80}],
+        ["India has ~24GW a year of domestic turbine manufacturing capacity, about four times the record ~6GW installed in FY26 – turbines are not the constraint",
+         "Suzlon has a 6GW+ order book (78% from PSU and C&I customers) and delivered a record 710MW in Q2FY27; Inox Wind has ~4.4GW of orders and 2.5GW a year of capacity",
+         "Turbines are getting bigger – Suzlon's 5MW S175 and Inox's 4.45MW platform – which lifts output per site and lowers cost per unit",
+         "The binding constraints are land, right of way and transmission, not equipment"],
+        'Source: Company filings, PIB, MNRE, Avendus Spark Research',
+        note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land).")

@@ -127,7 +127,7 @@ def part_solar_wind(B):
          {'kind': 'stacked', 'totals': True, 'title': 'Solar Capacity Additions by Category, GW', 'cats': acats,
           'series': [(k, add[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0.0;-0.0;;', 'label_series': ['Ground-mounted', 'Rooftop']}],
         [f"Solar capacity reached {sum(S[k][-1] for k in rows):.0f}GW in Oct'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW",
-         f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), as projects rushed to beat ALMM-II (domestic cells from Jun'26)",
+         f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), with ALMM-II (domestic cells) applying to projects from Jun'26",
          f"Rooftop is the fastest-growing segment: +{add['Rooftop'][-2]:.1f}GW in FY26 and +{add['Rooftop'][-1]:.1f}GW in 7MFY27, driven by PM Surya Ghar",
          f"7MFY27 ground-mounted additions ({add['Ground-mounted'][-1]:.1f}GW) are running behind last year's pace"],
         SRC_MNRE, note='MNRE category data (Renewables rows 54-57). Mercom utility vs C&I split not used (FY26 utility additions in DB are a round 15,000MW plug).')
@@ -148,9 +148,9 @@ def part_solar_wind(B):
          {'kind': 'bar', 'title': 'Grid-connected Rooftop Solar Capacity, GW (monthly)', 'cats': rk,
           'series': [('Rooftop solar, GW', [rm[k] / 1000 for k in rk])], 'fmt': '0.0', 'colors': ['FFC000']}],
         [f"Rajasthan ({st[0][1]:.0f}GW) and Gujarat ({st[1][1]:.0f}GW) lead, followed by {st[2][0]}, {st[3][0]} and {st[4][0]}",
-         "In FY26, Rajasthan added ~12GW and Gujarat ~8.5GW of ground-mounted solar – where land and RE zones (with transmission) are available",
+         "In FY26, Rajasthan added ~12GW and Gujarat ~8.5GW of ground-mounted solar",
          f"Rooftop capacity rose from {rm['Mar-25']/1000:.0f}GW (Mar'25) to {rm['Oct-26']/1000:.0f}GW (Oct'26), adding ~1–2GW a month",
-         "Concentration in Rajasthan and Gujarat raises transmission and curtailment risk"],
+         "PM Surya Ghar (household rooftop subsidy) is behind most of the rooftop growth"],
         SRC_MNRE, note="State-wise data as of Mar-26 (Solar - Statewise col AZ). Rooftop: Renewables row 55; Sep-25 missing in DB.")
     # wind
     W = OUT['cap']['Wind']; cats = OUT['cap']['cats']
@@ -165,8 +165,8 @@ def part_solar_wind(B):
           'series': [('Wind capacity, GW', [v for _, v in ws_])], 'fmt': '0.0', 'colors': ['0EAFE2']}],
         [f"Wind capacity has grown only from {W[0]:.0f}GW (FY16) to {W[-1]:.0f}GW – about 3GW a year on average – against 5–10x that for solar",
          f"FY26 additions of {wadd[-2]:.1f}GW were the highest since FY17; 7MFY27 additions are {wadd[-1]:.1f}GW",
-         f"Gujarat ({ws_[0][1]:.1f}GW) and Tamil Nadu ({ws_[1][1]:.1f}GW) lead; good sites are getting scarce, raising tariffs",
-         "Wind matters for evening and monsoon-season supply, so hybrid/FDRE tenders keep demand for wind turbines steady"],
+         f"Gujarat ({ws_[0][1]:.1f}GW) and Tamil Nadu ({ws_[1][1]:.1f}GW) lead; new additions are concentrated in Gujarat, Karnataka and Maharashtra",
+         "Wind tariffs have risen from Rs3.26/kWh (FY24) to Rs3.85/kWh (8MFY27) in plain wind auctions"],
         SRC_MNRE, note="Additions for Oct-26 column = Apr-Oct 2026 (7MFY27). State-wise snapshot as of Mar-26 (undated in DB; total matches Mar-26).")
     # wind generation seasonality + awards
     _, _, wm, _, _ = row('Renewables', 37)
@@ -180,7 +180,7 @@ def part_solar_wind(B):
          {'kind': 'barline', 'title': 'Vanilla Wind Awarded (GW) and Weighted Tariff (Rs/kWh)', 'cats': [RB.lab(y) for y in Yw],
           'series': [('Wind awarded, GW', [RB.TYPE['Wind'].get(y, 0) / 1000 for y in Yw]), ('Tariff, Rs/kWh', [RB.tariff('Wind', y) for y in Yw], 'line')],
           'fmt': '0.0', 'line_fmt': '0.00', 'line_min': 0, 'line_max': 4.5}],
-        ["~55–60% of wind generation comes in May–Sep, when solar output dips in the monsoon – making wind a natural complement",
+        ["~62% of wind generation comes in May–Sep (FY26), when solar output dips in the monsoon – making wind a natural complement",
          f"Wind generation in 7MFY27 is {OUT['gen_ytd7']['Wind'][0]:.0f}bn units, +{pct(OUT['gen_ytd7']['Wind'][0]/OUT['gen_ytd7']['Wind'][1]-1,0)} YoY",
          f"Plain wind awards have stayed at 2–4GW a year since FY19; wind tariffs have risen to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
          "Most new wind demand now comes through hybrid, FDRE and RTC tenders rather than plain wind auctions"],
