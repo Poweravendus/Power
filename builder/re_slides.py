@@ -232,7 +232,7 @@ def part_mfg(B):
         [f"DCR module sales rose from {mt[0]/1000:.1f}GW (FY25) to {mt[1]/1000:.1f}GW (FY26); 7MFY27 sales are {mt[3]/1000:.1f}GW (+{pct(mt[3]/mt[2]-1,0)} YoY)",
          f"DCR cell sales grew faster: {ct[1]/1000:.1f}GW in FY26 and {ct[3]/1000:.1f}GW in 7MFY27 ({ct[3]/ct[2]:.1f}x YoY) – monthly cell sales now exceed 1GW",
          "ALMM List-II (domestic cells) applies to projects from Jun'26, so DCR cell demand is set to rise sharply",
-         "Domestic cell capacity is still well below module capacity; cells remain the bottleneck and support DCR pricing"],
+         "Domestic cell capacity (30GW in FY26) is far below module capacity (172GW), so DCR modules sell at a premium until new cell lines ramp up"],
         SRC_DCR, note="DCR sales per NISE DCR portal (Solar Module Sold / Solar Cell Sold sheets). FY26 modules 17,348MW here vs 16,190MW in DCR sheet - this sheet used. 7M = Apr-Oct.")
     B.slide('Manufacturing', 'Renewables',
         "DCR Market Share – Waaree, Adani and Premier lead 7MFY27 module sales; Premier, Tata Power and Jupiter lead cells",

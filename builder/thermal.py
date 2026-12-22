@@ -33,10 +33,10 @@ def part_thermal(B, o):
     eratio = [e * 1000 / (coalcap(2000 + int(f[2:])) if f != '8MFY27' else capm['Nov-26']) for e, f in zip(eve, ecats)]
     B.slide('Thermal', 'Capacity',
         f"Coal PLF – back to ~{pct(plf_l[-1],0)} in 8MFY27 from a low of {pct(plf_l[i21],0)} in FY21, close to the levels of the FY06–FY10 shortage years; the evening peak now exceeds coal capacity ({eratio[-1]:.2f}x)",
-        [{'kind': 'bar', 'title': 'All-India Coal & Lignite PLF, %', 'cats': cats1, 'series': [('Coal PLF', plf_l)], 'fmt': '0%', 'gap': 40,
+        [{'kind': 'line', 'title': 'All-India Coal & Lignite PLF, %', 'cats': cats1, 'series': [('Coal PLF', plf_l)], 'fmt': '0%', 'vmin': 0.4, 'vmax': 0.85, 'show_vaxis': True,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Up from {pct(plf_l[i21],0)} in FY21 to {pct(plf_l[-1],0)} in 8MFY27"}},
-         {'kind': 'bar', 'title': 'Evening (Non-solar) Peak Demand as a Multiple of Coal & Lignite Capacity, x', 'cats': ecats, 'series': [('Evening peak / coal capacity', eratio)],
-          'fmt': '0.00', 'gap': 60, 'vmin': 0, 'vmax': 1.4,
+         {'kind': 'line', 'title': 'Evening (Non-solar) Peak Demand as a Multiple of Coal & Lignite Capacity, x', 'cats': ecats, 'series': [('Evening peak / coal capacity', eratio)],
+          'fmt': '0.00', 'vmin': 0.7, 'vmax': 1.2, 'show_vaxis': True,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Up from {eratio[1]:.2f}x in FY21 to {eratio[-1]:.2f}x in 8MFY27"}}],
         [f"Coal PLF was {pct(min(plf_l[:5]),0)}–{pct(max(plf_l[:5]),0)} in FY06–FY10, when India ran power shortages; it fell to {pct(plf_l[i21],0)} by FY21 as coal capacity outran demand",
          f"It has recovered to {pct(plf_fy['FY25'],0)} in FY25, {pct(official['FY26'],0)} in mild FY26 and ~{pct(plf_l[-1],0)} in 8MFY27",
