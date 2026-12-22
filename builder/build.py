@@ -224,7 +224,7 @@ def part_trans(B):
     tb = _csv('tbcb_awards_by_fy_recomputed.csv')
     tb = [r for r in tb if r['FY'] >= 'FY20']
     devs = [('PGCIL', 'Power Grid', '336699'), ('Adani (AESL)', 'Adani Energy Solutions', 'FFC000'), ('Sterlite/Resonia', 'Resonia (Sterlite)', '0EAFE2'),
-            ('Tata Power', 'Tata Power', '92D050'), ('Indigrid Limited', 'IndiGrid', '7030A0'), ('Apraava Energy', 'Apraava', 'ED7D31'), ('Others', 'Others', 'A5A5A5')]
+            ('Tata Power', 'Tata Power', '92D050'), ('Indigrid Limited', 'IndiGrid', '4D4D4D'), ('Apraava Energy', 'Apraava', 'ED7D31'), ('Others', 'Others', 'A5A5A5')]
     tc = [r['FY'] if r['FY'] != 'FY27' else '8MFY27' for r in tb]
     tot = lambda r: float(r['Total_Rsbn'])
     B.slide('Transmission', 'Transmission',

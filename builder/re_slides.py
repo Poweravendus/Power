@@ -19,7 +19,7 @@ def part_auctions(B):
     g = lambda k: [T[k].get(y, 0) / 1000 for y in Y]
     groups = [('Vanilla Solar', ['Solar'], 'FFC000'), ('Vanilla Wind', ['Wind'], '0EAFE2'), ('Hybrid', ['Hybrid'], '336699'),
               ('FDRE / RTC / Peak', ['FDRE', 'RTC', 'Peak Power Supply'], '0A83A9'), ('Solar/Hybrid + ESS', ['Solar + ESS', 'Hybrid + ESS'], '92D050'),
-              ('Standalone BESS', ['Standalone ESS'], '7030A0')]
+              ('Standalone BESS', ['Standalone ESS'], '4D4D4D')]
     ser = [(nm, [sum(T[k].get(y, 0) for k in ks) / 1000 for y in Y]) for nm, ks, _ in groups]
     tot = [sum(s[1][i] for s in ser) for i in range(len(Y))]
     stor = [(sum(T[k].get(y, 0) for k in ['Solar + ESS', 'Hybrid + ESS', 'Standalone ESS', 'FDRE', 'RTC', 'Peak Power Supply'])) / 1000 / t for y, t in zip(Y, tot)]

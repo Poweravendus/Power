@@ -14,7 +14,7 @@ from pptx.dml.color import RGBColor
 from pptx.oxml.ns import qn
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-PALETTE = ['336699', 'FFC000', '0EAFE2', '92D050', 'A5A5A5', 'ED7D31', '75A3D1', '0A83A9', '7030A0', 'C00000']
+PALETTE = ['336699', 'FFC000', '0EAFE2', '92D050', 'A5A5A5', 'ED7D31', '75A3D1', '0A83A9', '4D4D4D', 'C00000']
 NAVY, LIGHT = '336699', '0EAFE2'
 PROTO = 31                       # slide 32 (0-based)
 ICON_SRC = {'Demand': 13, 'Capacity': 17, 'Renewables': 20, 'Auctions': 25,
@@ -245,7 +245,7 @@ class Deck:
                 dl.show_value = True
                 dl.number_format = spec.get('fmt', '#,##0'); dl.number_format_is_linked = False
                 dl.font.size = Pt(7)
-                if kind in ('stacked', 'stacked100', 'hstacked') and colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000'):
+                if kind in ('stacked', 'stacked100', 'hstacked') and colors[i % len(colors)] in ('336699', '0A83A9', '4D4D4D', 'C00000', '1F4E79'):
                     dl.font.color.rgb = RGBColor(255, 255, 255)
                 dl.position = XL_LABEL_POSITION.CENTER if kind in ('stacked', 'stacked100', 'hstacked') else (XL_LABEL_POSITION.ABOVE if kind == 'line' else XL_LABEL_POSITION.OUTSIDE_END)
         elif spec.get('labels', True):
@@ -256,7 +256,7 @@ class Deck:
             if kind in ('stacked', 'stacked100', 'hstacked'):
                 dl.position = XL_LABEL_POSITION.CENTER
                 for i, ser in enumerate(plot.series):
-                    if colors[i % len(colors)] in ('336699', '0A83A9', '7030A0', 'C00000', '4D4D4D'):
+                    if colors[i % len(colors)] in ('336699', '0A83A9', '4D4D4D', 'C00000', '4D4D4D'):
                         ser.data_labels.font.color.rgb = RGBColor(255, 255, 255)
                         ser.data_labels.font.size = Pt(7)
                         ser.data_labels.number_format = spec.get('fmt', '#,##0')

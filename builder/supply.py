@@ -32,7 +32,7 @@ def part_supply(B, o):
     # ============ 1. Installed capacity ============
     c = o['cap']; cats = c['cats'][:-1] + ['Nov-26']
     ser = {k: c[k][:-1] + [nov[k]] for k in ['Coal & Lignite', 'Gas & Diesel', 'Hydro', 'Nuclear', 'Solar', 'Wind', 'Other RE', 'Total']}
-    keys = [('Coal & Lignite', '336699'), ('Gas & Diesel', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
+    keys = [('Coal & Lignite', '336699'), ('Gas & Diesel', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '4D4D4D'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
     sel = [cats.index(x) for x in ('FY16', 'FY21', 'FY26', 'Nov-26')]
     nf = o['nonfossil'][:-1] + [nf_n]
     B.slide('Capacity', 'Capacity',
@@ -57,7 +57,7 @@ def part_supply(B, o):
             'Hydro': (ai(N26, 'Hydro_large_incl_PSP') - ai(M26, 'Hydro_large_incl_PSP')) / 1000, 'Nuclear': (ai(N26, 'Nuclear') - ai(M26, 'Nuclear')) / 1000,
             'Solar': 30276.72 / 1000, 'Wind': 3674.18 / 1000}
     ytd8['Other RE'] = (ai(N26, 'RES_MNRE') - ai(M26, 'RES_MNRE')) / 1000 - ytd8['Solar'] - ytd8['Wind']
-    k2 = [('Coal & Lignite', '336699'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
+    k2 = [('Coal & Lignite', '336699'), ('Hydro', '0A83A9'), ('Nuclear', '4D4D4D'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
     ev = collections.defaultdict(float)
     for x in rd('C/capacity_events_by_fy_fuel.csv'):
         if x['fuel'] in ('coal', 'lignite', 'coal+lignite', 'gas', 'hydro', 'nuclear', 'diesel'): ev[(x['period'], x['metric'])] += float(x['value'])
@@ -119,7 +119,7 @@ def part_supply(B, o):
 
     # ============ 4. Generation mix ============
     g = o['gen']; gy = o['gen_ytd']
-    keys = [('Coal & Lignite', '336699'), ('Gas', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '7030A0'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
+    keys = [('Coal & Lignite', '336699'), ('Gas', 'A5A5A5'), ('Hydro', '0A83A9'), ('Nuclear', '4D4D4D'), ('Solar', 'FFC000'), ('Wind', '0EAFE2'), ('Other RE', '92D050')]
     i20 = g['cats'].index('FY20')
     inc = {k: g[k][-1] - g[k][i20] for k, _ in keys}; inct = sum(inc.values())
     growth = [(k, gy[k][0] / gy[k][1] - 1) for k in ['Coal & Lignite', 'Gas', 'Hydro', 'Nuclear', 'RE', 'Total']]
@@ -134,7 +134,7 @@ def part_supply(B, o):
         [{'kind': 'stacked', 'title': 'Power Generation by Source, bn units', 'cats': g['cats'], 'series': [(k, g[k]) for k, _ in keys],
           'colors': [x for _, x in keys], 'fmt': '#,##0', 'label_series': ['Coal & Lignite'], 'totals': True},
          {'kind': 'stacked100', 'title': 'Generation Mix by Source, % of total', 'cats': g['cats'] + ['8MFY27'],
-          'series': mix_ser, 'colors': ['336699', 'A5A5A5', '0A83A9', '7030A0', '92D050'], 'fmt': '0%', 'label_series': ['Coal & Lignite', 'Renewables'], 'gap': 40,
+          'series': mix_ser, 'colors': ['336699', 'A5A5A5', '0A83A9', '4D4D4D', '92D050'], 'fmt': '0%', 'label_series': ['Coal & Lignite', 'Renewables'], 'gap': 40,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Renewables up from {pct(mix_ser[4][1][g['cats'].index('FY21')],0)} (FY21) to {pct(mix_ser[4][1][-1],0)} (8MFY27) of generation; coal {pct(mix_ser[0][1][-1],0)} in 8MFY27"}}],
         [f"Coal is {pct(mix_ser[0][1][len(g['cats'])-1],0)} of generation (FY26) but ~{pct(o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2],0)} of capacity; renewables rose from {pct(re_sh(0),0)} (FY16) to {pct(re_sh(-1),0)} of generation",
          f"Of the {inct:.0f}bn-unit rise in generation over FY20–26, coal supplied {inc['Coal & Lignite']:.0f}bn units ({pct(inc['Coal & Lignite']/inct,0)}) and solar {inc['Solar']:.0f}bn ({pct(inc['Solar']/inct,0)})",

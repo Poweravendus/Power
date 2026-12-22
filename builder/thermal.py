@@ -137,7 +137,7 @@ def part_thermal(B, o):
          {'kind': 'line', 'title': 'Coal & Lignite PLF by Owner, FY24 to 8MFY27, %', 'cats': cy,
           'series': [(n, [hk(o, y) for y in cy]) for n, o in (('NTPC', 'NTPC (parent)'), ('Adani Power', 'Adani Power'), ('JSW Energy', 'JSW Energy'),
                                                                ('Reliance Power', 'Reliance Power'), ('Tata Power', 'Tata Power'), ('State gencos (all)', 'ALL State'))],
-          'fmt': '0%', 'colors': ['336699', 'FFC000', 'ED7D31', '7030A0', '0EAFE2', 'A5A5A5'], 'clean': True, 'show_vaxis': True, 'vmin': 0.3, 'vmax': 0.85}],
+          'fmt': '0%', 'colors': ['336699', 'FFC000', 'ED7D31', '4D4D4D', '0EAFE2', 'A5A5A5'], 'clean': True, 'show_vaxis': True, 'vmin': 0.3, 'vmax': 0.85}],
         [f"Hottest-running owners (2GW+) are private plants with long-term PPAs: {', '.join(f'{nm(x['owner_group'])} {float(x['coal_lig_PLF_AprNov26_pct']):.0f}%' for x in sorted([y for y in oc if y['sector'] == 'Private' and 'Other' not in y['owner_group'] and y['coal_lig_PLF_AprNov26_pct'] and float(y['coal_plus_lignite_MW'] or 0) >= 2000], key=lambda x: -float(x['coal_lig_PLF_AprNov26_pct']))[:4])}",
          f"NTPC {pct(hk('NTPC (parent)','8MFY27'),0)} in 8MFY27; Adani up from {pct(hk('Adani Power','FY24'),0)} (FY24) to {pct(hk('Adani Power','8MFY27'),0)}; state gencos {pct(hk('ALL State','8MFY27'),0)} – the main pool of under-used capacity",
          f"Tata Power's FY26 dip ({pct(hk('Tata Power','FY26'),0)}) is Mundra (4GW, imported coal), shut Aug'25–Mar'26; back at {pct(hk('Tata Power','8MFY27'),0)} in 8MFY27",

@@ -10,7 +10,7 @@ SRC_BIDS_OL = 'Source: SECI, NTPC, NHPC, SJVN, State agencies, Ministry of Power
 import sys as _sys; _sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad')
 import rebids as RB
 from mdb import row
-NAVY, LB, AMB, GRY, GRN, RED, PUR, ORG = '336699', '0EAFE2', 'FFC000', 'A5A5A5', '92D050', 'C00000', '7030A0', 'ED7D31'
+NAVY, LB, AMB, GRY, GRN, RED, PUR, ORG = '336699', '0EAFE2', 'FFC000', 'A5A5A5', '92D050', 'C00000', '4D4D4D', 'ED7D31'
 
 
 def pct(x, d=0): return f"{x*100:.{d}f}%"
@@ -49,7 +49,7 @@ def coal_outlook(B):
         [f"By FY30E, central PSUs add {sum(addv['Central']):.1f}GW, state gencos {sum(addv['State']):.1f}GW and private developers {sum(addv['Private']):.1f}GW, including 3.7GW of stalled plants revived through insolvency",
          f"FY27E–FY29E add {early:.1f}GW in all, while the evening peak grows ~{sum(eve[:3])/3:.0f}GW a year – new coal covers less than a third of the rise",
          f"FY30E brings {late:.0f}GW, mostly NTPC and Adani units, and a further ~{after30:.0f}GW of under-construction and announced coal is due after FY30; on India's record (52% of target delivered since FY18), some of it will slip",
-         f"Coal runs at ~70% in FY27E–FY28E while new capacity lags demand; as new units and storage arrive, the PLF needed eases to ~{pct(mv(26,'FY30'),0)} by FY30E"],
+         "Coal runs at ~70% in FY27E–FY28E while new capacity lags demand; as solar takes more of the daytime, coal's main job becomes being available at the evening peak"],
         SRC_CEA, note="Demand-supply model (21-Dec-2026), 'Model with Storage' rows 113-116 and UC sheet rows 196-199. Our date = CEA Broad Status (Oct-26) anticipated date + 3 months; NCLT revivals and company-announced units on company timelines. Capacity net of retirements.")
 
 
@@ -446,20 +446,18 @@ def p3_energy(B):
     fl = fys(16, 30); cats = [lab(f) for f in fl]
     G = [('Coal & lignite', 259, NAVY), ('Gas', 260, GRY), ('Hydro', 262, LB), ('Nuclear', 263, PUR), ('Wind', 264, GRN), ('Solar', 265, AMB), ('Other RE', 266, 'BFBFBF')]
     gser = {n: ser(r, fl) for n, r, _ in G}
-    plf = [mv(196, f) for f in fl]; req = [mv(26, f) if f >= 'FY27' else None for f in fl]
     fl5 = fys(27, 30)
     bal = [mv(24, f) / 1000 for f in fl5]
+    sh = lambda r, f: mv(r, f) / mv(270, f)
     B.slide('Outlook', 'Capacity',
-        f"Energy Balance and Coal – coal must run at 69–70% in FY27E–FY28E to meet demand; as solar scales up, the coal PLF needed falls to ~{pct(mv(26,'FY30'),0)} by FY30E",
+        f"Energy Balance – coal generation holds at ~{mv(259,'FY28')/1e3:,.0f}–{mv(259,'FY30')/1e3:,.0f}bn units while its share falls from {pct(sh(259,'FY26'),0)} (FY26) to {pct(sh(259,'FY30'),0)} (FY30E) as solar output triples; over the year energy is in surplus – the shortage is only at the evening peak",
         [{'kind': 'stacked', 'title': 'Generation by Source, bn units', 'cats': cats,
-          'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']},
-         {'kind': 'line', 'title': 'Coal & Lignite PLF: Actual / Assumed vs Required to Meet Demand, %', 'cats': cats,
-          'series': [('Coal PLF (actual / assumed)', plf), ('Coal PLF required', req)], 'fmt': '0%', 'colors': [NAVY, RED], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8}],
-        [f"Coal generation stays at ~{mv(259,'FY28')/1e3:,.0f}–{mv(259,'FY30')/1e3:,.0f}bn units, but its share falls from {pct(mv(259,'FY26')/mv(270,'FY26'),0)} (FY26) to {pct(mv(259,'FY30')/mv(270,'FY30'),0)} (FY30E) as solar generation rises ~{mv(265,'FY30')/mv(265,'FY26'):.0f}x",
-         f"FY27E–FY28E: coal runs at ~70% (FY27 YTD level), partly because the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}; the energy balance is +{bal[0]:.0f} and +{bal[1]:.0f}bn units – the shortage is only at the evening peak",
-         f"By FY30E the coal PLF needed falls to ~62% – coal becomes an evening and monsoon-season resource, with lower average utilisation",
-         f"If solar fleet PLF stayed at the FY27E level ({pct(mv(202,'FY27'),1)}), the FY30E coal PLF needed would be ~{pct(mv(26,'FY30')+avg2(122,'FY30')*(mv(202,'FY30')-mv(202,'FY27'))/(1-0.073)/avg2(116,'FY30'),0)}"],
-        SRC_M, note="Demand-supply model rows 24, 26, 196 and 259-270. Coal PLF required = PLF at which coal closes the energy balance after aux consumption (7.3%).")
+          'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']}],
+        [f"Solar generation rises from {mv(265,'FY26')/1e3:.0f}bn units (FY26) to {mv(265,'FY30')/1e3:.0f}bn units (FY30E) – {pct(sh(265,'FY30'),0)} of India's power",
+         f"FY27E–FY28E: coal runs at ~70%, partly because the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}",
+         f"Over the full year supply exceeds demand by {bal[0]:.0f}, {bal[1]:.0f}, {bal[2]:.0f} and {bal[3]:.0f}bn units in FY27E–FY30E – solar floods the daytime",
+         "In practice coal backs down at midday, so coal volumes in FY29E–FY30E could come in below these levels; what coal must do is be available at sunset"],
+        SRC_M, layout='1', note="Demand-supply model rows 24 (energy balance), 196 (coal PLF) and 259-270 (generation).")
 
 
 def nuclear_roadmap(B):
