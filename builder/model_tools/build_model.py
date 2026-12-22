@@ -120,7 +120,10 @@ m.set_cell(UCS2,'L175',formula='K175+30*12',style=m.get_cell(UCS2,'L175').get('s
 for ci in range(7, 15):
     col=_gl(ci); v=_ucf[f'{col}261'].value
     if isinstance(v,str): m.set_cell(UCS2,f'{col}261',formula=_re2.sub(r'([A-Z]+)173:([A-Z]+)183', r'\g<1>173:\g<2>184', v[1:]),style=m.get_cell(UCS2,f'{col}261').get('s'))
-rows.append(('UC L174:L175, row 184, row 261','KKNPP-3/4 CEA+36 months (FY31/FY32); PFBR not in list','KKNPP-3 FY29, KKNPP-4 FY30 (CEA+12 months); PFBR 500MW FY28 (completion target Dec-26 + 9 months)','User approved: nuclear dates from Nuclear_Database (minister 2026-27, parl. committee 2030; PFBR criticality Apr-26)'))
+for ref,fml in (('L176','K176+30*24'),('L177','K177+30*24'),('L178','DATE(2032,9,30)'),('L179','DATE(2033,9,30)'),('L182','DATE(2032,11,30)'),('L183','DATE(2033,5,31)')):
+    m.set_cell(UCS2,ref,formula=fml,style=m.get_cell(UCS2,ref).get('s'))
+m.set_cell(W,'AK120',string='<< Nuclear: RAPP-8 and PFBR FY28, Kudankulam-3 FY29, Kudankulam-4 FY30, Kudankulam 5-6 FY32-33, Gorakhpur 1-2 and Mahi Banswara 1-2 FY33-34 (Nuclear_Database.xlsx)',style=ns)
+rows.append(('UC L174:L175, row 184, row 261','KKNPP-3/4 CEA+36 months (FY31/FY32); PFBR not in list','KKNPP-3 FY29, KKNPP-4 FY30 (CEA+12 months); PFBR 500MW FY28; KKNPP-5/6 FY32/33, GHAVP-1/2 FY33/34, MBRAPP-1/2 FY33/34','User approved: nuclear dates from Nuclear_Database (minister 2026-27, parl. committee 2030; PFBR criticality Apr-26)'))
 # ---------- Clean-up (21-Dec-26) ----------
 import re as _re
 _o=_ox.load_workbook('/tmp/claude-0/s/825975579187/scratchpad/dsm/m.xlsx',data_only=True)['Model without Storage']

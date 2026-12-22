@@ -42,3 +42,5 @@ OL.p3_demand(B); OL.p3_capacity(B); OL.p3_daytime(B); OL.p3_energy(B)
 REm.part_mfg(B); part_trans(B); part_markets(B)
 B.save()
 print('slides', B.n)
+import subprocess
+subprocess.run(['python3', '-I', '/home/user/Power/builder/make_source_register.py', B.out_pptx, B.out_xlsx, '/home/user/Power/Source_Register.xlsx'])
