@@ -1,4 +1,4 @@
-"""Build the user's Solar_Demand_Supply_Avendus_Spark.xlsx (user format) with:
+"""Build the user's Solar_Demand_Supply.xlsx (user format) with:
  - Demand: FY27E-FY30E additions by segment linked to India_Power_Demand_Supply_Model.xlsx
    ('Under Construction Power Plants' rows 224-229) + a capacity check row vs 'Model with Storage' row 122
  - Supply: verified capacity updates (company filings / MNRE ALMM List-II) with a Change_Log sheet
@@ -66,24 +66,25 @@ for col, mc in zip('IJKLM', ['AB', 'AC', 'AD', 'AE', 'AF']):
 log.append(('Demand', 'B15:M15', None, 'check row', "Total solar capacity less 'Model with Storage' row 122"))
 
 # ---- Supply: verified updates (cell, expected old, new, source)
-U = [('K4', 15, 20, 'Reliance module FY28E: Reliance Q2FY27 results commentary (module 20GW by FY28)'),
-     ('J6', 10.31, 16.31, 'Emmvee module FY27E: Emmvee Jul-2026 press release p.3 (6GW module line Dec-2026)'),
+U = [('I21', 49.75, 31.75, 'Module Others FY26: total set to ALMM List-I enlisted capacity ~172GW at 31-Mar-2026 (IREDA Annual Report FY26 p.201; MNRE data)'),
+     ('K4', 15, 20, 'Reliance module FY28E: Reliance Q2FY27 results, company filings (module 6+GW now, 20GW early CY27)'),
+     ('J6', 10.31, 16.31, 'Emmvee module FY27E: Emmvee Jul-2026 filing p.3 and Q1FY27 presentation p.9 (module line Dec-2026; 16.3GW modules)'),
      ('J11', 6, 10, 'Adani module FY27E: Adani Enterprises Q2FY27 investor presentation p.15 (10GW operational)'),
-     ('K25', 11.24, 20, 'Reliance cell FY28E: Reliance Q2FY27 results commentary (20GW cell by FY28)'),
+     ('K25', 11.24, 20, 'Reliance cell FY28E: Reliance Q2FY27 results, company filings (cells ~5GW now, 20GW in H1 CY27)'),
      ('L25', 16.24, 20, 'Reliance cell FY29E: as above'),
      ('M25', 16.24, 20, 'Reliance cell FY30E: as above'),
-     ('J28', 0, 7.117, 'Avaada cell FY27E: MNRE ALMM List-II Rev-15 (26-Nov-2026), 7,117MW enlisted'),
+     ('J28', 0, 7.117, 'Avaada cell FY27E: MNRE ALMM List-II Rev-15 (26-Nov-2026), 7,117MW enlisted (company: 3GW line of a 6GW Nagpur plant operational Jul-2026)'),
      ('K28', 6, 7.117, 'Avaada cell FY28E: kept at FY27 enlisted level (was below it)'),
-     ('J29', 4, 10, 'Adani cell FY27E: Adani Enterprises Q2FY27 investor presentation p.15 (10GW operational)'),
+     ('J26', 10.4, 15.4, 'Waaree cell FY27E: Waaree Q2FY27 investor presentation p.19 (5.4GW operating + 10GW Unn cell plant, timeline FY2027); Annual Report FY26 p.9 (15.4GW)'),
+     ('J29', 4, 10, 'Adani cell FY27E: Adani Enterprises Q2FY27 investor presentation p.15 (4GW operating + 6GW commissioning by FY27 year-end)'),
      ('J32', 0, 2.407, 'Grew cell FY27E: MNRE ALMM List-II Rev-15, 2,407MW enlisted'),
-     ('K34', 5.94, 8.94, 'Emmvee cell FY28E: Emmvee Jul-2026 press release p.3'),
+     ('K34', 5.94, 8.94, 'Emmvee cell FY28E: Emmvee Annual Report FY26 p.28 (8.94GW cells by FY28; cell line Mar-2027)'),
      ('J35', 0, 2.4, 'Saatvik cell FY27E: Saatvik Annual Report FY26 p.36 (Odisha cell phase-1 2.4GW ramping up)'),
-     ('I42', 0.12, 2.233, 'Cell Others FY26: + ALMM List-II units not in the list (Websol 0.602, Evervolt 1.074, Fujiyama 0.437)'),
      ('J42', 0.12, 7.605, 'Cell Others FY27E: + Websol 1.202, Evervolt 1.074, Fujiyama 1.077, Gopin 2.42, Ampin 1.16, Renewsys 0.552 (ALMM List-II Rev-15)'),
      ('K42', 0.12, 7.605, 'Cell Others FY28E: as FY27E'), ('L42', 0.12, 7.605, 'Cell Others FY29E: as FY27E'), ('M42', 0.12, 7.605, 'Cell Others FY30E: as FY27E'),
      ('I48', 0.5, 0, 'Indosolar ingot-wafer FY26: no operating plant in Waaree Q2FY27 investor presentation p.19 facility list'),
-     ('L54', 0, 9, 'Vikram ingot-wafer FY29E: Vikram Solar Oct-2026 filing p.2'),
-     ('M54', 10, 12, 'Vikram ingot-wafer FY30E: Vikram Solar Oct-2026 filing p.2 / Annual Report FY26')]
+     ('L54', 0, 9, 'Vikram ingot-wafer FY29E: Vikram Solar Nov-2026 filing p.2 (9GW ingot-wafer by FY29)'),
+     ('M54', 10, 12, 'Vikram ingot-wafer FY30E: Vikram Solar Annual Report FY26 p.20 (two 6GW plants, FY29 and FY30 = 12GW)')]
 for ref, old, new, src in U:
     cur = V['Supply'][ref].value
     assert abs((cur or 0) - old) < 0.01, (ref, cur, old)
@@ -100,8 +101,8 @@ for i, (sh, ref, old, new, why) in enumerate(log, 2):
     b.set_cell(CL, f'D{i}', string='' if old is None else str(round(old, 3) if isinstance(old, float) else old), style=ns)
     b.set_cell(CL, f'E{i}', string=str(new), style=ns); b.set_cell(CL, f'F{i}', string=why, style=ns)
 r = len(log) + 3
-for k, t in enumerate(["Not changed (flagged): Waaree cells FY27E 10.4GW (company targets 15.4GW); Indosolar ingot-wafer 5GW from FY27E (not in Waaree filings, possible overlap with Waaree Nagpur 10GW);",
-                       "Rayzon cells (not yet on ALMM List-II); ReNew cells 2.5GW (ALMM List-II shows 1.77GW); module Others FY26 (ALMM List-I total 173GW per press vs 190GW here - MNRE list not checked);",
+for k, t in enumerate(["Not changed (flagged): Vikram cells FY27E 3GW (company: 9GW plant, first cells Dec-2026, phased ramp); Indosolar ingot-wafer 5GW from FY27E (not in Waaree filings, possible overlap with Waaree Nagpur 10GW);",
+                       "Rayzon cells (not yet on ALMM List-II); ReNew cells 2.5GW (ALMM List-II shows 1.77GW); cell totals are company nameplate; ALMM List-II enlisted was ~27GW at Mar-2026 and ~49GW at Nov-2026 (Ind-Ra);",
                        "Premier Energies: user's model, not changed. Edits made 22-Dec-2026 at the user's request (Claude)."]):
     b.set_cell(CL, f'B{r + k}', string=t, style=ns)
 b.save(OUT); print('saved', OUT, 'changes', len(log), 'ext link idx', idx)

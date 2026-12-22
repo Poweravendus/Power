@@ -1,4 +1,4 @@
-"""Solar manufacturing slides built from the user's model (Solar_Demand_Supply_Avendus_Spark.xlsx, user format).
+"""Solar manufacturing slides built from the user's model (Solar_Demand_Supply.xlsx, user format).
 Values are read from a LibreOffice-recalculated copy (builder/cache/solar_mfg_recalc.xlsx) because the model's
 FY27E-FY30E additions are external links to India_Power_Demand_Supply_Model.xlsx.
 Call: mfg_demand_capacity(B); mfg_players(B)."""
@@ -37,7 +37,7 @@ def mfg_demand_capacity(B):
          f"Cell capacity rises from {ccap[i['FY26']]:.0f}GW (FY26) to {ccap[i['FY27E']]:.0f}GW (FY27E) and {ccap[i['FY28E']]:.0f}GW (FY28E), passing module demand by end-FY27E; new lines take time to ramp up",
          f"Ingot-wafer capacity is only {wcap[i['FY26']]:.1f}GW today and reaches {wcap[i['FY30E']]:.0f}GW by FY30E – wafers remain the import dependence"],
         SRC, layout='2stack',
-        note="Solar_Demand_Supply_Avendus_Spark.xlsx (user model): Demand rows 10-14 (FY27E-FY30E linked to India_Power_Demand_Supply_Model.xlsx 'Under Construction Power Plants' rows 224-229), "
+        note="Solar_Demand_Supply.xlsx (user model): Demand rows 10-14 (FY27E-FY30E linked to India_Power_Demand_Supply_Model.xlsx 'Under Construction Power Plants' rows 224-229), "
              "row 23 module demand, rows 25-26 module and cell capacity; Supply row 56 ingot-wafer. Module utilisation: Saatvik Green Energy Nov-2026 filing p.3 (industry estimate).")
 
 
@@ -71,5 +71,5 @@ def mfg_players(B):
          "Adani (2GW) is the only operating ingot-wafer maker of scale today; Waaree, Reliance, Tata Power, Premier, Emmvee and Vikram are building",
          "Domestic-cell rules apply to open-access and net-metering projects from Jan'27 – supportive for integrated cell makers"],
         SRC, layout='2side',
-        note="Solar_Demand_Supply_Avendus_Spark.xlsx Supply sheet (user model) rows 25-43 (cells) and 46-56 (ingot-wafer); updates logged in its Change_Log sheet (ALMM List-II Rev-15, 26-Nov-2026; company filings). "
+        note="Solar_Demand_Supply.xlsx Supply sheet (user model) rows 25-43 (cells) and 46-56 (ingot-wafer); updates logged in its Change_Log sheet (ALMM List-II Rev-15, 26-Nov-2026; company filings). "
              "ALMM-II for open access / net metering: MNRE OM 16-Dec-2026.")
