@@ -1170,3 +1170,76 @@ def key_takeaways(B):
     B.thoughts('Key Takeaways', 'Key Takeaways (1/3) – India has enough power by day but not after sunset; coal, hydro and gas are stretched at the evening peak', s1, SRC_)
     B.thoughts('Key Takeaways', 'Key Takeaways (2/3) – renewables keep growing fast, but awards, grid and storage now decide how much firm power they deliver', s2, SRC_)
     B.thoughts('Key Takeaways', f"Key Takeaways (3/3) – evenings stay short through FY28E (up to {sh['FY28']:.1f}%) until storage scales up from FY29E; merchant sellers gain meanwhile", s3, SRC_)
+
+
+# ------------------------------------------------------------------ Key takeaways – matrix (Sep-23 'Recent Developments and the beneficiaries')
+def key_matrix(B):
+    fl = fys(27, 30)
+    bal = {f: mv(42, f) / 1000 for f in fl}; dem = {f: mv(37, f) / 1000 for f in fl}
+    sh = {f: -bal[f] / dem[f] * 100 for f in fl}
+    SRC_ = 'Source: Central Electricity Authority, MNRE, Grid-India, IEX, CERC, company filings, Avendus Spark Research'
+    r1 = [
+        ('Power Demand Growth', 'Demand',
+         ["FY26 demand +0.8% (mild, wet year)", "8MFY27 +11.7%; record peak of 271GW (May'26)", "Record evening peak of 256GW"],
+         ["Rebound is weather-led (heat, failed monsoon); ~5.5% a year over two years, close to the ~5% trend",
+          "We expect peak demand to grow ~7% a year from FY28E"],
+         ["Positive for generators with evening capacity – NTPC, Adani Power, JSW Energy, Tata Power", "Coal India (volumes)"]),
+        ('Evening Shortages', 'Capacity',
+         ["Shortages on 167 of 244 days in 8MFY27, up to 7.7GW (Sep'26)", "Spare firm capacity above the evening peak down from 100GW (FY20) to 56GW"],
+         ["Solar covers the day; after sunset coal, hydro, gas and storage carry the load",
+          f"Evenings stay short by {-bal['FY27']:.1f}GW in FY27E and {-bal['FY28']:.1f}GW in FY28E; surplus from FY29E as storage arrives"],
+         ["Merchant and short-term sellers – Adani Power, JSW Energy, NTPC", "Higher exchange prices"]),
+        ('Coal & New Thermal', 'Capacity',
+         ["Coal PLF back to ~69% (54% in FY21)", "51.8GW under construction, only ~26GW by FY30E", "New coal PPAs at Rs5.3–6.3/kWh"],
+         ["Only 52% of thermal targets met since FY18 – delays are the norm",
+          "Coal's job shifts to being available at the evening peak as solar takes the day"],
+         ["BHEL, L&T (EPC orders)", "NTPC, Adani Power, Torrent, JSW Energy (new PPAs)", "Coal India"]),
+        ('Gas, Hydro & Nuclear', 'Capacity',
+         ["Gas plants at ~16% PLF; spot LNG $28/MMBtu (Nov'26)", "Hydro output -14% in 8MFY27", "Nuclear 8.8GW today, 12.0GW by FY30E"],
+         ["Gas power costs Rs11–19/kWh in fuel alone – a backstop only",
+          "Pumped storage adds 12.6GW by FY30E; the 22.5GW FY32 nuclear plan needs ~13.7GW in five years"],
+         ["Pumped storage – Torrent, JSW Energy, Greenko, Tata Power", "NHPC, SJVN", "NTPC (Mahi Banswara nuclear); L&T, BHEL"]),
+    ]
+    r2 = [
+        ('Solar', 'Renewables',
+         ["Record 45GW added in FY26; 30GW in 8MFY27", "Rooftop doubled since Mar'25 to 38.5GW"],
+         ["We expect ~384GW of solar by FY30E; Rajasthan curtails >4GW at midday as lines lag",
+          "Solar adds energy but no evening capacity"],
+         ["Adani Green, NTPC Green, ReNew", "Tata Power (rooftop)", "Waaree, Premier (modules)"]),
+        ('Wind', 'Renewables',
+         ["59.8GW installed – ~5% of the 1,164GW potential", "~10GW of wind awarded in FY25 incl. hybrid, FDRE and RTC"],
+         ["~62% of wind output comes in May–Sep, when solar dips", "Land and evacuation, not turbines, limit growth"],
+         ["Suzlon, Inox Wind (turbines)", "JSW Energy (largest plain-wind winner)"]),
+        ('RE Auctions & Execution', 'Auctions',
+         ["Awards fell from ~47GW (FY24) to 23GW (FY26); ~44GW lacks signed PSAs", "Complex and storage tenders 74% of 8MFY27 awards"],
+         ["Firm power costs more: RTC Rs5.61 and solar+storage Rs4.46 vs Rs2.79/kWh for solar",
+          "31% of the 138GW under construction is already late"],
+         ["Developers with grid access and storage – Adani Green, JSW Energy, NTPC Green, ACME"]),
+        ('Battery Storage', 'Renewables',
+         ["133GWh awarded vs 20.5GWh commissioned", "17.1GWh commissioned in FY27 so far"],
+         ["We expect 170GWh by FY30E (~82% of CEA's requirement)", "Storage decides when evenings balance"],
+         ["Adani Green, ACME, Reliance, NTPC, NLC"]),
+    ]
+    r3 = [
+        ('Solar Manufacturing', 'Renewables',
+         ["Module capacity 249GW in FY27E vs ~69GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
+         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~24GW short in FY28E",
+          "Wafers stay the gap: 2.5GW of ingot-wafer capacity today"],
+         ["Integrated cell makers – Premier, Waaree, Reliance, Vikram, Emmvee", "Negative for stand-alone module makers"]),
+        ('Transmission', 'Transmission',
+         ["TBCB awards of Rs1,128bn in 8MFY27 (2.6x FY26)", "Lines built at 63% of target (Apr–Oct'26)"],
+         ["Right of way is the hold-up", "We expect ~Rs1,039bn of TBCB awards a year in FY27E–FY30E"],
+         ["Power Grid, Adani Energy Solutions, Resonia, IndiGrid", "Equipment – Hitachi Energy, GE Vernova T&D"]),
+        ('Power Markets', 'Demand',
+         ["DAM sell/buy bids 0.85x in 8MFY27 (1.7x in FY26)", "7,991 blocks at the Rs10 cap (2.7x)"],
+         ["Evening scarcity lifted the DAM price to Rs5.4/kWh (Rs3.9 in FY26); midday power still ~Rs2/kWh – the spread that pays for storage"],
+         ["Positive for merchant sellers", "IEX volumes depend on sell-side liquidity; IGX IPO (22.3% offer for sale)"]),
+        ('Demand–Supply Outlook', 'Demand',
+         ["Base case ~7% peak growth from FY28E", "Bull ~8%, bear ~6%"],
+         [f"Evenings short through FY28E (up to {sh['FY28']:.1f}%), through FY29E at ~8% growth; surplus from FY29E in the base case",
+          "New firm power costs Rs5–6/kWh whether coal or round-the-clock renewables"],
+         ["Near term: merchant and evening capacity", "From FY29E: storage builders"]),
+    ]
+    B.matrix('Key Takeaways', 'Key Takeaways (1/3) – Recent developments and the beneficiaries: demand and the evening shortage', r1, SRC_)
+    B.matrix('Key Takeaways', 'Key Takeaways (2/3) – Renewables and storage: awards, grid and storage decide how much firm power they deliver', r2, SRC_)
+    B.matrix('Key Takeaways', 'Key Takeaways (3/3) – Manufacturing, transmission, markets and the demand–supply outlook', r3, SRC_)

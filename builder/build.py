@@ -19,6 +19,21 @@ class Builder:
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets – IEX'}
 
+    def matrix(self, section, headline, rows, source):
+        if section != getattr(self, '_last_section', None):
+            self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1
+            self._last_section = section
+        self.n += 1; self.page = getattr(self, 'page', 0) + 1
+        self.d.matrix(headline, rows, source)
+        ws = self.wb.create_sheet(f"P{self.page:02d}")
+        ws['A1'] = f"Page {self.page}: {headline}"; ws['A1'].font = Font(bold=True); ws['A2'] = source
+        r = 4
+        for theme, _, dev, com, names in rows:
+            ws.cell(r, 1, theme).font = Font(bold=True)
+            for k, col in enumerate((dev, com, names)):
+                for j, b in enumerate(col): ws.cell(r + j, 2 + k, b)
+            r += max(len(dev), len(com), len(names)) + 1
+
     def thoughts(self, section, headline, rows, source):
         if section != getattr(self, '_last_section', None):
             self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1

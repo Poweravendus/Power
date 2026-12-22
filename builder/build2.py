@@ -13,7 +13,7 @@ def capture(B, fn, *a):
     return buf
 
 B = Builder('/tmp/claude-0/s/825975579187/scratchpad/out/deck_full.pptx', '/tmp/claude-0/s/825975579187/scratchpad/out/deck_full_data.xlsx')
-import outlook as _OLs; _OLs.key_takeaways(B)
+import outlook as _OLs; _OLs.key_matrix(B)
 part12(B)
 from thermal import part_thermal
 from data12 import OUT, M, MON, idx

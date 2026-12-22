@@ -162,6 +162,73 @@ class Deck:
             self._set_text(tb, [source])
         return s
 
+    # ---------- matrix summary (Sep-23 'Recent Developments and the beneficiaries' format) ----------
+    def matrix(self, headline, rows, source, headers=('Theme', 'Recent Developments', 'Comments', 'Relevant names / potential beneficiaries')):
+        """rows: (theme, icon, [developments], [comments], [names]). Columns reuse the template's panels and tabs."""
+        from pptx.enum.shapes import MSO_CONNECTOR
+        from pptx.enum.dml import MSO_LINE
+        from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+        s = self.prs.slides.add_slide(self.layout)
+        for ph in list(s.placeholders): ph._element.getparent().remove(ph._element)
+        for sh in self.proto.shapes:
+            if sh.is_placeholder: self._copy_shape(self.proto, sh, s)
+        self._set_text([sh for sh in s.shapes if sh.name.startswith('Text Placeholder')][0], [headline])
+        P = {sh.name + ('L' if sh.left / self.W < 0.5 else 'R'): sh for sh in self.proto.shapes}
+        cols = [(0.013, 0.138), (0.160, 0.255), (0.421, 0.360), (0.787, 0.200)]
+        top, bot = 0.199, 0.955
+        def place(src, fx, fy, fw, fh):
+            self._copy_shape(self.proto, src, s); sh = s.shapes[-1]
+            sh.left, sh.top, sh.width, sh.height = self.E(fx, fy, fw, fh); return sh
+        # column panels
+        place(P['Rectangle 24L'], cols[0][0], top, cols[0][1], bot - top)
+        for x, w in cols[1:]:
+            panel = place(P['Rectangle 19L'], x, top, w, bot - top)
+            if panel.has_text_frame: panel.text_frame.text = ''
+        # header tabs
+        g = place(P['Group 35L'], cols[0][0], 0.171, cols[0][1], 0.054)
+        ts = list(g._element.iter(qn('a:t')))
+        for t in ts: t.text = ''
+        if ts: ts[0].text = headers[0]
+        for (x, w), h in zip(cols[1:], headers[1:]):
+            tab = place(P['Parallelogram 47L'], x + 0.008, 0.166, w - 0.016, 0.058)
+            self._set_text(tab, [h]); tab.text_frame.word_wrap = True
+            for r in tab.text_frame.paragraphs[0].runs: r.font.size = Pt(11 if len(h) < 25 else 10)
+        n = len(rows); rh = (bot - 0.235) / n
+        def bullets(fx, fy, fw, fh, items, size=11):
+            x, y, w, h = self.E(fx, fy, fw, fh)
+            tb = s.shapes.add_textbox(x, y, w, h); tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf.margin_left = Emu(54864); tf.margin_right = Emu(36576); tf.margin_top = tf.margin_bottom = Emu(18288)
+            for j, b in enumerate(items):
+                p = tf.paragraphs[0] if j == 0 else tf.add_paragraph()
+                pPr = p._p.get_or_add_pPr(); pPr.set('marL', '128016'); pPr.set('indent', '-128016')
+                bf = etree.SubElement(pPr, qn('a:buFont')); bf.set('typeface', 'Wingdings')
+                bc = etree.SubElement(pPr, qn('a:buChar')); bc.set('char', '\u00a7')
+                r = p.add_run(); r.text = b; r.font.size = Pt(size); r.font.color.rgb = RGBColor(0, 0, 0)
+                p.alignment = PP_ALIGN.LEFT; p.space_after = Pt(2)
+        for i, (theme, icon, dev, com, names) in enumerate(rows):
+            y = 0.235 + i * rh
+            # icon + theme name
+            src = self.prs.slides[ICON_SRC.get(icon, 31)]
+            for sh in src.shapes:
+                fx, fy = sh.left / self.W, sh.top / self.H
+                if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
+                    self._copy_shape(src, sh, s); ic = s.shapes[-1]
+                    side = int(min(rh * self.H * 0.5, 0.04 * self.W))
+                    ic.width = ic.height = Emu(side); ic.left = Emu(int(0.017 * self.W)); ic.top = Emu(int((y + rh / 2) * self.H - side / 2))
+            x, yy, w, h = self.E(0.053, y, 0.097, rh)
+            tb = s.shapes.add_textbox(x, yy, w, h); tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = theme; r.font.size = Pt(10); r.font.bold = True
+            bullets(cols[1][0], y, cols[1][1], rh, dev); bullets(cols[2][0], y, cols[2][1], rh, com); bullets(cols[3][0], y, cols[3][1], rh, names)
+            if i < n - 1:
+                x1, y1, _, _ = self.E(0.013, y + rh, 0, 0); x2, _, _, _ = self.E(0.987, 0, 0, 0)
+                ln = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, x1, y1, x2, y1)
+                ln.line.color.rgb = RGBColor(0, 0, 0); ln.line.width = Pt(1); ln.line.dash_style = MSO_LINE.DASH
+        src_tb = [sh for sh in self.proto.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9]
+        if src_tb:
+            self._copy_shape(self.proto, src_tb[0], s)
+            self._set_text([sh for sh in s.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9][-1], [source])
+        return s
+
     # ---------- public: add a content slide ----------
     def add(self, section, icon, headline, charts, comments, source, layout='2stack'):
         s = self.prs.slides.add_slide(self.layout)
