@@ -43,3 +43,10 @@ Order size did not help: the 4 orders above 30% of yearly sales had a 12-week me
 1. Main question: do order wins held 12 weeks pass the rule set above? The 4-week hold has already failed.
 2. Side question: do orders above 15% of yearly sales do better than smaller ones? The daily scan scoring assumes they do.
 3. No other filter is added. The older data does not support one, and adding one now would be fitting to 25 cases.
+
+## Test-period order cases and the approval definition, fixed before their prices were looked up
+
+**Orders:** Mar 2025: BR Goyal, Vinyas, RDB, J Kumar, Oriental Rail. Sep 2025: Rajshree Polypack, Atmastco, Rajesh Power, Sahana, MTAR. Mar 2026: OBSC, Univastu, 3i Infotech, Marine Electricals, Jayesh Logistics. Sep 2026: 3i Infotech, Ameenji, Atmastco, then Iware (if its order has a value) and Focus Lighting, with Dilip Buildcon as reserve. SPEB, Skytech, Nacdac, Takyon and Dhara Rail were skipped on the sales floor.
+One contamination to declare: Oriental Rail's 2025 prices were already on screen from the older period.
+
+**What counts as an approval:** a US FDA product approval, final or tentative, or a plant clearance (inspection report received, "voluntary" or "no action" status, or an inspection closed with zero observations). An inspection that ended with observations, a launch of an already approved drug, or a passing mention does not count. Older period is priced first.

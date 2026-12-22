@@ -18,7 +18,7 @@
    "name": "Atlanta Electricals",
    "flag_date": "2026-12-22",
    "door": "C",
-   "status": "listed",
+   "status": "withdrawn",
    "reason_type": "order",
    "reason": "Letter of intent from APTRANSCO for 21 transformers, Rs. 296.54 crore, about 20 months of deliveries",
    "reason_date": "2026-12-22",
@@ -45,7 +45,7 @@
    "bench_5d": null,
    "bench_20d": null,
    "user_view": null,
-   "note": "First shown midday 22-Dec before the scoring existed"
+   "note": "First shown midday 22-Dec before the scoring existed Withdrawn 22-Dec-2026: order wins failed the history test. Keep tracking the outcome."
   },
   {
    "id": "2026-12-22-SKIPPER",
@@ -53,7 +53,7 @@
    "name": "Skipper",
    "flag_date": "2026-12-22",
    "door": "C",
-   "status": "listed",
+   "status": "withdrawn",
    "reason_type": "order",
    "reason": "New orders of Rs. 1,520 crore, order book above Rs. 12,000 crore",
    "reason_date": "2026-12-21",
@@ -80,7 +80,7 @@
    "bench_5d": null,
    "bench_20d": null,
    "user_view": null,
-   "note": "Delivery period not given, 2 years assumed; speed is a judgement"
+   "note": "Delivery period not given, 2 years assumed; speed is a judgement Withdrawn 22-Dec-2026: order wins failed the history test. Keep tracking the outcome."
   },
   {
    "id": "2026-12-22-AZAD",
