@@ -197,7 +197,7 @@ def part_thermal(B, o):
           'series': [('Under construction, GW', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
         [f"Central {sum(sch['Central']):.1f}GW, state {sum(sch['State']):.1f}GW, private {sum(sch['Private']):.1f}GW; another {nclt:.1f}GW of stalled plants revived through insolvency is not counted",
          f"Government target: 105GW of new coal by FY36 – 21GW commissioned since Apr'23, 47.5GW building, 16GW awarded, 22.8GW identified (Jul'26)",
-         f"New plants cost a median Rs{med:.0f}cr/MW (middle half Rs{q1:.0f}–{q3:.0f}cr/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh",
+         f"New plants cost a median Rs{med:.0f}cr/MW (middle half Rs{q1:.0f}–{q3:.0f}cr/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh – about the same as round-the-clock renewable awards (Rs5.61/kWh in 8MFY27), which is why states still sign new coal for firm evening supply",
          f"Every unit is a 660–800MW supercritical or ultra-supercritical set; ~{pct(exp_sh,0)} of the capacity is a new stage or extension at an existing plant, where land, water and coal links are already in place"],
         SRC, layout='1', note="CEA Broad Status of Thermal Power Projects (as on 31-Oct-2026): 51,780MW under construction; excludes 4,845MW NCLT-resolved projects and 2,260MW on hold. Expected year = CEA anticipated trial-run date. Cost = latest project cost / project MW. Plan status: Lok Sabha Q.783 (23-Jul-2026). Anuppur tariff: Adani Power release on the MPPMCL award.")
 
