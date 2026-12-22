@@ -39,3 +39,9 @@ Three rules have already been judged on this history (order wins, US drug approv
 Cases on the same date move together, so the true chance of luck is higher than the t-test says.
 
 If neither passes, no further variation will be tried on this history.
+
+## Amendment to Test 2, made before any later price was looked up
+
+The nine dates gave only 31 stocks in 2025, too few to reach 20 with a filing. Four more 2025 dates are added: 23-May-25, 22-Aug-25, 24-Oct-25 and 21-Nov-25, each bought at the next month-end close like the others. 25-Apr-25 was tried and had no match. Three stocks on 22-Aug-25 (Royal Orchid, Coffee Day, IZMO) are left out because the doubler study already showed their later prices.
+
+A launched new business counts as a new line of business, including one started through an acquisition or joint venture. Entry into a new country or a new product variant does not.
