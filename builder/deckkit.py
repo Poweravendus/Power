@@ -442,6 +442,15 @@ class Deck:
         dl = plot.data_labels; dl.show_percentage = True; dl.show_value = False; dl.number_format = '0%'; dl.number_format_is_linked = False
         dl.font.size = Pt(7); dl.font.color.rgb = RGBColor(255, 255, 255); dl.font.bold = True
         ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(6.5)
+        if spec.get('fixed_plot'):   # same pie size regardless of legend length
+            from lxml import etree as _et
+            pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
+            old = pa.find(qn('c:layout'))
+            if old is not None: pa.remove(old)
+            lay = _et.SubElement(pa, qn('c:layout')); pa.remove(lay); pa.insert(0, lay)
+            ml = _et.SubElement(lay, qn('c:manualLayout'))
+            for tag, val in (('c:layoutTarget', 'inner'), ('c:xMode', 'edge'), ('c:yMode', 'edge'), ('c:x', '0.12'), ('c:y', '0.14'), ('c:w', '0.76'), ('c:h', '0.50')):
+                e = _et.SubElement(ml, qn(tag)); e.set('val', val)
         return ch
 
     @staticmethod

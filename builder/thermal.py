@@ -90,7 +90,7 @@ def part_thermal(B, o):
         oth = sum(float(x['coal_plus_lignite_MW']) for x in xs if x not in named)
         return [(nm(x['owner_group']), float(x['coal_plus_lignite_MW'])) for x in named] + ([('Others', oth)] if oth > 0 else [])
     trows, bold, fill = [], [], {}
-    for sec, n in (('Central', 5), ('State', 6), ('Private', 7)):
+    for sec, n in (('Central', 4), ('State', 4), ('Private', 5)):
         rows_ = secrows(sec, n)
         bold.append(len(trows)); fill[len(trows)] = 'ADC1D6'
         trows.append([sec, '', ''])
@@ -104,17 +104,17 @@ def part_thermal(B, o):
         oth = sec_c[sec] - sum(v for _, v in top)
         cats = [k.replace(' (Maharashtra)', '').replace(' (UP)', '').replace(' (Rajasthan)', '').replace(' (Telangana)', '').replace('TSGENCO/TGGENCO', 'TGGENCO') for k, _ in top] + ['Others']
         return {'kind': 'pie', 'title': f"{sec} ({sec_c[sec]/1000:.0f}GW)", 'cats': cats, 'series': [('Share', [v for _, v in top] + [oth])],
-                'colors': ['1F3864', '336699', '0EAFE2', 'FFC000', 'A5A5A5', 'D9D9D9'], 'donut': False}
+                'colors': ['1F3864', '336699', '0EAFE2', 'FFC000', 'A5A5A5', 'D9D9D9'], 'donut': False, 'fixed_plot': True}
     B.slide('Thermal', 'Capacity',
-        f"Who Owns Thermal – India's {tot_c/1000:.0f}GW of coal is split almost equally between central ({pct(sec_c['Central']/tot_c,0)}), state ({pct(sec_c['State']/tot_c,0)}) and private ({pct(sec_c['Private']/tot_c,0)}) owners; NTPC holds {pct(ntpc/sec_c['Central'],0)} of central capacity and Adani {pct(adani/sec_c['Private'],0)} of private",
+        f"Who Owns Thermal – India's {tot_c/1000:.0f}GW of coal is split evenly between central, state and private owners; NTPC holds {pct(ntpc/sec_c['Central'],0)} of central capacity and Adani {pct(adani/sec_c['Private'],0)} of private",
         [{'kind': 'table', 'title': "Coal & Lignite Capacity by Owner, Nov'26 (MW)", 'header': ['Owner', 'MW', '% of India'], 'rows': trows,
-          'widths': [2.6, 1.1, 1.0], 'font': 6.5, 'bold_rows': bold, 'fill_rows': fill, 'bold_last': True},
+          'widths': [2.6, 1.1, 1.0], 'font': 8, 'bold_rows': bold, 'fill_rows': fill, 'bold_last': True},
          pie('Central', 4), pie('State', 4), pie('Private', 4),
          {'kind': 'hstacked', 'title': "Gas Capacity by Owner, Nov'26, GW", 'cats': gcat, 'series': gser, 'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '0.0;;', 'gap': 40}],
         [f"NTPC (incl. JVs) owns {ntpc/1000:.0f}GW of coal; Adani Power is the largest private owner at {adani/1000:.1f}GW ({pct(adani/tot_c,0)}), ahead of Tata Power, Reliance Power and JSW Energy",
          f"State gencos own {sec_c['State']/1000:.0f}GW; Maharashtra (MAHAGENCO), UP and Rajasthan are the largest",
          f"Of {tot_g/1000:.0f}GW of gas capacity, central owners hold {pct(sec_g['Central']/tot_g,0)}; Torrent Power ({torrent_g/1000:.1f}GW) is the largest private owner",
-         f"Gas plants ran at {pct(gplf[('FY27 YTD','All India')] if ('FY27 YTD','All India') in gplf else gplf[('FY26','All India')],0)} PLF in FY27 so far ({pct(gplf[('FY12','All India')],0)} in FY12) – most gas capacity sits idle for lack of affordable fuel"],
+         f"Gas plants ran at {pct(gplf[('FY12','All India')],0)} PLF in FY12 but only in the mid-teens now – most gas capacity sits idle for lack of affordable fuel"],
         SRC, note="Owner totals from CEA station-wise generation report (Nov-26), reconciled to CEA all-India totals (coal & lignite 231.4GW, gas 19.1GW). Owner attribution of acquired plants by Avendus Spark Research (Adani incl. Mahan, Korba, Coastal Energen). Captive plants excluded; Adani Godda (exports to Bangladesh) not in CEA utility list.", layout='tbl3pie')
 
     # ============ 4. PLF by developer ============
@@ -234,5 +234,5 @@ def part_thermal(B, o):
         note="Domestic despatch to power: Ministry of Coal monthly statistics (utilities; FY26 provisional). Imports by power plants: CEA monthly import reports (FY24 onward) and Ministry of Coal Annual Report 2025-26 (FY21-FY23). Prices: World Bank Pink Sheet (6,000kcal), monthly averages.")
     B.slide = _emit
     # story order: PLF history, sector, owners, PLF by owner (incl. merchant), coal supply, track record, new build
-    for i in (0, 1, 2, 3, 6, 4, 5):
+    for i in (0, 1, 2, 6, 4, 5):
         a_, k_ = _buf[i]; _emit(*a_, **k_)
