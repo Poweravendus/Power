@@ -517,7 +517,7 @@ def nuclear_econ(B):
 def re_developers(B):
     dev = [('Adani Green', 20.8, "Sep'26"), ('ReNew', 12.8, "Mar'26"), ('NTPC Green', 11.1, "Sep'26"), ('JSW Energy', 7.4, "Sep'26"),
            ('Tata Power', 7.2, "Sep'26"), ('ACME Solar', 4.9, "Oct'26"), ('Torrent Power', 2.3, "Sep'26")]
-    tot = 175.0 + 59.5
+    tot = 180.5 + 59.8
     top = sum(v for _, v, _ in dev)
     rows = [[n, f"{v:.1f}", d] for n, v, d in dev] + [['Top 7 together', f"{top:.1f}", f"{top/tot*100:.0f}% of India's {tot:.0f}GW"]]
     B.slide('Solar', 'Renewables',
@@ -531,7 +531,7 @@ def re_developers(B):
          f"The rest of India's {tot:.0f}GW is spread across rooftop (~35GW), KUSUM, C&I/captive plants and many smaller IPPs (Avaada, Greenko, Juniper, Serentica and others)",
          "The large developers are also the large storage builders (Adani 10GWh, ACME 5.2GWh of BESS), as new tenders demand firm power"],
         'Source: Company filings, MNRE, Avendus Spark Research', layout='2side',
-        note="Operating capacity: Adani Green Q2FY27 results (20.76GW, Khavda 10.75GW); ReNew FY26 (12.6-12.8GW, Business Wire/PV magazine); NTPC Green Reg.30 disclosure 26-Sep-26 (11,059MW); JSW Energy Q2FY27 presentation (wind 3,125 + solar 2,426 + hybrid 1,857MW); Tata Power Q2FY27 presentation (solar 5,846 + wind 1,333MW); ACME Solar Q2FY27 (2,990MW operational + 1,920MW partly commissioned); Torrent Power Q2FY27 (solar 1,137 + wind 921 + hybrid 254MW). India solar 175GW + wind 59.5GW (MNRE, Oct-26).")
+        note="Operating capacity: Adani Green Q2FY27 results (20.76GW, Khavda 10.75GW); ReNew FY26 (12.6-12.8GW, Business Wire/PV magazine); NTPC Green Reg.30 disclosure 26-Sep-26 (11,059MW); JSW Energy Q2FY27 presentation (wind 3,125 + solar 2,426 + hybrid 1,857MW); Tata Power Q2FY27 presentation (solar 5,846 + wind 1,333MW); ACME Solar Q2FY27 (2,990MW operational + 1,920MW partly commissioned); Torrent Power Q2FY27 (solar 1,137 + wind 921 + hybrid 254MW). India solar 180.5GW + wind 59.8GW (MNRE, 30-Nov-26).")
 
 
 def re_grid(B):

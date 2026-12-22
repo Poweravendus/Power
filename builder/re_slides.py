@@ -109,65 +109,81 @@ def part_bess(B):
         SRC_BIDS, layout='1', note='BESS tariffs parsed from bids master col U (mixed text); bare-number units assumed Rs lakh/MW/month - to be confirmed. Commissioned BESS from BESS model Operational sheet (as of 1-Dec-26).')
 
 
+def _nov26():
+    import csv
+    rows = list(csv.DictReader(open('/home/user/Power/builder/statewise_RE_2026-11.csv')))
+    tot = rows[-1]; st = rows[:-1]
+    f = lambda x: float(x) / 1000
+    return ({'Ground-mounted': f(tot['Ground']), 'Rooftop': f(tot['Rooftop_incl_PMSG']), 'Hybrid (solar part)': f(tot['Hybrid_solar']),
+             'Off-grid / KUSUM': f(tot['Offgrid_KUSUM']), 'Solar': f(tot['Solar_total']), 'Wind': f(tot['Wind'])},
+            [(r['State'], f(r['Solar_total']), f(r['Wind'])) for r in st])
+
+
 def part_solar_wind(B):
+    NV, NST = _nov26()
     fy = ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26']
     rows = {'Ground-mounted': 54, 'Rooftop': 55, 'Hybrid (solar part)': 56, 'Off-grid / KUSUM': 57}
     S = {}
     for k, r in rows.items():
         _, f, m, _, _ = row('Renewables', r)
-        S[k] = [(f[y] or 0) / 1000 for y in fy] + [m['Oct-26'] / 1000]
+        S[k] = [(f[y] or 0) / 1000 for y in fy] + [NV[k]]
         S[k + '_mar26'] = m['Mar-26']
-    cats = fy + ['Oct-26']
+    cats = fy + ['Nov-26']
     add = {k: [S[k][i] - S[k][i - 1] for i in range(2, len(fy))] + [S[k][-1] - S[k][-2]] for k in rows}
-    acats = fy[2:] + ['7MFY27']
+    acats = fy[2:] + ['8MFY27']
     B.slide('Solar', 'Renewables',
-        f"Solar Installations – a record {sum(a[-2] for a in add.values()):.0f}GW added in FY26; 7MFY27 additions of {sum(a[-1] for a in add.values()):.0f}GW with rooftop growing fastest",
+        f"Solar Installations – a record {sum(a[-2] for a in add.values()):.0f}GW added in FY26; 8MFY27 has already added {sum(a[-1] for a in add.values()):.0f}GW, including a record 6GW in Nov'26",
         [{'kind': 'stacked', 'totals': True, 'title': 'Solar Installed Capacity by Category, GW', 'cats': cats,
           'series': [(k, S[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0;-0;;', 'label_series': ['Ground-mounted', 'Rooftop']},
          {'kind': 'stacked', 'totals': True, 'title': 'Solar Capacity Additions by Category, GW', 'cats': acats,
           'series': [(k, add[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0.0;-0.0;;', 'label_series': ['Ground-mounted', 'Rooftop']}],
-        [f"Solar capacity reached {sum(S[k][-1] for k in rows):.0f}GW in Oct'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW",
+        [f"Solar capacity reached {NV['Solar']:.1f}GW in Nov'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW",
          f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), with ALMM-II (domestic cells) applying to projects from Jun'26",
-         f"Rooftop is the fastest-growing segment: +{add['Rooftop'][-2]:.1f}GW in FY26 and +{add['Rooftop'][-1]:.1f}GW in 7MFY27, driven by PM Surya Ghar",
-         f"7MFY27 ground-mounted additions ({add['Ground-mounted'][-1]:.1f}GW) are running behind last year's pace"],
-        SRC_MNRE, note='MNRE category data (Renewables rows 54-57). Mercom utility vs C&I split not used (FY26 utility additions in DB are a round 15,000MW plug).')
+         f"Rooftop is the fastest-growing segment: +{add['Rooftop'][-2]:.1f}GW in FY26 and +{add['Rooftop'][-1]:.1f}GW in 8MFY27 (3.5GW in Nov'26 alone), driven by PM Surya Ghar",
+         f"Ground-mounted additions of {add['Ground-mounted'][-1]:.1f}GW in 8MFY27 are running behind last year's pace"],
+        SRC_MNRE, note="MNRE category data (Renewables rows 54-57) to FY26; Nov-26 from MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv). 8MFY27 = Nov-26 less Mar-26.")
     # statewise + rooftop
     ws = WB['Solar - Statewise']
-    st = []
+    mar = {}
     for r in range(4, 41):
         n = ws.cell(r, 1).value or ws.cell(r, 2).value or ws.cell(r, 3).value
         v = ws.cell(r, 52).value  # AZ = Mar-26 total
-        if n and isinstance(v, (int, float)): st.append((n, v / 1000))
+        if n and isinstance(v, (int, float)): mar[str(n).strip().lower()] = v / 1000
+    st = [(n, v) for n, v, _ in NST]
+    gain = sorted([(n, v - mar.get(n.lower(), v)) for n, v in st], key=lambda kv: -kv[1])
     st = sorted(st, key=lambda kv: -kv[1])[:10]
     _, _, rm, _, _ = row('Renewables', 55)
     rk = [k for k in MON[idx('Mar-25'):idx('Oct-26') + 1] if rm.get(k)]
+    rv = [rm[k] / 1000 for k in rk] + [NV['Rooftop']]; rk = rk + ['Nov-26']
     B.slide('Solar', 'Renewables',
-        f"Solar by State and Rooftop – Rajasthan and Gujarat hold ~{(st[0][1]+st[1][1])/150.26*100:.0f}% of India's solar; rooftop capacity has doubled since Mar'25 to {rm['Oct-26']/1000:.0f}GW",
-        [{'kind': 'bar', 'title': "Solar Installed Capacity by State – Top 10, Mar'26 (GW)", 'cats': [k for k, _ in st],
+        f"Solar by State and Rooftop – Rajasthan and Gujarat hold ~{(st[0][1]+st[1][1])/NV['Solar']*100:.0f}% of India's solar; rooftop capacity has more than doubled since Mar'25 to {NV['Rooftop']:.1f}GW",
+        [{'kind': 'bar', 'title': "Solar Installed Capacity by State – Top 10, Nov'26 (GW)", 'cats': [k for k, _ in st],
           'series': [('Solar capacity, GW', [v for _, v in st])], 'fmt': '0.0'},
          {'kind': 'bar', 'title': 'Grid-connected Rooftop Solar Capacity, GW (monthly)', 'cats': rk,
-          'series': [('Rooftop solar, GW', [rm[k] / 1000 for k in rk])], 'fmt': '0.0', 'colors': ['FFC000']}],
+          'series': [('Rooftop solar, GW', rv)], 'fmt': '0.0', 'colors': ['FFC000']}],
         [f"Rajasthan ({st[0][1]:.0f}GW) and Gujarat ({st[1][1]:.0f}GW) lead, followed by {st[2][0]}, {st[3][0]} and {st[4][0]}",
-         "In FY26, Rajasthan added ~12GW and Gujarat ~8.5GW of ground-mounted solar",
-         f"Rooftop capacity rose from {rm['Mar-25']/1000:.0f}GW (Mar'25) to {rm['Oct-26']/1000:.0f}GW (Oct'26), adding ~1–2GW a month",
+         f"In 8MFY27, {gain[0][0]} added {gain[0][1]:.1f}GW and {gain[1][0]} {gain[1][1]:.1f}GW of solar, the most of any states",
+         f"Rooftop capacity rose from {rm['Mar-25']/1000:.0f}GW (Mar'25) to {NV['Rooftop']:.1f}GW (Nov'26), usually adding 1–2GW a month; Nov'26 added a record 3.5GW",
          "PM Surya Ghar (household rooftop subsidy) is behind most of the rooftop growth"],
-        SRC_MNRE, note="State-wise data as of Mar-26 (Solar - Statewise col AZ). Rooftop: Renewables row 55; Sep-25 missing in DB.")
+        SRC_MNRE, note="State-wise data: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv); 8MFY27 state additions = Nov-26 less Mar-26 (Solar - Statewise col AZ). Rooftop: Renewables row 55 to Oct-26, Nov-26 from MNRE (incl. PM Surya Ghar); Sep-25 missing in DB.")
     # wind
-    W = OUT['cap']['Wind']; cats = OUT['cap']['cats']
+    W = OUT['cap']['Wind'][:-1] + [NV['Wind']]; cats = OUT['cap']['cats'][:-1] + ['Nov-26']
     wadd = [W[i] - W[i - 1] for i in range(1, len(W))]
+    ws_ = sorted([(n, w) for n, _, w in NST if w > 0.5], key=lambda kv: -kv[1])[:8]
     wsw = WB['Wind - Statewise']
-    ws_ = sorted([(wsw.cell(r, 2).value, wsw.cell(r, 3).value / 1000) for r in range(2, 39) if isinstance(wsw.cell(r, 3).value, (int, float)) and wsw.cell(r, 3).value > 0], key=lambda kv: -kv[1])[:8]
+    wmar = {str(wsw.cell(r, 2).value).strip().lower(): wsw.cell(r, 3).value / 1000 for r in range(2, 39) if isinstance(wsw.cell(r, 3).value, (int, float))}
+    wg = sorted([(n, w - wmar.get(n.lower(), w)) for n, _, w in NST], key=lambda kv: -kv[1])
     B.slide('Wind', 'Renewables',
-        f"Wind Capacity – {W[-1]:.1f}GW (Oct'26); additions picked up to {wadd[-2]:.1f}GW in FY26 but remain far below solar; Gujarat and Tamil Nadu hold ~half",
+        f"Wind Capacity – {W[-1]:.1f}GW (Nov'26); additions picked up to {wadd[-2]:.1f}GW in FY26 but remain far below solar; Gujarat and Tamil Nadu hold ~half",
         [{'kind': 'barline', 'title': 'Wind Installed Capacity (GW) and Annual Additions (GW)', 'cats': cats[1:],
           'series': [('Wind capacity, GW', W[1:]), ('Additions, GW', wadd, 'line')], 'fmt': '0', 'line_fmt': '0.0', 'line_min': -15, 'line_max': 8},
-         {'kind': 'bar', 'title': "Wind Installed Capacity by State, Mar'26 (GW)", 'cats': [k for k, _ in ws_],
+         {'kind': 'bar', 'title': "Wind Installed Capacity by State, Nov'26 (GW)", 'cats': [k for k, _ in ws_],
           'series': [('Wind capacity, GW', [v for _, v in ws_])], 'fmt': '0.0', 'colors': ['0EAFE2']}],
         [f"Wind capacity has grown only from {W[0]:.0f}GW (FY16) to {W[-1]:.0f}GW – about 3GW a year on average – against 5–10x that for solar",
-         f"FY26 additions of {wadd[-2]:.1f}GW were the highest since FY17; 7MFY27 additions are {wadd[-1]:.1f}GW",
-         f"Gujarat ({ws_[0][1]:.1f}GW) and Tamil Nadu ({ws_[1][1]:.1f}GW) lead; new additions are concentrated in Gujarat, Karnataka and Maharashtra",
+         f"FY26 additions of {wadd[-2]:.1f}GW were the highest since FY17; 8MFY27 additions are {wadd[-1]:.1f}GW, with only 0.2GW in Nov'26",
+         f"Gujarat ({ws_[0][1]:.1f}GW) and Tamil Nadu ({ws_[1][1]:.1f}GW) lead; in 8MFY27, {wg[0][0]} ({wg[0][1]:.1f}GW), {wg[1][0]} ({wg[1][1]:.1f}GW) and {wg[2][0]} ({wg[2][1]:.1f}GW) added the most",
          "Wind tariffs have risen from Rs3.26/kWh (FY24) to Rs3.85/kWh (8MFY27) in plain wind auctions"],
-        SRC_MNRE, note="Additions for Oct-26 column = Apr-Oct 2026 (7MFY27). State-wise snapshot as of Mar-26 (undated in DB; total matches Mar-26).")
+        SRC_MNRE, note="Capacity to FY26 from CEA/MNRE (data12 cap); Nov-26 and state split from MNRE state-wise installed capacity as on 30.11.2026. Additions for Nov-26 column = Apr-Nov 2026 (8MFY27).")
     # wind generation seasonality + awards
     _, _, wm, _, _ = row('Renewables', 37)
     mos = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar']
