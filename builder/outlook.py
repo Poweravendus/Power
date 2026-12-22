@@ -583,22 +583,22 @@ def re_developers(B):
 
 
 def re_grid(B):
-    rows = [['Rajasthan curtailment', ">4GW of commissioned RE facing peak-hour restrictions; curtailment of up to ~51% in Mar'26 (developer losses ~Rs2.5bn)", 'Business Standard (Jan-26); Business India'],
-            ['Temporary connectivity', '~33% of recently commissioned RE evacuated under temporary GNA; only 12% of those projects on time, median delay >10 months', 'ICRA (Jul-26)'],
+    rows = [['Rajasthan curtailment', ">4GW of renewable capacity facing curtailment, at up to 51.5%, with developer losses of ~Rs2.5bn", 'Business India (Mar-26)'],
+            ['Temporary connectivity', '~33% of 54.8GW of recently commissioned RE runs on temporary grid access (May-26), curtailed 50-60% in solar hours; only 12% of TBCB transmission projects were on time (median delay >10 months)', 'ICRA (Jul-26)'],
             ['Adani Green', "5.1GW of SECI-contracted capacity selling in the open market pending long-term access to the ISTS", 'Adani Green Q2FY27 results'],
             ['NHPC', "700MW of its 1GW CPSU solar programme pushed to Jan-27 and Nov-27 on connectivity issues", 'NHPC Q2FY27 filings'],
             ['Unsigned PSAs', '~44GW of RE awarded by central agencies (Apr-23 to Sep-25) still without signed power sale agreements', 'Ministry of Power (Rajya Sabha reply)'],
-            ['New lines', "765kV corridor for ~20GW of Rajasthan RE commissioned (Oct-26); Khetri-Narela line added only ~0.6GW of margin", 'POWERGRID; SPDA / Grid-India']]
+            ['New lines', "Two new corridors (Khetri-Narela, Bhadla II-Sikar II) added only ~2GW of usable margin vs ~8GW design; a 765kV system for ~20GW of Rajasthan RE was completed in Sep-26", 'Business India (Mar-26); MVApulse (Oct-26)']]
     B.slide('Solar', 'Renewables',
-        "Grid Is the Bottleneck – plants are being built faster than the lines to carry their power: Rajasthan curtailed >4GW at peak in 2026 and a third of new RE runs on temporary connections",
+        "Grid Is the Bottleneck – plants are being built faster than the lines to carry their power: over 4GW in Rajasthan faces curtailment and a third of new RE runs on temporary grid access",
         [{'kind': 'table', 'title': 'Evidence of the Transmission Constraint (2026)', 'header': ['Issue', 'What is happening', 'Source'], 'rows': rows,
           'widths': [1.5, 4.6, 1.9], 'font': 11, 'align': [1, 1, 1]}],
         ["Rajasthan has more commissioned solar than the grid can evacuate at midday, so plants are told to back down – lost output that never shows up in generation data",
-         "A third of recently commissioned RE has only temporary grid access, and most connections came 10+ months late (ICRA)",
+         "A third of recently commissioned RE has only temporary grid access, and the transmission lines meant to serve it run a median 10+ months late (ICRA)",
          "Contracted capacity is not always deliverable: Adani Green sells 5.1GW of SECI-contracted power in the open market while it waits for long-term access",
          "Batteries at the plant help: Adani Green says its Khavda BESS is easing curtailment by shifting midday output into the evening"],
-        'Source: ICRA, Grid-India, company filings, media reports, Avendus Spark Research', layout='1',
-        note="Business Standard 11-Jan-26 (Rajasthan curtailment >4GW); Business India (Mar-26 curtailment 51.5%, ~Rs250cr losses); ICRA via PV magazine India 8-Jul-26; Adani Green Q2FY27 results note 3; NHPC Q2FY27 earnings call (CPSU 600MW Gujarat Nov-27, 100MW AP Jan-27, connectivity); Ministry of Power Rajya Sabha reply (43,922MW awaiting PSAs, via PSU Watch); MVApulse (POWERGRID 765kV, Oct-26).")
+        'Source: ICRA, Ministry of Power, company filings, Business India, Avendus Spark Research', layout='1',
+        note="Business India 'When the grid chokes the green surge' 4-Mar-26 (>4GW facing curtailment, 51.5%, ~Rs250cr losses; Khetri-Narela + Bhadla II-Sikar II ~2,000MW usable vs ~8,000MW design); ICRA via PV magazine India 8-Jul-26 (33% of 54.8GW on T-GNA as of May-26; 12% of TBCB transmission projects on time, median delay >10 months); Adani Green Q2FY27 results note 3; NHPC Q2FY27 earnings call (CPSU 600MW Gujarat Nov-27, 100MW AP Jan-27, connectivity); Ministry of Power Rajya Sabha reply (43,922MW awaiting PSAs, via PSU Watch); MVApulse 12-Oct-26 (POWERGRID Rajasthan 765/400kV system for 20GW, completed 22-Sep-26, notified 11-Oct-26; single trade-press source).")
 
 
 def wind_wtg(B):
@@ -611,9 +611,9 @@ def wind_wtg(B):
         ["India can make ~24GW of turbines a year (Suzlon ~4.5GW, Inox Wind ~2.5GW), about four times FY26's record ~6GW of installations – turbines are not the constraint",
          "Suzlon has a 6GW+ order book (78% from PSU and C&I customers) and delivered a record 710MW in Q2FY27; Inox Wind has ~4.4GW of orders",
          "Turbines are getting bigger – Suzlon's 5MW S175 and Inox's 4.45MW platform – lifting output per site and lowering cost per unit",
-         "MNRE's local-content rule for wind (ALMM, Jul-25) requires Indian-made nacelles, blades, towers and key parts after a grace period; Envision, Adani and Suzlon commissioned the most wind in FY26"],
+         "MNRE's ALMM for wind (Jul-25) requires blades, towers, gearboxes, generators and special bearings from listed makers after a grace period; Envision, Adani and Suzlon commissioned the most wind in FY26"],
         'Source: Company filings, PIB, MNRE, Avendus Spark Research',
-        note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land). Suzlon capacity ~4.5GW: Suzlon annual report FY26 / Q1FY27 presentation. ALMM wind (31-Jul-25, six components, grandfathering 18m C&I / 36m IPP): MNRE order, as described in Suzlon filings. Top three OEMs by FY26 commissioning: JMK Research FY2026 report card (no shares published).")
+        note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land). Suzlon capacity ~4.5GW: Suzlon annual report FY26 / Q1FY27 presentation. ALMM (Wind) and ALMM (Wind Turbine Components): MNRE amendment 31-Jul-25 (blades, towers, gearboxes, generators, special bearings; ~75-80% domestic sourcing) - Inox Wind Q3FY26 presentation; Energetica India. Top three OEMs by FY26 commissioning: JMK Research FY2026 report card (no shares published).")
 
 
 # ================================================================== Wind deep-dive (22-Dec-2026, from Sep-2023 deck gap review; India only)
@@ -639,7 +639,7 @@ def wind_potential(B):
          f"Rajasthan has the largest potential ({pot[0]:.0f}GW) but only {inst[0]:.1f}GW installed ({tap[0]*100:.0f}%); Maharashtra, Andhra Pradesh and Telangana are also largely untapped",
          "Taller towers and bigger rotors raise the usable resource – potential rises ~70% from 120m to 150m hub height – so land and evacuation, not wind, limit growth"],
         'Source: NIWE, MNRE, Avendus Spark Research',
-        note="Potential: NIWE Wind Potential Atlas (150m hub height), as cited by MNRE/PIB: Rajasthan 284.25, Gujarat 180.79, Maharashtra 173.86, Karnataka 169.25, Andhra Pradesh 123.33, Tamil Nadu 95.11, Madhya Pradesh 55.37, Telangana 54.75GW; India 1,163.86GW (120m: 695.5GW). Installed: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv).")
+        note="Potential: NIWE 150m wind potential report (maps.niwe.res.in/media/150m-report.pdf), as stated in PIB factsheet 'Wind energy' (id 151197) and Inox Green annual report FY25: Rajasthan 284.25, Gujarat 180.79, Maharashtra 173.86, Karnataka 169.25, Andhra Pradesh 123.33, Tamil Nadu 95.11, Madhya Pradesh 55.37, Telangana 54.75GW; India 1,163.86GW (120m: 695.5GW). Installed: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv).")
 
 
 def wind_demand(B, RB):
