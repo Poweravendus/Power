@@ -248,8 +248,8 @@
   "trigger": "RBI circular adopting the Q-SAFE quantum-safe plan with binding dates",
   "how": "RBI notifications",
   "status": "building",
-  "last_change": "2026-12-22",
-  "note": "22-Dec: no Q-SAFE circular yet; RBI response so far is fraud tools (MuleHunter.ai) and inspections."
+  "last_change": "2026-12-23",
+  "note": "23-Dec: RBI told banks to patch dozens of actively exploited software flaws at once and tighten monitoring of unusual transfers, with penalties for failing (CNBC-TV18). A binding instruction, but not the Q-SAFE quantum plan. Building."
  },
  {
   "id": "C2",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-22",
-  "note": "22-Dec: Finance Ministry working with RBI and IBA on bank safeguards after BoM fraud (Business Today); no tender yet. More incidents: Bank of India overseas apps (Kenya 19-Dec, Uganda 21-Dec), Welspun group server, Shree Renuka."
+  "last_change": "2026-12-23",
+  "note": "23-Dec: 4th bank alert in Dec (Punjab & Sind Bank attempt, filed 22-Dec, after BoM, BoI, Kotak). Indian Bank took internet banking down for security work. Still no vendor orders disclosed."
  },
  {
   "id": "C3",
