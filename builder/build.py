@@ -114,8 +114,11 @@ def part12(B):
     a, m = o['base_annual'], o['base_monthly']
     B.slide('Demand', 'Demand',
         f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand rebounded {pct(a['g'][-1],0)} in 8MFY27 on heat, a failed monsoon and a weak base; over two years it is ~5.5% a year, close to trend",
-        [{'kind': 'barline', 'highlight': {'from': 'FY26', 'to': '8MFY27', 'label': f"FY26 +{pct(a['g'][-2],1)}, then +{pct(a['g'][-1],0)} in 8MFY27"}, 'title': 'Base Demand, bn units', 'cats': a['cats'],
-          'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
+        [{'kind': 'barline', 'highlight': {'from': '8MFY26', 'to': '8MFY27', 'label': "Apr–Nov comparison"},
+          'arrow': {'from': '8MFY26', 'to': '8MFY27', 'label': f"+{pct(a['g'][-1],1)}"},
+          'title': 'Base Demand, bn units', 'cats': a['cats'][:-1] + [' ', '8MFY26', '8MFY27'],
+          'series': [('Base demand, bn units', a['vals'][:-1] + [None, a['vals'][-1] / (1 + a['g'][-1]), a['vals'][-1]]),
+                     ('YoY growth, % (full years)', a['g'][:-1] + [None, None, None], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'barline', 'title': 'Monthly Base Demand (energy requirement), bn units', 'cats': m['cats'],
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
         [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – in a mild, wet year",

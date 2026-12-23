@@ -1,5 +1,5 @@
 """Final polish of every chart in a built deck (run after the build, in place):
- 1. no smoothed lines (smoothing overshoots the data)
+ 1. smoothed lines (user preference)
  2. stacked charts: labels hidden on segments too thin to hold them (< MIN_SHARE of the largest bar total)
  3. bar + line combos (line on the secondary axis): bars use the lower ~55% of the plot, the line a band above
     them, line labels above the points - so line and bar labels never sit on each other
@@ -64,11 +64,11 @@ def set_scale(ax, lo=None, hi=None):
 
 def polish_chart(cs):
     n = {'smooth': 0, 'hidden': 0, 'band': 0, 'skip': 0, 'month': 0}
-    for sm in cs.iter(q('c:smooth')):
-        if sm.get('val') != '0': sm.set('val', '0'); n['smooth'] += 1
+    for sm in cs.iter(q('c:smooth')):          # user preference: smoothed lines
+        if sm.get('val') != '1': sm.set('val', '1'); n['smooth'] += 1
     for ser in cs.iter(q('c:ser')):
         if ser.getparent().tag in (q('c:lineChart'), q('c:scatterChart')) and ser.find('c:smooth', NS) is None:
-            e = etree.SubElement(ser, q('c:smooth')); e.set('val', '0')
+            e = etree.SubElement(ser, q('c:smooth')); e.set('val', '1')
     # month labels
     for pt in cs.iter(q('c:pt')):
         v = pt.find('c:v', NS)

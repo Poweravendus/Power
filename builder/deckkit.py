@@ -511,7 +511,24 @@ class Deck:
                 (nm.addprevious(el) if nm is not None else cax.append(el))
         if spec.get('highlight'):
             self._highlight(slide, ch, spec, (x, y, w, h))
+            if spec.get('arrow'): self._arrow(slide, spec, (x, y, w, h), ch.has_legend)
         return ch
+
+    def _arrow(self, slide, spec, frame, legend):
+        """Growth arrow from one category to another, above the bars, with its label on top (uses the highlight's fixed plot layout)."""
+        from pptx.enum.shapes import MSO_CONNECTOR
+        from pptx.enum.text import PP_ALIGN
+        x, y, w, h = frame; px, py, pw = 0.035, 0.25, 0.93; ph = 0.50 if legend else 0.62
+        cats = [str(c) for c in spec['cats']]; n = len(cats); cw = pw * w / n; ar = spec['arrow']
+        cx = lambda i: x + px * w + (i + 0.5) * cw
+        x0, x1 = cx(cats.index(ar['from'])) + cw * 0.12, cx(cats.index(ar['to'])) - cw * 0.12
+        ya = y + (py + ph * 0.30) * h
+        ln = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, int(x0), int(ya), int(x1), int(ya))
+        ln.line.color.rgb = RGBColor.from_string('C00000'); ln.line.width = Pt(2)
+        tail = etree.SubElement(ln.line._get_or_add_ln(), qn('a:tailEnd')); tail.set('type', 'triangle'); tail.set('w', 'med'); tail.set('len', 'med')
+        tb = slide.shapes.add_textbox(int(x0 - cw * 0.3), int(ya - Pt(17)), int(x1 - x0 + cw * 0.6), int(Pt(14)))
+        p_ = tb.text_frame.paragraphs[0]; p_.alignment = PP_ALIGN.CENTER
+        r = p_.add_run(); r.text = ar['label']; r.font.size = Pt(10); r.font.bold = True; r.font.color.rgb = RGBColor.from_string('C00000')
 
     @staticmethod
     def _check_highlight(cats, i0, i1, label, title):
@@ -681,7 +698,7 @@ class Deck:
             ser.append(mk)
             if spec.get('line_labels', True):
                 dl = etree.fromstring(
-                    f'<c:dLbls xmlns:c="{C}" xmlns:a="{A}"><c:numFmt formatCode="{lfmt}" sourceLinked="0"/><c:spPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln><a:solidFill><a:srgbClr val="{lcolors[k % len(lcolors)]}"/></a:solidFill></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="700"/></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="ctr"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
+                    f'<c:dLbls xmlns:c="{C}" xmlns:a="{A}"><c:numFmt formatCode="{lfmt}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="700" b="1"><a:solidFill><a:srgbClr val="1F3864"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="ctr"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
                 ser.append(dl)
             cat = etree.SubElement(ser, qn('c:cat'))
             sr = etree.SubElement(cat, qn('c:strRef')); etree.SubElement(sr, qn('c:f')).text = f"Sheet1!$A$2:$A${len(cats)+1}"
