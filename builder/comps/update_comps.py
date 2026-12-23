@@ -32,9 +32,11 @@ OV = {'JSW Energy': ('D', 'JSW Energy', 5, 75), 'Torrent Power': ('E', 'Torrent 
       'NHPC': ('M', 'NHPC', 8, 76), 'SJVN': ('N', 'SJVN', 9, 77), 'Power Grid': ('O', 'Power Grid', 10, 78)}
 OYC = dict(zip(YRS, 'NOPQRS'))
 def srow_of(prefix): return next(r for n, r in srow.items() if n.startswith(prefix))
+BBG_ONLY = ['Adani Power']   # Comps Master takes these from a non-model comps file: use PPT Slide (Bloomberg) on every page
 D = {}          # unified numbers for overlapping companies
 log = []
 for k, (ccol, pre, prow, rrow) in OV.items():
+    if k in BBG_ONLY: continue
     r = srow_of(pre); cmp_ = num(S.cell(r, 3).value); mcap = num(S.cell(r, 4).value); ev = num(S.cell(r, 5).value)
     sh = mcap / cmp_
     g = lambda blk, y: num(S.cell(r, B[blk][y]).value) if y in B[blk] else None
@@ -179,9 +181,20 @@ for si, mp in ((0, MAP1), (1, MAP2), (2, MAP3)):
         for j, k in enumerate(comps12):
             txt = f1(tr, C[f'{OV[k][0]}{cr}'].value, si + 1)
             if txt is not None: set_text(t.cell(tr, 2 + j), txt)
-# slide 3 valuations and slide 1 dividend yield at current prices (same numbers as slides 5-6)
+# BBG-only companies on slides 1-3: growth, RoE and valuation rows from PPT Slide
 t3 = table(2); t1 = table(0)
+for k in BBG_ONLY:
+    j = comps12.index(k); r = srow_of(OV[k][1]); gv = lambda blk, y: num(S.cell(r, B[blk][y]).value)
+    cg = lambda a_, b_, n: ((b_ / a_) ** (1 / n) - 1) if (a_ and b_ and a_ > 0 and b_ > 0) else None
+    rows1 = {15: cg(gv('EBITDA', 'FY26'), gv('EBITDA', 'FY28E'), 2), 16: cg(gv('EBITDA', 'FY26'), gv('EBITDA', 'FY30E'), 4),
+             18: cg(gv('PAT', 'FY26'), gv('PAT', 'FY28E'), 2), 19: cg(gv('PAT', 'FY26'), gv('PAT', 'FY30E'), 4),
+             20: gv('RoE', 'FY26'), 21: gv('RoE', 'FY28E')}
+    for tr, v in rows1.items(): set_text(t1.cell(tr, 2 + j), fp(v) if v is not None else 'NA')
+    for tr, (blk, y) in {2: ('P/E', 'FY27E'), 3: ('P/E', 'FY28E'), 6: ('P/BV', 'FY27E'), 7: ('P/BV', 'FY28E'), 10: ('EV/EBITDA', 'FY27E'), 11: ('EV/EBITDA', 'FY28E')}.items():
+        v = gv(blk, y); set_text(t3.cell(tr, 2 + j), 'NM' if (v is None or v < 0) else f'{v:.1f}x')
+# slide 3 valuations and slide 1 dividend yield at current prices (same numbers as slides 5-6)
 for j, k in enumerate(comps12):
+    if k in BBG_ONLY: continue
     v = D[k]['vals']
     for tr, key in ((2, ('P/E', 'FY27E')), (3, ('P/E', 'FY28E')), (6, ('P/BV', 'FY27E')), (7, ('P/BV', 'FY28E')), (10, ('EV/EBITDA', 'FY27E')), (11, ('EV/EBITDA', 'FY28E'))):
         x = v[key]; set_text(t3.cell(tr, 2 + j), 'NM' if (x is None or x < 0) else f'{x:.1f}x')
@@ -201,9 +214,9 @@ for tb, blk, f in ((s7[0].table, 'P/BV', lambda x: f'{x:.1f}'), (s7[1].table, 'E
             for c in (6, 7): set_text(tb.cell(ri, c), f(sum(acc[c]) / len(acc[c]))); avg[(blk, cols[c])] = sum(acc[c]) / len(acc[c])
             continue
         k = alias.get(nm)
-        if k not in D: continue
+        if k not in D and k not in BBG_ONLY: continue
         for c, y in cols.items():
-            x = D[k]['vals'][(blk, y)]
+            x = D[k]['vals'][(blk, y)] if k in D else num(S.cell(srow_of(OV[k][1]), B[blk][y]).value)
             if x is not None and x > 0: set_text(tb.cell(ri, c), f(x)); acc[c].append(x)
 head = [sh for sh in P.slides[6].shapes if sh.is_placeholder and sh.has_text_frame and 'P/BV' in sh.text_frame.text][0]
 set_text(head, f"The one-year forward average P/BV multiple for power utilities is now ~{avg[('P/BV', 'FY28E')]:.1f}x, down from a peak of ~3.3x in Mar'25, and average EV/EBITDA has moderated to ~{avg[('EV/EBITDA', 'FY28E')]:.0f}x from a peak of ~15x")
