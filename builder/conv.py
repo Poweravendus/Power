@@ -82,10 +82,10 @@ def part_conv(B):
           'highlight': {'from': '8MFY27', 'to': '8MFY27', 'label': 'Monsoon 87% of normal'}},
          {'kind': 'bar', 'title': 'Monthly Hydro Generation – FY25 vs FY26 vs FY27, bn units', 'cats': mos,
           'series': [('FY25', fyser(25)), ('FY26', fyser(26)), ('FY27', fyser(27))], 'fmt': '0.0', 'colors': ['A5A5A5', '0EAFE2', '336699'], 'label_series': ['FY27']}],
-        [f"Hydro output follows the monsoon: FY24 (2023 monsoon 94% of normal) fell {pct(-hg[-4],0)}, FY26 (108%) set a record {hv[-2]:.0f}bn units, and 8MFY27 (87%) is down {pct(-hg[-1],0)}",
+        [f"India has ~48GW of large hydro and its output follows the monsoon: FY24 (2023 monsoon 94% of normal) fell {pct(-hg[-4],0)}, FY26 (108%) set a record {hv[-2]:.0f}bn units, and 8MFY27 (87%) is down {pct(-hg[-1],0)}",
          "The 2026 monsoon delivered 759mm against a normal of 869mm; June was ~40% short, and the South, East and Northeast were hit hardest (Karnataka –30%, Andhra –25%, Arunachal –44%)",
-         "Reservoirs hold 59% of capacity (Dec-26) vs a 10-year normal of 75% and 87% a year ago; southern reservoirs are at 36%, so hydro stays weak until the 2027 monsoon",
-         "Lower hydro is partly why coal ran at ~69% in 8MFY27 and evening shortages returned; a normal 2027 monsoon would restore it"],
+         "Reservoirs hold 59% of capacity (Dec-26) vs a 75% 10-year normal; southern reservoirs are at 36% of capacity (51% of their normal), so hydro stays weak until the 2027 monsoon",
+         "Lower hydro is partly why coal ran at ~69% in 8MFY27 and evening shortages rose (167 days in 8MFY27 vs 96 a year earlier)"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',
         note="Large hydro (>25MW) as reported by CEA. Monsoon rainfall: IMD end-of-season statements (Jun-Sep, all-India, % of LPA); FY = monsoon of that year (FY27 = 2026). Reservoirs: CWC bulletin via Avendus Spark Strategy (Dec-26).")
     # nuclear
@@ -102,6 +102,6 @@ def part_conv(B):
         [f"India's nuclear capacity is {OUT['cap']['Nuclear'][-1]:.1f}GW (~2% of capacity) but contributes ~3% of generation thanks to high PLFs",
          f"~2GW of new 700MW PHWR units were added in FY24–FY26; generation rose {pct(c/p-1,0)} in 8MFY27 as new units stabilised",
          "The fleet is 24 reactors at seven sites (Tarapur, Rawatbhata, Kalpakkam, Narora, Kakrapar, Kaiga, Kudankulam); NPCIL hit a record ~8.1GW running at once in 2026",
-         "Nuclear runs round the clock, so it is one of the few sources fully available at the evening peak",
+         "Nuclear runs round the clock, so it is available at the evening peak, unlike solar",
          "The project pipeline (under construction / sanctioned units) is not yet in our database"],
         'Source: Central Electricity Authority, NPCIL, Avendus Spark Research', note='Nuclear PLF from CEA (PLFs row 13), FY = average of monthly values.')

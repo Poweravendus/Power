@@ -67,9 +67,24 @@ class Deck:
                     t.text = ''
                 ts = list(el.iter(qn('a:t')))
                 if ts:
-                    ts[0].text = section
+                    ts[0].text = {'Renewable Auctions': 'RE Auctions'}.get(section, section)
         # section-specific icons from the template: storage/water for hydro & storage, value chain for manufacturing, network for markets
-        sec_icon = {'Hydro': 29, 'Storage': 29, 'Manufacturing': 27, 'Power Markets': 38}
+        custom = {'Solar': 'solar', 'Nuclear': 'nuclear', 'Thermal': 'thermal', 'Renewable Auctions': 'auctions',
+                  'Manufacturing': 'manufacturing', 'Outlook': 'outlook'}
+        if section in custom:
+            # template oval (white circle) from slide 36, with our own line icon in place of its picture
+            src = self.prs.slides[35]
+            for sh in src.shapes:
+                fx, fy = sh.left / self.W, sh.top / self.H
+                if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
+                    if sh.shape_type == MSO_SHAPE_TYPE.PICTURE:
+                        sz = min(sh.width, sh.height)
+                        slide.shapes.add_picture(f'/home/user/Power/builder/icons/{custom[section]}.png',
+                                                 sh.left + (sh.width - sz) // 2, sh.top + (sh.height - sz) // 2, sz, sz)
+                    else:
+                        self._copy_shape(src, sh, slide)
+            return
+        sec_icon = {'Hydro': 29, 'Storage': 29, 'Power Markets': 38}
         src = self.prs.slides[sec_icon.get(section, ICON_SRC.get(icon, 31))]
         for sh in src.shapes:
             fx, fy = sh.left / self.W, sh.top / self.H
@@ -269,7 +284,11 @@ class Deck:
         head = [sh for sh in s.shapes if sh.name.startswith('Text Placeholder')][0]
         self._set_text(head, [headline])
         src = [sh for sh in s.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9][0]
+        src.width = int(self.W * 0.85 - src.left)          # run up to the page number, so footnotes are not clipped
         self._set_text(src, [source])
+        if len(source) > 230:
+            for p_ in src.text_frame.paragraphs:
+                for r_ in p_.runs: r_.font.size = Pt(7)
         com = [sh for sh in s.shapes if sh.name.startswith('Rectangle') and abs(sh.left / self.W - 0.78) < 0.02][0]
         if comments:
             self._set_text(com, comments, size=self.comment_size)
@@ -497,7 +516,7 @@ class Deck:
                 for tag, val in (('c:baseTimeUnit', 'months'), ('c:majorUnit', str(spec['date_major'])), ('c:majorTimeUnit', 'months')):
                     e_ = etree.Element(qn(tag)); e_.set('val', val); els.append(e_)
                 for e_ in reversed(els): anchor.addnext(e_)
-                ca.tick_labels.number_format = spec.get('date_fmt', 'mmm-yy'); ca.tick_labels.number_format_is_linked = False
+                ca.tick_labels.number_format = spec.get('date_fmt', "mmm\\'yy"); ca.tick_labels.number_format_is_linked = False
         if spec.get('no_rotate'):
             cax = ch._chartSpace.find('.//' + qn('c:catAx'))
             if cax is None: cax = ch._chartSpace.find('.//' + qn('c:dateAx'))
@@ -752,7 +771,10 @@ class Deck:
             y = Emu(y + int(0.035 * self.H)); h = Emu(h - int(0.035 * self.H))
         nr, nc = len(rows) + 1, len(header)
         rh = min(int(h / nr), int(spec.get('max_row', 0.045) * self.H))
-        gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(rh * nr))
+        hh = min(rh, int(0.05 * self.H))                    # header never taller than two lines
+        if nr > 1 and hh < rh:
+            rh = min(int((h - hh) / (nr - 1)), int(spec.get('max_row', 0.045) * self.H))
+        gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(hh + rh * (nr - 1)))
         t = gt.table
         tblPr = t._tbl.tblPr
         sid = tblPr.find(qn('a:tableStyleId'))
@@ -766,7 +788,7 @@ class Deck:
         fs = max(spec.get('font', 7), 9)
         fs = round(min(fs, max(7.5, rh / 12700 * 0.6)) * 2) / 2
         for r in range(nr):
-            t.rows[r].height = Emu(rh)
+            t.rows[r].height = Emu(hh if r == 0 else rh)
             for c in range(nc):
                 cell = t.cell(r, c)
                 v = header[c] if r == 0 else rows[r - 1][c]

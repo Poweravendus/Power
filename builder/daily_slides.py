@@ -31,18 +31,18 @@ def part_daily(B):
     f26_8 = fy_max(2026, 8)
     s27, n27 = F['8MFY27']; s26, n26 = F['FY26']
     B.slide('Demand', 'Demand',
-        f"Solar vs Non-solar Peak – the evening peak hit a record {n27:.0f}GW in 8MFY27 (+{pct(n27/n26-1,0)}), ~{s27-n27:.0f}GW below the {s27:.0f}GW solar-hour peak (+{pct(s27/s26-1,0)}) – but it is the evening that runs short of supply",
+        f"Solar vs Non-solar Peak – the evening peak hit a record {n27:.0f}GW in 8MFY27 (+{pct(n27/n26-1,0)}), ~{s27-n27:.0f}GW below the {s27:.0f}GW solar-hour peak (+{pct(s27/s26-1,0)})",
         [{'kind': 'line', 'title': 'Monthly Peak Demand – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks],
           'series': [('Solar hours', [P[k][0] for k in ks]), ('Non-solar hours', [P[k][1] for k in ks])],
           'fmt': '0', 'colors': ['FFC000', '336699'], 'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280},
          {'kind': 'bar', 'highlight': {'from': 'FY23', 'to': '8MFY27', 'label': f"Evening peak up from {F['FY23'][1]:.0f}GW (FY23) to {n27:.0f}GW"}, 'title': 'Peak Demand by FY – Solar vs Non-solar Hours, GW', 'cats': list(F),
           'series': [('Solar hours', [v[0] for v in F.values()]), ('Non-solar hours', [v[1] for v in F.values()])],
           'fmt': '0', 'colors': ['FFC000', '336699']}],
-        [f"Since FY21 the daily peak has come in solar hours (FY26: {s26:.0f}GW vs {n26:.0f}GW non-solar), led by daytime AC and farm pumping; ~39GW of rooftop solar also means the true daytime peak is higher than grid data shows",
+        [f"Since FY21 the daily peak has come in solar hours (FY26: {s26:.0f}GW vs {n26:.0f}GW in non-solar hours); non-solar hours = evening and night, when solar is not generating – we call this the evening peak",
          f"In 8MFY27 the non-solar peak rose to a record {n27:.0f}GW (+{pct(n27/n26-1,0)} over FY26), while the solar-hour peak rose to {s27:.0f}GW (+{pct(s27/s26-1,0)})",
          f"On {MAGG[(2026,4)]['non_higher_days']} days in Apr'26 and {MAGG[(2026,7)]['non_higher_days']} days in Jul'26 the evening peak exceeded the daytime peak",
-         "Solar can meet the daytime peak; the non-solar peak has to be met by coal, hydro, gas and storage – this is the real capacity constraint"],
-        SRC, note='Peak demand = maximum demand met in the period + shortage on that day. Jan-19 to Oct-26 from DB Solar-Non-solar sheet; Nov-26 computed from daily data (same definition). FY27 = Apr-Nov 2026.')
+         f"The evening peak has risen by {n27-F['FY23'][1]:.0f}GW since FY23 ({F['FY23'][1]:.0f}GW to {n27:.0f}GW), ~{pct((n27/F['FY23'][1])**(1/4)-1,0)} a year, in line with the daytime peak"],
+        "Source: Grid-India, CEA, Avendus Spark Research. Grid-India peak (incl. shortage) differs slightly from CEA's", note='Peak demand = maximum demand met in the period + shortage on that day. Jan-19 to Oct-26 from DB Solar-Non-solar sheet; Nov-26 computed from daily data (same definition). FY27 = Apr-Nov 2026.')
     # shortages
     ks2 = [k for k in MAGG if (2024, 4) <= k <= (2026, 11) and MAGG[k]['n'] >= 28]
     A = MAGG
@@ -54,13 +54,13 @@ def part_daily(B):
     from data12 import OUT
     dfa = OUT['deficit_annual']
     B.slide('Demand', 'Demand',
-        f"Power Deficit – all-day deficits have vanished (peak deficit ~0% vs 13% in FY10), but evening shortages are back: {tot_non} of 244 days in 8MFY27, up to {A[mx]['non_sh_max']/1000:.1f}GW",
+        f"Power Deficit – all-day deficits are ~0% (13% in FY10), but evening shortages hit {tot_non} of 244 days in 8MFY27, up to {A[mx]['non_sh_max']/1000:.1f}GW",
         [{'kind': 'line', 'title': 'Peak and Energy Deficit (All-day), % of Demand', 'cats': dfa['cats'],
           'series': [('Peak deficit, %', dfa['peak']), ('Energy deficit, %', dfa['energy'])], 'fmt': '0.0%', 'axis_fmt': '0%', 'colors': ['336699', 'C00000'], 'clean': True, 'show_vaxis': True},
          {'kind': 'bar', 'title': 'Maximum Daily Peak Shortage in the Month – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks2],
           'series': [('Solar hours', [A[k]['solar_sh_max'] / 1000 for k in ks2]), ('Non-solar hours', [A[k]['non_sh_max'] / 1000 for k in ks2])],
-          'fmt': '0.0', 'colors': ['FFC000', 'C00000'], 'label_series': ['Non-solar hours'], 'gap': 60}],
-        [f"On an all-day basis India's shortage problem is solved: peak deficit is down from {pct(dfa['peak'][2],0)} in FY10 to ~0% in FY25–26, and energy deficit is below 0.1%",
-         f"The evening is a different story: in 8MFY27 there were shortages in non-solar hours on {tot_non} of 244 days, vs {tot_sol} days in solar hours",
+          'fmt': '0.0', 'colors': ['FFC000', '336699'], 'label_series': ['Non-solar hours'], 'gap': 60}],
+        [f"On an all-day basis deficits have all but gone: peak deficit fell from {pct(dfa['peak'][2],0)} in FY10 to ~0% in FY25–26; energy deficit is below 0.1%",
+         f"The evening is different: in 8MFY27 there were shortages in non-solar hours on {tot_non} of 244 days, vs {tot_sol} days in solar hours",
          f"Evening shortages track demand – {prev2_non} days in Apr–Nov'24, {prev_non} in Apr–Nov'25 (weak demand), {tot_non} in Apr–Nov'26 – and peaked at {A[mx]['non_sh_max']/1000:.1f}GW in {lab(mx)} (shortages on {A[(2026,9)]['non_sh_days']} of 30 days)"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', note='All-day deficits: CEA (Supply Demand rows 11,12). Solar/non-solar shortages computed from daily Grid-India data (Day-wise Peak Demand rows 143-147); Feb 1-14, 2024 missing.')

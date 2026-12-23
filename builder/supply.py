@@ -43,7 +43,7 @@ def part_supply(B, o):
           'series': [(k, [ser[k][i] / ser['Total'][i] for i in range(len(cats))]) for k, _ in keys], 'colors': [x for _, x in keys], 'fmt': '0%',
           'label_series': ['Coal & Lignite', 'Solar'], 'gap': 40,
           'highlight': {'from': 'FY21', 'to': 'Nov-26', 'label': f"Since FY21: coal down from {pct(ser['Coal & Lignite'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Coal & Lignite']/nov['Total'],0)}, solar up from {pct(ser['Solar'][cats.index('FY21')]/ser['Total'][cats.index('FY21')],0)} to {pct(nov['Solar']/nov['Total'],0)}"}}],
-        [f"Two phases: in FY07–17 coal capacity grew {pct(ph['c1'],1)} a year vs {pct(ph['d1'],1)} for peak demand, building a surplus; in FY17–26 coal grew only {pct(ph['c2'],1)} a year vs {pct(ph['d2'],1)} for demand",
+        [f"Coal capacity grew {pct(ph['c1'],1)} a year in FY07–17 (peak demand {pct(ph['d1'],1)}), but only {pct(ph['c2'],1)} a year in FY17–26 (peak demand {pct(ph['d2'],1)})",
          f"Solar is up {nov['Solar']/ser['Solar'][0]:.0f}x to {nov['Solar']:.0f}GW (incl. {rooftop_n/1000:.0f}GW rooftop); coal & lignite at {nov['Coal & Lignite']:.0f}GW ({pct(nov['Coal & Lignite']/nov['Total'],0)}) is still the largest single source",
          f"Non-fossil sources are {pct(nf_n,0)} of capacity (from {pct(nf[0],0)} in FY16) – the 50% target for 2030 was met early, in FY26",
          "The ~7GW fall in coal and gas capacity in Apr'25 was CEA taking long-idle plants off its list – not retirements"],
@@ -83,8 +83,8 @@ def part_supply(B, o):
           'highlight': {'from': 'FY22', 'to': '8MFY27', 'label': f"Solar is {pct(min(sol_sh[5:]),0)}–{pct(max(sol_sh[5:]),0)} of additions since FY22"}}],
         [f"FY26 additions: solar {ad['Solar'][-1]:.0f}GW, coal {ad['Coal & Lignite'][-1]:.1f}GW net, wind {ad['Wind'][-1]:.1f}GW, hydro {ad['Hydro'][-1]:.1f}GW; 8MFY27: solar {ytd8['Solar']:.0f}GW, coal {ytd8['Coal & Lignite']:.1f}GW net (3.7GW commissioned)",
          f"Solar has been {pct(min(sol_sh[5:]),0)}–{pct(max(sol_sh[5:]),0)} of each year's additions since FY22; coal, hydro and nuclear together were only {pct(firm_sh,0)} of FY20–26 additions",
-         "The government's coal target has been raised twice: from 80GW by FY32, to 97GW by FY35 and now 105GW by FY36",
-         "51.8GW of thermal is under construction (CEA, Oct'26): ~15GW is scheduled in FY27–FY29 and ~20GW in FY30; we expect ~26GW by FY30E"],
+         f"8MFY27 has already added {tot_y[-1]:.0f}GW, ~{pct(sol_sh[-1],0)} of it solar",
+         f"Wind added {ad['Wind'][-1]:.1f}GW in FY26, its best year in the series"],
         SRC_CEA_MNRE, note="Net additions = change in installed capacity; FY26 and 8MFY27 exclude CEA's temporary removal of long-outage units (Apr-25, Aug-26). 8MFY27 = Apr-Nov 2026. Plans: PIB, Lok Sabha (Jul-26), CEA Broad Status (Oct-26).")
 
     # ============ 3. Ownership ============
@@ -107,14 +107,13 @@ def part_supply(B, o):
         f"Ownership – private players own {pct(psh[-1],0)} of India's capacity, {pct(priv_re,0)} of it renewables; coal is still ~{pct(gov_coal,0)} owned by central and state utilities",
         [{'kind': 'stacked', 'title': 'Installed Capacity by Owner, GW', 'cats': ocats, 'series': [(s, oc[s]) for s in ('Central', 'State', 'Private')],
           'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '#,##0', 'totals': True, 'gap': 40, 'label_series': ['Private'],
-          'highlight': {'from': 'FY21', 'to': 'Nov-26', 'label': f"Private capacity up from {oc['Private'][ocats.index('FY21')]:.0f}GW (FY21) to {oc['Private'][-1]:.0f}GW (Nov'26), led by renewables"}},
+          'highlight': {'from': 'FY16', 'to': 'Nov-26', 'label': f"Private capacity up from {oc['Private'][0]:.0f}GW (FY16) to {oc['Private'][-1]:.0f}GW (Nov'26), led by renewables"}},
          {'kind': 'line', 'title': 'Private Share of Capacity, %', 'cats': ocats,
-          'series': [('Renewables', ps_re), ('Total', ps_tot), ('Coal & lignite', ps_coal)], 'fmt': '0%', 'colors': ['FFC000', '336699', 'A5A5A5'],
+          'series': [('Renewables', ps_re), ('Total', ps_tot), ('Coal & lignite', ps_coal)], 'fmt': '0%', 'colors': ['92D050', '7F7F7F', '336699'],
           'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 1}],
         [f"Private capacity rose from {oc['Private'][0]:.0f}GW (FY16) to {oc['Private'][-1]:.0f}GW (Nov'26) – from {pct(oc['Private'][0]/tot_o[0],0)} to {pct(psh[-1],0)} of the total – almost entirely through renewables",
          f"Renewables are {pct(psh[4],0)} private; coal & lignite is {pct(psh[0],0)} private and hydro {pct(psh[2],0)} – firm capacity is still mostly government-owned",
-         "New coal is again led by central and state utilities (CEA: of 51.8GW under construction, 30GW is central/state and 21.6GW private)",
-         "CEA's renewables owner split is provisional: central and state renewables jumped in Aug'25 and Jan'26 through reclassification, not new plants"],
+         "CEA's owner split for renewables is provisional: the FY26 dip in the private share is reclassification, not new government plants"],
         SRC_CEA_MNRE, note="FY16/FY20: India - Installed Capacity sheet; FY25, FY26, Nov-26: CEA Installed Capacity Report, utilities (captive excluded). Central includes NTPC/NHPC/NPCIL/DVC etc.; state = state gencos.")
 
     # ============ 4. Generation mix ============
@@ -136,11 +135,11 @@ def part_supply(B, o):
          {'kind': 'stacked100', 'title': 'Generation Mix by Source, % of total', 'cats': g['cats'] + ['8MFY27'],
           'series': mix_ser, 'colors': ['336699', 'A5A5A5', '0A83A9', '4D4D4D', '92D050'], 'fmt': '0%', 'label_series': ['Coal & Lignite', 'Renewables'], 'gap': 40,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Renewables up from {pct(mix_ser[4][1][g['cats'].index('FY21')],0)} (FY21) to {pct(mix_ser[4][1][-1],0)} (8MFY27) of generation; coal {pct(mix_ser[0][1][-1],0)} in 8MFY27"}}],
-        [f"Coal is {pct(mix_ser[0][1][len(g['cats'])-1],0)} of generation (FY26) but ~{pct(o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2],0)} of capacity; renewables rose from {pct(re_sh(0),0)} (FY16) to {pct(re_sh(-1),0)} of generation",
+        [f"Coal is {pct(mix_ser[0][1][len(g['cats'])-1],0)} of generation (FY26) but ~{pct(o['cap']['Coal & Lignite'][-2]/o['cap']['Total'][-2],0)} of capacity; renewables rose from {pct(re_sh(g['cats'].index('FY21')),0)} (FY21) to {pct(re_sh(-1),0)} of generation",
          f"Of the {inct:.0f}bn-unit rise in generation over FY20–26, coal supplied {inc['Coal & Lignite']:.0f}bn units ({pct(inc['Coal & Lignite']/inct,0)}) and solar {inc['Solar']:.0f}bn ({pct(inc['Solar']/inct,0)})",
          f"8MFY27: renewables +{pct(growth[4][1],0)}, nuclear +{pct(growth[3][1],0)} and coal +{pct(growth[0][1],0)} met the demand rebound; hydro fell {pct(-growth[2][1],0)} on a weaker monsoon",
          "At the evening peak coal does even more of the work: ~189GW, about 75% of generation at the 2026 summer non-solar peak (Lok Sabha, Jul'26)"],
-        'Source: Central Electricity Authority, MNRE, Lok Sabha (Parliament replies), Avendus Spark Research', note='Generation: CEA (Generation sheet; solar/wind from Renewables sheet). 8MFY27 = Apr-Nov 2026 vs Apr-Nov 2025. Evening-peak figure: Lok Sabha Starred Q.73, 23-Jul-2026.')
+        'Source: CEA, MNRE, Lok Sabha, Avendus Spark Research. Renewables = solar, wind, other RE (excl. hydro)', note='Generation: CEA (Generation sheet; solar/wind from Renewables sheet). 8MFY27 = Apr-Nov 2026 vs Apr-Nov 2025. Evening-peak figure: Lok Sabha Starred Q.73, 23-Jul-2026.')
 
     # ============ 5. PLF ============
     plf = {x['period']: {} for x in rd('C/thermal_PAF_PLF_annual.csv')}
@@ -156,13 +155,12 @@ def part_supply(B, o):
     B.slide('Capacity', 'Capacity',
         f"Plant Load Factors – coal PLF dipped to {pct(plf['FY26']['All India'],0)} in FY26 and is back to ~{pct(ser_p[0][1][-1],0)} in 8MFY27; renewables are {pct(re_cap[-1],0)} of capacity but {pct(o['re_share_gen'][-1],0)} of generation",
         [{'kind': 'line', 'title': 'Coal & Lignite PLF by Sector, %', 'cats': pyrs + ['8MFY27'], 'series': ser_p, 'fmt': '0%',
-          'colors': ['336699', '0EAFE2', 'A5A5A5', 'FFC000'], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8,
+          'colors': ['7F7F7F', '336699', '0EAFE2', 'FFC000'], 'clean': True, 'show_vaxis': True, 'vmin': 0.4, 'vmax': 0.8,
           'highlight': {'from': 'FY21', 'to': 'FY25', 'label': f"Demand-led recovery: {pct(min(plf['FY21']['All India'], 0.544),0)} in FY21 to {pct(plf['FY25']['All India'],0)} in FY25"}},
          {'kind': 'line', 'title': 'Renewables: Share of Capacity vs Share of Generation, %', 'cats': o['gen']['cats'],
           'series': [('Share of capacity', re_cap), ('Share of generation', o['re_share_gen'])], 'fmt': '0%', 'colors': ['FFC000', '336699'], 'show_vaxis': True, 'vmin': 0, 'vmax': 0.5}],
-        [f"Coal PLF tracks demand: {pct(plf['FY25']['All India'],0)} in FY25, {pct(plf['FY26']['All India'],0)} in FY26 (mild year, strong hydro) and ~{pct(ser_p[0][1][-1],0)} in 8MFY27",
-         f"Private IPPs ({pct(plf['FY26']['Private IPP'],0)} in FY26) now run close to central plants ({pct(plf['FY26']['Central'],0)}) and well above state plants ({pct(plf['FY26']['State'],0)}) – up from {pct(plf['FY21']['Private IPP'],0)} in FY21",
-         f"In FY26 nuclear ran at ~{pct(p['Nuclear'][-1],0)} and hydro at ~{pct(p['Hydro'][-1],0)} (monsoon-driven); solar CUF on CEA data is ~{pct(p['Solar'][-1],0)} and wind ~{pct(p['Wind'][-1],0)}",
+        [f"All sectors dipped in mild FY26 (strong hydro) and recovered in 8MFY27",
+         f"FY26 output per GW of average capacity: nuclear ~{pct(p['Nuclear'][-1],0)} and hydro at ~{pct(p['Hydro'][-1],0)} (monsoon-driven); solar ran ~{pct(p['Solar'][-1],0)} of the time on CEA data and wind ~{pct(p['Wind'][-1],0)}",
          f"Because solar runs only ~{pct(p['Solar'][-1],0)} of the time, renewables at {pct(re_cap[-1],0)} of capacity produce only {pct(o['re_share_gen'][-1],0)} of power – each GW of solar replaces far less than a GW of coal"],
         SRC_CEA_MNRE, note="Coal PLF FY19-FY26: CEA Annual Reports (official); 8MFY27 = average of monthly PLFs Apr-Nov 2026 (PLFs sheet). CEA has not published plant availability (PAF) since FY18 (70.7%). Solar CUF understated as rooftop capacity is not fully captured in generation.")
 
@@ -185,16 +183,15 @@ def part_supply(B, o):
     def at(d, m): return cs[d].get(m)
     lo = min(cdates[-8:], key=lambda d: cs[d]['days_of_stock_derived'])
     B.slide('Capacity', 'Capacity',
-        f"Fuel Position – coal stocks at plants fell to {at(lo,'days_of_stock_derived'):.1f} days in {datetime.date.fromisoformat(lo).strftime("%b'%y")} – the lowest since at least Mar'22; gas supply can run only ~{gas_gw:.0f}GW of India's ~{nov['Gas & Diesel']:.0f}GW of gas plants",
+        f"Fuel Position – coal stocks fell to {at(lo,'days_of_stock_derived'):.1f} days in {datetime.date.fromisoformat(lo).strftime("%b'%y")}, a 4-year low; gas supply can run only ~{gas_gw:.0f}GW of ~{nov['Gas & Diesel']:.0f}GW of gas plants",
         [{'kind': 'line', 'title': 'Coal Stock at Power Plants, Days of Requirement (month-end)', 'cats': clab,
           'series': [('Days of stock', [cs[d]['days_of_stock_derived'] for d in cdates])], 'fmt': '0', 'colors': ['336699'], 'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 24, 'legend': False, 'date_major': 12,
           'highlight': {'from': str(datetime.date(2026, 3, 1)), 'to': str(clab[-1]), 'label': f"2026 drawdown: {at('2026-03-31','days_of_stock_derived'):.0f} days in Mar'26, {at(lo,'days_of_stock_derived'):.1f} in Oct'26"}},
-         {'kind': 'stacked', 'title': 'Natural Gas Supplied to Power Plants, MMSCMD', 'cats': ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26', '7MFY27'],
+         {'kind': 'stacked', 'title': "Natural Gas Supplied to Power Plants, MMSCMD (7MFY27 = Apr–Oct'26)", 'cats': ['FY20', 'FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26', '7MFY27'],
           'series': [('Domestic gas', gdom), ('Imported LNG', grl)], 'colors': ['336699', '0EAFE2'], 'fmt': '0.0', 'totals': True, 'label_series': ['Domestic gas']}],
-        [f"Coal stock at plants fell from {at('2026-03-31','coal_stock_total'):.0f}MT ({at('2026-03-31','days_of_stock_derived'):.0f} days) in Mar'26 to {at(lo,'coal_stock_total'):.0f}MT ({at(lo,'days_of_stock_derived'):.1f} days) in {datetime.date.fromisoformat(lo).strftime("%b'%y")}, with {at(lo,'plants_critical_stock_count'):.0f} plants critical – below the FY23 crisis low ({at('2022-04-30','days_of_stock_derived'):.0f} days)",
+        [f"Coal stock at plants fell from {at('2026-03-31','coal_stock_total'):.0f}MT ({at('2026-03-31','days_of_stock_derived'):.0f} days) in Mar'26 to {at(lo,'coal_stock_total'):.0f}MT ({at(lo,'days_of_stock_derived'):.1f} days) in {datetime.date.fromisoformat(lo).strftime("%b'%y")}, with {at(lo,'plants_critical_stock_count'):.0f} plants critical – below the previous low of {min(cs[d]['days_of_stock_derived'] for d in cdates if d < '2026'):.1f} days ({datetime.date.fromisoformat(min((d for d in cdates if d < '2026'), key=lambda d: cs[d]['days_of_stock_derived'])).strftime("%b'%y")})",
          f"The drawdown came as coal plants ran hard through a hot, dry 2026 with weak hydro – the same months as the evening shortages; stocks are rebuilding ({at(cdates[-1],'days_of_stock_derived'):.0f} days by mid-Dec'26)",
-         f"Gas to power has fallen from {gtot[0]:.0f} to ~{gtot[-1]:.0f} MMSCMD since FY20 – enough to run only ~{gas_gw:.0f}GW at full load, so most gas capacity is stranded for lack of affordable fuel",
-         "Fuel, not just capacity, limits how much firm power is actually available on a peak evening"],
+         f"Gas to power has fallen from {gtot[0]:.0f} to ~{gtot[-1]:.0f} MMSCMD since FY20 – enough to run only ~{gas_gw:.0f}GW round the clock at full load, so most gas capacity sits idle for lack of affordable fuel"],
         'Source: CEA (daily coal stock report), PPAC, Avendus Spark Research',
         note="Days of stock = stock / daily requirement at 85% PLF (CEA prints no all-India days figure). Critical = stock below 25% of normative. Gas: PPAC sectoral consumption; FY25-26 provisional; 7MFY27 = Apr-Oct 2026 average. Full-load conversion assumes ~4.5 MMSCMD per GW.")
 
@@ -210,15 +207,13 @@ def part_supply(B, o):
     sp_n = [f - e for f, e in zip(firm, evening)]; sp_a = [f - e for f, e in zip(firm_adj, evening)]
     gf = (firm[-1] / firm[0]) ** (1 / 6.67) - 1; ge = (evening[-1] / evening[0]) ** (1 / 7) - 1
     B.slide('Capacity', 'Capacity',
-        f"Supply Position at Peak – plants that can run after sunset grew {pct(gf,1)} a year since FY20 vs {pct(ge,0)} for the evening peak; the spare firm capacity above the evening peak has shrunk from {sp_n[0]:.0f}GW to {sp_n[-1]:.0f}GW",
+        f"Supply at the Evening Peak – firm capacity grew {pct(gf,1)} a year since FY20 vs ~{pct(ge,0)} for the evening peak; spare margin fell from {sp_n[0]:.0f}GW to {sp_n[-1]:.0f}GW",
         [{'kind': 'bar', 'title': 'Firm Capacity (Coal, Gas, Hydro, Nuclear) vs Evening (Non-solar) Peak Demand, GW', 'cats': [p_ for p_, _ in pts],
-          'series': [('Firm capacity', firm), ('Evening peak demand', evening)], 'fmt': '0', 'colors': ['336699', 'C00000'], 'neg_red': False},
+          'series': [('Firm capacity', firm), ('Evening peak demand', evening)], 'fmt': '0', 'colors': ['A5A5A5', '336699'], 'neg_red': False},
          {'kind': 'bar', 'title': 'Spare Firm Capacity above the Evening Peak (firm capacity less evening peak), GW', 'cats': [p_ for p_, _ in pts],
-          'series': [('Spare firm capacity, GW', sp_n)], 'fmt': '0', 'colors': ['336699'], 'neg_red': False, 'legend': False,
-          'highlight': {'from': 'FY20', 'to': '8MFY27', 'label': f"Spare capacity down from {sp_n[0]:.0f}GW in FY20 to {sp_n[-1]:.0f}GW in 8MFY27"}}],
+          'series': [('Spare firm capacity, GW', sp_n)], 'fmt': '0', 'colors': ['A5A5A5'], 'neg_red': False, 'legend': False}],
         [f"Firm capacity rose from {firm[0]:.0f}GW to {firm[-1]:.0f}GW since FY20, while the evening peak rose from {evening[0]:.0f}GW to {evening[-1]:.0f}GW",
          f"The spare margin has fallen from {sp_n[0]:.0f}GW ({pct(sp_n[0]/evening[0],0)} of the peak) to {sp_n[-1]:.0f}GW ({pct(sp_n[-1]/evening[-1],0)}); counting only the gas plants that gas supply can actually run, it is ~{sp_a[-1]:.0f}GW – before plant breakdowns and low coal stocks",
-         f"In the daytime India has spare capacity – {nov['Solar']:.0f}GW of solar covers the midday peak; after sunset the cushion is thin, hence evening shortages on 167 of 244 days in 8MFY27",
-         "Pumped storage (7.4GW operating, 16.8GW under construction) and ~17GWh of batteries help, but are still small relative to a 256GW evening peak"],
+         "In the daytime solar adds supply and shortages are rare (20 of 244 days in 8MFY27); after sunset the cushion is thin – shortages on 167 days"],
         SRC_CEA_MNRE.replace('MNRE', 'Grid-India, PPAC'),
         note="Firm capacity = coal & lignite + gas + large hydro (incl. pumped storage) + nuclear, nameplate, at March of each FY (Nov-26 for 8MFY27). Evening peak = highest non-solar-hour demand of the year (Grid-India daily data). Gas-adjusted: gas capacity limited to what PPAC gas supply can run (4.5 MMSCMD/GW). No plant-availability adjustment (CEA has not published PAF since FY18). From Apr-25 CEA temporarily removed ~7.3GW of long-idle units.")

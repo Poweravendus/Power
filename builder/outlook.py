@@ -40,16 +40,15 @@ def coal_outlook(B):
     after30 = sum(float(D['coal_add'][s_].get(f) or 0) for s_ in ('Central', 'State', 'Private') for f in ('FY31', 'FY32', 'FY33', 'FY34'))
     B.slide('Thermal', 'Capacity',
         f"Coal Outlook – capacity rises from {c26:.0f}GW (FY26) to {c31:.0f}GW by FY30E; only ~{early/3:.1f}GW a year arrives in FY27E–FY29E before {late:.0f}GW lands in FY30E",
-        [{'kind': 'stacked', 'title': 'Coal & Lignite Capacity by Sector, GW (year end)', 'cats': C,
+        [{'kind': 'stacked', 'title': "Coal & Lignite Capacity by Sector, GW (year end, net of retirements; differs slightly from CEA's installed base)", 'cats': C,
           'series': [(s, ser(r, ALL)) for s, r, _ in sec], 'colors': [c for *_, c in sec], 'fmt': '0', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{c31-c26:.0f}GW in FY27E–FY30E"}},
          {'kind': 'stacked', 'title': 'Coal & Lignite Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in FC],
           'series': [(s, addv[s]) for s, *_ in sec], 'colors': [c for *_, c in sec], 'fmt': '0.0;-0.0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY27E', 'to': 'FY29E', 'label': f"~{early/3:.1f}GW a year"}}],
         [f"By FY30E, central PSUs add {sum(addv['Central']):.1f}GW, state gencos {sum(addv['State']):.1f}GW and private developers {sum(addv['Private']):.1f}GW, including 3.7GW of stalled plants revived through insolvency",
-         f"FY27E–FY29E add {early:.1f}GW in all, while the evening peak grows ~{sum(eve[:3])/3:.0f}GW a year – new coal covers less than a third of the rise",
-         f"FY30E brings {late:.0f}GW, mostly NTPC and Adani units, and a further ~{after30:.0f}GW of under-construction and announced coal is due after FY30; on India's record (52% of target delivered since FY18), some of it will slip",
-         "Coal runs at ~70% in FY27E–FY28E while new capacity lags demand; as solar takes more of the daytime, coal's main job becomes being available at the evening peak"],
+         f"FY27E–FY29E add only {early:.1f}GW in all (~{early/3:.1f}GW a year), below the 8.5GW net added in FY26 alone",
+         f"FY30E brings {late:.0f}GW, mostly NTPC and Adani units, and a further ~{after30:.0f}GW of under-construction and announced coal is due after FY30; on India's record (52% of target delivered since FY18), some of it will slip"],
         SRC_CEA, note="Demand-supply model (21-Dec-2026), 'Model with Storage' rows 113-116 and UC sheet rows 196-199. Our date = CEA Broad Status (Oct-26) anticipated date + 3 months; NCLT revivals and company-announced units on company timelines. Capacity net of retirements.")
 
 
@@ -66,7 +65,7 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
     fx, hr = 93.63, 7.0   # Nov-26 Rs/USD, US Federal Reserve H.10 (FRED EXINUS)
     spot_cost = jkm[-1] * hr * fx / 1000; term_cost = jlc[-1] * hr * fx / 1000
     B.slide('Thermal', 'Capacity',
-        f"Gas – ~19GW running at ~{pct(gp[-1],0)} PLF; spot LNG has jumped to ${jkm[-1]:.0f}/MMBtu (JKM, Nov'26), so gas fuel cost alone is Rs{term_cost:.0f}–{spot_cost:.0f}/kWh and stays a peak-month backstop",
+        f"Gas – ~19GW of plants run at ~{pct(gp[-1],0)} PLF; with spot LNG at ${jkm[-1]:.0f}/MMBtu, fuel alone costs Rs{term_cost:.0f}–{spot_cost:.0f}/kWh",
         [{'kind': 'barline', 'title': 'Gas Capacity (GW) and PLF (%)', 'cats': cats,
           'series': [('Gas capacity, GW', gc), ('PLF, %', gp, 'line')], 'fmt': '0.0', 'line_min': -0.5, 'line_max': 0.3},
          {'kind': 'line', 'title': 'Gas and LNG Prices, USD/MMBtu (monthly average)', 'cats': mcat,
@@ -75,8 +74,8 @@ def gas_slide(B, OUT, fy_plf, M, MON, idx):
           'highlight': {'from': str(mcat[i25]), 'to': str(mcat[-1]), 'label': f"JKM ${jkm[i25]:.0f} to ${jkm[-1]:.0f} in a year"}}],
         [f"Gas PLF fell from ~23% in FY17–FY21 to 11–15% in FY23–FY26; it is ~{pct(gp[-1],0)} in 8MFY27 as plants were run for the summer and evening peaks",
          f"Asian spot LNG (JKM) rose from ${jkm[i25]:.0f} to ${jkm[-1]:.0f}/MMBtu between Nov'25 and Nov'26, in line with Europe (TTF ${ttf[-1]:.0f}); term LNG on oil-linked contracts is ~${jlc[-1]:.0f}/MMBtu",
-         f"Fuel alone costs a gas plant ~Rs{term_cost:.0f}/kWh on term LNG and ~Rs{spot_cost:.0f}/kWh on spot cargoes – above the ~Rs7/kWh average evening price on IEX and the Rs10/kWh price cap, so gas runs only when directed",
-         "MoP kept ~10GW of gas on standby for summer 2026 evenings; with no new gas plants being built, gas remains a ~10GW evening backstop, not a growing source"],
+         f"Fuel alone costs ~Rs{term_cost:.0f}/kWh on term LNG and ~Rs{spot_cost:.0f}/kWh on spot – above exchange prices (~Rs7/kWh evening average, Rs10/kWh cap), so gas runs only when the government directs it",
+         "The Power Ministry kept ~10GW of gas on standby for summer 2026 evenings – ~22 MMSCMD runs ~5GW round the clock or ~10GW for half the day"],
         'Source: Bloomberg, World Bank, CEA, Ministry of Power, IEX, Avendus Spark Research',
         note="Gas PLF: CEA (PLFs row 17), FY = average of monthly values. Prices: Bloomberg (AJKMM1 OECM Index JKM M1 swap, TTFUM1 Index Dutch TTF in USD/MMBtu, NGUSHHUB Index Henry Hub), monthly averages to Nov-26; Japan LNG import price from World Bank Pink Sheet (Dec-2026). Fuel cost = price x 7,000 Btu/kWh x Rs93.63/USD (Nov-26, US Fed H.10) (excl. regas and transport). MoP summer 2026 directions (PIB, Mar-26).")
 
@@ -110,8 +109,8 @@ def hydro_uc(B):
           'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"{by31:.1f}GW by FY30E"}},
          {'kind': 'hbar', 'title': 'Largest Hydro Projects Under Construction, GW (expected year of completion)', 'cats': [f"{k.replace('Tato - II', 'Tato-II').replace('Teesta St. VI NHPC', 'Teesta VI (NHPC)').replace('Teesta St. VI', 'Teesta VI')} ({yl(v[1])})" for k, v in top],
           'series': [('Capacity, GW', [v[0] / 1000 for _, v in top])], 'fmt': '0.00', 'gap': 40}],
-        [f"Central PSUs (NHPC, NEEPCO, SJVN, THDC, NTPC) build {cen:.1f}GW of the {tot:.1f}GW",
-         "Subansiri Lower has 5 of 8 units running (NHPC, Oct'26; CEA's Nov'26 list still shows 1.25GW to come), the rest due by Mar'27; Kiru, Pakal Dul and Polavaram follow; NHPC targets Dibang (2.9GW) by Feb'32",
+        [f"Central PSUs (NHPC, NEEPCO, SJVN, THDC, NTPC) are building {cen:.1f}GW of the {tot:.1f}GW (~{cen/tot*100:.0f}%)",
+         "Subansiri Lower (2GW) has 5 of 8 units running; the last units follow in FY27E–FY28E (NHPC target: Mar'27); Kiru, Pakal Dul and Polavaram come next; Dibang (2.9GW) is due only by Feb'32",
          "Large hydro slips: Subansiri Lower was halted by protests in 2011–19 and its cost rose from Rs62.9bn to ~Rs300bn; four J&K Chenab projects run ~3.5 years late (slope failure, land, agitation)",
          "At ~1.5–2GW a year, hydro cannot carry the evening peak – pumped storage is the faster-growing part"],
         'Source: CEA, NHPC, Parliament replies, media reports, Avendus Spark Research',
@@ -127,16 +126,16 @@ def psp(B):
     by31 = sum(x['mw'] for x in P if x['fy'] and int(x['fy'][2:]) <= 30) / 1000
     f3031 = sum(x['mw'] for x in P if x['fy'] == 'FY30') / 1000
     B.slide('Hydro', 'Renewables',
-        f"Pumped Storage – {tot:.1f}GW in the pipeline vs 7.4GW installed today (only ~3.3GW of it pumps; the rest runs as hydro); {by31:.1f}GW of it arrives by FY30E ({f3031+1e-6:.1f}GW in FY30E alone), led by private developers",
+        f"Pumped Storage – {tot:.1f}GW in the pipeline vs 7.4GW installed; {by31:.1f}GW arrives by FY30E, {f3031+1e-6:.1f}GW of it in FY30E, mostly private",
         [{'kind': 'bar', 'title': "Pumped Storage Projects by CEA Stage, GW (Nov'26)", 'cats': ['In operation', 'Under construction', 'DPR concurred', 'Survey & investigation'],
           'series': [('Capacity, GW', [7.43, 16.82, 10.40, 84.0])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'stacked', 'title': 'Pumped Storage Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs] + ['After FY30'],
           'series': [(s, add[s]) for s in add], 'colors': [NAVY, LB, AMB], 'fmt': '0.0;-0.0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY30E', 'to': 'FY30E', 'label': f"{f3031+1e-6:.1f}GW in FY30E"}}],
-        ["CEA counts 12 projects (16.8GW) under construction; the pipeline adds Tehri's last unit, Shirawta (1.8GW) and Kandhaura (1.5GW)",
+        [f"The {tot:.1f}GW pipeline = 16.8GW under construction (CEA, 12 projects) plus Tehri's last unit, Shirawta (1.8GW) and Kandhaura (1.5GW)",
          f"Private developers hold {priv:.1f}GW: Greenko 3.5GW, Torrent 3GW, JSW 3GW, Tata Power 2.8GW, Adani Green 2GW",
          f"Only {by31 - f3031:.1f}GW comes before FY30E (Chitravathi, Gandhi Sagar); Tata targets Bhivpuri in H1 CY29; Torrent's 3GW Karjat is at an early stage and faces local opposition over tree felling",
-         "MoP guidelines size pumped storage for 6+ hours of discharge vs up to 4 hours for batteries; CEA lists another 94GW at early stages"],
+         "Of the 7.4GW installed, only ~3.3GW runs in pumping mode; the rest runs as conventional hydro. MoP guidelines size new plants for 6+ hours of discharge"],
         'Source: CEA, Ministry of Power, company filings, media reports, Avendus Spark Research',
         note="CEA Status of Pumped Storage Development (Nov-2026); expected years from the demand-supply model. Company timelines: Tata Power (Q2FY27), Adani Green (Q2FY27), Torrent Power (Nov-26) disclosures; Gandhi Sagar Dec'26 target (PIB/CEA, Jul-26). Karjat opposition: Newslaundry (28-Oct-26), Construction World. MoP Guidelines to Promote Development of Pump Storage Projects (Apr-2023).")
 
@@ -154,11 +153,11 @@ def hydro_outlook(B):
           'series': [('Hydro', hy), ('Pumped storage', hist_ps)], 'colors': [NAVY, LB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{t31-t26:.0f}GW by FY30E"}},
          {'kind': 'stacked', 'title': 'Hydro and Pumped Storage Available at the Evening Peak, GW', 'cats': [lab(f) for f in fys(26, 30)],
-          'series': [('Hydro (57% of capacity)', eh), ('Pumped storage (100%)', ep)], 'colors': [NAVY, LB], 'fmt': '0', 'totals': True, 'label_series': []}],
-        [f"Hydro capacity rises ~{(hy[-1]-hy[ALL.index('FY27')])/3:.1f}GW a year to FY30E; the FY27 step reflects 3.8GW of older pumped storage plants that run as conventional hydro, counted in hydro",
-         f"Pumped storage adds {padd_tot:.1f}GW in FY27E–FY30E, reaching {ps[-1]:.1f}GW; FY30E alone adds {ps[ALL.index('FY30')]-ps[ALL.index('FY29')]:.1f}GW",
+          'series': [('Hydro (57% available at peak)', eh), ('Pumped storage (100%)', ep)], 'colors': [NAVY, LB], 'fmt': '0', 'totals': True, 'label_series': []}],
+        [f"Hydro grows ~{(hy[-1]-hy[ALL.index('FY26')])/4:.1f}GW a year to {hy[-1]:.0f}GW by FY30E. Pumped storage here counts only plants that pump ({ps[ALL.index('FY26')]:.1f}GW in FY26); ~{7.43-ps[ALL.index('FY26')]:.0f}GW of older pumped storage runs as hydro and is shown in hydro",
+         f"Pumped storage adds {padd_tot:.1f}GW in FY27E–FY30E, reaching {ps[-1]:.1f}GW; FY30E alone adds {ps[ALL.index('FY30')]-ps[ALL.index('FY29')]+1e-6:.1f}GW",
          f"At the evening peak, hydro and pumped storage together provide ~{eh[0]+ep[0]:.0f}GW today and ~{eh[-1]+ep[-1]:.0f}GW by FY30E",
-         f"Hydro energy output depends on the monsoon: FY27E output is {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)} below FY26 after the weak 2026 monsoon and should recover in FY28E with a normal monsoon"],
+         f"Most of the gain at the evening peak comes from pumped storage (+{ep[-1]-ep[0]:.0f}GW by FY30E); hydro adds ~{eh[-1]-eh[0]:.0f}GW"],
         SRC_CEA, note="Demand-supply model rows 119 (hydro), 125 (pumped storage), 229 (hydro evening factor 56.9%), 262 (hydro generation). Evening availability uses the average of opening and closing capacity.")
 
 
@@ -179,10 +178,10 @@ def nuclear_outlook(B):
         f"Nuclear Outlook – RAPP-8 and the fast breeder (FY28E) and Kudankulam 3–4 (FY29E–FY30E) take capacity from {mv(120,'FY26')/1000:.1f}GW to {mv(120,'FY30')/1000:.1f}GW by FY30E",
         [{'kind': 'bar', 'title': 'Nuclear Installed Capacity, GW (year end)', 'cats': cats, 'series': [('Nuclear capacity, GW', ser(120, fl))], 'fmt': '0.0', 'gap': 50,
           'highlight': {'from': 'FY27E', 'to': 'FY30E', 'label': f"+{(mv(120,'FY30')-mv(120,'FY26'))/1000:.1f}GW in four years"}}],
-        [f"FY27E–FY30E adds {(mv(120,'FY30')-mv(120,'FY26'))/1000:.1f}GW (~{(mv(120,'FY30')-mv(120,'FY26'))/4000:.1f}GW a year), against ~0.3GW a year over FY16–FY26: RAPP-8 (0.7GW) and the fast breeder (0.5GW) in FY28E, Kudankulam-3 in FY29E and Kudankulam-4 in FY30E",
-         "Kudankulam 3–4 come in FY29E–FY30E, later than the official 2026-27 target, given Russian supply problems; Kudankulam 5–6, Gorakhpur and Mahi Banswara come after FY30",
+        [f"~{(mv(120,'FY30')-mv(120,'FY26'))/4000:.1f}GW a year in FY27E–FY30E vs ~0.3GW a year over FY16–FY26",
+         "Kudankulam 3–4 come in FY29E–FY30E, later than the official 2026-27 target, given Russian supply problems; Kudankulam 5–6, Gorakhpur and Mahi Banswara all come after FY30",
          f"Generation rises to ~{mv(263,'FY30')/1000:.0f}bn units by FY30E (FY26: {mv(263,'FY26')/1000:.0f}bn units), still ~{pct(mv(263,'FY30')/mv(270,'FY30'),0)} of India's power",
-         f"At the evening peak nuclear provides ~{avg2(120,'FY30')*mv(230,'FY30')/1000:.0f}GW by FY30E (~{pct(mv(230,'FY30'),0)} of capacity available, after refuelling outages) – steady, but small next to coal and storage"],
+         f"At the evening peak nuclear provides ~{avg2(120,'FY30')*mv(230,'FY30')/1000:.0f}GW by FY30E (~{pct(mv(230,'FY30'),0)} of capacity, after refuelling outages) – steady but small"],
         'Source: CEA, NPCIL, Parliament Standing Committee on Energy, media, Avendus Spark Research', layout='1',
         note="Kudankulam 3-4: Parliamentary Committee report via The Federal (2026). Demand-supply model row 120 and nuclear unit list ('Under Construction Power Plants' rows 173-183). Official dates from CEA/NPCIL.")
 
@@ -194,15 +193,15 @@ def solar_plf(B):
     capsh = [mv(165, f) for f in fl]
     gensh = [mv(265, f) / mv(270, f) for f in fl]
     B.slide('Solar', 'Renewables',
-        f"Solar Generation – in FY26 solar was {pct(capsh[-1],0)} of India's capacity but only {pct(gensh[-1],0)} of generation; the fleet runs at ~{pct(plf[-1],0)} PLF, below what large utility plants achieve",
+        f"Solar Generation – solar is {pct(capsh[-1],0)} of capacity but only {pct(gensh[-1],0)} of generation (FY26); the fleet runs at ~{pct(plf[-1],0)} PLF",
         [{'kind': 'barline', 'title': 'Solar Generation (bn units) and Fleet PLF (%)', 'cats': fl,
           'series': [('Solar generation, bn units', gen), ('Fleet PLF, %', plf, 'line')], 'fmt': '0', 'line_min': -0.3, 'line_max': 0.25},
          {'kind': 'line', 'title': 'Solar Share of Installed Capacity vs Share of Generation, %', 'cats': fl,
           'series': [('Share of capacity', capsh), ('Share of generation', gensh)], 'fmt': '0%', 'colors': [AMB, NAVY], 'vmin': 0, 'vmax': 0.35, 'show_vaxis': True}],
         [f"Solar generation rose from {gen[0]:.0f}bn units in FY17 to {gen[-1]:.0f}bn units in FY26; it now covers {pct(gensh[-1],0)} of India's generation",
-         f"Fleet PLF (generation / average capacity) is ~{pct(plf[-1],1)}; part of the gap to new utility plants is curtailment – Rajasthan held back output from >4GW of commissioned plants in 2026",
-         "Large utility plants run higher than the fleet average – e.g. JSW Energy's solar portfolio at 19% PLF in Q2FY27 (company filings), in the monsoon quarter",
-         "Solar produces nothing after sunset, so each GW of solar adds energy but no evening-peak capacity – that is the job of storage"],
+         f"The fleet PLF (generation / average capacity, ~{pct(plf[-1],1)} in FY26) is held down partly by curtailment – Rajasthan held back output from >4GW of plants in 2026",
+         "Newer large plants do better – JSW Energy's solar ran at 19% PLF in Q2FY27, even in the monsoon quarter",
+         "Solar produces nothing after sunset, so it adds energy but not evening-peak capacity"],
         SRC_M, note="Demand-supply model history: solar generation row 265, fleet PLF row 202, capacity share row 165; generation share = solar / gross generation (row 270).")
 
 
@@ -217,17 +216,17 @@ def re_pipeline(B, RB=None):
     built27 = (rm['29']['FY27'] + rm['68']['FY27']) / 1000; due27s = rm['16']['FY27'] / 1000 + rm['56']['FY27'] / 1000; due27c = sum(v[t][0] for t in v)
     st = U['state']; top2 = st[0][1] + st[1][1]
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction (CEA, Sep'26); developers expect {due2:.0f}GW in FY27–FY28, we expect less than half of that",
+        f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction; developers expect {due27c:.0f}GW in FY27 ({due27s:.0f}GW incl. overdue), vs ~{built27:.0f}GW in FY27E",
         [{'kind': 'stacked', 'title': 'Under-construction Utility RE by CEA Anticipated Year, GW', 'cats': yrs,
           'series': [(t, v[t]) for t in v], 'colors': [AMB, GRN, LB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY27', 'to': 'FY28', 'label': f"{due2:.0f}GW due in two years"}},
          {'kind': 'hstacked', 'title': 'CEA-tracked Utility RE Projects by Type: Commissioned vs Under Construction, GW', 'cats': [f"{t} ({(ty[t][1]+ty[t][2])/1000:.0f}GW)" for t in ('Wind', 'Hybrid', 'Solar')],
           'series': [('Commissioned', [ty[t][1] / 1000 for t in ('Wind', 'Hybrid', 'Solar')]), ('Under construction', [ty[t][2] / 1000 for t in ('Wind', 'Hybrid', 'Solar')])],
-          'colors': [NAVY, AMB], 'fmt': '0.0', 'label_series': ['Commissioned', 'Under construction']}],
+          'colors': [NAVY, 'BFBFBF'], 'fmt': '0.0', 'label_series': ['Commissioned', 'Under construction']}],
         [f"CEA tracks {U['n']} utility projects: {tot_aw:.0f}GW awarded, {tot_cm:.0f}GW already commissioned and {tot_uc:.0f}GW still being built (~{tot_aw-tot_cm-tot_uc:.0f}GW not yet started; solar {ty['Solar'][2]/1000:.0f}GW, hybrid {ty['Hybrid'][2]/1000:.0f}GW, wind {ty['Wind'][2]/1000:.0f}GW)",
-         f"Rajasthan and Gujarat hold {top2/1000:.0f}GW ({pct(top2/(tot_uc*1000),0)}) of it – where transmission and land are the binding constraints",
-         f"Developer dates are optimistic: we expect ~{built27:.0f}GW of utility solar and wind in FY27E against {due27s:.0f}GW due on developer dates (incl. overdue projects); ~44GW of awards lack signed power sale agreements and developers cite grid delays",
-         "Most awards since FY25 are complex tenders (FDRE, RTC, solar+storage) built to deliver firm power"],
+         f"Rajasthan and Gujarat hold {top2/1000:.0f}GW ({pct(top2/(tot_uc*1000),0)}) of it – where grid access is the main constraint",
+         f"Developer dates are optimistic: ~{built27:.0f}GW of utility solar and wind is likely in FY27E against {due27s:.0f}GW due on developer dates (incl. overdue projects)",
+         f"{due2:.0f}GW is due in FY27–FY28 on CEA dates – {pct(due2/tot_uc,0)} of the pipeline in two years"],
         'Source: CEA, MNRE, Ministry of Power, company filings, Avendus Spark Research',
         note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). Build rates and oversizing: Power DB 'RE Model' sheet rows 13-30 and 53-69.")
 
@@ -264,7 +263,7 @@ SRC_BESS = 'Source: SECI, NTPC, NHPC, SJVN, State agencies, Ministry of Power, c
 
 
 def bess_awards(B):
-    cats = ['FY23', 'FY24', 'FY25', 'FY26', "FY27YTD (Dec'26)"]
+    cats = ['FY23', 'FY24', 'FY25', 'FY26', "FY27 YTD (to Dec'26)"]
     sa, sol, hyb, fd, pk, rtc, tot = (_hist(r) for r in (16, 17, 18, 19, 20, 21, 22))
     re_ = [a + b + c + d + e for a, b, c, d, e in zip(sol, hyb, fd, pk, rtc)]
     cen = _hist(100); stt = [t - c for t, c in zip(_hist(116), cen)]
@@ -280,11 +279,11 @@ def bess_awards(B):
           'series': [('Standalone BESS', sa), ('Solar / hybrid + storage', [a + b for a, b in zip(sol, hyb)]), ('FDRE', fd), ('RTC and peak power', [a + b for a, b in zip(rtc, pk)])],
           'colors': [NAVY, AMB, LB, ORG], 'fmt': '0.0;-0.0;;', 'label_series': []},
          {'kind': 'stacked', 'totals': True, 'title': 'Storage Awarded: Central (Pan-India) vs State Tenders, GWh', 'cats': cats,
-          'series': [('Central agencies (SECI, NTPC, NHPC, SJVN)', cen), ('State tenders', stt)], 'colors': [NAVY, LB], 'fmt': '0.0;-0.0;;'}],
-        [f"Standalone BESS: {sa[3]:.1f}GWh in FY26 and {sa[4]:.1f}GWh in FY27 YTD; storage inside RE projects (solar+storage, FDRE, RTC, peak) adds {re_[3]:.1f}GWh and {re_[4]:.1f}GWh",
-         f"State tenders took {stt[4]/tot[4]*100:.0f}% of FY27 YTD awards (from {stt[3]/tot[3]*100:.0f}% in FY26), led by {stl[0][0]} ({stl[0][1]:.1f}GWh) and {stl[1][0]} ({stl[1][1]:.1f}GWh); a new Rs145bn scheme (Nov-26) funds 30GWh of BESS and 60GWh of pumped storage",
-         f"Since FY23, {cum[0][0].upper() if cum[0][0]=='Acme' else cum[0][0]} has won the most ({cum[0][1]:.1f}GWh), followed by {cum[1][0]} ({cum[1][1]:.1f}GWh), {cum[2][0]} ({cum[2][1]:.1f}GWh) and {cum[3][0]} ({cum[3][1]:.1f}GWh); in FY27 YTD, {y27[0][0]} ({y27[0][1]:.1f}GWh) and {y27[1][0]} ({y27[1][1]:.1f}GWh) lead",
-         f"{allt:.0f}GWh awarded against {ops_t:.1f}GWh commissioned by Dec-26 – most of the build-out is still ahead"],
+          'series': [('Central agencies (SECI, NTPC, NHPC, SJVN)', cen), ('State tenders', stt)], 'colors': [NAVY, GRY], 'fmt': '0.0;-0.0;;'}],
+        [f"Standalone BESS: {sa[3]:.1f}GWh in FY26 and {sa[4]:.1f}GWh in FY27 YTD; storage bundled with RE (solar+storage, FDRE, RTC, peak) added {re_[3]:.1f}GWh and {re_[4]:.1f}GWh",
+         f"State tenders took {stt[4]/tot[4]*100:.0f}% of FY27 YTD awards (from {stt[3]/tot[3]*100:.0f}% in FY26), led by {stl[0][0]} ({stl[0][1]:.1f}GWh) and {stl[1][0]} ({stl[1][1]:.1f}GWh); a new Rs145bn scheme (Nov'26) funds 30GWh of BESS and 60GWh of pumped storage",
+         f"Since FY23, {cum[0][0].upper() if cum[0][0]=='Acme' else cum[0][0]} has won the most ({cum[0][1]:.1f}GWh), followed by {cum[1][0]} ({cum[1][1]:.1f}GWh), {cum[2][0]} ({cum[2][1]:.1f}GWh) and {cum[3][0]} ({cum[3][1]:.1f}GWh)",
+         f"{allt:.0f}GWh awarded against {ops_t:.1f}GWh commissioned by Dec'26 – most of the build-out is still ahead"],
         SRC_BESS,
         note="India BESS Database (user file), 'Historical Analysis': MWh by category rows 16-22, player MWh rows 39-50, state MWh rows 100-116 (Pan India = central agencies). FDRE/RTC awards without storage in the tender use the database's ratio (FDRE 2.46 / RTC 4.0 MWh per MW). VGF: Ministry of Power 30GWh (Jun-25); Cabinet 4-Nov-26 Rs14,500cr for 92GWh (30GWh BESS, 60GWh PSP, 2GWh other; FY27-FY31).")
 
@@ -310,18 +309,18 @@ def bess_commissioned(B):
     fy = collections.defaultdict(float); dev = collections.defaultdict(float); mw = 0.0
     for o in ops:
         fy[int(o[12])] += float(o[8] or 0) / 1000; dev[o[1] or o[0]] += float(o[8] or 0) / 1000; mw += float(o[10] or 0)
-    yrs = [y for y in sorted(fy) if y >= 2024]; cats = [f'FY{y % 100:02d}' if y < 2027 else 'FY27YTD' for y in yrs]
+    yrs = [y for y in sorted(fy) if y >= 2024]; cats = ['FY24–FY25'] + [f'FY{y % 100:02d}' if y < 2027 else "FY27 YTD (to Dec'26)" for y in yrs[2:]]
     devs = sorted(dev.items(), key=lambda kv: kv[1])[-10:]
     tot = sum(fy.values()); top2 = dev['Adani Green'] + dev['ACME Solar']
     B.slide('Storage', 'Renewables',
         f"BESS Commissioning – {fy[2027]:.1f}GWh commissioned in FY27 so far, five times FY26's {fy[2026]:.1f}GWh; India now has {tot:.1f}GWh, led by Adani Green and ACME",
-        [{'kind': 'bar', 'title': 'BESS Commissioned by Year, GWh', 'cats': cats, 'series': [('Commissioned, GWh', [fy[y] for y in yrs])], 'fmt': '0.0;-0.0;;', 'colors': [NAVY], 'gap': 60},
-         {'kind': 'hbar', 'title': 'BESS Commissioned by Developer, GWh (cumulative, Dec-26)', 'cats': [k for k, _ in devs],
+        [{'kind': 'bar', 'title': 'BESS Commissioned by Year, GWh', 'cats': cats, 'series': [('Commissioned, GWh', [fy[2024] + fy[2025]] + [fy[y] for y in yrs[2:]])], 'fmt': '0.0;-0.0;;', 'colors': [NAVY], 'gap': 60},
+         {'kind': 'hbar', 'title': "BESS Commissioned by Developer, GWh (cumulative, Dec'26)", 'cats': [k for k, _ in devs],
           'series': [('Commissioned, GWh', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
         [f"{fy[2027]:.1f}GWh has been commissioned in FY27 to date, including Adani Green's 3.5GWh Khavda block (8-Dec-26), against {fy[2026]:.1f}GWh in FY26; India's total is {tot:.1f}GWh",
          f"Adani Green ({dev['Adani Green']:.1f}GWh, at its Khavda RE park) and ACME ({dev['ACME Solar']:.1f}GWh) hold {top2/tot*100:.0f}% of it; standalone tender projects (Pace Digitek, IndiGrid) are only starting",
          f"Systems average ~{tot*1000/mw:.1f} hours of storage – enough for the evening peak but not for overnight supply",
-         "Adani Green targets 50GWh of battery storage in the next five years, more than twice India's total today"],
+         f"Adani Green targets 50GWh in five years – {50/tot:.1f}x India's total today"],
         'Source: CEA, company disclosures (Reg. 30 filings), Avendus Spark Research',
         note="India BESS Database (user file), 'Operational' sheet incl. Adani Khavda 3,510MWh (8-Dec-26). Adani 50GWh target: Adani Green Q2FY27 results release.")
 
@@ -337,13 +336,13 @@ def bess_outlook(B):
     B.slide('Storage', 'Renewables',
         f"BESS Outlook – from {ind[2]:.1f}GWh (FY26) to {ind[3]:.0f}GWh by FY27E and {ind[6]:.0f}GWh by FY30E, ~{ind[6]/c30*100:.0f}% of CEA's {c30:.0f}GWh requirement for FY30",
         [{'kind': 'stacked', 'title': 'BESS Installed Energy Capacity, GWh (year end)', 'cats': cats,
-          'series': [('Tender-linked and merchant', oth), ('Adani Green (own projects)', ad)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'totals': True, 'label_series': [],
-          'highlight': {'from': 'FY28E', 'to': 'FY29E', 'label': 'Awards get built'}},
-         {'kind': 'bar', 'title': 'BESS Energy Capacity vs CEA Requirement, GWh', 'cats': ['FY27', 'FY30'],
+          'series': [('Tender-linked and merchant', oth), ('Adani Green (own projects)', ad)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'total_fmt': '[&lt;10]0.0;0', 'totals': True, 'label_series': [],
+          'highlight': {'from': 'FY28E', 'to': 'FY30E', 'label': 'Awards get built'}},
+         {'kind': 'bar', 'title': 'BESS Energy Capacity vs CEA Requirement, GWh', 'cats': ['FY27E', 'FY30E'],
           'series': [('Avendus Spark', [ind[3], ind[6]]), ('CEA (NEP / optimal mix)', [c27, c30])], 'fmt': '0', 'colors': [NAVY, GRY], 'gap': 80}],
-        [f"We expect ~{add[4]:.0f}GWh of additions in FY28E and ~{add[5]:.0f}–{add[6]:.0f}GWh a year in FY29E–FY30E as FY26–FY27 awards are built",
+        [f"Additions of ~{add[4]:.0f}GWh in FY28E and ~{add[5]:.0f}–{add[6]:.0f}GWh a year in FY29E–FY30E as FY26–FY27 awards are built",
          f"Adani Green makes up {ad[6]:.0f}GWh of FY30E (~10GWh a year at Khavda); the other {oth[6]:.0f}GWh comes from awarded tenders and merchant projects",
-         f"We are below CEA: {ind[3]/c27*100:.0f}% of the FY27 requirement and {ind[6]/c30*100:.0f}% of FY30 – most projects are 2–4 hour systems, while CEA plans for 4–5 hours",
+         "Avendus Spark is below CEA mainly because most projects are 2–4 hour systems, while CEA plans for 4–5 hours",
          "Risk is to the downside: grid connectivity and unsigned agreements have already delayed RE projects, and Adani's future additions depend on its own plans rather than awarded tenders"],
         'Source: CEA (NEP 2022-32, Optimal Generation Mix 2029-30), company filings, Avendus Spark Research',
         note="India BESS Database (user file), 'BESS Estimates' rows 33-35 (installed MWh), 65-67 (additions MWh); CEA requirement from the 'CEA' sheet.")
@@ -443,18 +442,17 @@ def p3_daytime(B):
 
 def p3_energy(B):
     fl = fys(16, 30); cats = [lab(f) for f in fl]
-    G = [('Coal & lignite', 259, NAVY), ('Gas', 260, GRY), ('Hydro', 262, LB), ('Nuclear', 263, PUR), ('Wind', 264, GRN), ('Solar', 265, AMB), ('Other RE', 266, 'BFBFBF')]
+    G = [('Coal & lignite', 259, NAVY), ('Gas', 260, GRY), ('Hydro', 262, '0A83A9'), ('Nuclear', 263, PUR), ('Wind', 264, LB), ('Solar', 265, AMB), ('Other RE', 266, GRN)]
     gser = {n: ser(r, fl) for n, r, _ in G}
     fl5 = fys(27, 30)
     bal = [mv(24, f) / 1000 for f in fl5]
     sh = lambda r, f: mv(r, f) / sum(mv(r_, f) for _, r_, _ in G)
     B.slide('Outlook', 'Capacity',
-        f"Energy Balance – coal generation holds at ~{mv(259,'FY28')/1e3:,.0f}–{mv(259,'FY30')/1e3:,.0f}bn units while its share falls from {pct(sh(259,'FY26'),0)} (FY26) to {pct(sh(259,'FY30'),0)} (FY30E) as solar output triples; over the year energy is in surplus – the shortage is only at the evening peak",
+        f"Energy Balance – solar output triples by FY30E; coal holds at ~{min(mv(259,f) for f in fys(28,30))/1e3:,.0f}–{max(mv(259,f) for f in fys(28,30))/1e3:,.0f}bn units but its share falls from {pct(sh(259,'FY26'),0)} to {pct(sh(259,'FY30'),0)}",
         [{'kind': 'stacked', 'title': 'Generation by Source, bn units', 'cats': cats,
-          'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']}],
+          'series': [(n, gser[n]) for n, *_ in G], 'colors': [c for *_, c in G], 'fmt': '#,##0', 'totals': True, 'label_series': ['Coal & lignite', 'Solar']}],
         [f"Solar generation rises from {mv(265,'FY26')/1e3:.0f}bn units (FY26) to {mv(265,'FY30')/1e3:.0f}bn units (FY30E) – {pct(sh(265,'FY30'),0)} of India's power",
-         f"FY27E–FY28E: coal plants run at ~70% PLF, partly because the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}",
-         f"Over the full year generation exceeds energy demand (model) by {bal[0]:.0f}, {bal[1]:.0f}, {bal[2]:.0f} and {bal[3]:.0f}bn units in FY27E–FY30E – solar floods the daytime",
+         f"FY27E: coal runs at ~70% PLF, partly as the weak 2026 monsoon cut hydro output {pct(1-mv(262,'FY27')/mv(262,'FY26'),0)}; it stays ~70% in FY28E as demand outgrows new coal",
          "In practice coal backs down at midday, so coal volumes in FY29E–FY30E could come in below these levels; what coal must do is be available at sunset"],
         SRC_M, layout='1', note="Demand-supply model rows 24 (energy balance), 196 (coal PLF) and 259-270 (generation).")
 
@@ -499,10 +497,10 @@ def nuclear_track(B):
           'rows': rows, 'widths': [1.5, 0.8, 0.9, 0.6, 4.6], 'font': 9, 'align': [1, 2, 2, 2, 1]},
          {'kind': 'hbar', 'title': 'Years Late vs Original Schedule (expected where not yet complete)', 'cats': ['Gorakhpur 1–2', 'Kudankulam 3–4', 'PFBR', 'RAPP-7', 'Kakrapar-4', 'Kakrapar-3'],
           'series': [('Years late', [8, 6, 16, 8, 8, 5])], 'fmt': '0', 'gap': 40, 'colors': [NAVY]}],
-        ["Equipment: late Indian supply of steam generators and other large components held up Kakrapar 3–4 and RAPP-7 for years",
-         "Liability: the 2010 liability law made suppliers wary and still leaves Jaitapur (EDF) and Kovvada (Westinghouse) without contracts",
-         "New technology: the fast breeder's sodium systems needed repeated design changes; its cost rose from Rs34.9bn to ~Rs81.8bn",
-         "Geopolitics and sites: sanctions on Russia disrupted Kudankulam 3–4 supplies and payments; Gorakhpur lost years to land, approvals and soil"],
+        ["Six recent projects ran 5–16 years late; ~8 years is typical",
+         "Domestic equipment supply and the 2010 liability law held up the new 700MW units (Kakrapar 3–4, RAPP-7); the law still leaves Jaitapur (EDF) and Kovvada (Westinghouse) without contracts",
+         "First-of-a-kind technology is the worst case: the fast breeder is 16 years late and its cost more than doubled (Rs34.9bn to ~Rs81.8bn)",
+         "Imported and new-site projects add risk: sanctions hit Kudankulam 3–4; Gorakhpur lost years to land, approvals and soil"],
         SRC_NUC, layout='2stack',
         note="*PFBR: first criticality only (6-Apr-26). Original dates: MoSPI project status report (Jan-Mar 2014). Actual: WNA, PIB. Causes: NPCIL statement (Jul-2016, via WNISR); CAG report on BHAVINI (2015); Parliament reply on PFBR design (2020); S&P Global (Aug-26) and Lok Sabha (Mar-2022) on Kudankulam; WNN and PIB on Gorakhpur. Kudankulam 3-4 original date approximate (construction start 2017, ~6-year build). Detail: Nuclear_Database.xlsx, sheet Nuc_Delays.")
 
@@ -518,16 +516,16 @@ def nuclear_plan(B):
             ['', 'Kaiga 5–6, Gorakhpur 3–4, Chutka 1–2', '4,200', 'Pre-project / early works']]
     B.slide('Nuclear', 'Capacity',
         "Government Nuclear Plan – 22.5GW by FY32 means ~13.7GW in five years: every unit under construction plus all ten sanctioned 700MW units",
-        [{'kind': 'bar', 'title': 'Government Plan for 2031-32: Building Blocks, GW', 'cats': ['Operating (Nov-26)', '+ Under construction', '+ Sanctioned', 'Plan, FY32'],
+        [{'kind': 'bar', 'title': 'Government Plan for 2031-32: Building Blocks, GW', 'cats': ["Operating (Nov'26)", '+ Under construction', '+ Sanctioned', 'Plan, FY32'],
           'series': [('GW', [8.78, 6.6, 7.0, 22.48])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'table', 'title': 'What the 22.5GW Plan Is Made Of', 'header': ['Status', 'Units', 'MW', 'Latest official status'], 'rows': rows,
           'widths': [1.3, 2.4, 0.7, 3.4], 'font': 9, 'align': [1, 1, 3, 1]}],
-        ["The plan for 2031-32 is today's 8.8GW, plus ~6.6GW under construction (RAPP-8, the fast breeder, Kudankulam 3–6, Gorakhpur 1–2) and ~7GW of sanctioned 700MW fleet-mode units (the listed units add to 22.4GW; DAE's plan figure is 22.5GW)",
+        ["The FY32 plan = 8.8GW operating + 6.6GW under construction (RAPP-8, the fast breeder, Kudankulam 3–6, Gorakhpur 1–2) + 7.0GW of sanctioned 700MW units",
          "Delivering it means ~13.7GW in about five years, against ~3GW added in the past decade (FY16–FY26)",
          "The fleet-mode units are the stretch: Mahi Banswara's first unit is scheduled for Nov-32, Gorakhpur 1–2 need ~6 years from their Aug-26 first pour, and Kaiga 5–6, Gorakhpur 3–4 and Chutka 1–2 have yet to start",
-         "Beyond FY32, the 100GW target for 2047 rests on NTPC, private players under the SHANTI Act and small reactors"],
+         "Beyond FY32, the national target is 100GW of nuclear by 2047"],
         SRC_NUC, layout='2stack',
-        note="Plan 22,480MW by 2031-32: PIB (Parliament reply, Jul-2025). Unit status: CEA, PIB/DAE replies (Feb-26 and Aug-26), NTPC Q4FY26 disclosure (Mahi Banswara), World Nuclear News (Gorakhpur). Detail: Nuclear_Database.xlsx, sheets Nuc_Plan and Nuc_Pipeline.")
+        note="Listed units add to 22.4GW; DAE's plan figure is 22.5GW. Plan 22,480MW by 2031-32: PIB (Parliament reply, Jul-2025). Unit status: CEA, PIB/DAE replies (Feb-26 and Aug-26), NTPC Q4FY26 disclosure (Mahi Banswara), World Nuclear News (Gorakhpur). Detail: Nuclear_Database.xlsx, sheets Nuc_Plan and Nuc_Pipeline.")
 
 
 def nuclear_ntpc(B):
@@ -536,12 +534,12 @@ def nuclear_ntpc(B):
             ['Technology partners', 'Large PWRs and SMRs', 'NDAs with Rosatom and EDF (Jan-26) for large PWRs; talks with Holtec on SMRs; evaluating a stake in Clean Core Thorium'],
             ['Private sector', '220MW Bharat Small Reactors', "NPCIL RFP for captive reactors (bids closed Mar-26); SHANTI Act (Dec-25) lets private companies build, own and operate plants"]]
     B.slide('Nuclear', 'Capacity',
-        "New Builders – NTPC is the first partner to build with NPCIL (ASHVINI JV, Mahi Banswara 2.8GW) and targets 30GW by FY47; the SHANTI Act opens the door to private players",
+        "New Builders – NTPC targets 30GW by FY47 and the SHANTI Act lets private players in, but NTPC's first unit is due only in Nov'32",
         [{'kind': 'table', 'title': "NTPC's Nuclear Plans and the Opening to Private Players", 'header': ['Initiative', 'Scale', 'Status (Dec-26)'], 'rows': rows,
-          'widths': [2.2, 1.6, 4.0], 'font': 11, 'max_row': 0.09, 'align': [1, 1, 1]}],
-        ["NTPC's first plant is Mahi Banswara (2.8GW, ~Rs420bn) through ASHVINI; power is already tied up with Rajasthan, Gujarat, Chhattisgarh and Andhra Pradesh",
+          'widths': [2.2, 1.6, 4.0], 'font': 11, 'max_row': 0.12, 'align': [1, 1, 1]}],
+        ["NTPC's first plant, Mahi Banswara (2.8GW), is a joint venture with NPCIL (ASHVINI) and already has buyers in four states",
          "The ~Rs280bn nuclear island tender (Jul-26) is the largest ever for India's 700MW reactors – a large order for heavy engineering and EPC firms",
-         "NTPC targets 30GW of the national 100GW by FY47 and has set up a separate subsidiary, but its first unit comes in Nov-32: this is a 2030s story",
+         "NTPC targets 30GW of the national 100GW by FY47 through a separate subsidiary – a 2030s story",
          "The SHANTI Act (passed Dec-25) ends NPCIL's monopoly on building and running plants; the government keeps the fuel cycle, waste and security"],
         SRC_NUC, layout='1',
         note="NTPC: annual report FY26, Q4FY26 and Aug-26 disclosures (Mahi Banswara milestones, Rs42,000cr cost, customer consents, 30GW by FY47, NPUNL). Tender: Business Standard / ET (15-Jul-26). Partners: Economic Times, Powerline, Outlook Business (Jan-26). BSR RFP: World Nuclear News. SHANTI Act: World Nuclear News, Deccan Herald (Dec-25).")
@@ -551,12 +549,12 @@ def nuclear_econ(B):
     data = [('Kakrapar 3–4 (sanctioned)', 16580 / 1400), ('Fleet-mode 10 x 700MW (2017 sanction)', 105000 / 7000),
             ('Mahi Banswara 1–4 (2025)', 42000 / 2800), ('PFBR Kalpakkam (revised)', 8181 / 500), ('Kudankulam 3–4 (sanctioned)', 39849 / 2000)]
     B.slide('Nuclear', 'Capacity',
-        "Nuclear Economics – new 700MW reactors cost ~Rs150mn/MW (Russian units ~Rs200mn/MW sanctioned, ~73% higher on latest estimates) vs ~Rs120mn/MW for coal; build time is the bigger constraint",
+        "Nuclear Economics – new 700MW reactors cost ~Rs150mn/MW vs ~Rs120mn/MW for coal; build time is the bigger cost",
         [{'kind': 'hbar', 'title': 'Capital Cost of Nuclear Projects, Rs mn per MW', 'cats': [k for k, _ in data][::-1],
           'series': [('Rs mn per MW', [v * 10 for _, v in data][::-1])], 'fmt': '0', 'gap': 50, 'colors': [NAVY]}],
         ["Indigenous 700MW reactors cost ~Rs120–150mn/MW: Kakrapar 3–4 were sanctioned at Rs166bn for 1.4GW and the ten fleet-mode units at Rs1,050bn for 7GW",
          "Mahi Banswara (~Rs420bn for 2.8GW) is in line with the fleet sanction at ~Rs150mn/MW; imported Russian units at Kudankulam cost ~Rs200mn/MW",
-         "That is 1.2–1.7x a new coal plant (~Rs120mn/MW), but nuclear runs at 75–85% PLF with little exposure to imported fuel prices",
+         "That is ~1.0–1.25x a new coal plant (~Rs120mn/MW) for Indian designs and ~1.7x for Russian units, but nuclear runs at 70–85% PLF with little exposure to imported fuel prices",
          "The bigger cost is time: at 10–15 years from approval to power, interest during construction and slippage drive the final tariff"],
         SRC_NUC, layout='1',
         note="Kakrapar 3-4 Rs16,580cr and Kudankulam 3-4 Rs39,849cr sanctioned costs: Parliament reply (Rajya Sabha). Fleet mode Rs1,05,000cr (PIB, Jun-2017). Mahi Banswara Rs42,000cr (NTPC annual report FY26). PFBR revised cost Rs8,181cr (The Wire, Apr-26). New coal Rs120mn/MW: CEA project costs (slide on new coal build). Converted at Rs1cr = Rs10mn.")
@@ -569,50 +567,47 @@ def re_developers(B):
     tot = 180.5 + 59.8
     top = sum(v for _, v, _ in dev)
     rows = [[n, f"{v:.1f}", d] for n, v, d in dev] + [['Top 7 together', f"{top:.1f}", f"{top/tot*100:.0f}% of India's {tot:.0f}GW"]]
-    B.slide('Solar', 'Renewables',
-        f"Who Builds Solar and Wind – the top seven developers own ~{top:.0f}GW, about {top/tot*100:.0f}% of India's {tot:.0f}GW; Adani Green alone runs 20.8GW, mostly at Khavda",
+    B.slide('Wind', 'Renewables',
+        f"Who Builds Solar and Wind – the top seven developers own ~{top:.0f}GW, ~{top/tot*100:.0f}% of India's {tot:.0f}GW; Adani Green alone runs 20.8GW",
         [{'kind': 'hbar', 'title': 'Operating Solar, Wind and Hybrid Capacity by Developer, GW', 'cats': [n for n, *_ in dev][::-1],
-          'series': [('Operating capacity, GW', [v for _, v, _ in dev][::-1])], 'fmt': '0.0', 'gap': 40, 'colors': [AMB]},
-         {'kind': 'table', 'title': 'Operating Capacity (latest disclosed)', 'header': ['Developer', 'GW', 'As of'], 'rows': rows,
-          'widths': [2.2, 0.8, 1.6], 'font': 9, 'align': [1, 3, 2], 'bold_last': True}],
+          'series': [('Operating capacity, GW', [v for _, v, _ in dev][::-1])], 'fmt': '0.0', 'gap': 40, 'colors': [NAVY]}],
         ["Adani Green (20.8GW) is the largest by far; 10.8GW of it sits at Khavda in Gujarat, where it plans 30GW by 2029",
-         "ReNew (13.5GW) and NTPC Green (11.1GW) follow; NTPC Green crossed 11GW in Sep'26",
-         f"The rest of India's {tot:.0f}GW is spread across rooftop (~39GW), KUSUM, C&I/captive plants and many smaller IPPs (Avaada, Greenko, Juniper, Serentica and others)",
-         "The large developers are also the large storage builders (Adani 10GWh, ACME 5.2GWh of BESS operating and under construction, Sep'26), as new tenders demand firm power"],
-        'Source: Company filings, MNRE, Avendus Spark Research', layout='2side',
+         "ReNew (13.5GW) and NTPC Green (11.1GW) follow; capacity is as of Sep'26 (ACME: Oct'26)",
+         f"India's {tot:.0f}GW = 180.5GW solar + 59.8GW wind (Nov'26); the top seven own ~{top/tot*100:.0f}% of it",
+         "The rest is spread across rooftop (~39GW), KUSUM, C&I/captive plants and many smaller IPPs (Avaada, Greenko, Juniper, Serentica and others)"],
+        'Source: Company filings, MNRE, Avendus Spark Research', layout='1',
         note="Operating capacity: Adani Green Q2FY27 results (20.76GW, Khavda 10.75GW); ReNew Q2FY27 results, SEC Form 6-K 2-Nov-2026 (~5.7GW wind + ~7.8GW solar at 30-Sep-26, excl. 0.1GW BESS and hydro); NTPC Green Reg.30 disclosure 26-Sep-26 (11,059MW); JSW Energy Q2FY27 presentation (wind 3,125 + solar 2,426 + hybrid 1,857MW); Tata Power Q2FY27 presentation (solar 5,846 + wind 1,333MW); ACME Solar Q2FY27 (2,990MW operational + 1,920MW partly commissioned); Torrent Power Q2FY27 (solar 1,137 + wind 921 + hybrid 254MW). India solar 180.5GW + wind 59.8GW (MNRE, 30-Nov-26).")
 
 
 def re_grid(B):
     rows = [['Rajasthan curtailment', ">4GW of renewable capacity facing curtailment, at up to 51.5%, with developer losses of ~Rs2.5bn", 'Business India (Mar-26)'],
-            ['Temporary connectivity', '~33% of 54.8GW of recently commissioned RE runs on temporary grid access (May-26), curtailed 50-60% in solar hours; only 12% of TBCB transmission projects were on time (median delay >10 months)', 'ICRA (Jul-26)'],
-            ['Adani Green', "5.1GW of SECI-contracted capacity selling in the open market pending long-term access to the ISTS", 'Adani Green Q2FY27 results'],
-            ['NHPC', "700MW of its 1GW CPSU solar programme pushed to Jan-27 and Nov-27 on connectivity issues", 'NHPC Q2FY27 filings'],
-            ['Unsigned PSAs', '~44GW of RE awarded by central agencies (Apr-23 to Sep-25) still without signed power sale agreements', 'Ministry of Power (Rajya Sabha reply)'],
-            ['New lines', "Two new corridors (Khetri-Narela, Bhadla II-Sikar II) added only ~2GW of usable margin vs ~8GW design; a 765kV system for ~20GW of Rajasthan RE was completed in Sep-26", 'Business India (Mar-26); MVApulse (Oct-26)']]
+            ['Temporary connectivity', '~33% of 54.8GW of recently commissioned RE runs on temporary grid access (May-26), curtailed 50-60% in solar hours; only 12% of competitively bid transmission projects were on time (median delay >10 months)', 'ICRA (Jul-26)'],
+            ['Adani Green', "5.1GW of capacity contracted with SECI (central agency) selling in the open market pending long-term access to the inter-state grid", 'Adani Green Q2FY27 results'],
+            ['NHPC', "700MW of its 1GW government-scheme (CPSU) solar programme pushed to Jan-27 and Nov-27 on connectivity issues", 'NHPC Q2FY27 filings'],
+            ]
     B.slide('Solar', 'Renewables',
-        "Grid Is the Bottleneck – plants are being built faster than the lines to carry their power: over 4GW in Rajasthan faces curtailment and a third of new RE runs on temporary grid access",
-        [{'kind': 'table', 'title': 'Evidence of the Transmission Constraint (2026)', 'header': ['Issue', 'What is happening', 'Source'], 'rows': rows,
-          'widths': [1.5, 4.6, 1.9], 'font': 11, 'align': [1, 1, 1]}],
+        "Grid Access – solar is being built faster than the lines to carry it: >4GW curtailed in Rajasthan, a third of new RE on temporary access",
+        [{'kind': 'table', 'title': 'Grid Access Issues for New Renewable Plants (2026)', 'header': ['Issue', 'What is happening', 'Source'], 'rows': rows,
+          'widths': [1.5, 4.6, 1.9], 'font': 11, 'max_row': 0.13, 'align': [1, 1, 1]}],
         ["Rajasthan has more commissioned solar than the grid can evacuate at midday, so plants are told to back down – lost output that never shows up in generation data",
          "A third of recently commissioned RE has only temporary grid access, and the transmission lines meant to serve it run a median 10+ months late (ICRA)",
-         "Contracted capacity is not always deliverable: Adani Green sells 5.1GW of SECI-contracted power in the open market until long-term transmission access lets the PPAs start – a timing gap, not merchant capacity",
-         "Batteries at the plant help: Adani Green says its Khavda BESS is easing curtailment by shifting midday output into the evening"],
-        'Source: ICRA, Ministry of Power, company filings, Business India, Avendus Spark Research', layout='1',
-        note="Business India 'When the grid chokes the green surge' 4-Mar-26 (>4GW facing curtailment, 51.5%, ~Rs250cr losses; Khetri-Narela + Bhadla II-Sikar II ~2,000MW usable vs ~8,000MW design); ICRA via PV magazine India 8-Jul-26 (33% of 54.8GW on T-GNA as of May-26; 12% of TBCB transmission projects on time, median delay >10 months); Adani Green Q2FY27 results note 3; NHPC Q2FY27 earnings call (CPSU 600MW Gujarat Nov-27, 100MW AP Jan-27, connectivity); Ministry of Power Rajya Sabha reply (43,922MW awaiting PSAs, via PSU Watch); MVApulse 12-Oct-26 (POWERGRID Rajasthan 765/400kV system for 20GW, completed 22-Sep-26, notified 11-Oct-26; single trade-press source).")
+         "Contracted is not always deliverable: Adani Green sells 5.1GW of contracted power in the open market until long-term grid access lets its PPAs start",
+         "Batteries help: Adani Green's Khavda BESS shifts midday output into the evening"],
+        'Source: ICRA, company filings, Business India, Avendus Spark Research', layout='1',
+        note="Business India 'When the grid chokes the green surge' 4-Mar-26 (>4GW facing curtailment, 51.5%, ~Rs250cr losses); ICRA via PV magazine India 8-Jul-26 (33% of 54.8GW on T-GNA as of May-26; 12% of TBCB transmission projects on time, median delay >10 months); Adani Green Q2FY27 results note 3; NHPC Q2FY27 earnings call (CPSU 600MW Gujarat Nov-27, 100MW AP Jan-27, connectivity).")
 
 
 def wind_wtg(B):
     B.slide('Wind', 'Renewables',
-        "Wind Turbine Supply – India can make ~24GW of turbines a year against ~6GW of installations; Suzlon (6GW) and Inox (4.4GW) hold order books of ~1.7 years of today's market",
+        "Wind Turbine Supply – India can make ~24GW of turbines a year, ~4x FY26's record 6GW of installations; turbines are not the constraint",
         [{'kind': 'bar', 'title': 'Wind Turbine Manufacturing Capacity vs Installations, GW', 'cats': ['Domestic WTG manufacturing capacity (per year)', 'Wind added FY26', 'Wind added 8MFY27'],
           'series': [('GW', [24.0, 6.1, 3.7])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
-         {'kind': 'bar', 'title': 'Order Book of the Two Largest Indian Turbine Makers, GW', 'cats': ['Suzlon (Q2FY27)', 'Inox Wind (Jul-26)'],
+         {'kind': 'bar', 'title': 'Order Book of the Two Largest Indian Turbine Makers, GW', 'cats': ['Suzlon (Q2FY27)', "Inox Wind (Jul'26)"],
           'series': [('Order book, GW', [6.0, 4.4])], 'fmt': '0.0', 'colors': [LB], 'gap': 80}],
         ["India can make ~24GW of turbines a year (Suzlon ~4.5GW, Inox Wind ~2.5GW), about four times FY26's record ~6GW of installations – turbines are not the constraint",
          "Suzlon has a 6GW+ order book (78% from PSU and C&I customers) and delivered a record 710MW in Q2FY27; Inox Wind has ~4.4GW of orders",
          "Turbines are getting bigger – Suzlon's 5MW S175 and Inox's 4.45MW platform – lifting output per site and lowering cost per unit",
-         "MNRE's ALMM for wind (Jul-25) requires blades, towers, gearboxes, generators and special bearings from listed makers after a grace period; Envision, Adani and Suzlon commissioned the most wind in FY26"],
+         "MNRE's approved list of makers for wind (ALMM, Jul-25) will require listed suppliers for blades, towers, gearboxes, generators and bearings after a grace period"],
         'Source: Company filings, PIB, MNRE, Avendus Spark Research',
         note="Domestic manufacturing capacity ~24GW/year: PIB (cited in Inox Wind annual report FY26). FY26 additions 6.05GW (MNRE). Suzlon: Q2FY27 results release (6+GW order book, 710MW deliveries, PSU+C&I 78%), Nov-26 Thoothukudi blade plant release (S175/5MW). Inox Wind: annual report FY26 (4.4GW order book Jul-26, 2.5GW capacity, 4.45MW platform). Binding constraints: Inox Wind annual report FY26 (grid connectivity, transmission, RoW, land). Suzlon capacity ~4.5GW: Suzlon annual report FY26 / Q1FY27 presentation. ALMM (Wind) and ALMM (Wind Turbine Components): MNRE amendment 31-Jul-25 (blades, towers, gearboxes, generators, special bearings; ~75-80% domestic sourcing) - Inox Wind Q3FY26 presentation; Energetica India. Top three OEMs by FY26 commissioning: JMK Research FY2026 report card (no shares published).")
 
@@ -630,7 +625,7 @@ def wind_potential(B):
     tap = [i / p for i, p in zip(inst, pot)]; tot_i = st['Total (MW)']
     order = sorted(range(len(NIWE150)), key=lambda i: -tap[i])
     B.slide('Wind', 'Renewables',
-        f"Wind Potential – India has tapped only ~{tot_i/NIWE150_TOT*100:.0f}% of its {NIWE150_TOT:,.0f}GW onshore wind potential; Tamil Nadu and Gujarat are ~10–13% used, Rajasthan – the largest resource – only ~2%",
+        f"Wind Potential – India uses only ~{tot_i/NIWE150_TOT*100:.0f}% of its {NIWE150_TOT:,.0f}GW onshore potential; Rajasthan, the largest resource, only ~{tap[0]*100:.0f}%",
         [{'kind': 'bar', 'title': "Wind Potential at 150m Hub Height vs Installed Capacity (Nov'26), GW", 'cats': [n for n, _ in NIWE150],
           'series': [('Potential (NIWE, 150m)', pot), ('Installed', inst)], 'fmt': '0', 'colors': [GRY, LB]},
          {'kind': 'bar', 'title': 'Share of Wind Potential Already Installed, %', 'cats': [NIWE150[i][0] for i in order],
@@ -638,7 +633,7 @@ def wind_potential(B):
         [f"NIWE puts India's onshore wind potential at {NIWE150_TOT:,.0f}GW at 150m hub height (696GW at 120m); {tot_i:.1f}GW is installed, about {tot_i/NIWE150_TOT*100:.0f}%",
          f"Eight states hold ~98% of the potential; Tamil Nadu ({tap[5]*100:.0f}% used) and Gujarat ({tap[1]*100:.0f}%) are the most developed",
          f"Rajasthan has the largest potential ({pot[0]:.0f}GW) but only {inst[0]:.1f}GW installed ({tap[0]*100:.0f}%); Maharashtra, Andhra Pradesh and Telangana are also largely untapped",
-         "Taller towers and bigger rotors raise the usable resource – potential rises ~70% from 120m to 150m hub height – so land and evacuation, not wind, limit growth"],
+         "Taller towers raise usable potential ~70% (120m to 150m hub height) – the wind resource is not the limit"],
         'Source: NIWE, MNRE, Avendus Spark Research',
         note="Potential: NIWE 150m wind potential report (maps.niwe.res.in/media/150m-report.pdf), as stated in PIB factsheet 'Wind energy' (id 151197) and Inox Green annual report FY25: Rajasthan 284.25, Gujarat 180.79, Maharashtra 173.86, Karnataka 169.25, Andhra Pradesh 123.33, Tamil Nadu 95.11, Madhya Pradesh 55.37, Telangana 54.75GW; India 1,163.86GW (120m: 695.5GW). Installed: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv).")
 
@@ -657,15 +652,15 @@ def wind_demand(B, RB):
     top = [(NM.get(k, k), v / 1000) for k, v in s if k not in ('Others', 'Unattributed')][:8]
     i24, i25, i26, i27 = (yrs.index(y) for y in (2024, 2025, 2026, 2027))
     B.slide('Wind', 'Renewables',
-        f"Wind Demand – counting the wind inside hybrid, FDRE and RTC awards, we estimate ~{tw[i25]:.0f}GW of wind was awarded in FY25 and ~{tw[i27]:.0f}GW in 8MFY27, well above plain wind auctions",
+        f"Wind Awards – counting wind inside hybrid, FDRE and RTC awards, ~{tw[i25]:.0f}GW was awarded in FY25 and ~{tw[i27]:.0f}GW in 8MFY27",
         [{'kind': 'stacked', 'totals': True, 'title': 'Wind Awarded: Plain Wind Auctions + Estimated Wind inside Hybrid / FDRE / RTC Awards, GW', 'cats': cats,
           'series': [('Plain wind auctions', pw), ('Wind inside hybrid / FDRE / RTC (estimated)', ew)], 'colors': [LB, NAVY], 'fmt': '0.0;-0.0;;'},
          {'kind': 'hbar', 'title': f'Top Developers in Plain Wind Auctions, FY21–8MFY27, GW (total {t/1000:.1f}GW)', 'cats': [k for k, _ in top][::-1],
           'series': [('GW won', [v for _, v in top][::-1])], 'fmt': '0.0', 'gap': 40, 'colors': [LB]}],
-        [f"Since FY20, plain wind auctions have stayed at ~1–4GW a year ({pw[i26]:.1f}GW in FY26, {pw[i27]:.1f}GW in 8MFY27)",
-         f"Most new wind now comes inside hybrid, FDRE and RTC awards: we estimate ~{ew[i24]:.1f}GW in FY24 and ~{ew[i25]:.1f}GW in FY25, when those tenders peaked, and ~{ew[i27]:.1f}GW in 8MFY27",
+        [f"Plain wind auctions have stayed at ~1–4GW a year since FY20 ({pw[i26]:.1f}GW in FY26, {pw[i27]:.1f}GW in 8MFY27)",
+         f"Most new wind now comes inside hybrid (solar + wind), FDRE (firm and dispatchable RE) and RTC (round-the-clock) awards: ~{ew[i24]:.1f}GW in FY24 and ~{ew[i25]:.1f}GW in FY25, when those tenders peaked, and ~{ew[i27]:.1f}GW in 8MFY27",
          f"JSW Energy has won the most plain wind capacity since FY21 ({top[0][1]:.1f}GW, ~{top[0][1]*1000/t*100:.0f}%); the rest is spread across many developers",
-         "These awards feed installations two to three years later – the FY24–FY25 awarding peak is what supports higher wind additions in FY28E–FY30E"],
+         f"These awards feed installations two to three years later – the FY24–FY25 awarding peak lifts wind additions from ~{mv(180,'FY27')/1000:.0f}GW (FY27E) to ~{mv(180,'FY30')/1000:.0f}GW (FY30E)"],
         'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
         note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in the Power DB 'RE Model' (row 55); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
 
@@ -690,17 +685,16 @@ def p3_base(B):
     e = {f: _defpct(*_nsp(f)) for f in FC}
     eg = {f: (mv(38, f) - mv(37, f)) / 1000 for f in FC}
     B.slide('Outlook', 'Demand Supply',
-        f"India Power Demand Supply FY27–30E (base case) – after a ~10% jump in FY27E, we expect peak demand to grow ~7% a year; evenings stay short by ~1% in FY27E–FY28E before storage brings a surplus from FY29E",
-        [{'kind': 'line', 'title': 'Peak Demand Growth, %', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', g)], 'fmt': '0%', 'colors': [NAVY], 'labels': False, 'show_vaxis': True},
+        "Base Case – peak demand grows ~7% a year from FY28E; evenings stay ~1% short to FY28E, then storage brings a surplus",
+        [{'kind': 'bar', 'title': 'Peak Demand Growth, %', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', g)], 'fmt': '0%', 'colors': [NAVY], 'labels': False, 'show_vaxis': True},
          {'kind': 'bar', 'title': 'India Peak Demand, GW', 'cats': [lab(f) for f in bl],
-          'series': [('Solar hours', [mv(4, f) / 1000 for f in bl]), ('Non-solar hours', [mv(37, f) / 1000 for f in bl])], 'fmt': '0', 'colors': [NAVY, LB]},
-         {'kind': 'barline', 'title': 'India – Peak Demand during Non-Solar Hours (all-day peak before FY24), GW; Deficit, %', 'cats': [lab(f) for f in dl],
-          'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Deficit (+) / surplus (–), % (RHS)', dfc, 'line')],
-          'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB], 'line_fmt': '0%', 'line_min': -0.6, 'line_max': 0.2, 'labels': False}],
-        [f"Peak demand rose ~{mv(13,'FY27')*100:.0f}% in FY27E (271GW in May'26) in a hot, dry year; from FY28E we expect ~7% a year, above the 10-year average of ~{mv(17,'FY26')*100:.0f}%",
+          'series': [('Solar hours', [mv(4, f) / 1000 for f in bl]), ('Non-solar hours', [mv(37, f) / 1000 for f in bl])], 'fmt': '0', 'colors': [AMB, NAVY]},
+         {'kind': 'barline', 'title': 'India Peak Demand in Non-solar Hours (all-day peak before FY24), GW; Shortfall, %', 'cats': [lab(f) for f in dl],
+          'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Shortfall (+) / surplus (–), % (RHS)', dfc, 'line')],
+          'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB], 'line_fmt': '[&lt;0.02]0.0%;0%', 'line_min': -0.6, 'line_max': 0.2, 'labels': False}],
+        [f"Peak demand rose ~{mv(13,'FY27')*100:.0f}% in FY27E (271GW in May'26) and the evening peak {(mv(37,'FY27')/mv(37,'FY26')-1)*100:.0f}% ({mv(37,'FY27')/1000:.0f}GW); from FY28E peak demand grows ~7% a year, above the 10-year average of ~{mv(17,'FY26')*100:.0f}%, as cooling, data centres and EVs add evening load",
          f"The evening (non-solar) peak rises from {mv(37,'FY27')/1000:.0f}GW (FY27E) to {mv(37,'FY30')/1000:.0f}GW (FY30E), while evening supply grows from {mv(38,'FY27')/1000:.0f}GW to {mv(38,'FY30')/1000:.0f}GW",
-         f"Evening shortfall of {abs(eg['FY27']):.1f}GW ({e['FY27']*100:.1f}%) in FY27E and {abs(eg['FY28']):.1f}GW ({e['FY28']*100:.1f}%) in FY28E; surplus of {eg['FY29']:.1f}GW in FY29E and {eg['FY30']:.0f}GW in FY30E as storage arrives",
-         "Solar hours are in surplus every year – the constraint is only after sunset"],
+         f"Shortfall at the year's evening peak of {abs(eg['FY27']):.1f}GW ({e['FY27']*100:.1f}%) in FY27E and {abs(eg['FY28']):.1f}GW ({e['FY28']*100:.1f}%) in FY28E; surplus of {eg['FY29']:.1f}GW in FY29E and {eg['FY30']:.0f}GW in FY30E as storage arrives"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='top2b1',
         note="Demand-supply model (user file) rows 13 (peak growth), 4 (solar-hour peak), 37/38 (non-solar peak demand / evening supply available), 42 (balance). History before FY24 = all-day peak demand and peak met (CEA, rows 4-5). Peak demand met = lower of demand and evening supply; deficit % = (demand - supply) / demand, negative = surplus.")
 
@@ -714,7 +708,7 @@ def p3_table(B):
     rows.append(['Peak demand – non-solar hours, GW'] + [gw(mv(37, f)) for f in cols]); bold.append(0)
     rows.append(['YoY growth, %'] + [pc((mv(37, f) / mv(37, f'FY{int(f[2:])-1:02d}') - 1)) if mv(37, f'FY{int(f[2:])-1:02d}') else '' for f in cols])
     sec('Installed capacity (year end), GW')
-    cap = [('Coal + lignite', 116), ('Gas', 117), ('Hydro', 119), ('Wind', 121), ('Solar', 122), ('Nuclear', 120), ('Pumped storage', 125), ('BESS', 126)]
+    cap = [('Coal + lignite', 116), ('Gas', 117), ('Hydro', 119), ('Wind', 121), ('Solar', 122), ('Nuclear', 120), ('Pumped storage', 125), (f"BESS ({D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh in FY30E)", 126)]
     for n, r in cap: rows.append([n] + [gw(mv(r, f)) for f in cols])
     sec('Capacity available at the evening peak, GW (availability, FY25–FY30E)')
     eff = [('Coal + lignite', 116, 226), ('Gas', 117, 227), ('Hydro', 119, 229), ('Wind', 121, 231), ('Nuclear', 120, 230)]
@@ -727,15 +721,15 @@ def p3_table(B):
     for f in cols: effsum[f] += (avg2(125, f) + avg2(126, f)) / 1000
     rows.append(['Others (small hydro, bio-power, imports)'] + [f"{mv(38, f)/1000 - effsum[f]:,.0f}" for f in cols])
     rows.append(['Evening supply available, GW'] + [gw(mv(38, f)) for f in cols]); bold.append(len(rows) - 1)
-    rows.append(['Evening balance, GW (negative = shortfall)'] + [f"{mv(42, f)/1000:,.1f}" for f in cols]); bold.append(len(rows) - 1)
-    rows.append(['Balance, % of demand'] + [f"{mv(42, f)/mv(37, f)*100:.1f}%" for f in cols])
+    rows.append(['Evening shortfall (+) / surplus (–), GW'] + [f"{-mv(42, f)/1000:,.1f}" for f in cols]); bold.append(len(rows) - 1)
+    rows.append(['Shortfall (+) / surplus (–), % of demand'] + [f"{-mv(42, f)/mv(37, f)*100:.1f}%" for f in cols])
     B.slide('Outlook', 'Demand Supply',
-        "India Power Demand Supply Model – Base Case, Non-Solar Hours: coal must stay ~71–74% available at the evening peak, and storage decides whether evenings balance",
+        f"Base Case: Evening Balance – coal must stay ~{rng(226)} available at the peak; storage decides whether evenings balance",
         [{'kind': 'table', 'title': '', 'header': ['GW / %'] + [lab(f) for f in cols], 'rows': rows, 'widths': [3.4] + [1] * len(cols), 'font': 9,
           'align': [1] + [3] * len(cols), 'bold_rows': bold, 'fill_rows': fill}],
         [f"Coal is ~{avg2(116,'FY28')*mv(226,'FY28')/mv(38,'FY28')*100:.0f}% of the capacity available at the evening peak in FY28E (its share of actual peak generation is higher, ~75% in summer 2026); each 1pt of coal availability is worth ~{avg2(116,'FY28')/100000:.1f}GW",
-         f"Storage (pumped storage + BESS) rises from {(avg2(125,'FY27')+avg2(126,'FY27'))/1000:.0f}GW to {(avg2(125,'FY30')+avg2(126,'FY30'))/1000:.0f}GW of evening supply by FY30E – the swing factor in the balance",
-         "Solar adds nothing at the evening peak; wind and hydro contribute at their usual evening levels. Capacity at the peak is the average installed during the year, not year-end"],
+         f"Storage (pumped storage + BESS) rises from {(avg2(125,'FY27')+avg2(126,'FY27'))/1000:.0f}GW (FY27E) to {(avg2(125,'FY30')+avg2(126,'FY30'))/1000:.0f}GW (FY30E) of evening supply – it decides the balance",
+         f"Solar adds nothing after sunset; wind is taken at {rng(231)} of capacity and hydro at {rng(229)}, their usual evening output; capacity is the year's average, not year-end"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='1',
         note="Demand-supply model (user file): capacity rows 116-126, evening factors rows 223-233, evening supply row 38, balance row 42. Effective capacity = average of opening and closing capacity x evening factor (model method); storage at 100% of MW.")
 
@@ -756,17 +750,17 @@ def p3_scen(B):
     i = {f: dl.index(f) for f in ('FY28', 'FY29', 'FY30')}
     def charts(name, g, col):
         gr, dem, met, dfc = out[name]
-        return [{'kind': 'line', 'title': f'{name} case – peak demand growth ~{g}% a year from FY28E', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', gr)], 'fmt': '0%', 'colors': [col], 'labels': False, 'show_vaxis': True},
-                {'kind': 'barline', 'title': f'{name} case – non-solar peak vs supply, GW; deficit, %', 'cats': [lab(f) for f in dl],
-                 'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Deficit (+) / surplus (–), % (RHS)', dfc, 'line')], 'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB],
-                 'line_fmt': '0%', 'line_min': -0.3, 'line_max': 0.15, 'labels': False}]
+        return [{'kind': 'bar', 'title': f'{name} case – peak demand growth ~{g}% a year from FY28E', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', gr)], 'fmt': '0%', 'colors': [col], 'labels': False, 'show_vaxis': True},
+                {'kind': 'barline', 'title': f'{name} case – non-solar peak vs supply, GW; shortfall, %', 'cats': [lab(f) for f in dl],
+                 'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Shortfall (+) / surplus (–), % (RHS)', dfc, 'line')], 'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB],
+                 'line_fmt': '[&lt;0.02]0.0%;0%', 'line_min': -0.3, 'line_max': 0.15, 'labels': False}]
     B.slide('Outlook', 'Demand Supply',
-        f"Demand Supply FY28–30E – Bull and Bear Case: at ~8% growth evenings stay short through FY29E; at ~6% they swing to a {abs(bed[i['FY30']])*100:.0f}% surplus by FY30E",
-        charts('Bull', 8, GRN) + charts('Bear', 6, RED),
-        [f"Bull case (~8% a year from FY28E): evening shortfall of {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
+        f"Bull and Bear Cases – at ~8% growth evenings stay short through FY29E; at ~6% they swing to a {abs(bed[i['FY30']])*100:.1f}% surplus by FY30E",
+        charts('Bull', 8, GRN) + charts('Bear', 6, GRY),
+        ["Supply is held at the base case in all three; only demand growth from FY28E changes",
+         f"Bull case (~8% a year from FY28E): evening shortfall of {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
          f"Base case (~7%): shortfall of ~1.4% in FY28E, surplus from FY29E",
-         f"Bear case (~6%): shortfall of only {bed[i['FY28']]*100:.1f}% in FY28E, then surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for thermal and merchant players",
-         "Supply is held at the base case in all three; only demand growth from FY28E changes"],
+         f"Bear case (~6%): shortfall of only {bed[i['FY28']]*100:.1f}% in FY28E, then surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for merchant and conventional capacity"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='4grid',
         note="Scenarios: non-solar peak demand from FY28E = FY27E base (row 37) x (1+g)^n with g = 8% (bull) / 6% (bear); evening supply = base case row 38. History before FY24 = all-day peak and peak met (CEA).")
 
@@ -783,21 +777,21 @@ COMPANY_TGT = [  # FY27 target vs achieved, from company filings (H1FY27 = Apr-S
 
 
 def cap_additions(B):
-    fl = fys(10, 30)
-    grp = [('Thermal', (175, 176, 177), NAVY), ('Hydro', (178,), LB), ('Nuclear', (179,), PUR), ('Wind', (180,), GRN), ('Solar', (181,), AMB),
-           ('Other RE', (182,), 'BFBFBF'), ('Pumped storage', (184,), '1F4E79'), ('BESS', (185,), ORG)]
+    fl = fys(20, 30)
+    grp = [('Thermal', (175, 176, 177), NAVY), ('Hydro', (178,), '0A83A9'), ('Nuclear', (179,), PUR), ('Wind', (180,), LB), ('Solar', (181,), AMB),
+           ('Other RE', (182,), GRN), ('Pumped storage', (184,), 'BFBFBF'), ('BESS', (185,), ORG)]
     ser = [(n, [sum((mv(r, f) or 0) for r in rs) / 1000 for f in fl]) for n, rs, _ in grp]
     rows = [[c, s, f"{t:,.0f}", f"{a:,.0f}", f"{a/t*100:.0f}%", per] for c, s, t, a, per, _ in COMPANY_TGT]
     tt = sum(x[2] for x in COMPANY_TGT)
     ta = sum(x[3] for x in COMPANY_TGT)
     rows.append(['Total (6 companies)', '', f"{tt:,.0f}", f"{ta:,.0f}", f"{ta/tt*100:.0f}%", ''])
     B.slide('Outlook', 'Capacity',
-        f"India Power Capacity Additions – a record {sum(s[1][fl.index('FY26')] for s in ser):.0f}GW in FY26 and ~{sum(s[1][fl.index('FY27')] for s in ser):.0f}GW expected in FY27E; large developers are well behind their FY27 targets at the half-year mark",
-        [{'kind': 'stacked', 'totals': True, 'title': 'Net Capacity Additions by Source, GW', 'cats': [lab(f) for f in fl],
+        f"Capacity Additions Outlook – ~{sum(s[1][fl.index('FY27')] for s in ser):.0f}GW in FY27E after a record {sum(s[1][fl.index('FY26')] for s in ser):.0f}GW in FY26; large developers did only ~{ta/tt*100:.0f}% of FY27 targets in H1",
+        [{'kind': 'stacked', 'totals': True, 'title': 'Net Capacity Additions by Source, GW (BESS in GW)', 'cats': [lab(f) for f in fl],
           'series': ser, 'colors': [c for *_, c in grp], 'fmt': '0;-0;;', 'label_series': ['Solar', 'Thermal']},
-         {'kind': 'table', 'title': 'FY27 Capacity Addition: Company Target vs Achieved (MW)', 'header': ['Company', 'Segment', 'FY27 target', 'Achieved', '% done', 'Till'],
+         {'kind': 'table', 'title': 'FY27 Capacity Addition: Company Target vs Achieved (MW)', 'header': ['Company', 'Segment', 'FY27 target', 'Achieved', '% done', 'As of'],
           'rows': rows, 'widths': [1.5, 2.4, 0.9, 0.9, 0.7, 0.8], 'font': 8, 'align': [1, 1, 3, 3, 3, 2], 'bold_last': True}],
-        [f"FY27E: coal ~5.9GW gross (thermal ~4.6GW net of retirements and gas), solar ~49GW, wind ~5.6GW, BESS ~{D['bess_est2']['35']['vals']['FY27E']/1000 - D['bess_est2']['35']['vals']['FY26A']/1000:.0f}GWh",
+        [f"FY27E: thermal ~{sum(mv(r,'FY27') for r in (175,176,177))/1000:.1f}GW net (coal ~5.9GW gross), solar ~{mv(181,'FY27')/1000:.0f}GW, wind ~{mv(180,'FY27')/1000:.1f}GW, BESS ~{mv(185,'FY27')/1000:.0f}GW (~{D['bess_est2']['35']['vals']['FY27E']/1000 - D['bess_est2']['35']['vals']['FY26A']/1000:.0f}GWh)",
          "Achieved in 8MFY27 (to Nov'26): coal 3.7GW and hydro 0.9GW commissioned; solar 30.3GW and wind 3.7GW",
          f"Six large developers had done ~{ta/tt*100:.0f}% of their FY27 targets by mid-year; NTPC has already cut its group target from 9.5GW to ~8GW on transmission delays at Khavda",
          "Most companies expect a back-ended year as evacuation lines come up in Q3–Q4"],
@@ -824,7 +818,7 @@ def re_award(B):
     cats, sol, wnd, cx, st, nh = _award_series()
     tot = [a + b + c + d for a, b, c, d in zip(sol, wnd, cx, st)]
     devs = [('NTPC', 'Ntpc'), ('JSW Energy', 'Jsw Energy'), ('Torrent', 'Torrent Power'), ('Tata Power', 'Tata Power'), ('Adani', 'Adani'), ('ACME', 'Acme'), ('ReNew', 'Renew')]
-    yrs = [2023, 2024, 2025, 2026, 2027]
+    yrs_all = [2023, 2024, 2025, 2026, 2027]; yrs = [2025, 2026, 2027]
     def mw(code, ys):
         return sum(r['mw'] for r in RB.ROWS if r['fy'] in ys and r['ctype'] != 'Standalone ESS' and r['co'].lower() == code.lower()) / 1000
     def tt(ys): return sum(r['mw'] for r in RB.ROWS if r['fy'] in ys and r['ctype'] != 'Standalone ESS') / 1000
@@ -834,19 +828,20 @@ def re_award(B):
         r = [nm]
         for y in yrs:
             g = mw(code, (y,)); t_ = tt((y,)); r += [f"{g:.1f}", f"{g/t_*100:.0f}%" if t_ else '']
-        g = mw(code, tuple(yrs)); t_ = tt(tuple(yrs)); r += [f"{g:.1f}", f"{g/t_*100:.0f}%"]
+        g = mw(code, tuple(yrs_all)); t_ = tt(tuple(yrs_all)); r += [f"{g:.1f}", f"{g/t_*100:.0f}%"]
         rows.append(r)
-    rows.append(['Total'] + [x for y in yrs for x in (f"{tt((y,)):.1f}", '100%')] + [f"{tt(tuple(yrs)):.1f}", '100%'])
+    rows.sort(key=lambda r: -float(r[-2]))
+    rows.append(['Total'] + [x for y in yrs for x in (f"{tt((y,)):.1f}", '100%')] + [f"{tt(tuple(yrs_all)):.1f}", '100%'])
     i26, i27 = cats.index('FY26'), cats.index('8MFY27')
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Awarding – awards fell from ~{max(tot[:nh]):.0f}GW (FY24) to {tot[i26]:.0f}GW in FY26 and {tot[i27]:.0f}GW in 8MFY27 as ~44GW of earlier awards wait for signed PSAs; we expect ~{tot[nh]:.0f}–{tot[-1]:.0f}GW a year to FY30E, mostly complex and storage",
+        f"RE Awards – down from ~{max(tot[:nh]):.0f}GW (FY24) to {tot[i26]:.0f}GW (FY26) as ~44GW of awards await buyers; ~{tot[nh]:.0f}–{tot[-1]:.0f}GW a year to FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'Renewable Capacity Awarded, GW', 'cats': cats,
           'series': [('Solar', sol), ('Wind', wnd), ('Complex (hybrid, FDRE, RTC, RE+storage)', cx), ('Standalone storage', st)], 'colors': [AMB, LB, NAVY, GRN], 'fmt': '0;-0;;', 'label_series': ['Solar', 'Complex (hybrid, FDRE, RTC, RE+storage)']},
          {'kind': 'table', 'title': 'Market Share in RE Awards (excl. standalone storage), GW and %', 'header': hdr, 'rows': rows,
-          'widths': [1.3] + [0.55, 0.45] * len(yrs) + [0.8, 0.45], 'font': 8, 'align': [1] + [3] * (len(hdr) - 1), 'bold_last': True}],
-        [f"Plain solar awards have almost stopped ({sol[i26]:.1f}GW in FY26, {sol[i27]:.1f}GW in 8MFY27); complex and storage tenders are now most of what is awarded",
-         "~44GW awarded by central agencies (Apr-23 to Sep-25) still has no signed power sale agreement (Ministry of Power), which has slowed fresh tendering",
-         f"We expect ~{tot[nh]:.0f}GW of awards in FY27E rising to ~{tot[-1]:.0f}GW by FY30E as storage-linked tenders scale up",
+          'widths': [1.3] + [0.55, 0.45] * len(yrs) + [0.9, 0.45], 'font': 9, 'align': [1] + [3] * (len(hdr) - 1), 'bold_last': True}],
+        [f"Awards peaked at ~{max(tot[:nh]):.0f}GW in FY24; FY26 fell to {tot[i26]:.0f}GW, of which standalone storage was {st[i26]:.1f}GW",
+         "~44GW awarded by central agencies (Apr-23 to Sep-25) still has no signed power sale agreement (PSA) with a buying utility (Ministry of Power), which has slowed fresh tendering",
+         f"Awards of ~{tot[nh]:.0f}GW in FY27E rise to ~{tot[-1]:.0f}GW by FY30E as storage-linked tenders scale up",
          "JSW Energy (10.6GW) and NTPC (7.7GW) have won the most since FY23; Adani, the largest builder, ranks only fourth (6.6GW)"],
         SRC_BIDS_OL, layout='2stack',
         note="History: Renewable Bids Master (won bids, FY of LoA); complex = hybrid, hybrid+ESS, FDRE, RTC, peak, solar+ESS (contracted MW); standalone storage = 'Standalone ESS' awards. Estimates: Power DB 'RE Model' new awards (solar G20:J20, complex G21:J21, wind G59:J59); standalone storage = India BESS Database 'BESS Estimates' row 72 (total storage GW awarded) x standalone share of storage awarded in FY25-FY27YTD (Historical Analysis rows 6/12, ~44%).")
@@ -863,13 +858,13 @@ def re_complex(B):
     bya = {nm: [sum(r['mw'] for r in RB.ROWS if r['fy'] == y and r['ctype'] in cmpx and r['agency'] == k) / 1000 for y in ay] for k, nm in ag.items()}
     i27 = hy.index(2027)
     B.slide('Renewable Auctions', 'Auctions',
-        f"Tendering has shifted decisively from plain solar to storage-linked offerings – complex and storage tenders were {(sh(c)[i27]+sh(b)[i27])*100:.0f}% of 8MFY27 awards; state agencies now run most complex tenders",
+        f"Tender Mix – complex and storage tenders were {(sh(c)[i27]+sh(b)[i27])*100:.0f}% of 8MFY27 awards (plain solar {sh(s)[i27]*100:.0f}%); state agencies now run most complex tenders",
         [{'kind': 'stacked100', 'title': 'Awards by Tender Type, % of total', 'cats': cats,
           'series': [('Solar', sh(s)), ('Wind', sh(w)), ('Complex', sh(c)), ('Standalone storage', sh(b))], 'colors': [AMB, LB, NAVY, GRN], 'fmt': '0%;-0%;;'},
          {'kind': 'hstacked', 'title': 'Complex Capacity Awarded by Agency, GW (total in brackets)', 'cats': [f"{RB.lab(y)} ({sum(v[i] for v in bya.values()):.1f})" for i, y in enumerate(ay)][::-1],
-          'series': [(nm, v[::-1]) for nm, v in bya.items()], 'colors': [NAVY, AMB, LB], 'fmt': '0.0;-0.0;;'}],
+          'series': [(nm, v[::-1]) for nm, v in bya.items()], 'colors': [NAVY, GRY, LB], 'fmt': '0.0;-0.0;;'}],
         [f"Plain solar was {sh(s)[hy.index(2024)]*100:.0f}% of awards in FY24 and {sh(s)[i27]*100:.0f}% in 8MFY27",
-         f"8MFY27: complex {c[i27]/1000:.1f}GW, standalone storage {b[i27]/1000:.1f}GW, plain wind {w[i27]/1000:.1f}GW, plain solar {s[i27]/1000:.1f}GW",
+         f"Standalone storage tenders jumped to {sh(b)[hy.index(2026)]*100:.0f}% of FY26 awards ({sh(b)[i27]*100:.0f}% in 8MFY27)",
          f"State agencies awarded {bya['State agencies'][-1]:.1f}GW of complex capacity in 8MFY27 vs {bya['SECI'][-1]:.1f}GW by SECI",
          "Buyers want power at the evening peak, which plain solar cannot provide"],
         SRC_BIDS_OL, layout='2stack',
@@ -878,10 +873,10 @@ def re_complex(B):
 
 def re_tariffs(B):
     B.slide('Renewable Auctions', 'Auctions',
-        "RE Auction Tariffs – solar tariffs have bottomed out; wind, RTC and solar+storage tariffs are moving up as buyers pay for firm power, while FDRE stays volatile at Rs3.9–5.6/kWh",
+        f"Auction Tariffs – solar has bottomed at Rs{RB.tariff('Solar',2026):.1f}–{RB.tariff('Solar',2027):.1f}/kWh; wind, RTC and solar+storage tariffs are rising as buyers pay for firm power",
         [{'kind': 'bar', 'title': 'Capacity-weighted Auction Tariff by Tender Type, Rs/kWh', 'cats': ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS'],
           'series': [(RB.lab(y), [RB.tariff(t_, y) for t_ in ['Solar', 'Wind', 'Hybrid', 'FDRE', 'RTC', 'Solar + ESS']]) for y in (2024, 2025, 2026, 2027)],
-          'fmt': '0.00', 'colors': ['D9D9D9', 'A5A5A5', '75A3D1', '336699'], 'gap': 80}],
+          'fmt': '0.00', 'colors': ['BFBFBF', '7F7F7F', '75A3D1', '336699'], 'gap': 80}],
         [f"Solar tariffs fell to Rs{RB.tariff('Solar',2026):.2f}/kWh in FY26; 8MFY27 awards average Rs{RB.tariff('Solar',2027):.2f}/kWh, after domestic-cell rules (ALMM-II) took effect in Jun'26",
          f"Wind tariffs have risen steadily, from Rs{RB.tariff('Wind',2024):.2f} in FY24 to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
          f"Solar+storage tariffs: Rs{RB.tariff('Solar + ESS',2025):.2f}/kWh in FY25 and Rs{RB.tariff('Solar + ESS',2027):.2f}/kWh in 8MFY27",
@@ -926,14 +921,13 @@ def re_delays(B):
     dv = sorted(dv, key=lambda kv: -kv[1])
     B.slide('Renewable Auctions', 'Renewables',
         f"RE Execution – ~{late/tot_uc*100:.0f}% of utility RE under construction (by capacity) is already behind its scheduled date; {(buckets['1–2 years']+buckets['>2 years'])/1000:.0f}GW is more than a year late",
-        [{'kind': 'bar', 'title': 'Under-construction Utility RE by Delay vs Scheduled COD, GW', 'cats': list(buckets),
+        [{'kind': 'bar', 'title': 'Under-construction Utility RE by Delay vs Scheduled Date, GW', 'cats': list(buckets),
           'series': [('GW', [v / 1000 for v in buckets.values()])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'stacked100', 'title': 'Status of Under-construction RE by Developer (% of capacity)', 'cats': [n for n, _ in dv],
           'series': [('Delayed', [x for _, x in dv]), ('On schedule', [1 - x for _, x in dv])], 'colors': [ORG, LB], 'fmt': '0%;-0%;;'}],
-        [f"Of {tot_uc/1000:.0f}GW with both dates in CEA's list, {late/1000:.0f}GW ({late/tot_uc*100:.0f}%) now expects to finish after its scheduled date",
-         f"{buckets['1–2 years']/1000:.0f}GW is 1–2 years late and {buckets['>2 years']/1000:.0f}GW more than 2 years late",
+        [f"Of {tot_uc/1000:.0f}GW with both dates in CEA's list, {late/1000:.0f}GW ({late/tot_uc*100:.0f}%) is late; {(buckets['1–2 years']+buckets['>2 years'])/1000:.0f}GW by more than a year",
          f"Most delayed by share: {dv[0][0]} ({dv[0][1]*100:.0f}%), {dv[1][0]} ({dv[1][1]*100:.0f}%) and {dv[2][0]} ({dv[2][1]*100:.0f}%)",
-         "Causes cited by developers: transmission connectivity, unsigned power sale agreements (~44GW) and land"],
+         "Causes cited by developers: grid connectivity, unsigned sale agreements and land"],
         'Source: CEA (under-construction RE report, Sep-26), Ministry of Power, company filings, Avendus Spark Research', layout='2stack',
         note=f"CEA Quarterly Report on Under-construction RE Projects, Sep-2026 (re_uc_src/cea_re_uc_projects.csv): projects with both scheduled and anticipated COD ({n_ok} rows); delay = anticipated less scheduled COD in months, capacity = under-construction MW. Developer groups by name match; shown where >=1GW under construction.")
 
@@ -951,14 +945,14 @@ def solar_segments(B):
     cats_a = fy[1:] + [lab(f) for f in ef]
     add = {k: add_h[k] + add_e[k] for k in rows}
     cap = {k: hist[k][1:] + [hist[k][-1] + sum(add_e[k][:i + 1]) for i in range(4)] for k in rows}
-    nm = {'g': 'Utility and C&I ground-mounted', 'r': 'Rooftop', 'k': 'KUSUM / off-grid'}
+    nm = {'g': 'Utility and C&I ground-mounted (incl. hybrid)', 'r': 'Rooftop', 'k': 'KUSUM / off-grid'}
     B.slide('Solar', 'Renewables',
-        f"Solar Capacity – rooftop has carried FY27; utility-scale additions pick up from FY28E as the awarded pipeline is built, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
+        f"Solar Outlook – ~{sum(add[k][4] for k in rows):.0f}GW in FY27E with rooftop at its peak; utility-scale additions rise from FY28E, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity Additions by Segment, GW', 'cats': cats_a,
-          'series': [(nm[k], add[k]) for k in rows], 'colors': [NAVY, LB, GRN], 'fmt': '0;-0;;'},
+          'series': [(nm[k], add[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'},
          {'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity by Segment, GW (year end)', 'cats': cats_a,
-          'series': [(nm[k], cap[k]) for k in rows], 'colors': [NAVY, LB, GRN], 'fmt': '0;-0;;'}],
-        [f"FY26 additions were {sum(add[k][3] for k in rows):.0f}GW; we expect ~{sum(add[k][4] for k in rows):.0f}GW in FY27E (30GW already added in 8MFY27)",
+          'series': [(nm[k], cap[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'}],
+        [f"~{sum(add[k][4] for k in rows):.0f}GW in FY27E: 30GW is done in 8MFY27, so ~{sum(add[k][4] for k in rows)-30.3:.0f}GW is needed in Dec–Mar",
          f"Rooftop adds ~{add['r'][4]:.0f}GW in FY27E at the PM Surya Ghar peak, then slows to ~{add['r'][-1]:.0f}GW by FY30E",
          f"Utility and C&I ground-mounted additions rise from ~{add['g'][4]:.0f}GW (FY27E) to ~{add['g'][-1]:.0f}GW (FY30E) as FY24–FY26 awards are built",
          "Grid connectivity is the main risk to the utility-scale ramp-up"],
@@ -973,16 +967,16 @@ def re_capacity_outlook(B):
     al = fys(20, 30)
     add = [(n, [((mv(r, f) or 0) - (mv(r, f'FY{int(f[2:])-1:02d}') or 0)) / 1000 for f in al]) for n, r, _ in grp]
     f30 = lambda r: mv(r, 'FY30') / 1000
-    B.slide('Renewable Auctions', 'Renewables',
-        f"RE Outlook – we expect ~{sum(sum(v[-4:]) for _, v in add)/4:.0f}GW a year of renewable and storage additions in FY27E–FY30E, taking capacity to ~{sum(v[-1] for _, v in cap):.0f}GW by FY30E",
+    B.slide('Storage', 'Renewables',
+        f"RE & Storage Outlook – ~{sum(sum(v[-4:]) for _, v in add)/4:.0f}GW a year of additions in FY27E–FY30E, taking capacity to ~{sum(v[-1] for _, v in cap):.0f}GW by FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'Renewables and Storage Capacity, GW (year end)', 'cats': [lab(f) for f in fl],
           'series': cap, 'colors': [c for *_, c in grp], 'fmt': '0;-0;;', 'label_series': ['Wind', 'Solar', 'BESS']},
          {'kind': 'stacked', 'totals': True, 'title': 'Renewables and Storage Capacity Additions, GW', 'cats': [lab(f) for f in al],
           'series': add, 'colors': [c for *_, c in grp], 'fmt': '0;-0;;', 'label_series': ['Wind', 'Solar', 'BESS']}],
-        [f"Additions in FY27E–FY30E led by solar ({sum(add[1][1][-4:]):.0f}GW), BESS ({sum(add[3][1][-4:]):.0f}GW), wind ({sum(add[0][1][-4:]):.0f}GW) and pumped storage ({sum(add[2][1][-4:]):.0f}GW)",
+        [f"Additions in FY27E–FY30E are led by solar ({sum(add[1][1][-4:]):.0f}GW), then wind ({sum(add[0][1][-4:]):.0f}GW) and pumped storage ({sum(add[2][1][-4:]):.0f}GW), plus BESS",
          
-         f"FY30E vs CEA's optimal mix for 2029-30: solar ~{f30(122):.0f}GW vs 293GW; wind ~{f30(121):.0f}GW vs 100GW",
-         f"Pumped storage ~{f30(125):.0f}GW vs 19GW; BESS ~{f30(126):.0f}GW / {D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh vs 42GW / 208GWh"],
+         f"Avendus Spark FY30E vs CEA's optimal capacity mix for 2029-30 (Apr'23): solar ~{f30(122):.0f}GW vs 293GW; wind ~{f30(121):.0f}GW vs 100GW; pumped storage ~{f30(125):.0f}GW vs 19GW",
+         f"BESS ~{D['bess_est2']['35']['vals']['FY30E']/1000:.0f}GWh ({f30(126):.0f}GW) vs CEA's 208GWh (42GW) – more GW but shorter duration"],
         'Source: Central Electricity Authority, MNRE, Avendus Spark Research',
         note="Demand-supply model rows 121-126 (FY27E-FY30E our estimates); BESS GWh from India BESS Database 'BESS Estimates' row 35. CEA Optimal Generation Capacity Mix 2029-30 (Apr-2023): solar 292.6GW, wind 99.9GW; BESS 41.65GW / 208.25GWh and total storage 60.63GW (pumped storage ~19GW) per the BESS Database 'CEA' sheet.")
 
@@ -997,28 +991,28 @@ def _tr_annual():
     R = list(csv.DictReader(open(_TR + 'trans_target_vs_achievement_annual.csv')))
     out = []
     for r in R:
-        lab = 'Apr-Oct 26' if r['FY'].startswith('YTD') else r['FY']
+        lab = '7MFY27' if r['FY'].startswith('YTD') else r['FY']
         out.append((lab, float(r['lines_target_ckm']), float(r['lines_achieved_ckm']), float(r['ss_target_MVA']), float(r['ss_achieved_MVA'])))
     return out
 
 
 def trans_execution(B):
-    A = [x for x in _tr_annual() if x[0] in fys(16, 26) or x[0] == 'Apr-Oct 26']
+    A = [x for x in _tr_annual() if x[0] in fys(16, 26) or x[0] == '7MFY27']
     cats = [x[0] for x in A]
     lt = [x[1] / 1000 for x in A]; la = [x[2] / 1000 for x in A]; st = [x[3] / 1000 for x in A]; sa = [x[4] / 1000 for x in A]
     lp = [a / t for a, t in zip(la, lt)]; sp = [a / t for a, t in zip(sa, st)]
     i26 = cats.index('FY26')
     l3 = sum(la[i26 - 2:i26 + 1]) / sum(lt[i26 - 2:i26 + 1]); s3 = sum(sa[i26 - 2:i26 + 1]) / sum(st[i26 - 2:i26 + 1])
     B.slide('Transmission', 'Transmission',
-        f"Transmission Execution – line additions keep missing targets ({lp[-1]*100:.0f}% of target in Apr–Oct'26, {lp[i26]*100:.0f}% in FY26) while substations do better ({sp[-1]*100:.0f}%); land and right of way remain the main hold-up",
+        f"Transmission Execution – lines keep missing targets ({lp[i26]*100:.0f}% in FY26, {lp[-1]*100:.0f}% in 7MFY27) while substations do better; right of way is the hold-up",
         [{'kind': 'barline', 'title': "Transmission Lines (220kV and above): Target vs Achieved, '000 ckm; Achievement, % (RHS)", 'cats': cats,
           'series': [('Target', lt), ('Achieved', la), ('Achieved, % of target (RHS)', lp, 'line')], 'fmt': '0.0', 'colors': [GRY, NAVY, AMB], 'line_fmt': '0%', 'line_min': -1.5, 'line_max': 1.3},
          {'kind': 'barline', 'title': 'Substation Capacity (220kV and above): Target vs Achieved, GVA; Achievement, % (RHS)', 'cats': cats,
-          'series': [('Target', st), ('Achieved', sa), ('Achieved, % of target (RHS)', sp, 'line')], 'fmt': '0', 'colors': [GRY, LB, AMB], 'line_fmt': '0%', 'line_min': -1.5, 'line_max': 1.3}],
+          'series': [('Target', st), ('Achieved', sa), ('Achieved, % of target (RHS)', sp, 'line')], 'fmt': '0', 'colors': [GRY, NAVY, AMB], 'line_fmt': '0%', 'line_min': -1.5, 'line_max': 1.3}],
         [f"Over FY24–FY26 India built only {l3*100:.0f}% of its line-addition target and {s3*100:.0f}% of its substation target",
-         f"FY26: {la[i26]*1000:,.0f} ckm of lines ({lp[i26]*100:.0f}% of target) and a record {sa[i26]:.0f} GVA of substations ({sp[i26]*100:.0f}%); Apr–Oct'26: {la[-1]*1000:,.0f} ckm ({lp[-1]*100:.0f}%) and {sa[-1]:.0f} GVA ({sp[-1]*100:.0f}%)",
+         f"FY26: {la[i26]*1000:,.0f} circuit km (ckm) of lines and a record {sa[i26]:.0f} GVA of substations; 7MFY27: {la[-1]*1000:,.0f} ckm and {sa[-1]:.0f} GVA ({sp[-1]*100:.0f}% of target)",
          "Substations sit on land bought outright; lines need right of way from many landowners, plus forest and Great Indian Bustard clearances – which is why lines lag",
-         "The Ministry of Power raised corridor compensation to 30–60% of land value (Jun-24 to Dec-25), but states adopt the guidelines unevenly"],
+         "The Ministry of Power raised compensation for land under lines to 30–60% of land value (Dec'25), but states adopt it unevenly"],
         SRC_TR, layout='2stack',
         note="Transmission Master: Monthly!B85:U92 (annual FY08-FY26) and monthly rows Jan-24..Oct-26 for Apr-Oct 26 (the Monthly!H column 'YTDFY27' is stale = Apr-Jun 26; recomputed). FY26 MVA target 126,007 per Monthly!U90 (Monthly!G67 sums to 152,002 - to be reconciled). RoW: Ministry of Power guidelines Jun-24 to Dec-25 as summarised in Avendus Spark 'Power Transmission' thematic (28-Aug-26, p21).")
 
@@ -1035,17 +1029,16 @@ def trans_tbcb(B):
     sl = fys(23, 27)
     share = [(n, [float(R[f][k]) / float(R[f]['Total_Rsbn']) for f in sl]) for n, k, _ in dev]
     p27 = float(R['FY27']['PGCIL_Rsbn']); a27 = float(R['FY27']['Adani (AESL)_Rsbn']); t27 = float(R['FY27']['Total_Rsbn'])
-    top4 = sum(float(R['FY27'][k]) for _, k, _ in dev[:4]) / t27
+    top4 = sum(sorted((float(R['FY27'][k]) for n, k, _ in dev if n != 'Others'), reverse=True)[:4]) / t27
     B.slide('Transmission', 'Transmission',
-        f"TBCB Awarding – Rs{t27:,.0f}bn of transmission projects awarded in 8MFY27, already 2.6x FY26 and above the ~Rs790bn a year CEA's FY27–36 plan implies; Power Grid won {p27/t27*100:.0f}% by value",
+        f"Transmission Awards (TBCB) – Rs{t27:,.0f}bn awarded in 8MFY27, {t27/float(R['FY26']['Total_Rsbn']):.1f}x FY26; Power Grid won {p27/t27*100:.0f}% by value",
         [{'kind': 'stacked', 'totals': True, 'title': 'Transmission Projects Awarded under TBCB, by Developer, Rs bn (estimated project cost)', 'cats': cats,
-          'series': ser, 'colors': [c for *_, c in dev], 'fmt': '0;-0;;', 'label_series': ['Power Grid', 'Adani Energy Solutions']},
+          'series': ser, 'colors': [c for *_, c in dev], 'fmt': '0;-0;;', 'total_fmt': '#,##0', 'label_series': ['Power Grid', 'Adani Energy Solutions']},
          {'kind': 'stacked100', 'title': 'Market Share in TBCB Awards by Value, %', 'cats': [f if f != 'FY27' else '8MFY27' for f in sl],
           'series': share, 'colors': [c for *_, c in dev], 'fmt': '0%;-0%;;'}],
-        [f"8MFY27 awards of Rs{t27:,.0f}bn (24 projects) follow Rs{float(R['FY26']['Total_Rsbn']):,.0f}bn in FY26 and a record Rs{float(R['FY25']['Total_Rsbn']):,.0f}bn in FY25",
+        [f"Under tariff-based competitive bidding (TBCB), 8MFY27 awards of Rs{t27:,.0f}bn (24 projects) follow Rs{float(R['FY26']['Total_Rsbn']):,.0f}bn in FY26 and a record Rs{float(R['FY25']['Total_Rsbn']):,.0f}bn in FY25",
          f"Power Grid won Rs{p27:,.0f}bn ({p27/t27*100:.0f}%) and Adani Energy Solutions Rs{a27:,.0f}bn ({a27/t27*100:.0f}%); the top four took {top4*100:.0f}%",
-         "The largest single award was Power Grid's Barmer-II HVDC link for Rajasthan renewables (Rs250bn, Sep-26)",
-         "Values are estimated project costs set by the bid process coordinators, not the winning tariffs"],
+         "The largest single award was Power Grid's Barmer-II HVDC link for Rajasthan renewables (Rs250bn, Sep'26)"],
         'Source: CEA, RECPDCL, PFCCL, company filings, Avendus Spark Research', layout='2stack',
         note="Transmission Master 'Bids' sheet (195 projects, Oct-08 to 19-Nov-26), developer names normalised (Power Grid = PGCIL; Adani Energy Solutions = Adani Transmission; Resonia = Sterlite Power) - the model's Summary sheet still misclassifies two Nov-26 awards (PGCIL Rs20.3bn, AESL Rs41.2bn) under Others pending the user's approval to fix. Values = estimated cost (Bids col G), Rs bn. ~Rs790bn a year: Avendus Spark 'Power Transmission' thematic (28-Aug-26). Barmer-II: Bids row 185 (Sep-26, PGCIL, Rs249.7bn).")
 
@@ -1069,15 +1062,14 @@ def trans_outlook(B):
     lv = [(lines.get(c) or 0) / 1000 for c in nc]; mv_ = [(mva.get(c) or 0) / 1000 for c in nc]
     avg4 = sum(hist[c] for c in ecats) / 4
     B.slide('Transmission', 'Transmission',
-        f"Transmission Outlook – we expect ~Rs{avg4:,.0f}bn a year of TBCB awards in FY27E–FY30E (Rs{hist['FY27E']:,.0f}bn in FY27E), and line additions to rise to ~21–22k ckm a year in FY28E–FY30E from 12k ckm in FY26",
+        f"Transmission Outlook – ~Rs{avg4:,.0f}bn a year of TBCB awards in FY27E–FY30E; line additions rise from 12k ckm (FY26) to ~21–22k ckm a year",
         [{'kind': 'bar', 'title': 'TBCB Awarding, Rs bn', 'cats': acats,
           'series': [('TBCB awards', aw)], 'fmt': '#,##0', 'colors': [NAVY], 'gap': 50},
          {'kind': 'barline', 'title': "Transmission Line Additions ('000 ckm) and Substation Additions (GVA, RHS)", 'cats': nc,
-          'series': [("Line additions, '000 ckm", lv), ('Substation additions, GVA (RHS)', mv_, 'line')], 'fmt': '0.0', 'colors': [LB, AMB], 'line_fmt': '0', 'line_min': -150, 'line_max': 230}],
-        [f"FY27E awards of Rs{hist['FY27E']:,.0f}bn include the Rs{R['FY27']:,.0f}bn already awarded by Nov-26; we expect Rs{hist['FY28E']:,.0f}bn in FY28E, easing to Rs{hist['FY30E']:,.0f}bn by FY30E",
-         "CEA's FY27–36 plan needs ~Rs7.9tn of transmission investment and 137,500 ckm of lines; ~70% of it was still to be awarded as of Aug-26",
-         f"Line additions rise from {lv[nc.index('FY26')]*1000:,.0f} ckm (FY26) to ~{lv[-3]*1000:,.0f} ckm in FY28E; substation additions from {mv_[nc.index('FY26')]:.0f} GVA to ~{mv_[nc.index('FY28E')]:.0f} GVA in FY28E, before normalising to ~{mv_[-1]:.0f} GVA in FY29E–FY30E",
-         "Inter-state lines grow faster than intra-state, favouring Power Grid and private developers (Adani Energy Solutions, Resonia, IndiGrid)"],
+          'series': [("Line additions, '000 ckm", lv), ('Substation additions, GVA (RHS)', mv_, 'line')], 'fmt': '0.0', 'colors': [NAVY, AMB], 'line_fmt': '0', 'line_min': -150, 'line_max': 230}],
+        [f"FY27E awards of Rs{hist['FY27E']:,.0f}bn include the Rs{R['FY27']:,.0f}bn already awarded by Nov'26; Rs{hist['FY28E']:,.0f}bn in FY28E, easing to Rs{hist['FY30E']:,.0f}bn by FY30E",
+         "CEA's FY27–36 plan needs ~Rs7,900bn of transmission investment and 137,500 ckm of lines; ~70% of it was still to be awarded as of Aug'26",
+         f"Line additions rise from ~{lv[nc.index('FY26')]:.0f}k ckm (FY26) to ~{lv[-3]:.0f}k ckm in FY28E; substations from {mv_[nc.index('FY26')]:.0f} GVA to ~{mv_[nc.index('FY28E')]:.0f} GVA, then ~{mv_[-1]:.0f} GVA a year"],
         SRC_TR, layout='2stack',
         note="Estimates from the user's Transmission Master: TBCB awards Summary row 13 (cols AM:AP = FY27E-FY30E); line additions Capacity row 109, substation additions Capacity row 268 (cols W:Z = FY27E-FY30E). History of awards recomputed from Bids (names normalised). CEA plan Rs7.9tn / 137,500 ckm and ~70% yet to be awarded: 'FY27-36 Plan' sheet and Avendus Spark 'Power Transmission' thematic (28-Aug-26).")
 
@@ -1184,7 +1176,7 @@ def key_matrix(B):
         ('Power Demand Growth', 'Demand',
          ["FY26 demand +0.8% (mild, wet year)", "8MFY27 +11.7%; record peak of 271GW (May'26)", "Record evening peak of 256GW"],
          ["Rebound is weather-led (heat, failed monsoon); ~5.5% a year over two years, close to the ~5% trend",
-          "We expect peak demand to grow ~7% a year from FY28E"],
+          "Peak demand grows ~7% a year from FY28E (base case)"],
          ["Positive for generators with evening capacity – NTPC, Adani Power, JSW Energy, Tata Power", "Coal India (volumes)"]),
         ('Evening Shortages', 'Capacity',
          ["Shortages on 167 of 244 days in 8MFY27, up to 7.7GW (Sep'26)", "Spare firm capacity above the evening peak down from 100GW (FY20) to 56GW (8MFY27)"],
@@ -1205,12 +1197,12 @@ def key_matrix(B):
     r2 = [
         ('Solar', 'Renewables',
          ["Record 45GW added in FY26; 30GW in 8MFY27", "Rooftop doubled since Mar'25 to 38.5GW"],
-         [f"We expect ~{mv(122,'FY30')/1000:.0f}GW of solar by FY30E; Rajasthan curtails >4GW at midday as lines lag",
+         [f"~{mv(122,'FY30')/1000:.0f}GW of solar by FY30E; Rajasthan curtails >4GW at midday as lines lag",
           "Solar adds energy but no evening capacity"],
          ["Adani Green, NTPC Green, ReNew", "Tata Power (rooftop)", "Waaree, Premier (modules)"]),
         ('Wind', 'Renewables',
          ["59.8GW installed – ~5% of the 1,164GW potential", "~10GW of wind awarded in FY25 incl. hybrid, FDRE and RTC"],
-         ["~62% of wind output comes in May–Sep, when solar dips", "Land and evacuation, not turbines, limit growth"],
+         ["~62% of wind output comes in May–Sep, when solar dips", "Turbine supply (~24GW a year) is not the constraint"],
          ["Suzlon, Inox Wind (turbines)", "JSW Energy (largest plain-wind winner)"]),
         ('RE Auctions & Execution', 'Auctions',
          ["Awards fell from ~47GW (FY24) to 23GW (FY26); ~44GW lacks signed PSAs", "Complex and storage tenders 74% of 8MFY27 awards"],
@@ -1219,7 +1211,7 @@ def key_matrix(B):
          ["Developers with grid access and storage – Adani Green, JSW Energy, NTPC Green, ACME"]),
         ('Battery Storage', 'Renewables',
          ["133GWh awarded vs 20.5GWh commissioned", "17.1GWh commissioned in FY27 so far"],
-         ["We expect 170GWh by FY30E (~82% of CEA's requirement)", "Storage decides when evenings balance"],
+         ["171GWh by FY30E (~82% of CEA's requirement)", "Storage decides when evenings balance"],
          ["Adani Green, ACME, Reliance, NTPC, NLC"]),
     ]
     r3 = [
@@ -1229,12 +1221,12 @@ def key_matrix(B):
           "Wafers stay the gap: 2.5GW of ingot-wafer capacity at end-FY26"],
          ["Integrated cell makers – Premier, Waaree, Reliance, Vikram, Emmvee", "Negative for stand-alone module makers"]),
         ('Transmission', 'Transmission',
-         ["TBCB awards of Rs1,128bn in 8MFY27 (2.6x FY26)", "Lines built at 63% of target (Apr–Oct'26)"],
-         ["Right of way is the hold-up", "We expect ~Rs1,039bn of TBCB awards a year on average in FY27E–FY30E, after a FY27E peak"],
+         ["TBCB awards of Rs1,128bn in 8MFY27 (2.6x FY26)", "Lines built at 63% of target in 7MFY27"],
+         ["Right of way is the hold-up", "~Rs1,039bn of TBCB awards a year on average in FY27E–FY30E, after a FY27E peak"],
          ["Power Grid, Adani Energy Solutions, Resonia, IndiGrid", "Equipment – Hitachi Energy, GE Vernova T&D"]),
         ('Power Markets', 'Demand',
          ["DAM sell/buy bids 0.85x in 8MFY27 (1.7x in FY26)", "7,991 15-min blocks at the Rs10/kWh cap in 8MFY27 (2.7x 8MFY26)"],
-         ["Evening scarcity lifted the DAM price to Rs5.4/kWh (Rs3.9 in FY26); midday power still ~Rs2/kWh – the spread that pays for storage"],
+         ["Evening scarcity lifted the DAM price to Rs5.4/kWh (Rs3.9 in FY26); midday power ~Rs1.3–1.4/kWh – the spread that pays for storage"],
          ["Positive for merchant sellers", "IEX volumes depend on sell-side liquidity; IGX IPO (22.3% offer for sale)"]),
         ('Demand–Supply Outlook', 'Demand',
          ["Base case ~7% peak growth from FY28E", "Bull ~8%, bear ~6%"],

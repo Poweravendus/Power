@@ -32,14 +32,13 @@ def part_thermal(B, o):
     eve = [182.591, 179.382, 190.417, 201.724, 221.037, 235.679, 237.813, 255.952]   # highest non-solar-hour demand (Grid-India day-wise data)
     eratio = [e * 1000 / (coalcap(2000 + int(f[2:])) if f != '8MFY27' else capm['Nov-26']) for e, f in zip(eve, ecats)]
     B.slide('Thermal', 'Capacity',
-        f"Coal PLF – back to ~{pct(plf_l[-1],0)} in 8MFY27 from a low of {pct(plf_l[i21],0)} in FY21, still below the levels of the FY06–FY10 shortage years; the evening peak now exceeds coal capacity ({eratio[-1]:.2f}x)",
+        f"Coal PLF – back to ~{pct(plf_l[-1],0)} in 8MFY27 from {pct(plf_l[i21],0)} in FY21; the evening peak is now {eratio[-1]:.2f}x coal capacity",
         [{'kind': 'line', 'title': 'All-India Coal & Lignite PLF, %', 'cats': cats1, 'series': [('Coal PLF', plf_l)], 'fmt': '0%', 'vmin': 0.4, 'vmax': 0.85, 'show_vaxis': True,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Up from {pct(plf_l[i21],0)} in FY21 to {pct(plf_l[-1],0)} in 8MFY27"}},
          {'kind': 'line', 'title': 'Evening (Non-solar) Peak Demand as a Multiple of Coal & Lignite Capacity, x', 'cats': ecats, 'series': [('Evening peak / coal capacity', eratio)],
           'fmt': '0.00', 'vmin': 0.7, 'vmax': 1.2, 'show_vaxis': True,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Up from {eratio[1]:.2f}x in FY21 to {eratio[-1]:.2f}x in 8MFY27"}}],
         [f"Coal PLF was {pct(min(plf_l[:5]),0)}–{pct(max(plf_l[:5]),0)} in FY06–FY10, when India ran power shortages; it fell to {pct(plf_l[i21],0)} by FY21 as coal capacity outran demand",
-         f"It has recovered to {pct(plf_fy['FY25'],0)} in FY25, {pct(official['FY26'],0)} in mild FY26 and ~{pct(plf_l[-1],0)} in 8MFY27",
          f"After sunset, solar is zero and coal carries the load: the evening peak has risen from {eratio[1]:.2f}x coal capacity in FY21 to {eratio[-1]:.2f}x in 8MFY27",
          "Not all coal capacity is available at once (outages, low coal stocks), so hydro, gas, nuclear and wind must fill a growing evening gap"],
         SRC, note="Coal PLF: PLFs sheet (FY06-FY25), CEA Annual Report 2025-26 for FY26 (65.18%), 8MFY27 = average of Apr-Nov 2026 monthly PLFs. Coal capacity at March of each year (Nov-26 for 8MFY27); evening peak = highest non-solar-hour demand of the year (Grid-India day-wise data, available from Jan-19).")
@@ -54,13 +53,13 @@ def part_thermal(B, o):
         return [mplf.get(f'{m}-{(fy - 1) % 100 if i < 9 else fy % 100:02d}') or None for i, m in enumerate(mons)]
     bps = [(b - a) * 10000 for a, b in zip(y26, y27)]
     B.slide('Thermal', 'Capacity',
-        f"PLF by Sector – coal PLF is up {bps[0]:.0f}bps to {pct(y27[0],0)} in 8MFY27; private IPPs ({pct(y27[3],0)}) run hottest, state gencos ({pct(y27[2],0)}) lag",
+        f"PLF by Sector – coal PLF is up ~{bps[0]/100:.0f}pp to {pct(y27[0],0)} in 8MFY27; private IPPs ({pct(y27[3],0)}) run hottest, state gencos ({pct(y27[2],0)}) lag",
         [{'kind': 'bar', 'title': 'Coal & Lignite PLF by Sector: 8MFY26 vs 8MFY27 (Apr–Nov), %', 'cats': [s for s, _ in secs],
           'series': [('8MFY26', y26), ('8MFY27', y27)], 'fmt': '0%', 'colors': ['A5A5A5', '336699'], 'vmin': 0, 'vmax': 0.95},
          {'kind': 'line', 'title': 'All-India Coal & Lignite PLF by Month, %', 'cats': mons,
           'series': [('FY25', fys(25)), ('FY26', fys(26)), ('FY27', fys(27))], 'fmt': '0%', 'colors': ['BFBFBF', '0EAFE2', 'C00000'],
           'clean': True, 'show_vaxis': True, 'vmin': 0.5, 'vmax': 0.8}],
-        [f"8MFY27 vs 8MFY26: all-India +{bps[0]:.0f}bps, central +{bps[1]:.0f}bps, state +{bps[2]:.0f}bps, private IPPs +{bps[3]:.0f}bps",
+        [f"8MFY27 vs 8MFY26: all-India +{bps[0]/100:.1f}pp, central +{bps[1]/100:.1f}pp, state +{bps[2]/100:.1f}pp, private IPPs +{bps[3]/100:.1f}pp",
          f"Private IPPs ({pct(y27[3],0)}) now run ahead of central plants ({pct(y27[1],0)}); state gencos ({pct(y27[2],0)}) remain the least utilised, with older and costlier units",
          f"FY27 has run above FY26 in every month since May, peaking at {pct(max(v for v in fys(27) if v),0)}; the usual dip in the monsoon months (Jul–Sep) was shallower as hydro output fell",
          "PLF follows demand and hydro: the hot, dry months push coal plants hardest, which is when evening shortages occur"],
@@ -94,7 +93,7 @@ def part_thermal(B, o):
         rows_ = secrows(sec, n)
         bold.append(len(trows)); fill[len(trows)] = 'ADC1D6'
         trows.append([sec, '', ''])
-        for k, v in rows_: trows.append(['  ' + k, f"{v:,.0f}", pct(v / tot_c, 1)])
+        for k, v in rows_: trows.append(['  ' + k.replace('TSGENCO/TGGENCO', 'TGGENCO'), f"{v:,.0f}", pct(v / tot_c, 1)])
         bold.append(len(trows)); fill[len(trows)] = 'ADC1D6'
         trows.append([f'Total {sec.lower()}', f"{sec_c[sec]:,.0f}", pct(sec_c[sec] / tot_c, 0)])
     trows.append(['Total India', f"{tot_c:,.0f}", '100%'])
@@ -106,16 +105,15 @@ def part_thermal(B, o):
         return {'kind': 'pie', 'title': f"{sec} ({sec_c[sec]/1000:.0f}GW)", 'cats': cats, 'series': [('Share', [v for _, v in top] + [oth])],
                 'colors': ['1F3864', '336699', '0EAFE2', 'FFC000', 'A5A5A5', 'D9D9D9'], 'donut': False, 'fixed_plot': True}
     B.slide('Thermal', 'Capacity',
-        f"Who Owns Thermal – India's {tot_c/1000:.0f}GW of coal is split evenly between central, state and private owners; NTPC holds {pct(ntpc/sec_c['Central'],0)} of central capacity and Adani {pct(adani/sec_c['Private'],0)} of private",
+        f"Who Owns Thermal – coal is split ~evenly between central, state and private; NTPC holds {pct(ntpc/sec_c['Central'],0)} of central, Adani {pct(adani/sec_c['Private'],0)} of private",
         [{'kind': 'table', 'title': "Coal & Lignite Capacity by Owner, Nov'26 (MW)", 'header': ['Owner', 'MW', '% of India'], 'rows': trows,
-          'widths': [2.6, 1.1, 1.0], 'font': 8, 'bold_rows': bold, 'fill_rows': fill, 'bold_last': True},
-         pie('Central', 4), pie('State', 4), pie('Private', 4),
+          'widths': [2.6, 1.1, 1.0], 'font': 9, 'bold_rows': bold, 'fill_rows': fill, 'bold_last': True},
          {'kind': 'hstacked', 'title': "Gas Capacity by Owner, Nov'26, GW", 'cats': gcat, 'series': gser, 'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '0.0;;', 'gap': 40}],
         [f"NTPC (incl. JVs) owns {ntpc/1000:.0f}GW of coal; Adani Power is the largest private owner at {adani/1000:.1f}GW ({pct(adani/tot_c,0)}), ahead of Tata Power, Reliance Power and JSW Energy",
          f"State gencos own {sec_c['State']/1000:.0f}GW; Maharashtra (MAHAGENCO), UP and Rajasthan are the largest",
          f"Of {tot_g/1000:.0f}GW of gas capacity, central owners hold {pct(sec_g['Central']/tot_g,0)}; Torrent Power ({torrent_g/1000:.1f}GW) is the largest private owner",
-         f"Gas plants ran at {pct(gplf[('FY12','All India')],0)} PLF in FY12 but only in the mid-teens now – most gas capacity sits idle for lack of affordable fuel"],
-        SRC, note="Owner totals from CEA station-wise generation report (Nov-26), reconciled to CEA all-India totals (coal & lignite 231.4GW, gas 19.1GW). Owner attribution of acquired plants by Avendus Spark Research (Adani incl. Mahan, Korba, Coastal Energen). Captive plants excluded; Adani Godda (exports to Bangladesh) not in CEA utility list.", layout='tbl3pie')
+],
+        SRC, note="Owner totals from CEA station-wise generation report (Nov-26), reconciled to CEA all-India totals (coal & lignite 231.4GW, gas 19.1GW). Owner attribution of acquired plants by Avendus Spark Research (Adani incl. Mahan, Korba, Coastal Energen). Captive plants excluded; Adani Godda (exports to Bangladesh) not in CEA utility list.", layout='2side')
 
     # ============ 4. PLF by developer ============
     big = sorted([x for x in oc if 'Other' not in x['owner_group'] and x['coal_lig_PLF_AprNov26_pct']], key=lambda x: -float(x['coal_plus_lignite_MW'] or 0))[:14]
@@ -156,17 +154,16 @@ def part_thermal(B, o):
     fy27 = next(x for x in rd('T1/thermal_target_vs_actual_allindia.csv') if x['fy'] == 'FY27')
     B.slide('Thermal', 'Capacity',
         f"Execution Track Record – India missed its thermal capacity target in {miss_a} of the last {len(fyx)} years; since FY18 it has added only {pct(ach18,0)} of what was targeted",
-        [{'kind': 'barline', 'title': 'India – Thermal Capacity: Target vs Actual Additions, GW, and Achievement (%)', 'cats': fyx,
-          'series': [('Target', t_a), ('Actual', a_a), ('Achievement, %', [a / t for a, t in zip(a_a, t_a)], 'line')], 'fmt': '0', 'colors': ['A5A5A5', '336699'],
-          'line_min': 0, 'line_max': 3.5, 'line_labels': False,
+        [{'kind': 'bar', 'title': 'India – Thermal Capacity (gross): Target vs Actual Additions, GW', 'cats': fyx,
+          'series': [('Target', t_a), ('Actual', a_a)], 'fmt': '0', 'colors': ['A5A5A5', '336699'],
           'highlight': {'from': 'FY18', 'to': 'FY26', 'label': f"FY18–FY26: {sum(a_a[i18:]):.0f}GW added vs {sum(t_a[i18:]):.0f}GW targeted"}},
-         {'kind': 'barline', 'title': 'NTPC Group – Thermal Capacity: Target vs Actual Additions, GW, and Achievement (%)', 'cats': fyx,
-          'series': [('Target', t_n), ('Actual', a_n), ('Achievement, %', [a / t if t else None for a, t in zip(a_n, t_n)], 'line')], 'fmt': '0.0',
-          'colors': ['A5A5A5', '336699'], 'line_min': 0, 'line_max': 3.5, 'line_labels': False}],
+         {'kind': 'bar', 'title': 'NTPC Group – Thermal Capacity (gross): Target vs Actual Additions, GW', 'cats': fyx,
+          'series': [('Target', t_n), ('Actual', a_n)], 'fmt': '0.0',
+          'colors': ['A5A5A5', '336699']}],
         [f"All-India: the target was missed in {miss_a} of {len(fyx)} years (FY08–FY26); India added {pct(achall,0)} of the targeted thermal capacity overall, and {pct(ach18,0)} since FY18 ({miss18} misses in {len(fyx)-i18} years)",
          f"The FY12–FY16 boom is the exception: additions beat targets as private IPPs built fast – and some of that era's stalled projects (4.8GW) are only now being revived through insolvency",
          f"NTPC group missed its target in {miss_n} of {len(fyx)} years; it added {a_n[-1]:.1f}GW in FY26 against {t_n[-1]:.1f}GW targeted, after nothing in FY25",
-         f"FY26 additions of {a_a[-1]:.1f}GW were the highest since FY17; FY27 has added in Apr–Nov'26 {float(fy27['cea_actual_total_mw'])/1000:.1f}GW so far against a {float(fy27['cea_target_mw'])/1000:.1f}GW target – delays to the new build are the norm, not the exception"],
+         f"FY26 gross additions of {a_a[-1]:.1f}GW were the highest since FY17; Apr–Nov'26 has added {float(fy27['cea_actual_total_mw'])/1000:.1f}GW against a {float(fy27['cea_target_mw'])/1000:.1f}GW FY27 target – delays are the norm"],
         SRC, note="CEA Broad Status of Thermal Power Projects, March/April issues FY08-FY26 (target vs actual, coal, lignite and gas, gross additions). NTPC group = NTPC + coal JVs/subsidiaries (NSPCL, APCPL, NTECL, KBUNL, BRBCL, NPGC, MUNL, PVUNL). FY27 achievement to 31-Oct-2026.")
 
     # ============ 7. The new coal build ============
@@ -178,6 +175,8 @@ def part_thermal(B, o):
         if x['sector'] == 'State': g_ = 'State gencos'
         dev[g_] += float(x['mw']) / 1000
     devs = sorted(dev.items(), key=lambda kv: kv[1])
+    dsec = {}
+    for x in ucu: dsec['State gencos' if x['sector'] == 'State' else x['developer_group']] = x['sector']
     fyl = ['FY27', 'FY28', 'FY29', 'FY30', 'FY31', 'FY32', 'FY33']
     sch = {s: [sum(float(x['mw']) for x in ucu if x['anticipated_fy'] == f and x['sector'] == s) / 1000 for f in fyl] for s in ('Central', 'State', 'Private')}
     tot_uc = sum(float(x['mw']) for x in ucu) / 1000
@@ -193,11 +192,11 @@ def part_thermal(B, o):
     exp_sh = sum(float(x['mw']) for x in ucu if _re.search(r'Exp|Stage|St-|Ph-?II|Phase|Ph\.|Extn|Extension|-II|-III|-IV', x['project'], _re.I)) / (tot_uc * 1000)
     B.slide('Thermal', 'Capacity',
         f"The New Coal Build – {tot_uc:.1f}GW under construction, led by Adani ({dev['Adani Power']:.1f}GW) and NTPC ({dev['NTPC group']:.1f}GW); state gencos are building {sum(sch['State']):.1f}GW",
-        [{'kind': 'hbar', 'title': "Coal Capacity Under Construction by Developer, GW (CEA, Oct'26)", 'cats': [k for k, _ in devs],
-          'series': [('Under construction, GW', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
+        [{'kind': 'hstacked', 'title': "Coal Capacity Under Construction by Developer, GW (CEA, Oct'26)", 'cats': [k for k, _ in devs],
+          'series': [(s_, [v if dsec.get(k) == s_ else 0 for k, v in devs]) for s_ in ('Central', 'State', 'Private')], 'colors': ['336699', '0EAFE2', 'FFC000'], 'fmt': '0.0;;', 'gap': 40}],
         [f"Central {sum(sch['Central']):.1f}GW, state {sum(sch['State']):.1f}GW, private {sum(sch['Private']):.1f}GW; another {nclt:.1f}GW of stalled plants revived through insolvency is not counted",
-         f"Government target: 105GW of new coal by FY36 – 21GW commissioned since Apr'23, 47.5GW building (Jul'26; 51.8GW by Oct'26, CEA), 16GW awarded, 22.8GW identified (Jul'26)",
-         f"New plants cost a median Rs{med*10:.0f}mn/MW (interquartile range Rs{q1*10:.0f}–{q3*10:.0f}mn/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh, close to round-the-clock renewable awards (Rs5.61/kWh in 8MFY27)",
+         f"Against the 105GW target for FY36 (Jul'26 status): 21GW commissioned since Apr'23, 47.5GW under construction, 16GW awarded and 22.8GW identified",
+         f"New plants cost a median Rs{med*10:.0f}mn/MW; Adani's recent Anuppur PPA with Madhya Pradesh is priced at Rs5.84/kWh",
          f"All units are 660–800MW supercritical sets; ~{pct(exp_sh,0)} of capacity is an extension at an existing plant, with land, water and coal links in place"],
         SRC, layout='1', note="CEA Broad Status of Thermal Power Projects (as on 31-Oct-2026): 51,780MW under construction; excludes 4,845MW NCLT-resolved projects and 2,260MW on hold. Expected year = CEA anticipated trial-run date. Cost = latest project cost / project MW. Plan status: Lok Sabha Q.783 (23-Jul-2026). Anuppur tariff: Adani Power release on the MPPMCL award.")
 
@@ -218,16 +217,16 @@ def part_thermal(B, o):
     peak_a = max(aus); peak_m = pr[aus.index(peak_a)]['month']
     cil = {x['fy']: x for x in rd('T2/cil_annual_production_offtake.csv')}
     B.slide('Thermal', 'Capacity',
-        f"Coal Supply and Cost – ~{pct(dom[-1]/(dom[-1]+imp[-1]),0)} of the coal supplied to power plants is now domestic and imports have fallen; but seaborne prices are up {pct(a26/a25-1,0)} YoY (Newcastle ${a26:.0f}/t), raising costs for imported-coal plants",
+        f"Coal Supply and Cost – ~{pct(dom[-1]/(dom[-1]+imp[-1]),0)} of power-plant coal is domestic; seaborne prices are up {pct(a26/a25-1,0)} YoY (Newcastle ${a26:.0f}/t)",
         [{'kind': 'stacked', 'title': 'Coal Supplied to Power Plants: Domestic Despatch + Imports, mn tonnes', 'cats': fy8,
-          'series': [('Domestic despatch to power', dom), ('Imports by power plants', imp)], 'colors': ['336699', '0EAFE2'], 'fmt': '0', 'totals': True,
+          'series': [('Domestic despatch to power', dom), ('Imports by power plants', imp)], 'colors': ['336699', '0EAFE2'], 'fmt': '0', 'totals': True, 'label_series': ['Domestic despatch to power'],
           'highlight': {'from': 'FY24', 'to': 'FY26', 'label': f"Imports for power down from {imp[3]:.0f}MT (FY24) to {imp[-1]:.0f}MT (FY26)"}},
          {'kind': 'line', 'title': 'Seaborne Thermal Coal Prices, USD/tonne (monthly)', 'cats': pcats,
           'series': [('Australia (Newcastle)', aus), ('South Africa (Richards Bay)', sa)], 'fmt': '0', 'colors': ['336699', 'FFC000'],
           'clean': True, 'show_vaxis': True, 'vmin': 0, 'vmax': 450, 'date_major': 12,
           'highlight': {'from': str(datetime.date(2025, 11, 1)), 'to': str(pcats[-1]), 'label': f"Newcastle ${a25:.0f} (Nov'25) to ${a26:.0f} (Nov'26)"}}],
         [f"Domestic coal despatched to power plants rose from {dom[0]:.0f}MT in FY21 to {max(dom):.0f}MT in FY25, then dipped to {dom[-1]:.0f}MT in mild FY26; Apr–Nov'26 despatch is {float(ad_['FY27']['allindia_despatch_to_power_mt']):.0f}MT",
-         f"Power-plant imports fell from {imp[3]:.0f}MT in FY24 to {imp[-1]:.0f}MT in FY26 as the blending mandate eased (blending imports {blend[3]:.0f}MT to {blend[-1]:.0f}MT); the rest feeds plants built for imported coal",
+         f"Power-plant imports fell from {imp[3]:.0f}MT in FY24 to {imp[-1]:.0f}MT in FY26 as the rule requiring domestic plants to blend imported coal eased (blending imports {blend[3]:.0f}MT to {blend[-1]:.0f}MT); the rest feeds plants built for imported coal",
          f"Seaborne prices are far below the {datetime.date(int(peak_m[:4]), int(peak_m[5:]), 1).strftime("%b'%y")} peak (${peak_a:.0f}/t) but rising: Newcastle ${a25:.0f} to ${a26:.0f}/t and Richards Bay ${s25:.0f} to ${s26:.0f}/t in the past year",
          "Imported-coal plants (Mundra, Udupi, Ratnagiri) face higher fuel costs; most pass them through under PPAs"],
         'Source: Ministry of Coal, CEA, World Bank, Avendus Spark Research',

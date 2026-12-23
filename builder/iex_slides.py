@@ -49,7 +49,7 @@ def volumes(B):
     V = T('T_Volumes_FY'); M = T('T_Volumes_Monthly')
     cats = [r['FY'] for r in V]
     g = lambda c: [r[c] for r in V]
-    tam = [r['TAM'] + r['GTAM'] for r in V]
+    tam = [r['TAM'] for r in V]; grn = [r['GDAM'] + r['GTAM'] for r in V]; damx = [r['DAM'] + (r['HP-DAM'] or 0) for r in V]
     f25, f26, f27 = row('T_Volumes_FY', 'FY25'), row('T_Volumes_FY', 'FY26'), row('T_Volumes_FY', '8MFY27')
     y = lambda c, ms: sum(r[c] for r in M if r['Month'] in ms) / 1000
     dam26, dam27 = y('DAM', M8_26), y('DAM', M8_27); rtm26, rtm27 = y('RTM', M8_26), y('RTM', M8_27)
@@ -61,18 +61,18 @@ def volumes(B):
     shares = [('DAM', [r['DAM'] / r['Total'] for r in V]), ('RTM', [r['RTM'] / r['Total'] for r in V]),
               ('Green (GDAM + GTAM)', [(r['GDAM'] + r['GTAM']) / r['Total'] for r in V]), ('Term-ahead (TAM)', [r['TAM'] / r['Total'] for r in V])]
     B.slide(SEC, ICON,
-        f"Exchange Volumes – IEX power volume grew from {V[0]['Total']:.0f}bn units in FY20 to {f26['Total']:.0f}bn units in FY26; the real-time market is now {pct(f27['RTM share'])} of 8MFY27 volume and has overtaken the day-ahead market",
+        f"Exchange Volumes – IEX volume rose from {V[0]['Total']:.0f}bn units (FY20) to {f26['Total']:.0f}bn units (FY26); the real-time market ({pct(f27['RTM share'])}) has overtaken day-ahead",
         [{'kind': 'stacked', 'title': 'IEX Electricity Volume by Market, bn units', 'cats': cats,
-          'series': [('Day-ahead (DAM)', g('DAM')), ('Real-time (RTM)', [x or None for x in g('RTM')]), ('Green day-ahead (GDAM)', g('GDAM')), ('Term-ahead (TAM + GTAM)', tam), ('High-price DAM', g('HP-DAM'))],
-          'colors': [NAVY, LB, GRN, AMB, GRY], 'fmt': '0', 'totals': True, 'label_series': ['Day-ahead (DAM)', 'Real-time (RTM)'],
+          'series': [('Day-ahead (DAM)', damx), ('Real-time (RTM)', [x or None for x in g('RTM')]), ('Green (GDAM + GTAM)', grn), ('Term-ahead (TAM)', tam)],
+          'colors': [NAVY, LB, GRN, AMB], 'fmt': '0', 'totals': True, 'label_series': ['Day-ahead (DAM)', 'Real-time (RTM)'],
           'highlight': {'from': 'FY21', 'to': 'FY26', 'label': f"RTM {f26['RTM'] / V[1]['RTM']:.0f}x from FY21 to FY26"}},
          {'kind': 'line', 'title': 'Share of IEX Electricity Volume by Market, %', 'cats': cats, 'series': shares,
           'colors': [NAVY, LB, GRN, AMB], 'fmt': '0%', 'clean': True, 'show_vaxis': True, 'vmin': 0}],
         [f"Total volume in 8MFY27 is {t27:.0f}bn units, {pct(t27 / t26 - 1)} above 8MFY26; DAM {'fell' if dam27 < dam26 else 'rose'} {pct(abs(dam27 / dam26 - 1))} to {dam27:.1f}bn units while RTM rose {pct(rtm27 / rtm26 - 1)} to {rtm27:.1f}bn units",
-         f"RTM grew from {V[1]['RTM']:.1f}bn units in its first year (FY21, from Jun-20) to {f26['RTM']:.1f}bn units in FY26; RTM volume rose {pct(rq)} YoY in Q1FY27",
+         f"RTM grew from {V[1]['RTM']:.1f}bn units in its first year (FY21, from Jun'20) to {f26['RTM']:.1f}bn units in FY26",
          f"DAM volume has been flat at {f25['DAM']:.0f}–{f26['DAM']:.0f}bn units in FY25–FY26, so its share fell from {pct(V[0]['DAM'] / V[0]['Total'])} in FY20 to {pct(f27['DAM'] / f27['Total'])} in 8MFY27",
-         f"Green markets (GDAM + GTAM) traded {green26:.1f}bn units in FY26 ({pct(f26['Green share (GDAM+GTAM)'])} of volume); term-ahead (TAM + GTAM) volume of {tam[-1]:.1f}bn units in 8MFY27 is already above FY26 ({tam[-2]:.1f}bn units)"],
-        SRC, note="IEX public API (www.iexindia.com/api/v1), market-snapshot by market, monthly cleared volume; TAM and GTAM by trade date, all contract types. FY = Apr-Mar; 8MFY27 = Apr-Nov 2026. Excludes REC and ESCert trading. Database sheets T_Volumes_FY, T_Volumes_Monthly.")
+         f"Green markets traded {green26:.1f}bn units in FY26 ({pct(f26['Green share (GDAM+GTAM)'])} of volume)"],
+        SRC, note="Day-ahead bar includes the small high-price DAM. IEX public API (www.iexindia.com/api/v1), market-snapshot by market, monthly cleared volume; TAM and GTAM by trade date, all contract types. FY = Apr-Mar; 8MFY27 = Apr-Nov 2026. Excludes REC and ESCert trading. Database sheets T_Volumes_FY, T_Volumes_Monthly.")
 
 
 # ------------------------------------------------------------------ 2. liquidity: buy vs sell bids
@@ -84,21 +84,21 @@ def liquidity(B):
     sep, octo, nov = (next(r for r in DM if r['Month'] == m) for m in ('Sep-26', 'Oct-26', 'Nov-26'))
     rs = lambda r, k: r[k + ' sell bids bn units'] / r[k + ' buy bids bn units']
     B.slide(SEC, ICON,
-        f"Bids Drive Prices – when sell bids ran at {d26['Sell/buy x']:.1f}x buy bids in FY26 the DAM averaged Rs{d26['Avg price Rs/kWh']:.1f}/kWh; in 8MFY27 buyers outbid sellers ({d27['Sell/buy x']:.2f}x) and the price rose to Rs{d27['Avg price Rs/kWh']:.1f}",
+        f"Bids Drive Prices – sell bids at {d26['Sell/buy x']:.1f}x buy bids kept FY26 at Rs{d26['Avg price Rs/kWh']:.1f}/kWh; in 8MFY27 buyers outbid sellers ({d27['Sell/buy x']:.2f}x) and prices rose to Rs{d27['Avg price Rs/kWh']:.1f}",
         [{'kind': 'barline', 'title': 'IEX DAM – Sell Bids / Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['FY'] for r in D],
           'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in D]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in D], 'line')],
           'fmt': '0.00', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 7, 'vmin': 0, 'vmax': 2.2},
-         {'kind': 'barline', 'title': 'IEX DAM by Month – Sell Bids / Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['Month'] for r in M],
+         {'kind': 'barline', 'title': 'IEX DAM Monthly: Sell/Buy (x), Price (RHS)', 'cats': [r['Month'] for r in M],
           'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in M]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in M], 'line')],
           'fmt': '0.0', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 10, 'vmin': 0, 'vmax': 3, 'labels': False, 'line_labels': False, 'show_vaxis': True,
-          'highlight': {'from': 'Sep-26', 'to': 'Oct-26', 'label': "Sep–Oct'26"}},
+          'highlight': {'from': 'Sep-26', 'to': 'Oct-26', 'label': f"Sep–Oct'26: Rs{sep['Avg price Rs/kWh']:.1f}/{octo['Avg price Rs/kWh']:.1f}"}},
          {'kind': 'bar', 'title': 'IEX DAM – Sell Bids / Buy Bids in Solar (09–17h) vs Non-solar Hours, x', 'cats': [r['FY'] for r in D],
           'series': [('Solar hours', [rs(r, 'Solar-hour') for r in D]), ('Non-solar hours', [rs(r, 'Non-solar') for r in D])],
-          'fmt': '0.0', 'colors': [AMB, NAVY], 'gap': 60}],
-        [f"The price follows the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 the most since FY20 ({d26['Sell/buy x']:.1f}x) and the lowest in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
+          'fmt': '0.00', 'colors': [AMB, NAVY], 'gap': 60}],
+        [f"Prices follow the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 had the most since FY20 ({d26['Sell/buy x']:.1f}x) and the lowest price in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
          f"Sep–Oct'26 flipped the market: buy bids of {sep['Buy bids MU']/1000:.0f}bn and {octo['Buy bids MU']/1000:.0f}bn units met sell bids of {sep['Sell bids MU']/1000:.0f}bn and {octo['Sell bids MU']/1000:.0f}bn, and prices averaged Rs{sep['Avg price Rs/kWh']:.1f} and Rs{octo['Avg price Rs/kWh']:.1f}/kWh",
          f"The split is by time of day: in 8MFY27, in solar hours sellers still offer {rs(d27, 'Solar-hour'):.1f}x what buyers want, but outside them only {rs(d27, 'Non-solar'):.2f}x – evenings are short of power",
-         f"Nov'26 eased to {nov['Sell/buy x']:.1f}x as demand cooled; a hot, dry year keeps evening prices high"],
+         f"Nov'26 eased to {nov['Sell/buy x']:.1f}x as demand cooled"],
         SRC, layout='top2b1', note="IEX DAM 15-minute block data (dam/market-snapshot): sell/buy = total sell bids / total purchase bids (MWh). Average price = simple average of 15-minute MCPs. Solar hours = 09:00-17:00 blocks.")
 
 
@@ -112,18 +112,18 @@ def cap_blocks(B):
     c26, c27 = C['8MFY26'], C['8MFY27']
     night = sum(capH('8MFY27')[h] for h in range(0, 8)); eve = sum(capH('8MFY27')[h] for h in range(17, 24))
     B.slide(SEC, ICON,
-        f"Merchant Year – {c27['cap']:,} DAM blocks cleared at the Rs10/kWh cap in 8MFY27, {c27['cap']/c26['cap']:.1f}x 8MFY26; sellers earned Rs{c27['revcap_bn']:.0f}bn on power sold at the cap vs Rs{c26['revcap_bn']:.0f}bn a year earlier",
+        f"Merchant Year – {c27['cap']:,} DAM blocks cleared at the Rs10/kWh cap in 8MFY27 ({c27['cap']/c26['cap']:.1f}x 8MFY26), worth Rs{c27['revcap_bn']:.0f}bn vs Rs{c26['revcap_bn']:.0f}bn",
         [{'kind': 'bar', 'title': 'IEX DAM – 15-minute Blocks Cleared at the Rs10/kWh Cap (Apr–Nov)', 'cats': ks,
           'series': [('Blocks at cap', [C[k]['cap'] for k in ks])], 'fmt': '#,##0', 'colors': [NAVY], 'gap': 80},
-         {'kind': 'bar', 'title': 'Volume Sold at the Cap (bn units) and Its Value (Rs bn), Apr–Nov', 'cats': ks,
-          'series': [('Volume at cap, bn units', [C[k]['volcap_bn'] for k in ks]), ('Value at cap, Rs bn', [C[k]['revcap_bn'] for k in ks])],
-          'fmt': '0.0', 'colors': [LB, AMB], 'gap': 80},
+         {'kind': 'bar', 'title': 'Value of Power Sold at the Cap, Rs bn (Apr–Nov)', 'cats': ks,
+          'series': [('Value at cap, Rs bn', [C[k]['revcap_bn'] for k in ks])],
+          'fmt': '0.0', 'colors': [AMB], 'gap': 80},
          {'kind': 'bar', 'title': 'IEX DAM Blocks at the Cap by Hour of Day – 8MFY26 vs 8MFY27', 'cats': hrs,
           'series': [('8MFY26', capH('8MFY26')), ('8MFY27', capH('8MFY27'))], 'fmt': '0', 'colors': [GRY, NAVY], 'labels': False, 'show_vaxis': True}],
         [f"{c27['cap']/c27['blocks']*100:.0f}% of all DAM blocks in 8MFY27 cleared at the Rs10 cap, against {c26['cap']/c26['blocks']*100:.0f}% a year earlier",
          f"The cap now binds through the night as well as the evening: {night:,} cap blocks fell between midnight and 8am and {eve:,} between 5pm and midnight; in solar hours almost none",
          f"Power sold at the cap rose to {c27['volcap_bn']:.1f}bn units ({c27['volcap_bn']/c27['vol_bn']*100:.0f}% of DAM volume), worth Rs{c27['revcap_bn']:.0f}bn – {c27['revcap_bn']/c27['rev_bn']*100:.0f}% of all DAM value",
-         "Merchant and short-term sellers with evening capacity (coal, gas, hydro, storage) gained most; buyers hit the cap and went unserved"],
+         "Sellers with evening and night capacity gained most; buyers bidding at the cap were left partly unserved"],
         SRC, layout='top2b1', note="IEX DAM 15-minute data (R_DAM_15min in IEX_Market_Database.xlsx), Apr-Nov of each year. Cap = MCP >= Rs9,999/MWh (price ceiling Rs10/kWh). Volume = scheduled MW / 4; value = volume x MCP.")
 
 
@@ -250,20 +250,19 @@ def igx(B):
             ['FY26 PAT', f"Rs{F['IGX FY26 PAT, Rs mn']:.0f}mn (+{pct(F['IGX FY26 PAT growth YoY'])})"],
             ['Q1FY27 volume / PAT', f"{F['IGX Q1FY27 volume, mn MMBtu']:.1f}mn MMBtu (+{pct(F['IGX Q1FY27 volume growth YoY'], 1)}) / Rs{F['IGX Q1FY27 PAT, Rs mn']:.0f}mn"]]
     B.slide(SEC, ICON,
-        f"IGX – IEX is selling {pct(F['Offer for sale, % of IGX equity'], 1)} of the gas exchange in an IPO to meet PNGRB's ownership cap; IGX grew FY26 volume {pct(F['IGX FY26 volume growth YoY'])} and PAT {pct(F['IGX FY26 PAT growth YoY'])}, and its GIXI index (${last['GIXI West USD/MMBtu']:.0f}/MMBtu) tracks Asian LNG",
+        f"IGX – IEX is selling {pct(F['Offer for sale, % of IGX equity'], 1)} of the gas exchange to meet the 25% ownership cap; IGX FY26 volume +{pct(F['IGX FY26 volume growth YoY'])}, PAT +{pct(F['IGX FY26 PAT growth YoY'])}",
         [{'kind': 'line', 'title': 'GIXI (IGX West) vs Global Gas Prices, USD/MMBtu (monthly)', 'cats': mc,
           'series': [('GIXI West (India)', [r['GIXI West USD/MMBtu'] for r in G]), ('Asia spot LNG (JKM)', [r['JKM USD/MMBtu'] for r in G]),
                      ('Europe (TTF)', [r['TTF USD/MMBtu'] for r in G]), ('US (Henry Hub)', [r['Henry Hub USD/MMBtu'] for r in G])],
           'colors': [NAVY, AMB, LB, GRY], 'fmt': '0', 'clean': True, 'show_vaxis': True, 'vmin': 0, 'date_major': 6},
          {'kind': 'table', 'title': 'IGX – IPO and Key Numbers', 'header': ['Item', 'Detail'], 'rows': rows, 'widths': [0.45, 0.55], 'font': 7, 'align': [1, 1]}],
-        [f"IEX filed IGX's DRHP on {F['IGX DRHP filed with SEBI and BSE']} and received SEBI's observations on {F['SEBI observation letter']}; the offer is an OFS, so IEX receives the proceeds",
-         f"PNGRB rules cap IEX's holding at 25%; the OFS takes IEX from {pct(F['IEX stake in IGX before OFS'], 2)} to 25% before the extended deadline of {F['PNGRB deadline (extended)']}",
+        [f"The sale is an offer for sale by IEX, so IEX (not IGX) receives the proceeds; the gas regulator (PNGRB) caps IEX's holding at 25%",
          f"IGX handles ~{pct(F['IGX share of India spot gas market, FY26'])} of India's spot gas market but only ~{pct(F['IGX share of India gas consumption, FY26'])} of total gas use; Q1FY27 volume rose {pct(F['IGX Q1FY27 volume growth YoY'], 1)}",
-         f"GIXI West was ${last['GIXI West USD/MMBtu']:.1f}/MMBtu in {last['Month'].strftime('%b%y') if hasattr(last['Month'], 'strftime') else last['YYYY-MM']}"
+         f"GIXI West was ${last['GIXI West USD/MMBtu']:.1f}/MMBtu in {last['Month'].strftime("%b'%y") if hasattr(last['Month'], 'strftime') else last['YYYY-MM']}"
          + (f" vs ${yr['GIXI West USD/MMBtu']:.1f} a year earlier" if yr else '') + f", against JKM at ${last['JKM USD/MMBtu']:.1f}; India's traded gas price moves with imported LNG"],
         'Source: IGX, IEX filings, Bloomberg, US EIA, FRED, Avendus Spark Research', layout='2stack',
         note="GIXI West: IGX monthly weighted average price for each delivery month (get-gixi-total-monthly), Rs/MMBtu converted at the monthly average Rs/USD rate (US Federal Reserve H.10, FRED EXINUS). JKM, TTF, Henry Hub: Bloomberg monthly averages. IGX facts: IEX filings (DRHP 14-Jul-2026, SEBI observation 12-Oct-2026, FY26 and Q1FY27 results). Sheets T_Gas_Prices, T_IGX_Facts.")
 
 
 def part_iex(B):
-    volumes(B); liquidity(B); cap_blocks(B); hourly(B); igx(B)
+    volumes(B); igx(B); liquidity(B); cap_blocks(B); hourly(B)
