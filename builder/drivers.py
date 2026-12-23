@@ -17,7 +17,7 @@ def part_drivers(B, o):
     ish = {k: v / itot for k, v in incr.items()}
     B.slide('Demand Drivers', 'Demand',
         f"Demand Mix: Who Consumes – industry ({pct(ish['Industrial'],0)}) and homes ({pct(ish['Domestic'],0)}) drove most of the {itot:.0f}bn-unit rise in consumption over FY19–25; agriculture added another {pct(ish['Agriculture'],0)}",
-        [{'kind': 'stacked', 'title': 'Electricity Consumption by Segment, bn units', 'cats': yrs,
+        [{'kind': 'stacked', 'title': 'Electricity Consumption by Segment (after T&D losses), bn units', 'cats': yrs,
           'series': list(seg.items()), 'colors': ['336699', '0EAFE2', 'FFC000', '92D050', 'A5A5A5'], 'fmt': '#,##0',
           'label_series': ['Industrial', 'Domestic', 'Agriculture'], 'totals': True},
          {'kind': 'bar', 'title': f'Increase in Consumption by Segment, FY19–FY25 (bn units; total +{itot:.0f})', 'cats': sorted(incr, key=lambda k: -incr[k]),
@@ -46,12 +46,12 @@ def part_drivers(B, o):
     grid_sh19 = ind['Grid imports by captive users'][0] / (ind['Grid imports by captive users'][0] + ind['Captive self-generation'][0])
     B.slide('Demand Drivers', 'Demand',
         f"Driver 2: Industry – post-Covid, industrial power use has grown slightly faster than industrial output ({pct(pw,1)} vs {pct(ou,1)} a year, FY22–26); ~{pct(cap_sh,0)} of it is self-generated off-grid",
-        [{'kind': 'bar', 'highlight': {'from': 'FY22', 'to': 'FY26', 'label': f"FY22–26: power use up {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:],
+        [{'kind': 'bar', 'highlight': {'from': 'FY23', 'to': 'FY26', 'label': f"FY23–FY26: power use up {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:],
           'series': [('IIP growth', ig[8:15]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699']},
-         {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': iyrs,
+         {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': iyrs[:-1] + ['FY26E'],
           'series': list(ind.items()), 'colors': ['336699', '0EAFE2', 'A5A5A5'], 'fmt': '#,##0', 'totals': True}],
         [f"FY22–FY26 (post-Covid): industrial power use grew {pct(pw,1)} a year vs {pct(ou,1)} for industrial output – power demand is keeping pace with, and slightly outgrowing, output",
-         f"Growth was strongest in FY23–24 (~7% a year) and slowed to {pct(pg[5],0)} in FY25 and {pct(pg[6],0)} in FY26, close to output ({pct(ig[13],0)}, {pct(ig[14],0)})",
+         f"Growth was strongest in FY23–24 (~7% a year) and slowed to {pct(pg[5],0)} in FY25 and {pct(pg[6],0)} in FY26E, close to output ({pct(ig[13],0)}, {pct(ig[14],0)})",
          f"Including the Covid years (FY19–FY26), power held up better than output ({pct(cagr(tind[0],tind[7],7),1)} vs {pct(cagr(iip[7],iip[14],7),1)} a year) – likely as continuous-process plants kept running when output fell",
          f"~{pct(cap_sh,0)} of industrial power (~{ind['Captive self-generation'][7]:.0f}bn units) is self-generated in captive plants and never appears as grid demand; captive users now buy ~{pct(grid_sh,0)} from the grid ({pct(grid_sh19,0)} in FY19)"],
         'Source: MoSPI, Central Electricity Authority, Avendus Spark Research',
@@ -68,14 +68,14 @@ def part_drivers(B, o):
     B.slide('Demand Drivers', 'Demand',
         f"Driver 3: Cooling – room-AC sales have more than doubled since FY16 to {rac[-1]:.1f}mn units; with only ~10% of homes owning an AC, cooling is a key structural driver of peak demand, day and night",
         [{'kind': 'barline', 'highlight': {'from': 'FY21', 'to': 'FY26', 'label': f"AC sales doubled: {rac[ry.index('FY21')]:.1f}mn (FY21) to {rac[-1]:.1f}mn (FY26)"}, 'title': 'India Room AC Sales Volume (mn units) and YoY Growth', 'cats': ry,
-          'series': [('RAC volumes, mn units', rac), ('YoY growth, %', rg, 'line')], 'fmt': '0.0', 'line_min': -0.6, 'line_max': 0.6},
+          'series': [('RAC volumes, mn units', rac), ('YoY growth, %', rg, 'line')], 'fmt': '0.0', 'line_min': -2.0, 'line_max': 0.6, 'vmax': 20},
          {'kind': 'bar', 'title': 'Air Conditioner Penetration – % of Households', 'cats': ['USA', 'China', 'India'],
           'series': [('AC penetration', [0.90, 0.80, 0.10])], 'fmt': '0%', 'gap': 150}],
-        [f"Room-AC sales grew {pct(cagr(5.0,11.3,10),0)} a year over FY16–FY26 and {pct(cagr(5.2,11.3,5),0)} over FY21–FY26; weak-summer years (FY19, FY24, FY26) show up as slowdowns or dips",
+        [f"Room-AC sales grew ~{pct(cagr(5.0,11.3,10),1)} a year over FY16–FY26 and {pct(cagr(5.2,11.3,5),0)} over FY21–FY26; weak-summer years (FY19, FY24, FY26) show up as slowdowns or dips",
          f"FY26 volumes fell {pct(-rg[-1],0)} on unseasonal rains – the same mild summer that flattened power demand, showing how closely the two move",
          f"~{cm['stock']:.0f}mn ACs in use consume ~{cm['en']:.0f}bn units ({pct(cm['pct'],0)} of demand); the ~{cm['add']:.0f}mn added since FY20 account for ~{cm['en_add']:.0f}bn units ({pct(cm['sh'],0)} of India's FY20–26 increase) and ~{cm['pk']:.0f}GW (~{pct(cm['pkp'],0)}) of the evening peak",
          "AC penetration is ~10% in India vs 80–90% in China and the US – a long runway that will keep pushing up the non-solar peak"],
-        'Source: Industry, News articles, Avendus Spark Research',
+        'Source: Industry data (Avendus Spark consumer durables research), IEA, Avendus Spark Research',
         note='RAC volumes and penetration as per Avendus Spark consumer durables data. Cooling demand from New_Demand_Drivers_Model.xlsx: ACs in use = last 10 years of sales; 1.2kW x 850h a year; 30% running at the evening peak. Room ACs only.')
 
     # ---------- Emerging loads: share of FY20 -> FY26 demand increase (New_Demand_Drivers_Model.xlsx, recalculated) ----------
@@ -89,20 +89,21 @@ def part_drivers(B, o):
     cy25 = R.cell(11, 2).value
     g_dem, g_dc, g_ev = g(18, 2), g(19, 2), g(20, 2)
     ev_fy20, ev_fleet, ev_fy26 = g(23, 7), g(12, 3), g(29, 7)
-    tbl = [['India power demand (bn units)', f"{g(10,2):,.0f}", f"{g(10,3):,.0f}", f"+{inc:,.0f}", pct(g_dem, 1), f"+{inc:,.0f}", '100%'],
+    tbl = [['India power demand (energy requirement, bn units)', f"{g(10,2):,.0f}", f"{g(10,3):,.0f}", f"+{inc:,.0f}", pct(g_dem, 1), f"+{inc:,.0f}", '100%'],
            ['Data centre capacity (MW, IT)', f"{g(11,2):,.0f}", f"{g(11,3):,.0f}", f"+{g(11,4):,.0f}", pct(g_dc, 1), f"+{dc_add:.1f}", pct(dc_sh, 1)],
-           ['EVs on the road (mn)', f"~{ev_fy20/1e6:.1f}", f"{ev_fleet/1e6:.1f}", f"+{g(12,4)/1e6:.1f}", f"{pct(g_ev,0)} (sales)", f"+{ev_add:.1f}", pct(ev_sh, 1)],
+           ['EVs on the road (mn)', f"~{ev_fy20/1e6:.1f}", f"{ev_fleet/1e6:.1f}", f"+{g(12,4)/1e6:.1f}", '', f"+{ev_add:.1f}", pct(ev_sh, 1)],
+           ['EV sales (mn a year)', f"~{ev_fy20/1e6:.1f}", f"{ev_fy26/1e6:.1f}", f"+{(ev_fy26-ev_fy20)/1e6:.1f}", pct(g_ev, 0), '', ''],
            ['Data centres + EVs', '', '', '', '', f"+{dc_add+ev_add:.1f}", pct(dc_sh + ev_sh, 1)]]
     B.slide('Demand Drivers', 'Demand',
         f"Emerging Loads – data centres (+{pct(g_dc,0)} a year) and EVs (+{pct(g_ev,0)}) are growing far faster than demand (+{pct(g_dem,0)}), but accounted for only ~{pct(dc_sh+ev_sh,0)} (~{dc_add+ev_add:.0f}bn units) of India's {inc:.0f}bn-unit demand increase over FY20–26",
         [{'kind': 'table', 'title': 'How demand moved, how emerging loads moved, and how much they added: FY20 vs FY26',
           'header': ['', 'FY20', 'FY26', 'Change', 'Growth (CAGR)', 'Added demand (bn units)', "Share of India's increase"],
           'rows': tbl, 'widths': [2.6, 1, 1, 1, 1.2, 1.4, 1.4], 'font': 9, 'align': [1, 3, 3, 3, 3, 3, 3], 'bold_last': True},
-         {'kind': 'bar', 'title': 'Growth FY20–FY26 (CAGR): India Power Demand vs Emerging Loads', 'cats': ['India power demand', 'Data centre capacity', 'EV sales'],
-          'series': [('CAGR FY20–26', [g_dem, g_dc, g_ev])], 'fmt': '0%', 'gap': 120}],
+         {'kind': 'bar', 'title': 'Data-Centre IT Capacity, GW – the 3.9GW pipeline would more than triple today\'s base', 'cats': ['FY20', 'FY26', 'FY26 + pipeline'],
+          'series': [('Data-centre IT capacity, GW', [g(11,2)/1000, g(11,3)/1000, g(11,3)/1000 + 3.9])], 'fmt': '0.0', 'gap': 120}],
         [f"Demand: rose from {g(10,2):,.0f} to {g(10,3):,.0f}bn units over FY20–26 (+{inc:.0f}bn units, {pct(g_dem,1)} a year)",
          f"Emerging loads: data-centre capacity rose ~{g(11,3)/g(11,2):.0f}x to {g(11,3):,.0f}MW; EV sales rose ~{ev_fy26/ev_fy20:.0f}x to {ev_fy26/1e6:.1f}mn a year, ~{ev_fleet/1e6:.0f}mn on the road, but still only 6% of 2W and 4% of car sales (FY26)",
-         f"Contribution: ~{dc_add+ev_add:.0f}bn units, ~{pct(dc_sh+ev_sh,0)} of the increase – but the 3.9GW data-centre pipeline alone would add ~{dc_pipe:.0f}bn units of 24x7 load, {dc_x:.0f}x FY20–26",
+         f"Contribution: ~{dc_add+ev_add:.0f}bn units, ~{pct(dc_sh+ev_sh,0)} of the increase – but the 3.9GW data-centre pipeline alone would add ~{dc_pipe:.0f}bn units of 24x7 load, ~{dc_x:.0f}x what data centres added in FY20–26 ({dc_add:.1f}bn units)",
          "So what: cooling, data centres and EVs all add evening/night load – exactly when shortages now occur (167 of 244 days in 8MFY27); new supply must serve the evening, not just add solar"],
         'Source: Cushman & Wakefield, PIB, Vahan, Autocar Pro, IESA, CEA, Avendus Spark Research',
         note="From New_Demand_Drivers_Model.xlsx. DC demand = IT MW x PUE 1.5 x 70% utilisation x 8,760h; FY20 DC base ~375MW (PIB 2020), FY26 = end-2025 (C&W). EV demand = vehicles sold FY21-26 x kWh/vehicle; FY20 EV fleet ~ FY20 sales (pre-FY20 fleet ignored); FY20 e3W, e-CV and e-bus sales approximate; e2W and e4W from Avendus Spark auto data. Green H2 negligible so far (8,000 t/yr).")

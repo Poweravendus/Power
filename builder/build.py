@@ -17,7 +17,7 @@ class Builder:
     DIVIDERS = {'Demand': 'Power Demand – What is Happening?', 'Demand Drivers': 'Power Demand – What is Driving It?', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
                 'Hydro': 'Hydro Power', 'Nuclear': 'Nuclear Power', 'Solar': 'Solar', 'Wind': 'Wind', 'Renewable Auctions': 'Renewable Auctions',
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
-                'Power Markets': 'Power Markets – IEX'}
+                'Power Markets': 'Power Markets'}
 
     def import_slides(self, path, label):
         n = self.d.import_slides(path)
@@ -116,7 +116,7 @@ def part12(B):
         f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand rebounded {pct(a['g'][-1],0)} in 8MFY27 on heat, a failed monsoon and a weak base; over two years it is ~5.5% a year, close to trend",
         [{'kind': 'barline', 'highlight': {'from': 'FY26', 'to': '8MFY27', 'label': f"FY26 +{pct(a['g'][-2],1)}, then +{pct(a['g'][-1],0)} in 8MFY27"}, 'title': 'Base Demand, bn units', 'cats': a['cats'],
           'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
-         {'kind': 'barline', 'title': 'Monthly Base Demand, bn units', 'cats': m['cats'],
+         {'kind': 'barline', 'title': 'Monthly Base Demand (energy requirement), bn units', 'cats': m['cats'],
           'series': [('Base demand, bn units', m['vals']), ('YoY growth, %', m['g'], 'line')], 'line_min': -0.35, 'line_max': 0.9}],
         [f"FY26 demand grew just {pct(a['g'][-2],1)} – the weakest since FY21 – in a mild, wet year",
          f"Demand has rebounded sharply in FY27: 8MFY27 (Apr–Nov'26) base demand is up {pct(a['g'][-1],1)} YoY, with every month since May'26 growing >10%",
@@ -141,7 +141,7 @@ def part12(B):
           'series': [(f'FY{y}', fy_series(y)) for y in (24, 25, 26, 27)], 'fmt': '0', 'colors': ['BFBFBF', '7F7F7F', '0EAFE2', 'C00000'],
           'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280}],
         [f"Peak demand touched a record {a['vals'][-1]:.1f}GW in May'26 vs {a['vals'][-2]:.1f}GW peak in FY26 and {a['vals'][-3]:.1f}GW in FY25",
-         f"FY26 was the first year in over a decade when peak demand fell ({pct(a['g'][-2],1)}) – a pause rather than a trend break, as FY27 shows",
+         f"FY26 was the first year in over a decade when peak demand fell ({pct(a['g'][-2],1).replace('-', '‑')}) – a pause rather than a trend break, as FY27 shows",
          f"Monthly peaks stayed above 255GW for all of Apr–Oct'26; Jul'26 and Sep'26 peaks were up {pct(m['g'][-5],0)} and {pct(m['g'][-3],0)} YoY",
          f"Over FY15–FY26, peak demand ({pct((a['vals'][-2]/a['vals'][0])**(1/11)-1,1)} CAGR) and energy demand ({pct((o['base_annual']['vals'][-2]/o['base_annual']['vals'][0])**(1/11)-1,1)}) grew at similar rates"],
         SRC_CEA, note='FY27 figure is the highest monthly peak in Apr-Nov 2026.')
@@ -158,12 +158,12 @@ def part12(B):
     dry = [p_ for p_ in pts if p_[0] <= -0.15]; wet = [p_ for p_ in pts if p_[0] >= 0]
     avg = lambda L: sum(x[1] for x in L) / len(L)
     B.slide('Demand Drivers', 'Demand',
-        f"Driver 1: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; the South led the rebound",
-        [{'kind': 'scatter', 'title': '2026 Monsoon Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
-          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.45, 'xmax': 0.35, 'ymin': 0, 'ymax': 0.30}],
+        f"Driver 1: Weather – states hit by the 2026 drought grew demand {pct(avg(dry),0)} vs {pct(avg(wet),0)} for states with normal/surplus rain; Karnataka, Telangana and Andhra Pradesh led the rebound",
+        [{'kind': 'scatter', 'title': 'Jun–Nov 2026 Rainfall Deviation vs Base Demand Growth (8MFY27 YoY), by State', 'points': pts,
+          'xtitle': 'Rainfall deviation from LPA (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.40, 'xmax': 0.40, 'xmajor': 0.10, 'ymin': 0, 'ymax': 0.30, 'label_pos': {'West Bengal': 'left', 'Delhi': 'below', 'Chhattisgarh': 'below', 'Haryana': 'left', 'Kerala': 'left'}}],
         [f"Weather pushes demand well away from the ~5% trend (FY20–26: 4.8% a year): FY26 +{pct(o['base_annual']['g'][-2],1)} (~4pp below, mild La Niña year) and 8MFY27 +{pct(o['base_annual']['g'][-1],0)} (~7pp above, El Niño heat and a failed monsoon, plus a weak base)",
          f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for normal/surplus-rain states – farm pump-sets ran longer",
-         "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; UP, West Bengal, Odisha and Delhi grew below the 12% India average",
+         "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; normal/surplus-rain states – UP, West Bengal, Odisha, Delhi, Chhattisgarh, Uttarakhand – all grew below the 12% India average",
          "Southern reservoirs are at 51% of the 10-year normal (Dec'26) – agri load should stay high into the rabi season, but this is cyclical, not structural"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research', layout='1',
         note='Rainfall deviation = last 6 months to Dec-26 vs LPA, from Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')

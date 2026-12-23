@@ -68,7 +68,9 @@ class Deck:
                 ts = list(el.iter(qn('a:t')))
                 if ts:
                     ts[0].text = section
-        src = self.prs.slides[ICON_SRC.get(icon, 31)]
+        # section-specific icons from the template: storage/water for hydro & storage, value chain for manufacturing, network for markets
+        sec_icon = {'Hydro': 29, 'Storage': 29, 'Manufacturing': 27, 'Power Markets': 38}
+        src = self.prs.slides[sec_icon.get(section, ICON_SRC.get(icon, 31))]
         for sh in src.shapes:
             fx, fy = sh.left / self.W, sh.top / self.H
             if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
@@ -208,7 +210,8 @@ class Deck:
         for i, (theme, icon, dev, com, names) in enumerate(rows):
             y = 0.235 + i * rh
             # icon + theme name
-            src = self.prs.slides[ICON_SRC.get(icon, 31)]
+            theme_icon = {'Battery Storage': 29, 'Solar Manufacturing': 27, 'Power Markets': 38, 'Transmission': 35, 'Demand–Supply Outlook': 13}
+            src = self.prs.slides[theme_icon.get(theme, ICON_SRC.get(icon, 31))]
             for sh in src.shapes:
                 fx, fy = sh.left / self.W, sh.top / self.H
                 if 0.02 < fx < 0.065 and 0.45 < fy < 0.56:
@@ -327,7 +330,7 @@ class Deck:
             dl = s0.points[i].data_label
             dl.has_text_frame = True; dl.text_frame.text = lab
             dl.text_frame.paragraphs[0].runs[0].font.size = Pt(7)
-            dl.position = XL_LABEL_POSITION.RIGHT
+            dl.position = {'left': XL_LABEL_POSITION.LEFT, 'above': XL_LABEL_POSITION.ABOVE, 'below': XL_LABEL_POSITION.BELOW}.get(spec.get('label_pos', {}).get(lab), XL_LABEL_POSITION.RIGHT)
         for ax, t, f in ((ch.value_axis, spec['ytitle'], spec.get('yfmt', '0%')), (ch.category_axis, spec['xtitle'], spec.get('xfmt', '0%'))):
             ax.has_major_gridlines = True
             ax.major_gridlines.format.line.color.rgb = RGBColor(0xD9, 0xD9, 0xD9); ax.major_gridlines.format.line.width = Pt(0.5)
@@ -337,6 +340,7 @@ class Deck:
             ax.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(8)
             ax.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
         if spec.get('xmin') is not None: ch.category_axis.minimum_scale = spec['xmin']
+        if spec.get('xmajor'): ch.category_axis.major_unit = spec['xmajor']
         if spec.get('xmax') is not None: ch.category_axis.maximum_scale = spec['xmax']
         if spec.get('ymin') is not None: ch.value_axis.minimum_scale = spec['ymin']
         if spec.get('ymax') is not None: ch.value_axis.maximum_scale = spec['ymax']
@@ -588,6 +592,9 @@ class Deck:
         plot.has_data_labels = True
         dl = plot.data_labels; dl.show_percentage = True; dl.show_value = False; dl.number_format = '0%'; dl.number_format_is_linked = False
         dl.font.size = Pt(7); dl.font.color.rgb = RGBColor(255, 255, 255); dl.font.bold = True
+        for i_, pt_ in enumerate(plot.series[0].points):     # dark labels on light slices
+            if colors[i_ % len(colors)].upper() in ('FFC000', 'A5A5A5', 'D9D9D9', '0EAFE2', 'BDD7EE', 'F2F2F2'):
+                tf_ = pt_.data_label.font; tf_.color.rgb = RGBColor(0x26, 0x26, 0x26); tf_.size = Pt(7); tf_.bold = True
         ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(6.5)
         if spec.get('fixed_plot'):   # same pie size regardless of legend length
             from lxml import etree as _et

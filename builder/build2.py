@@ -53,4 +53,5 @@ B.save()
 import postfix; print('date runs fixed', postfix.run(B.out_pptx))
 print('slides', B.n)
 import subprocess
+subprocess.run(['python3', '-I', '/home/user/Power/builder/chart_polish.py', B.out_pptx])
 subprocess.run(['python3', '-I', '/home/user/Power/builder/make_source_register.py', B.out_pptx, B.out_xlsx, '/home/user/Power/Source_Register.xlsx'])

@@ -6,7 +6,7 @@ import datetime as dt
 import openpyxl
 
 DB = '/home/user/Power/IEX_Market_Database.xlsx'
-SEC = 'Power Markets – IEX'
+SEC = 'Power Markets'
 ICON = 'Demand'
 NAVY, LB, AMB, GRY, GRN, ORG, DGRY = '336699', '0EAFE2', 'FFC000', 'A5A5A5', '92D050', 'ED7D31', '4D4D4D'
 SRC = 'Source: IEX, Avendus Spark Research'
@@ -61,7 +61,7 @@ def volumes(B):
     shares = [('DAM', [r['DAM'] / r['Total'] for r in V]), ('RTM', [r['RTM'] / r['Total'] for r in V]),
               ('Green (GDAM + GTAM)', [(r['GDAM'] + r['GTAM']) / r['Total'] for r in V]), ('Term-ahead (TAM)', [r['TAM'] / r['Total'] for r in V])]
     B.slide(SEC, ICON,
-        f"Exchange Volumes – IEX power volume grew from {V[0]['Total']:.0f}bn units in FY20 to {f26['Total']:.0f}bn units in FY26; the real-time market is now {pct(f27['RTM share'])} of volume and has overtaken the day-ahead market",
+        f"Exchange Volumes – IEX power volume grew from {V[0]['Total']:.0f}bn units in FY20 to {f26['Total']:.0f}bn units in FY26; the real-time market is now {pct(f27['RTM share'])} of 8MFY27 volume and has overtaken the day-ahead market",
         [{'kind': 'stacked', 'title': 'IEX Electricity Volume by Market, bn units', 'cats': cats,
           'series': [('Day-ahead (DAM)', g('DAM')), ('Real-time (RTM)', [x or None for x in g('RTM')]), ('Green day-ahead (GDAM)', g('GDAM')), ('Term-ahead (TAM + GTAM)', tam), ('High-price DAM', g('HP-DAM'))],
           'colors': [NAVY, LB, GRN, AMB, GRY], 'fmt': '0', 'totals': True, 'label_series': ['Day-ahead (DAM)', 'Real-time (RTM)'],
@@ -71,7 +71,7 @@ def volumes(B):
         [f"Total volume in 8MFY27 is {t27:.0f}bn units, {pct(t27 / t26 - 1)} above 8MFY26; DAM {'fell' if dam27 < dam26 else 'rose'} {pct(abs(dam27 / dam26 - 1))} to {dam27:.1f}bn units while RTM rose {pct(rtm27 / rtm26 - 1)} to {rtm27:.1f}bn units",
          f"RTM grew from {V[1]['RTM']:.1f}bn units in its first year (FY21, from Jun-20) to {f26['RTM']:.1f}bn units in FY26; RTM volume rose {pct(rq)} YoY in Q1FY27",
          f"DAM volume has been flat at {f25['DAM']:.0f}–{f26['DAM']:.0f}bn units in FY25–FY26, so its share fell from {pct(V[0]['DAM'] / V[0]['Total'])} in FY20 to {pct(f27['DAM'] / f27['Total'])} in 8MFY27",
-         f"Green markets (GDAM + GTAM) traded {green26:.1f}bn units in FY26 ({pct(f26['Green share (GDAM+GTAM)'])} of volume); term-ahead volume of {f27['TAM']:.1f}bn units in 8MFY27 is already above FY26 ({f26['TAM']:.1f}bn units)"],
+         f"Green markets (GDAM + GTAM) traded {green26:.1f}bn units in FY26 ({pct(f26['Green share (GDAM+GTAM)'])} of volume); term-ahead (TAM + GTAM) volume of {tam[-1]:.1f}bn units in 8MFY27 is already above FY26 ({tam[-2]:.1f}bn units)"],
         SRC, note="IEX public API (www.iexindia.com/api/v1), market-snapshot by market, monthly cleared volume; TAM and GTAM by trade date, all contract types. FY = Apr-Mar; 8MFY27 = Apr-Nov 2026. Excludes REC and ESCert trading. Database sheets T_Volumes_FY, T_Volumes_Monthly.")
 
 
@@ -95,9 +95,9 @@ def liquidity(B):
          {'kind': 'bar', 'title': 'IEX DAM – Sell Bids / Buy Bids in Solar (09–17h) vs Non-solar Hours, x', 'cats': [r['FY'] for r in D],
           'series': [('Solar hours', [rs(r, 'Solar-hour') for r in D]), ('Non-solar hours', [rs(r, 'Non-solar') for r in D])],
           'fmt': '0.0', 'colors': [AMB, NAVY], 'gap': 60}],
-        [f"The price follows the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 the most ({d26['Sell/buy x']:.1f}x) and the lowest in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
+        [f"The price follows the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 the most since FY20 ({d26['Sell/buy x']:.1f}x) and the lowest in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
          f"Sep–Oct'26 flipped the market: buy bids of {sep['Buy bids MU']/1000:.0f}bn and {octo['Buy bids MU']/1000:.0f}bn units met sell bids of {sep['Sell bids MU']/1000:.0f}bn and {octo['Sell bids MU']/1000:.0f}bn, and prices averaged Rs{sep['Avg price Rs/kWh']:.1f} and Rs{octo['Avg price Rs/kWh']:.1f}/kWh",
-         f"The split is by time of day: in solar hours sellers still offer {rs(d27, 'Solar-hour'):.1f}x what buyers want, but outside them only {rs(d27, 'Non-solar'):.2f}x – evenings are short of power",
+         f"The split is by time of day: in 8MFY27, in solar hours sellers still offer {rs(d27, 'Solar-hour'):.1f}x what buyers want, but outside them only {rs(d27, 'Non-solar'):.2f}x – evenings are short of power",
          f"Nov'26 eased to {nov['Sell/buy x']:.1f}x as demand cooled; a hot, dry year keeps evening prices high"],
         SRC, layout='top2b1', note="IEX DAM 15-minute block data (dam/market-snapshot): sell/buy = total sell bids / total purchase bids (MWh). Average price = simple average of 15-minute MCPs. Solar hours = 09:00-17:00 blocks.")
 
@@ -261,7 +261,7 @@ def igx(B):
          f"IGX handles ~{pct(F['IGX share of India spot gas market, FY26'])} of India's spot gas market but only ~{pct(F['IGX share of India gas consumption, FY26'])} of total gas use; Q1FY27 volume rose {pct(F['IGX Q1FY27 volume growth YoY'], 1)}",
          f"GIXI West was ${last['GIXI West USD/MMBtu']:.1f}/MMBtu in {last['Month'].strftime('%b%y') if hasattr(last['Month'], 'strftime') else last['YYYY-MM']}"
          + (f" vs ${yr['GIXI West USD/MMBtu']:.1f} a year earlier" if yr else '') + f", against JKM at ${last['JKM USD/MMBtu']:.1f}; India's traded gas price moves with imported LNG"],
-        'Source: IGX, IEX filings, Bloomberg, US Federal Reserve, Avendus Spark Research', layout='2stack',
+        'Source: IGX, IEX filings, Bloomberg, US EIA, FRED, Avendus Spark Research', layout='2stack',
         note="GIXI West: IGX monthly weighted average price for each delivery month (get-gixi-total-monthly), Rs/MMBtu converted at the monthly average Rs/USD rate (US Federal Reserve H.10, FRED EXINUS). JKM, TTF, Henry Hub: Bloomberg monthly averages. IGX facts: IEX filings (DRHP 14-Jul-2026, SEBI observation 12-Oct-2026, FY26 and Q1FY27 results). Sheets T_Gas_Prices, T_IGX_Facts.")
 
 

@@ -32,7 +32,7 @@ def part_thermal(B, o):
     eve = [182.591, 179.382, 190.417, 201.724, 221.037, 235.679, 237.813, 255.952]   # highest non-solar-hour demand (Grid-India day-wise data)
     eratio = [e * 1000 / (coalcap(2000 + int(f[2:])) if f != '8MFY27' else capm['Nov-26']) for e, f in zip(eve, ecats)]
     B.slide('Thermal', 'Capacity',
-        f"Coal PLF – back to ~{pct(plf_l[-1],0)} in 8MFY27 from a low of {pct(plf_l[i21],0)} in FY21, close to the levels of the FY06–FY10 shortage years; the evening peak now exceeds coal capacity ({eratio[-1]:.2f}x)",
+        f"Coal PLF – back to ~{pct(plf_l[-1],0)} in 8MFY27 from a low of {pct(plf_l[i21],0)} in FY21, still below the levels of the FY06–FY10 shortage years; the evening peak now exceeds coal capacity ({eratio[-1]:.2f}x)",
         [{'kind': 'line', 'title': 'All-India Coal & Lignite PLF, %', 'cats': cats1, 'series': [('Coal PLF', plf_l)], 'fmt': '0%', 'vmin': 0.4, 'vmax': 0.85, 'show_vaxis': True,
           'highlight': {'from': 'FY21', 'to': '8MFY27', 'label': f"Up from {pct(plf_l[i21],0)} in FY21 to {pct(plf_l[-1],0)} in 8MFY27"}},
          {'kind': 'line', 'title': 'Evening (Non-solar) Peak Demand as a Multiple of Coal & Lignite Capacity, x', 'cats': ecats, 'series': [('Evening peak / coal capacity', eratio)],
@@ -62,7 +62,7 @@ def part_thermal(B, o):
           'clean': True, 'show_vaxis': True, 'vmin': 0.5, 'vmax': 0.8}],
         [f"8MFY27 vs 8MFY26: all-India +{bps[0]:.0f}bps, central +{bps[1]:.0f}bps, state +{bps[2]:.0f}bps, private IPPs +{bps[3]:.0f}bps",
          f"Private IPPs ({pct(y27[3],0)}) now run ahead of central plants ({pct(y27[1],0)}); state gencos ({pct(y27[2],0)}) remain the least utilised, with older and costlier units",
-         f"FY27 has run above FY26 in every month since April, peaking at {pct(max(v for v in fys(27) if v),0)}; the usual dip in the monsoon months (Jul–Sep) was shallower as hydro output fell",
+         f"FY27 has run above FY26 in every month since May, peaking at {pct(max(v for v in fys(27) if v),0)}; the usual dip in the monsoon months (Jul–Sep) was shallower as hydro output fell",
          "PLF follows demand and hydro: the hot, dry months push coal plants hardest, which is when evening shortages occur"],
         SRC, note='Monthly PLFs from CEA (PLFs sheet: Central row 5, State row 6, Private IPP row 7, All-India row 9). 8M = simple average of Apr-Nov monthly PLFs.')
 
@@ -166,7 +166,7 @@ def part_thermal(B, o):
         [f"All-India: the target was missed in {miss_a} of {len(fyx)} years (FY08–FY26); India added {pct(achall,0)} of the targeted thermal capacity overall, and {pct(ach18,0)} since FY18 ({miss18} misses in {len(fyx)-i18} years)",
          f"The FY12–FY16 boom is the exception: additions beat targets as private IPPs built fast – and some of that era's stalled projects (4.8GW) are only now being revived through insolvency",
          f"NTPC group missed its target in {miss_n} of {len(fyx)} years; it added {a_n[-1]:.1f}GW in FY26 against {t_n[-1]:.1f}GW targeted, after nothing in FY25",
-         f"FY26 additions of {a_a[-1]:.1f}GW were the highest since FY17; FY27 has added {float(fy27['cea_actual_total_mw'])/1000:.1f}GW so far against a {float(fy27['cea_target_mw'])/1000:.1f}GW target – delays to the new build are the norm, not the exception"],
+         f"FY26 additions of {a_a[-1]:.1f}GW were the highest since FY17; FY27 has added in Apr–Nov'26 {float(fy27['cea_actual_total_mw'])/1000:.1f}GW so far against a {float(fy27['cea_target_mw'])/1000:.1f}GW target – delays to the new build are the norm, not the exception"],
         SRC, note="CEA Broad Status of Thermal Power Projects, March/April issues FY08-FY26 (target vs actual, coal, lignite and gas, gross additions). NTPC group = NTPC + coal JVs/subsidiaries (NSPCL, APCPL, NTECL, KBUNL, BRBCL, NPGC, MUNL, PVUNL). FY27 achievement to 31-Oct-2026.")
 
     # ============ 7. The new coal build ============
@@ -196,8 +196,8 @@ def part_thermal(B, o):
         [{'kind': 'hbar', 'title': "Coal Capacity Under Construction by Developer, GW (CEA, Oct'26)", 'cats': [k for k, _ in devs],
           'series': [('Under construction, GW', [v for _, v in devs])], 'fmt': '0.0', 'gap': 40}],
         [f"Central {sum(sch['Central']):.1f}GW, state {sum(sch['State']):.1f}GW, private {sum(sch['Private']):.1f}GW; another {nclt:.1f}GW of stalled plants revived through insolvency is not counted",
-         f"Government target: 105GW of new coal by FY36 – 21GW commissioned since Apr'23, 47.5GW building, 16GW awarded, 22.8GW identified (Jul'26)",
-         f"New plants cost a median Rs{med*10:.0f}mn/MW (middle half Rs{q1*10:.0f}–{q3*10:.0f}mn/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh, close to round-the-clock renewable awards (Rs5.61/kWh in 8MFY27)",
+         f"Government target: 105GW of new coal by FY36 – 21GW commissioned since Apr'23, 47.5GW building (Jul'26; 51.8GW by Oct'26, CEA), 16GW awarded, 22.8GW identified (Jul'26)",
+         f"New plants cost a median Rs{med*10:.0f}mn/MW (interquartile range Rs{q1*10:.0f}–{q3*10:.0f}mn/MW); Adani's Anuppur PPA with MP is at Rs5.84/kWh, close to round-the-clock renewable awards (Rs5.61/kWh in 8MFY27)",
          f"All units are 660–800MW supercritical sets; ~{pct(exp_sh,0)} of capacity is an extension at an existing plant, with land, water and coal links in place"],
         SRC, layout='1', note="CEA Broad Status of Thermal Power Projects (as on 31-Oct-2026): 51,780MW under construction; excludes 4,845MW NCLT-resolved projects and 2,260MW on hold. Expected year = CEA anticipated trial-run date. Cost = latest project cost / project MW. Plan status: Lok Sabha Q.783 (23-Jul-2026). Anuppur tariff: Adani Power release on the MPPMCL award.")
 

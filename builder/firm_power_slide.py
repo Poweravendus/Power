@@ -44,14 +44,14 @@ def firm_power(B, path=XLSX):
 
     B.slide('Outlook', 'Capacity',
         f"Cost of Firm Power – new coal is signed at Rs{coal['lo']:.1f}–{coal['hi']:.1f}/kWh, in line with round-the-clock renewables (Rs{rtc['typ']:.1f}) and below peak-supply renewables (Rs{peak['typ']:.1f}); gas costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone",
-        [{'kind': 'hbar', 'title': 'Tariff of New Firm Power by Technology, Rs/kWh (range in brackets)', 'cats': cats[::-1],
+        [{'kind': 'hbar', 'title': 'Tariff of New Firm Power by Technology, Rs/kWh (range in brackets where available)', 'cats': cats[::-1],
           'series': [('Rs/kWh', vals[::-1])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 40, 'legend': False},
          {'kind': 'table', 'title': 'Pumped Storage Is Paid per MW: Signed Tariffs, Rs mn per MW', 'header': ['Contract', 'Hours', 'Tariff, Rs mn/MW', 'Awarded'],
           'rows': rows, 'widths': [1.68, 0.47, 1.1, 0.75], 'font': 10, 'align': [1, 2, 2, 2], 'max_row': 0.09}],
         [f"New coal: nine state awards since Mar-25 (~16GW) at Rs{coal['lo']:.2f}–{coal['hi']:.2f}/kWh; ~Rs4.2 is a fixed charge and fuel is passed through, so the cost rises with coal prices",
          f"Round-the-clock renewables average Rs{rtc['typ']:.1f}/kWh and FDRE Rs{fdre['typ']:.1f}, fixed for 25 years; contracts that guarantee evening-peak supply cost Rs{peak['lo']:.1f}–{peak['hi']:.1f}",
-         f"Nuclear and hydro are no cheaper: RAPP 7–8 starts at ~Rs{nuc['lo']:.1f}/kWh, Kudankulam 3–4 is indicated at Rs{nuc['hi']:.1f} and NHPC's Parbati-II at ~Rs{hyd['typ']:.1f}",
-         f"Gas on LNG costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone, against a Rs{iex_eve:.2f} average evening price on IEX; pumped storage is signed at Rs{psec['lo']:.1f}–{psj['hi']:.1f}mn/MW a year for 8-hour supply"],
+         f"Nuclear and hydro are not materially cheaper: RAPP 7–8 starts at ~Rs{nuc['lo']:.1f}/kWh, Kudankulam 3–4 is indicated at Rs{nuc['hi']:.1f} and NHPC's Parbati-II at ~Rs{hyd['typ']:.1f}",
+         f"Gas on LNG costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone, against a Rs{iex_eve:.2f} average evening (non-solar hours) DAM price on IEX in 8MFY27; pumped storage is signed at Rs{psec['lo']:.1f}–{psj['hi']:.1f}mn/MW a year for 8-hour supply"],
         'Source: CERC, SERCs, SECI, SJVN, company filings, Bloomberg, IEX, media reports, Avendus Spark Research',
         layout='2side',
         note=("Cost_of_Firm_Power.xlsx (sheets Data, Summary, Sources, Not verified). Coal: capacity-weighted tariff of nine long-term state awards Mar-25 to Oct-26 "

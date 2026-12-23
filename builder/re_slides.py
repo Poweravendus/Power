@@ -148,8 +148,8 @@ def part_solar_wind(B):
           'series': [(k, S[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0;-0;;', 'label_series': ['Ground-mounted', 'Rooftop']},
          {'kind': 'stacked', 'totals': True, 'title': 'Solar Capacity Additions by Category, GW', 'cats': acats,
           'series': [(k, add[k]) for k in rows], 'colors': ['FFC000', '336699', '0EAFE2', '92D050'], 'fmt': '0.0;-0.0;;', 'label_series': ['Ground-mounted', 'Rooftop']}],
-        [f"Solar capacity reached {NV['Solar']:.1f}GW in Nov'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW",
-         f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), with ALMM-II (domestic cells) applying to projects from Jun'26",
+        [f"Solar capacity reached {NV['Solar']:.1f}GW in Nov'26: ground-mounted {S['Ground-mounted'][-1]:.0f}GW, rooftop {S['Rooftop'][-1]:.0f}GW, off-grid/KUSUM {S['Off-grid / KUSUM'][-1]:.1f}GW, hybrid (solar part) {NV['Solar']-S['Ground-mounted'][-1]-S['Rooftop'][-1]-S['Off-grid / KUSUM'][-1]:.1f}GW",
+         f"FY26 additions of {sum(a[-2] for a in add.values()):.1f}GW were nearly double FY25 ({sum(a[-3] for a in add.values()):.1f}GW), as developers rushed to commission ahead of ALMM-II (domestic cells) from Jun'26",
          f"Rooftop is the fastest-growing segment: +{add['Rooftop'][-2]:.1f}GW in FY26 and +{add['Rooftop'][-1]:.1f}GW in 8MFY27 (3.5GW in Nov'26 alone), driven by PM Surya Ghar",
          f"Ground-mounted additions of {add['Ground-mounted'][-1]:.1f}GW in 8MFY27 are running behind last year's pace"],
         SRC_MNRE, note="MNRE category data (Renewables rows 54-57) to FY26; Nov-26 from MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv). 8MFY27 = Nov-26 less Mar-26.")
@@ -174,7 +174,7 @@ def part_solar_wind(B):
           'series': [('Rooftop solar, GW', rv)], 'fmt': '0.0', 'colors': ['FFC000']}],
         [f"Rajasthan ({st[0][1]:.0f}GW) and Gujarat ({st[1][1]:.0f}GW) lead, followed by {st[2][0]}, {st[3][0]} and {st[4][0]}",
          f"In 8MFY27, {gain[0][0]} added {gain[0][1]:.1f}GW and {gain[1][0]} {gain[1][1]:.1f}GW of solar, the most of any states",
-         f"Rooftop capacity rose from {rm['Mar-25']/1000:.0f}GW (Mar'25) to {NV['Rooftop']:.1f}GW (Nov'26), usually adding 1–2GW a month; Nov'26 added a record 3.5GW",
+         f"Rooftop capacity rose from {rm['Mar-25']/1000:.0f}GW (Mar'25) to {NV['Rooftop']:.1f}GW (Nov'26), usually ~0.5–1.5GW a month (~1GW on average); Nov'26 added a record 3.5GW",
          "PM Surya Ghar (household rooftop subsidy) is behind most of the rooftop growth"],
         SRC_MNRE, note="State-wise data: MNRE state-wise installed capacity as on 30.11.2026 (builder/statewise_RE_2026-11.csv); 8MFY27 state additions = Nov-26 less Mar-26 (Solar - Statewise col AZ). Rooftop: Renewables row 55 to Oct-26, Nov-26 from MNRE (incl. PM Surya Ghar); Sep-25 missing in DB.")
     # wind
@@ -191,25 +191,25 @@ def part_solar_wind(B):
          {'kind': 'bar', 'title': "Wind Installed Capacity by State, Nov'26 (GW)", 'cats': [k for k, _ in ws_],
           'series': [('Wind capacity, GW', [v for _, v in ws_])], 'fmt': '0.0', 'colors': ['0EAFE2']}],
         [f"Wind capacity has grown only from {W[0]:.0f}GW (FY16) to {W[-1]:.0f}GW – about 3GW a year on average – against 5–10x that for solar",
-         f"FY26 additions of {wadd[-2]:.1f}GW were the highest since FY17; 8MFY27 additions are {wadd[-1]:.1f}GW, with only 0.2GW in Nov'26",
+         f"FY26 additions of {wadd[-2]:.1f}GW were the highest on record; 8MFY27 additions are {wadd[-1]:.1f}GW, with only 0.2GW in Nov'26",
          f"Gujarat ({ws_[0][1]:.1f}GW) and Tamil Nadu ({ws_[1][1]:.1f}GW) lead; in 8MFY27, {wg[0][0]} ({wg[0][1]:.1f}GW), {wg[1][0]} ({wg[1][1]:.1f}GW) and {wg[2][0]} ({wg[2][1]:.1f}GW) added the most",
          "Wind tariffs have risen from Rs3.26/kWh (FY24) to Rs3.85/kWh (8MFY27) in plain wind auctions"],
-        SRC_MNRE, note="Capacity to FY26 from CEA/MNRE (data12 cap); Nov-26 and state split from MNRE state-wise installed capacity as on 30.11.2026. Additions for Nov-26 column = Apr-Nov 2026 (8MFY27).")
+        SRC_MNRE.replace('Source: ', 'Source: SECI/NTPC/NHPC/SJVN auction results, '), note="Capacity to FY26 from CEA/MNRE (data12 cap); Nov-26 and state split from MNRE state-wise installed capacity as on 30.11.2026. Additions for Nov-26 column = Apr-Nov 2026 (8MFY27).")
     # wind generation seasonality + awards
     _, _, wm, _, _ = row('Renewables', 37)
     mos = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar']
     fyser = lambda y: [(wm.get(f"{mm}-{(y-1 if i < 9 else y):02d}") or 0) / 1000 or None for i, mm in enumerate(mos)]
     Yw = list(range(2018, 2028))
     B.slide('Wind', 'Renewables',
-        "Wind Generation and Auctions – ~62% of wind output comes in May–Sep; wind awards steady at 2–4GW a year, with tariffs rising to ~Rs3.9/kWh",
-        [{'kind': 'bar', 'title': 'Monthly Wind Generation – FY25 vs FY26 vs FY27, bn units', 'cats': mos,
+        "Wind Generation and Auctions – ~62% of wind output comes in May–Sep; plain wind awards at ~1–4GW a year since FY20, with tariffs rising to Rs3.85/kWh",
+        [{'kind': 'bar', 'title': 'Monthly Wind Generation – FY25 vs FY26 vs FY27 (Apr–Oct), bn units', 'cats': mos,
           'series': [('FY25', fyser(25)), ('FY26', fyser(26)), ('FY27', fyser(27))], 'fmt': '0.0', 'colors': ['A5A5A5', '0EAFE2', '336699'], 'label_series': ['FY27']},
-         {'kind': 'barline', 'title': 'Vanilla Wind Awarded (GW) and Weighted Tariff (Rs/kWh)', 'cats': [RB.lab(y) for y in Yw],
+         {'kind': 'barline', 'title': 'Plain Wind Awarded (GW) and Weighted Tariff (Rs/kWh)', 'cats': [RB.lab(y) for y in Yw],
           'series': [('Wind awarded, GW', [RB.TYPE['Wind'].get(y, 0) / 1000 for y in Yw]), ('Tariff, Rs/kWh', [RB.tariff('Wind', y) for y in Yw], 'line')],
           'fmt': '0.0', 'line_fmt': '0.00', 'line_min': 0, 'line_max': 4.5}],
         ["~62% of wind generation comes in May–Sep (FY26), when solar output dips in the monsoon – making wind a natural complement",
          f"Wind generation in 7MFY27 is {OUT['gen_ytd7']['Wind'][0]:.0f}bn units, +{pct(OUT['gen_ytd7']['Wind'][0]/OUT['gen_ytd7']['Wind'][1]-1,0)} YoY",
-         f"Plain wind awards have stayed at 2–4GW a year since FY19; wind tariffs have risen to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
+         f"Plain wind awards have stayed at ~1–4GW a year since FY20; wind tariffs have risen to Rs{RB.tariff('Wind',2027):.2f}/kWh in 8MFY27",
          "Most new wind demand now comes through hybrid, FDRE and RTC tenders rather than plain wind auctions"],
         SRC_MNRE.replace('Source: ', 'Source: SECI, ') , note='Wind generation: CEA (Renewables row 37), to Oct-26. Wind awards/tariffs from bids master (FY of LoA).')
 
@@ -243,12 +243,12 @@ def part_mfg(B):
           'series': [('Modules', [x / 1000 for x in mt]), ('Cells', [x / 1000 for x in ct])], 'fmt': '0.0', 'colors': ['336699', 'FFC000']}],
         [f"DCR module sales rose from {mt[0]/1000:.1f}GW (FY25) to {mt[1]/1000:.1f}GW (FY26); {P} sales are {mt[3]/1000:.1f}GW (+{pct(mt[3]/mt[2]-1,0)} YoY)",
          f"DCR cell sales grew faster: {ct[1]/1000:.1f}GW in FY26 and {ct[3]/1000:.1f}GW in {P} ({ct[3]/ct[2]:.1f}x YoY) – monthly cell sales now run at ~1GW",
-         "ALMM List-II (domestic cells) applies to projects from Jun'26, so DCR cell demand is set to rise sharply",
+         "ALMM List-II (domestic cells) applies to projects bid after Jun'26 and to C&I and utility projects commissioning from FY28E, so DCR cell demand is set to rise sharply",
          "Domestic cell capacity (30GW in FY26) is far below module capacity (172GW), so DCR modules sell at a premium until new cell lines ramp up"],
         SRC_DCR, note=f"DCR sales per NISE DCR portal (user file Solar_modules_and_cells, Jan-25 to {months[-1]}); fiscal-year tables in the same sheets. {P} = Apr-{months[-1]}.")
     top3 = lambda L: ', '.join(f"{n} ({v:,.0f}MW)" for n, v in L[::-1][:3])
     B.slide('Manufacturing', 'Renewables',
-        f"DCR Market Share – {', '.join(n for n, _ in mp[::-1][:2])} and {mp[-3][0]} lead {P} module sales; {', '.join(n for n, _ in cp[::-1][:2])} and {cp[-3][0]} lead cells",
+        f"DCR Sales by Manufacturer – {', '.join(n for n, _ in mp[::-1][:2])} and {mp[-3][0]} lead {P} module sales; {', '.join(n for n, _ in cp[::-1][:2])} and {cp[-3][0]} lead cells",
         [{'kind': 'hbar', 'title': f'DCR Module Sales by Manufacturer – {P}, MW', 'cats': [k for k, _ in mp],
           'series': [(P, [v for _, v in mp])], 'fmt': '#,##0'},
          {'kind': 'hbar', 'title': f'DCR Cell Sales by Manufacturer – {P}, MW', 'cats': [k for k, _ in cp],

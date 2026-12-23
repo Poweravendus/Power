@@ -85,7 +85,7 @@ def part_conv(B):
         [f"Hydro output follows the monsoon: FY24 (2023 monsoon 94% of normal) fell {pct(-hg[-4],0)}, FY26 (108%) set a record {hv[-2]:.0f}bn units, and 8MFY27 (87%) is down {pct(-hg[-1],0)}",
          "The 2026 monsoon delivered 759mm against a normal of 869mm; June was ~40% short, and the South, East and Northeast were hit hardest (Karnataka –30%, Andhra –25%, Arunachal –44%)",
          "Reservoirs hold 59% of capacity (Dec-26) vs a 10-year normal of 75% and 87% a year ago; southern reservoirs are at 36%, so hydro stays weak until the 2027 monsoon",
-         "Lower hydro is partly why coal ran at ~70% in FY27 and why evening shortages returned; a normal 2027 monsoon would restore hydro output in FY28"],
+         "Lower hydro is partly why coal ran at ~69% in 8MFY27 and evening shortages returned; a normal 2027 monsoon would restore it"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',
         note="Large hydro (>25MW) as reported by CEA. Monsoon rainfall: IMD end-of-season statements (Jun-Sep, all-India, % of LPA); FY = monsoon of that year (FY27 = 2026). Reservoirs: CWC bulletin via Avendus Spark Strategy (Dec-26).")
     # nuclear

@@ -26,7 +26,7 @@ def mfg_demand_capacity(B):
     i = {c: k for k, c in enumerate(cats)}
     x27 = mcap[i['FY27E']] / mdem[i['FY27E']]
     B.slide('Manufacturing', 'Renewables',
-        f"Solar Manufacturing – module capacity of {mcap[i['FY27E']]:.0f}GW in FY27E is {x27:.1f}x India's module demand of {mdem[i['FY27E']]:.0f}GW; cell capacity catches up with demand by end-FY27E, wafers stay short",
+        f"Solar Manufacturing – module capacity of {mcap[i['FY27E']]:.0f}GW in FY27E is {x27:.1f}x India's module demand of {mdem[i['FY27E']]:.0f}GW; nameplate cell capacity matches module demand by end-FY27E, but effective domestic-cell supply stays short until FY30E and wafers stay short",
         [{'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity Additions by Segment, GW (AC)', 'cats': cats,
           'series': [(n, add[n]) for n, _, _ in seg], 'colors': [c for _, _, c in seg], 'fmt': '0;-0;;'},
          {'kind': 'bar', 'title': 'Module, Cell and Ingot-Wafer Capacity (year end) vs Module Demand (DC), GW', 'cats': cats,
@@ -112,15 +112,14 @@ def mfg_dcr_p33(B):
     hdr2 = cell_b[0]
     fills2 = {len(prow) - 1: '336699', len(prow): '336699', len(right) - 1: '336699'}
     B.slide('Manufacturing', 'Renewables',
-        f"DCR Demand–Supply – with domestic cells assumed mandatory for all projects from FY28E, demand jumps to {dem['FY28E']:.0f}GW DC and the cell shortfall peaks at ~{d['FY28E']:.0f}GW, closing to ~{d['FY30E']:.0f}GW by FY30E as new TOPCon lines ramp up",
+        f"DCR Demand–Supply – with domestic cells mandatory for all projects from FY28E, demand jumps to {dem['FY28E']:.0f}GW DC and the cell shortfall peaks at ~{d['FY28E']:.0f}GW, closing to ~{d['FY30E']:.0f}GW by FY30E as new TOPCon lines ramp up",
         [{'kind': 'table', 'title': 'DCR Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
           'widths': [2.6, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], 'font': 9, 'max_row': 0.045, 'bold_rows': tuple(bold), 'fill_rows': fill},
          {'kind': 'table', 'title': 'Top Cell and Ingot-Wafer Players, GW (year end)', 'header': hdr2, 'rows': right,
           'widths': [1.9] + [0.62] * 7 + [0.8], 'font': 8.5, 'max_row': 0.045, 'bold_rows': (len(prow) - 1, len(prow), len(right) - 1), 'fill_rows': fills2}],
-        [f"Today only rooftop and PM-KUSUM projects must use domestic cells; we assume C&I and utility projects follow from FY28E",
-         f"Effective TOPCon supply is the average of opening and closing capacity at 70% utilisation, as new lines take time to stabilise",
+        [f"Rooftop and PM-KUSUM projects need domestic cells today; C&I and utility projects follow from FY28E, when ALMM List-II applies to projects commissioning",
          f"Shortfall of ~{d['FY27E']:.0f}GW in FY27E and ~{d['FY28E']:.0f}GW in FY28E supports domestic-cell prices; it narrows to ~{d['FY30E']:.0f}GW by FY30E as Reliance, Waaree, Vikram and Avaada ramp up",
-         "Wafers stay the gap: ingot-wafer capacity is 2.5GW today against 30GW of cells"],
+         "Wafers stay the gap: ingot-wafer capacity was 2.5GW at end-FY26 against 30GW of cells"],
         SRC, layout='2side',
         note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply' (linked to its Demand and Supply sheets). Non-TOPCon (PERC) capacity per ALMM List-II, held flat. "
              "Rooftop includes residential and C&I rooftop; PM-KUSUM in off-grid. Assumption: ALMM List-II effective for C&I and utility from FY28E.")

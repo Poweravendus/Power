@@ -31,7 +31,7 @@ def part_daily(B):
     f26_8 = fy_max(2026, 8)
     s27, n27 = F['8MFY27']; s26, n26 = F['FY26']
     B.slide('Demand', 'Demand',
-        f"Solar vs Non-solar Peak – the evening peak is catching up: a record {n27:.0f}GW in 8MFY27 (+{pct(n27/n26-1,0)}), only ~{s27-n27:.0f}GW below the {s27:.0f}GW solar-hour peak (+{pct(s27/s26-1,0)})",
+        f"Solar vs Non-solar Peak – the evening peak hit a record {n27:.0f}GW in 8MFY27 (+{pct(n27/n26-1,0)}), ~{s27-n27:.0f}GW below the {s27:.0f}GW solar-hour peak (+{pct(s27/s26-1,0)}) – but it is the evening that runs short of supply",
         [{'kind': 'line', 'title': 'Monthly Peak Demand – Solar vs Non-solar Hours, GW', 'cats': [lab(k) for k in ks],
           'series': [('Solar hours', [P[k][0] for k in ks]), ('Non-solar hours', [P[k][1] for k in ks])],
           'fmt': '0', 'colors': ['FFC000', '336699'], 'clean': True, 'show_vaxis': True, 'vmin': 180, 'vmax': 280},
@@ -62,5 +62,5 @@ def part_daily(B):
           'fmt': '0.0', 'colors': ['FFC000', 'C00000'], 'label_series': ['Non-solar hours'], 'gap': 60}],
         [f"On an all-day basis India's shortage problem is solved: peak deficit is down from {pct(dfa['peak'][2],0)} in FY10 to ~0% in FY25–26, and energy deficit is below 0.1%",
          f"The evening is a different story: in 8MFY27 there were shortages in non-solar hours on {tot_non} of 244 days, vs {tot_sol} days in solar hours",
-         f"Evening shortages track demand – {prev2_non} days in Apr–Nov'24, {prev_non} in weak-demand FY26, {tot_non} in FY27 – and peaked at {A[mx]['non_sh_max']/1000:.1f}GW in {lab(mx)} (shortages on {A[(2026,9)]['non_sh_days']} of 30 days)"],
+         f"Evening shortages track demand – {prev2_non} days in Apr–Nov'24, {prev_non} in Apr–Nov'25 (weak demand), {tot_non} in Apr–Nov'26 – and peaked at {A[mx]['non_sh_max']/1000:.1f}GW in {lab(mx)} (shortages on {A[(2026,9)]['non_sh_days']} of 30 days)"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', note='All-day deficits: CEA (Supply Demand rows 11,12). Solar/non-solar shortages computed from daily Grid-India data (Day-wise Peak Demand rows 143-147); Feb 1-14, 2024 missing.')
