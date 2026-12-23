@@ -13,6 +13,7 @@ def capture(B, fn, *a):
     return buf
 
 B = Builder('/tmp/claude-0/s/825975579187/scratchpad/out/deck_full.pptx', '/tmp/claude-0/s/825975579187/scratchpad/out/deck_full_data.xlsx')
+B.import_slides('/home/user/Power/builder/inputs/Cover.pptx', 'Cover page')
 B.import_slides('/home/user/Power/builder/inputs/Comps_Slides.pptx', 'Valuation and key metrics')
 import outlook as _OLs; _OLs.key_matrix(B)
 part12(B)
