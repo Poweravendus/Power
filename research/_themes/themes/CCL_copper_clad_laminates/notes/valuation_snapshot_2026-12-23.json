@@ -1,0 +1,142 @@
+{
+ "as_of": "2026-12-23 (Yahoo Finance quoteSummary and chart API, intraday ~05:30 UTC)",
+ "fx_inr": {
+  "TWD": 2.7981,
+  "HKD": 11.8468,
+  "CNY": 13.8404
+ },
+ "stocks": {
+  "2383.TW": {
+   "name": "ELITE MATERIAL CO",
+   "currency": "TWD",
+   "price": 3095.0,
+   "mcap": 1109003468800,
+   "mcap_rs_crore": 310310,
+   "ev": 1229905199104,
+   "trailing_pe": 33.176117,
+   "forward_pe": 11.00619,
+   "ev_ebitda": 26.851,
+   "pb": 15.094983,
+   "ebitda_margin_ttm": 0.27567,
+   "revenue_ttm": 166154174464,
+   "peak_close": 6350.0,
+   "peak_date": "2026-08-17",
+   "year_end_close": {
+    "2022": 171.0,
+    "2023": 382.0,
+    "2024": 618.0,
+    "2025": 1645.0
+   }
+  },
+  "1888.HK": {
+   "name": "KB LAMINATES",
+   "currency": "HKD",
+   "price": 20.5,
+   "mcap": 64604725248,
+   "mcap_rs_crore": 76536,
+   "ev": 67891679232,
+   "trailing_pe": 16.269842,
+   "forward_pe": 4.585381,
+   "ev_ebitda": 10.599,
+   "pb": 3.5072713,
+   "ebitda_margin_ttm": 0.24908,
+   "revenue_ttm": 25715968000,
+   "peak_close": 104.19999694824219,
+   "peak_date": "2026-06-25",
+   "year_end_close": {
+    "2022": 8.579999923706055,
+    "2023": 6.71999979019165,
+    "2024": 7.260000228881836,
+    "2025": 13.180000305175781
+   }
+  },
+  "600183.SS": {
+   "name": "SHENGYI TECHNOLOGY CO LTD",
+   "currency": "CNY",
+   "price": 57.3,
+   "mcap": 139181916160,
+   "mcap_rs_crore": 192633,
+   "ev": 145979031552,
+   "trailing_pe": 18.603897,
+   "forward_pe": 9.959449,
+   "ev_ebitda": 14.256,
+   "pb": 5.787879,
+   "ebitda_margin_ttm": 0.2496,
+   "revenue_ttm": 41025118208,
+   "peak_close": 187.1999969482422,
+   "peak_date": "2026-06-25",
+   "year_end_close": {
+    "2022": 14.40999984741211,
+    "2023": 18.309999465942383,
+    "2024": 24.049999237060547,
+    "2025": 71.41000366210938
+   }
+  },
+  "6213.TW": {
+   "name": "ITEQ CORP",
+   "currency": "TWD",
+   "price": 394.0,
+   "mcap": 143251308544,
+   "mcap_rs_crore": 40083,
+   "ev": 164305469440,
+   "trailing_pe": 28.223495,
+   "forward_pe": 7.480808,
+   "ev_ebitda": 18.749,
+   "pb": 5.5320764,
+   "ebitda_margin_ttm": 0.19385,
+   "revenue_ttm": 45207183360,
+   "peak_close": 856.0,
+   "peak_date": "2026-10-14",
+   "year_end_close": {
+    "2022": 72.5999984741211,
+    "2023": 84.80000305175781,
+    "2024": 78.69999694824219,
+    "2025": 113.5
+   }
+  },
+  "6274.TWO": {
+   "name": "TAIWAN UNION TECHNOLOGY CORPORA",
+   "currency": "TWD",
+   "price": 509.0,
+   "mcap": 152425136128,
+   "mcap_rs_crore": 42650,
+   "ev": 169659547648,
+   "trailing_pe": 26.210093,
+   "forward_pe": 5.828292,
+   "ev_ebitda": 13.457,
+   "pb": 5.4182367,
+   "ebitda_margin_ttm": 0.24515,
+   "revenue_ttm": 51428597760,
+   "peak_close": 1900.0,
+   "peak_date": "2026-06-22",
+   "year_end_close": {
+    "2022": 51.400001525878906,
+    "2023": 126.0,
+    "2024": 170.0,
+    "2025": 494.0
+   }
+  },
+  "1303.TW": {
+   "name": "NAN YA PLASTIC",
+   "currency": "TWD",
+   "price": 183.0,
+   "mcap": 1451340464128,
+   "mcap_rs_crore": 406100,
+   "ev": 1603085139968,
+   "trailing_pe": 17.15089,
+   "forward_pe": 7.1236773,
+   "ev_ebitda": 27.607,
+   "pb": 2.722485,
+   "ebitda_margin_ttm": 0.18593,
+   "revenue_ttm": 312306925568,
+   "peak_close": 349.0,
+   "peak_date": "2026-10-14",
+   "year_end_close": {
+    "2022": 71.0,
+    "2023": 66.5,
+    "2024": 29.899999618530273,
+    "2025": 60.20000076293945
+   }
+  }
+ }
+}
