@@ -1096,7 +1096,7 @@ def exec_summary(B):
         ['Storage', "133GWh of BESS awarded vs 20.5GWh commissioned; we expect 170GWh by FY30E (82% of CEA's requirement) and 12.6GW of pumped storage"],
         ['Demand–supply', f"Evening shortfall of {-bal['FY27']:.1f}GW ({sh['FY27']:.1f}%) in FY27E and {-bal['FY28']:.1f}GW ({sh['FY28']:.1f}%) in FY28E; surplus of {bal['FY29']:.1f}GW in FY29E and {bal['FY30']:.0f}GW in FY30E as storage arrives"],
         ['Transmission', "TBCB awards of Rs1,128bn in 8MFY27 (Power Grid 57%), but lines are built at only 63% of target – the grid, not panels, limits RE delivery"],
-        ['Manufacturing', "Module capacity (249GW in FY27E) is ~3.6x India's demand; cell capacity catches up by end-FY27E, but ingot-wafer capacity is only 2.5GW today – wafers stay imported"],
+        ['Manufacturing', "Module capacity (249GW in FY27E) is ~3.7x India's demand; nameplate cell capacity matches demand by end-FY27E, but ingot-wafer capacity is only 2.5GW today – wafers stay imported"],
         ['Power markets', "Exchange prices average ~Rs2/kWh in solar hours vs ~Rs7/kWh outside them – the spread that pays for storage and flexible capacity"],
     ]
     B.slide('Key Takeaways', 'Demand',
