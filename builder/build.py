@@ -19,6 +19,14 @@ class Builder:
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets – IEX'}
 
+    def import_slides(self, path, label):
+        n = self.d.import_slides(path)
+        for k in range(n):
+            self.n += 1; self.page = getattr(self, 'page', 0) + 1
+            ws = self.wb.create_sheet(f"P{self.page:02d}")
+            ws['A1'] = f"Page {self.page}: {label} ({k + 1}/{n}) – imported from the user's comps file"; ws['A1'].font = Font(bold=True)
+        self._last_section = 'Comps'
+
     def matrix(self, section, headline, rows, source):
         if section != getattr(self, '_last_section', None):
             self.d.divider(self.DIVIDERS.get(section, section)); self.page = getattr(self, 'page', 0) + 1

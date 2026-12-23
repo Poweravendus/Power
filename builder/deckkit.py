@@ -229,6 +229,31 @@ class Deck:
             self._set_text([sh for sh in s.shapes if sh.name.startswith('TextBox') and sh.top / self.H > 0.9][-1], [source])
         return s
 
+    # ---------- import ready-made slides (e.g. the user's comps pages) ----------
+    def import_slides(self, path):
+        """Copy every slide of another deck built on the same template: shapes, tables and pictures.
+        Leftover hidden charts and the stray 'SECI 2022' label are dropped. Returns the number of slides added."""
+        import io
+        src = Presentation(path)
+        lay = [l for l in self.prs.slide_layouts if l.name == src.slides[0].slide_layout.name][0]
+        n = 0
+        for ss in src.slides:
+            s = self.prs.slides.add_slide(lay)
+            for ph in list(s.placeholders): ph._element.getparent().remove(ph._element)
+            for sh in ss.shapes:
+                if sh.has_chart: continue
+                if sh.has_text_frame and sh.text_frame.text.strip() == 'SECI 2022': continue
+                el = copy.deepcopy(sh._element)
+                for node in el.iter():
+                    rid = node.get(qn('r:embed'))
+                    if rid:
+                        blob = ss.part.related_part(rid).blob
+                        _, new = s.part.get_or_add_image_part(io.BytesIO(blob))
+                        node.set(qn('r:embed'), new)
+                s.shapes._spTree.insert_element_before(el, 'p:extLst')
+            n += 1
+        return n
+
     # ---------- public: add a content slide ----------
     def add(self, section, icon, headline, charts, comments, source, layout='2stack'):
         s = self.prs.slides.add_slide(self.layout)
