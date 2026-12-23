@@ -14,7 +14,7 @@ class Builder:
         self.wb = openpyxl.Workbook(); self.wb.remove(self.wb.active)
         self.n = 0; self.out_pptx, self.out_xlsx = out_pptx, out_xlsx
 
-    DIVIDERS = {'Demand': 'Power Demand – What is Happening', 'Demand Drivers': 'Power Demand – What is Driving It', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
+    DIVIDERS = {'Demand': 'Power Demand – What is Happening?', 'Demand Drivers': 'Power Demand – What is Driving It?', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
                 'Hydro': 'Hydro Power', 'Nuclear': 'Nuclear Power', 'Solar': 'Solar', 'Wind': 'Wind', 'Renewable Auctions': 'Renewable Auctions',
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets – IEX'}
@@ -105,7 +105,7 @@ def part12(B):
     # ---------- 1. Energy demand ----------
     a, m = o['base_annual'], o['base_monthly']
     B.slide('Demand', 'Demand',
-        f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand has rebounded to +{pct(a['g'][-1],0)} YoY in 8MFY27",
+        f"India Energy Demand – after a flat FY26 (+{pct(a['g'][-2],1)}), demand rebounded {pct(a['g'][-1],0)} in 8MFY27 on heat, a failed monsoon and a weak base; over two years it is ~5.5% a year, close to trend",
         [{'kind': 'barline', 'highlight': {'from': 'FY26', 'to': '8MFY27', 'label': f"FY26 +{pct(a['g'][-2],1)}, then +{pct(a['g'][-1],0)} in 8MFY27"}, 'title': 'Base Demand, bn units', 'cats': a['cats'],
           'series': [('Base demand, bn units', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'barline', 'title': 'Monthly Base Demand, bn units', 'cats': m['cats'],
@@ -126,7 +126,7 @@ def part12(B):
             out.append(pm_.get(k) if k in pm_ and pm_.get(k) else None)
         return out
     B.slide('Demand', 'Demand',
-        f"India Peak Demand – new record of {a['vals'][-1]:.0f}GW in FY27 (May'26), {pct(a['g'][-1],0)} above the FY26 peak",
+        f"India Peak Demand – a record {a['vals'][-1]:.0f}GW in May'26, {pct(a['g'][-1],0)} above the FY26 peak; FY26's dip was a pause, not a trend break",
         [{'kind': 'barline', 'highlight': {'from': '8MFY27', 'to': '8MFY27', 'label': f"Record {a['vals'][-1]:.0f}GW"}, 'title': 'Peak Demand, GW', 'cats': a['cats'],
           'series': [('Peak demand, GW', a['vals']), ('YoY growth, %', a['g'], 'line')], 'line_min': -0.25, 'line_max': 0.8},
          {'kind': 'line', 'title': 'Monthly Peak Demand by Financial Year, GW', 'cats': mons,
