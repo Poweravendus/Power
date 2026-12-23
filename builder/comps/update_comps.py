@@ -4,7 +4,7 @@
  'Orderbook Orderinflow'), FY25-FY26 actuals and prices/MCap/EV from 'PPT Slide'; multiples recomputed at current prices."""
 import sys, copy, json, openpyxl
 from pptx import Presentation
-SRC_PPT, MASTER, SECTOR, OUT = sys.argv[1:5]
+SRC_PPT, MASTER, SECTOR, OUT, FRESH = sys.argv[1:6]
 M = openpyxl.load_workbook(MASTER, data_only=True); C = M['Comparison_1']; O = M['Orderbook Orderinflow']
 S = openpyxl.load_workbook(SECTOR, data_only=True)['PPT Slide']
 P = Presentation(SRC_PPT)
@@ -35,34 +35,37 @@ def srow_of(prefix): return next(r for n, r in srow.items() if n.startswith(pref
 BBG_ONLY = ['Adani Power']   # Comps Master takes these from a non-model comps file: use PPT Slide (Bloomberg) on every page
 D = {}          # unified numbers for overlapping companies
 log = []
+FR = json.load(open(FRESH))['data']   # current model numbers (gen_fresh.py)
 for k, (ccol, pre, prow, rrow) in OV.items():
     if k in BBG_ONLY: continue
     r = srow_of(pre); cmp_ = num(S.cell(r, 3).value); mcap = num(S.cell(r, 4).value); ev = num(S.cell(r, 5).value)
-    sh = mcap / cmp_
+    sh = mcap / cmp_; fr = FR[k]
     g = lambda blk, y: num(S.cell(r, B[blk][y]).value) if y in B[blk] else None
-    eb, pat, bv, roe = {}, {}, {}, {}
+    rev, eb, pat, bv, roe = {}, {}, {}, {}, {}
     for y in YRS:
-        me, mp = num(O[f'{OYC[y]}{prow + 14}'].value), num(O[f'{OYC[y]}{prow}'].value)
-        est = y not in ('FY25', 'FY26')
-        eb[y] = me / 1000 if (est and me is not None) else g('EBITDA', y)
-        pat[y] = mp / 1000 if (est and mp is not None) else g('PAT', y)
-        if est and me is not None and g('EBITDA', y) and abs(me / 1000 - g('EBITDA', y)) / abs(g('EBITDA', y)) > 0.02: log.append((k, 'EBITDA', y, g('EBITDA', y), me / 1000))
-        if est and mp is not None and g('PAT', y) and abs(mp / 1000 - g('PAT', y)) / max(abs(g('PAT', y)), 0.1) > 0.02: log.append((k, 'PAT', y, g('PAT', y), mp / 1000))
-        bv[y] = g('Book Value', y); roe[y] = g('RoE', y)
-        if rrow and est:
-            v = num(O[f'{OYC[y]}{rrow}'].value) if y in ('FY27E', 'FY28E') else None
-            if v is not None: roe[y] = v
-    # book value FY27E/FY28E consistent with Comps Master P/BV (price implied by its own P/E and model EPS)
-    pe27m = num(C[f'{ccol}59'].value); eps27 = pat['FY27E'] / sh if pat['FY27E'] else None
-    pm = pe27m * eps27 if (pe27m and eps27 and eps27 > 0) else cmp_
-    for y, row in (('FY27E', 63), ('FY28E', 64)):
-        pb = num(C[f'{ccol}{row}'].value)
-        if pb: bv[y] = pm / pb
-    if not rrow:   # RoE from Comparison_1 for companies outside the Orderbook RoE block
-        for y, row in (('FY26', 25), ('FY28E', 26)):
-            v = num(C[f'{ccol}{row}'].value)
-            if v is not None and y != 'FY26': roe[y] = v
-    D[k] = dict(row=r, cmp=cmp_, mcap=mcap, ev=ev, sh=sh, eb=eb, pat=pat, bv=bv, roe=roe, pm=pm)
+        rev[y], eb[y], pat[y] = fr['rev'][y], fr['eb'][y], fr['pat'][y]
+        for key, blk, dd in (('rev', 'Revenue', rev), ('eb', 'EBITDA', eb), ('pat', 'PAT', pat)):
+            old = g(blk, y)
+            if dd[y] is None: dd[y] = old
+            elif old is not None and abs(dd[y] - old) > max(0.02 * abs(old), 0.15): log.append((k, blk, y, old, dd[y]))
+        bv[y] = (fr.get('bv') or {}).get(y) or g('Book Value', y)
+        roe[y] = (fr.get('roe') or {}).get(y)
+        if roe[y] is None: roe[y] = g('RoE', y)
+    # price Comps Master's valuation rows were struck at (its P/E x its own EPS), used to restate its dividend yield
+    pe27m = num(C[f'{ccol}59'].value); mp27 = num(O[f'P{prow}'].value)
+    pm = pe27m * (mp27 / 1000 / sh) if (pe27m and mp27 and mp27 > 0) else cmp_
+    if 'bv' not in fr:   # no BVPS line in these models' links: book value implied by Comps Master's P/BV at its price
+        for y, row in (('FY27E', 63), ('FY28E', 64)):
+            pb = num(C[f'{ccol}{row}'].value)
+            if pb: bv[y] = pm / pb
+        if rrow:
+            for y in ('FY27E', 'FY28E'):
+                v = num(O[f'{OYC[y]}{rrow}'].value)
+                if v is not None: roe[y] = v
+        else:
+            v = num(C[f'{ccol}26'].value)
+            if v is not None: roe['FY28E'] = v
+    D[k] = dict(row=r, cmp=cmp_, mcap=mcap, ev=ev, sh=sh, rev=rev, eb=eb, pat=pat, bv=bv, roe=roe, pm=pm)
 
 # ---------- formatting helpers ----------
 def f0(v):
@@ -122,7 +125,7 @@ for k, d in D.items():
     vals = {}
     for y in YRS:
         eps = d['pat'][y] / sh if d['pat'][y] is not None else None
-        vals[('EBITDA', y)] = d['eb'][y]; vals[('PAT', y)] = d['pat'][y]; vals[('EPS', y)] = eps
+        vals[('Revenue', y)] = d['rev'][y]; vals[('EBITDA', y)] = d['eb'][y]; vals[('PAT', y)] = d['pat'][y]; vals[('EPS', y)] = eps
         vals[('P/E', y)] = (d['cmp'] / eps if eps and eps > 0 else -1) if eps is not None else None
         vals[('Book Value', y)] = d['bv'][y]
         vals[('P/BV', y)] = d['cmp'] / d['bv'][y] if d['bv'][y] else None
@@ -130,10 +133,6 @@ for k, d in D.items():
         sc, se_ = B['EV/EBITDA'].get(y), B['EBITDA'].get(y)
         smult, seb = num(S.cell(r, sc).value), num(S.cell(r, se_).value)
         ev_y = smult * seb if (smult is not None and seb) else d['ev']
-        mrow = {'FY27E': 67, 'FY28E': 68}.get(y)
-        if mrow:
-            mm = num(C[f'{OV[k][0]}{mrow}'].value)
-            if mm and d['eb'][y]: ev_y = mm * d['eb'][y] - (d['pm'] - d['cmp']) * sh
         vals[('EV/EBITDA', y)] = ev_y / d['eb'][y] if d['eb'][y] else None
         vals[('RoE', y)] = d['roe'][y]
     p26, p28 = d['pat']['FY26'], d['pat']['FY28E']
@@ -148,7 +147,7 @@ for k, d in D.items():
             c = B.get(blk, {}).get(y)
             if c is None or not (first_col <= c < first_col + len(t.columns)): continue
             if blk in ('P/E',) and v == -1: txt = 'NM'
-            elif blk in ('EPS', 'EBITDA', 'PAT', 'Book Value', 'Target Price @ P/E', 'Target Price @ P/BV'): txt = f0(v)
+            elif blk in ('Revenue', 'EPS', 'EBITDA', 'PAT', 'Book Value', 'Target Price @ P/E', 'Target Price @ P/BV'): txt = f0(v)
             else: txt = fmt_by_block(blk, v) if v is not None else 'NA'
             set_text(t.cell(r - 3, c - first_col), txt)
         # '^' (not under coverage) is kept as in the user's sheet even where the estimates are the user's own
@@ -193,6 +192,14 @@ for k in BBG_ONLY:
     for tr, (blk, y) in {2: ('P/E', 'FY27E'), 3: ('P/E', 'FY28E'), 6: ('P/BV', 'FY27E'), 7: ('P/BV', 'FY28E'), 10: ('EV/EBITDA', 'FY27E'), 11: ('EV/EBITDA', 'FY28E')}.items():
         v = gv(blk, y); set_text(t3.cell(tr, 2 + j), 'NM' if (v is None or v < 0) else f'{v:.1f}x')
 # slide 3 valuations and slide 1 dividend yield at current prices (same numbers as slides 5-6)
+def _cg(a_, b_, n): return ((b_ / a_) ** (1 / n) - 1) if (a_ and b_ and a_ > 0 and b_ > 0) else None
+for j, k in enumerate(comps12):
+    if k in BBG_ONLY: continue
+    d = D[k]
+    for tr, v in {15: _cg(d['eb']['FY26'], d['eb']['FY28E'], 2), 16: _cg(d['eb']['FY26'], d['eb']['FY30E'], 4),
+                  18: _cg(d['pat']['FY26'], d['pat']['FY28E'], 2), 19: _cg(d['pat']['FY26'], d['pat']['FY30E'], 4),
+                  20: d['roe']['FY26'], 21: d['roe']['FY28E']}.items():
+        set_text(t1.cell(tr, 2 + j), fp(v) if v is not None else 'NA')
 for j, k in enumerate(comps12):
     if k in BBG_ONLY: continue
     v = D[k]['vals']
