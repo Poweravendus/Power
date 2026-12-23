@@ -1,3 +1,5 @@
+> SUPERSEDED by DOUBLER_TEST_SPEC.md (22-Dec-2026). This version was never completed.
+
 # Second history test: sharp jumps on a real reason
 
 Written 22-Dec-2026, before any list, reason or later price was looked up. This is a SECOND TRY on the same market history, after round one failed (REASON_TEST_RESULTS.md). The idea came from 7 cases in round one, so a narrow pass counts as weak evidence.
