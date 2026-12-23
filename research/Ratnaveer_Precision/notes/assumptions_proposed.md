@@ -110,3 +110,22 @@ Most likely, below guidance. Model: `RATNAVEER_Model_v1.xlsx`, Assumptions sheet
   - one-year delay: Rs.413;
   - Rs.947 per sheet: Rs.468;
   - management's CCL case: Rs.1,514.
+
+## v3 (23-Dec-2026): CCL inputs set from the CCL industry note (research/_themes/themes/CCL_copper_clad_laminates/)
+- **Utilisation:** 55% / 60% / 70% in FY28E-FY30E (v2: 65% / 80% / 85%). 80% in FY29E would be about 50 lakh sheets, roughly all of India's 2025 imports, in year two, while Wipro is producing and Kaynes and others are coming.
+- **Price per sheet:** Rs.2,750 in FY28E (the 2026-27 peak), Rs.2,000 in FY29E, Rs.1,900 in FY30E (v2: a flat Rs.2,000). Standard Chinese FR-4 went from RMB 110 to RMB 370-390 by Oct-2026; UBS expects falls from mid-2027 (opinion).
+- **CCL EBITDA margin:** 15% / 16% / 16% (v2: 15% / 20% / 20%). Makers without their own glass cloth and copper foil earn 10-17%; Kingboard's trough was 14.6%.
+- **Kept:** line delays (about 3 months each); SS unchanged.
+- **CMP:** Rs.330.60 (23-Dec-2026, second lower circuit).
+- **Result (RATNAVEER_Model_v3.xlsx):**
+  - FY29E revenue Rs.2,466 crore (CCL Rs.745 crore), EBITDA Rs.305 crore (12.4%), EPS Rs.19.62.
+  - SOTP Rs.474 (+43%); 27x P/E Rs.530 (+60%).
+  - Cross-checks: own median 19.3x Rs.379; R&D expensed Rs.391.
+  - SS alone Rs.321; the price pays about Rs.10 a share for CCL.
+- **Range:**
+  - one-year CCL delay: Rs.343;
+  - Rs.947 per sheet: Rs.375;
+  - 10% CCL margin: Rs.420;
+  - CCL fails: Rs.236;
+  - management's CCL case: Rs.1,514.
+- **Rating:** BUY by the rule, Under Review (see the update note of 23-Dec).

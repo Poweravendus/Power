@@ -2,7 +2,8 @@
 Run after build_model_v2.py: python3 -I add_sotp.py"""
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-P = '/home/user/Power/research/Ratnaveer_Precision/RATNAVEER_Model_v2.xlsx'
+import sys
+P = sys.argv[1] if len(sys.argv) > 1 else '/home/user/Power/research/Ratnaveer_Precision/RATNAVEER_Model_v3.xlsx'
 wb = openpyxl.load_workbook(P)
 if 'SOTP' in wb.sheetnames:
     del wb['SOTP']
@@ -42,7 +43,7 @@ row(7, 'SS enterprise value', '=C5*C6', bold=True)
 band(9, 'Copper clad laminates (CCL)')
 row(10, 'CCL EBITDA, FY29E', '=Assumptions!I38')
 row(11, 'EV/EBITDA multiple (x)', 15, '0.0', True,
-    note='No listed Indian CCL maker. Global makers were priced as cyclical materials (about 15-20x P/E in 2022-23) and re-rated to 40-80x P/E in 2025-26 as AI suppliers (A-shares, industry report; low confidence). 15x EV/EBITDA = in line with SS peers: no premium for a plant not yet running.')
+    note='No listed Indian CCL maker. Listed global CCL makers: 11-27x EV/EBITDA, 16-33x trailing and 5-11x forward P/E (23-Dec-2026, CCL industry note); 12-23x P/E before the AI re-rating; Citi uses 10x forward P/E for Kingboard. 15x EV/EBITDA is inside that range: no premium for a plant not yet running.')
 row(12, 'Execution discount (plant not yet running)', 0.25, PCT, True, note='Until line 1 runs and customers are named: delays already, guidance changed within days, first-time project.')
 row(13, 'CCL enterprise value', '=C10*C11*(1-C12)', bold=True)
 band(15, 'Equity value')

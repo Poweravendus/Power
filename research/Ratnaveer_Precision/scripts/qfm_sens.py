@@ -1,9 +1,9 @@
-"""Ratnaveer: one-input-at-a-time sensitivities on RATNAVEER_Model_v2.xlsx (FY29E EPS, target at 27x, FY29E net debt).
+"""Ratnaveer: one-input-at-a-time sensitivities on RATNAVEER_Model_v3.xlsx (FY29E EPS, target at 27x, FY29E net debt).
 Run: python3 -I qfm_sens.py -> ../notes/qfm_sensitivities.json"""
 import json, os, shutil, subprocess, openpyxl
 BASE = '/home/user/Power/research/Ratnaveer_Precision'
-SRC = f'{BASE}/RATNAVEER_Model_v2.xlsx'
-TMP = '/tmp/claude-0/-home-user-Power/3f292454-b7ac-5d62-87ca-be08012785a4/scratchpad/ratnaveer/sens2'
+SRC = f'{BASE}/RATNAVEER_Model_v3.xlsx'
+TMP = '/tmp/claude-0/-home-user-Power/3f292454-b7ac-5d62-87ca-be08012785a4/scratchpad/ratnaveer/sens3'
 RECALC = '/root/.claude/skills/synced/593953b5-e569-4bc3-b4b6-3872b98e3292_8cf91ca0-2d35-4644-8101-30affa8a602c/xlsx/scripts/recalc.py'
 os.makedirs(TMP, exist_ok=True)
 A = 'Assumptions'

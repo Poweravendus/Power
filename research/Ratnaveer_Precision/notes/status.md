@@ -65,3 +65,10 @@
 - Update note: Ratnaveer_Update_2026-12-23.docx (scripts/build_update_2026_12_23.py, 2 pages).
 - Value at Rs.330.60: SS alone Rs.322; SOTP Rs.577 (+75%); the price pays about Rs.8 a share for CCL.
 - Rating placed Under Review until the stock trades freely, the 22-23 Dec bulk deals are seen, any exchange query is answered, and the CCL trial (due by 20-Jan-2027) is confirmed.
+
+## 23-Dec-2026: v3 (investor approved moving the base to the industry-evidence case)
+- Files:
+  - RATNAVEER_Model_v3.xlsx: scripts/build_model_v3.py, then scripts/add_sotp.py; 0 formula errors; checks 0.
+  - Ratnaveer_Note_v3.docx: scripts/build_note_v3.py, 5 pages, checked.
+  - Sensitivities re-run (notes/qfm_sensitivities.json; v2 kept as qfm_sensitivities_v2.json).
+- Primary target: SOTP Rs.474, +43% on Rs.330.60, BUY by the rule, Under Review. 27x P/E cross-check Rs.530.
