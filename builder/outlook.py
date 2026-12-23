@@ -127,7 +127,7 @@ def psp(B):
     by31 = sum(x['mw'] for x in P if x['fy'] and int(x['fy'][2:]) <= 30) / 1000
     f3031 = sum(x['mw'] for x in P if x['fy'] == 'FY30') / 1000
     B.slide('Hydro', 'Renewables',
-        f"Pumped Storage – {tot:.1f}GW in the pipeline vs 7.4GW operating today; {by31:.1f}GW of it arrives by FY30E ({f3031+1e-6:.1f}GW in FY30E alone), led by private developers",
+        f"Pumped Storage – {tot:.1f}GW in the pipeline vs 7.4GW installed today (only ~3.3GW of it pumps; the rest runs as hydro); {by31:.1f}GW of it arrives by FY30E ({f3031+1e-6:.1f}GW in FY30E alone), led by private developers",
         [{'kind': 'bar', 'title': "Pumped Storage Projects by CEA Stage, GW (Nov'26)", 'cats': ['In operation', 'Under construction', 'DPR concurred', 'Survey & investigation'],
           'series': [('Capacity, GW', [7.43, 16.82, 10.40, 84.0])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'stacked', 'title': 'Pumped Storage Capacity Additions by Sector, GW (expected year of commissioning)', 'cats': [lab(f) for f in yrs] + ['After FY30'],
