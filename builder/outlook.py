@@ -1205,7 +1205,7 @@ def key_matrix(B):
     r2 = [
         ('Solar', 'Renewables',
          ["Record 45GW added in FY26; 30GW in 8MFY27", "Rooftop doubled since Mar'25 to 38.5GW"],
-         ["We expect ~384GW of solar by FY30E; Rajasthan curtails >4GW at midday as lines lag",
+         [f"We expect ~{mv(122,'FY30')/1000:.0f}GW of solar by FY30E; Rajasthan curtails >4GW at midday as lines lag",
           "Solar adds energy but no evening capacity"],
          ["Adani Green, NTPC Green, ReNew", "Tata Power (rooftop)", "Waaree, Premier (modules)"]),
         ('Wind', 'Renewables',
@@ -1224,9 +1224,9 @@ def key_matrix(B):
     ]
     r3 = [
         ('Solar Manufacturing', 'Renewables',
-         ["Module capacity 249GW in FY27E vs ~69GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
-         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~24GW short in FY28E",
-          "Wafers stay the gap: 2.5GW of ingot-wafer capacity today"],
+         ["Module capacity 249GW in FY27E vs ~68GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
+         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~23GW short in FY28E",
+          "Wafers stay the gap: 2.5GW of ingot-wafer capacity at end-FY26"],
          ["Integrated cell makers – Premier, Waaree, Reliance, Vikram, Emmvee", "Negative for stand-alone module makers"]),
         ('Transmission', 'Transmission',
          ["TBCB awards of Rs1,128bn in 8MFY27 (2.6x FY26)", "Lines built at 63% of target (Apr–Oct'26)"],
