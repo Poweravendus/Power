@@ -3,7 +3,7 @@ import sys, re, openpyxl, json
 sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad/patch'); sys.path.insert(0, '/tmp/claude-0/s/825975579187/scratchpad/link')
 from xlsxpatch import Book; import linktools as L
 MD = '/tmp/claude-0/s/825975579187/scratchpad/models/'
-ALIAS = {'CESC_1.xlsm': 'CESC.xlsm', 'NTPC_1.xlsx': 'NTPC.xlsx', 'ACME solar_1.xlsx': None, 'ACME solar.xlsx': None, 'Premier Energies.xlsx': None, 'Coal India.xlsx': None}
+ALIAS = {'CESC_1.xlsm': 'CESC.xlsm', 'NTPC_1.xlsx': 'NTPC.xlsx', 'ACME solar.xlsx': 'ACME solar_1.xlsx',  'Coal India.xlsx': None}
 cache = {}
 def model(fname):
     f = ALIAS.get(fname, fname)
