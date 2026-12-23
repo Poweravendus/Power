@@ -149,9 +149,7 @@ for k, d in D.items():
             elif blk in ('EPS', 'EBITDA', 'PAT', 'Book Value', 'Target Price @ P/E', 'Target Price @ P/BV'): txt = f0(v)
             else: txt = fmt_by_block(blk, v) if v is not None else 'NA'
             set_text(t.cell(r - 3, c - first_col), txt)
-        nm = t.cell(r - 3, 0).text
-        if nm.endswith('^'):
-            set_text(t.cell(r - 3, 0), nm.rstrip('^')); caret_off.append(k) if si == 3 else None
+        # '^' (not under coverage) is kept as in the user's sheet even where the estimates are the user's own
 
 # ---------- slides 1-3: Comparison_1 ----------
 MAP1 = {1: 5, 2: 6, 3: 7, 4: 8, 5: 9, 6: 10, 7: 11, 8: 12, 11: 15, 12: 16, 13: 17, 15: 20, 16: 21, 18: 23, 19: 24, 20: 25, 21: 26, 23: 28, 24: 29, 25: 30, 26: 31, 27: 32, 28: 33, 29: 34}
