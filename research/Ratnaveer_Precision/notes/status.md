@@ -51,3 +51,17 @@
   - 20x: Rs.775 / 662 / 549;
   - 25x: Rs.888 / 747 / 605.
 - Note v2 updated: key-information table on SOTP; SOTP table and "what the price pays for CCL" added; 5 pages.
+
+## 23-Dec-2026: second lower circuit; update note
+- Price Rs.514.55 to 411.65 (22-Dec) to 330.60 (23-Dec, locked; Business Standard): -36% in two days.
+- Same-time 20% falls on 22-Dec in AGI Infra, Hubtown, Marsons, Motisons and Shalimar Paints. The trigger was the ED FEMA searches at AGI Infra's founder (22-Dec); Marsons and Shalimar denied raid rumours.
+- **Common link (our inference from StockScans shareholding and bulk deals):** the same active traders hold Ratnaveer and the others:
+  - Padma Kumar (AGI 4.16%);
+  - Thakkar Nileshkumar HUF and Arthkumbh Ventures (both trade AGI Infra);
+  - Astorne Capital VCC (AGI, Hubtown);
+  - Trade Delta (Commercial Syn Bags).
+  - They held about 15% of Ratnaveer at Sep-26.
+- No company filing or statement.
+- Update note: Ratnaveer_Update_2026-12-23.docx (scripts/build_update_2026_12_23.py, 2 pages).
+- Value at Rs.330.60: SS alone Rs.322; SOTP Rs.577 (+75%); the price pays about Rs.8 a share for CCL.
+- Rating placed Under Review until the stock trades freely, the 22-23 Dec bulk deals are seen, any exchange query is answered, and the CCL trial (due by 20-Jan-2027) is confirmed.
