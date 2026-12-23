@@ -69,6 +69,17 @@ def polish_chart(cs):
     for ser in cs.iter(q('c:ser')):
         if ser.getparent().tag in (q('c:lineChart'), q('c:scatterChart')) and ser.find('c:smooth', NS) is None:
             e = etree.SubElement(ser, q('c:smooth')); e.set('val', '1')
+    # no markers on line series (user: data labels only, no dots)
+    for lc_ in cs.iter(q('c:lineChart')):
+        for ser in lc_.findall('c:ser', NS):
+            mk = ser.find('c:marker', NS)
+            if mk is None:
+                mk = etree.Element(q('c:marker'))
+                anchor = ser.find('c:dLbls', NS) or ser.find('c:cat', NS) or ser.find('c:val', NS)
+                (anchor.addprevious(mk) if anchor is not None else ser.append(mk))
+            for ch_ in list(mk): mk.remove(ch_)
+            etree.SubElement(mk, q('c:symbol')).set('val', 'none')
+            n['nomark'] = n.get('nomark', 0) + 1
     # month labels
     for pt in cs.iter(q('c:pt')):
         v = pt.find('c:v', NS)
@@ -110,9 +121,9 @@ def polish_chart(cs):
             prim_id = bc.findall('c:axId', NS)[1].get('val')
             pax = next(a for a in pa.findall('c:valAx', NS) if a.find('c:axId', NS).get('val') == prim_id)
             sax = next(a for a in pa.findall('c:valAx', NS) if a.find('c:axId', NS).get('val') == '50002')
-            set_scale(pax, 0, max(bv) * 1.85)
+            set_scale(pax, 0, max(bv) * 2.0)
             lo, hi = min(lv), max(lv); rng = (hi - lo) or abs(hi) or 1
-            set_scale(sax, lo - rng * 1.7, hi + rng * 0.22)
+            set_scale(sax, lo - rng * 1.9, hi + rng * 0.22)
             for p in lc.iter(q('c:dLblPos')): p.set('val', 't')
             n['band'] += 1
     # every category label
