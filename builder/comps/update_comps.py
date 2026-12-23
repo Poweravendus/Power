@@ -1,0 +1,216 @@
+"""Refresh the 7 comps slides from the user's workbooks.
+ Slides 1-3: Power_Comps_Master 'Comparison_1'.  Slides 4-6: Power_Sector_Comps 'PPT Slide'.  Slide 7: current-multiple columns.
+ Companies on both sets of slides use one set of numbers: FY27E-FY30E EBITDA/PAT from the user's models (Comps Master
+ 'Orderbook Orderinflow'), FY25-FY26 actuals and prices/MCap/EV from 'PPT Slide'; multiples recomputed at current prices."""
+import sys, copy, json, openpyxl
+from pptx import Presentation
+SRC_PPT, MASTER, SECTOR, OUT = sys.argv[1:5]
+M = openpyxl.load_workbook(MASTER, data_only=True); C = M['Comparison_1']; O = M['Orderbook Orderinflow']
+S = openpyxl.load_workbook(SECTOR, data_only=True)['PPT Slide']
+P = Presentation(SRC_PPT)
+num = lambda v: float(v) if isinstance(v, (int, float)) else (float(v) if isinstance(v, str) and v.replace('.', '', 1).replace('-', '', 1).isdigit() else None)
+YRS = ['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E']
+
+# ---------- sheet blocks of PPT Slide ----------
+def block_cols(start_title):
+    out, cur = {}, None
+    for c in range(2, S.max_column + 1):
+        t = S.cell(3, c).value
+        if t: cur = str(t).split(' (')[0].split(',')[0].strip()
+        y = S.cell(4, c).value
+        if cur and y: out.setdefault(cur, {})[str(y).strip()] = c
+    return out
+B = block_cols(None)
+srow = {}
+for r in range(5, 41):
+    n = S.cell(r, 2).value
+    if n: srow[str(n).strip()] = r
+# overlapping companies: Comparison_1 column, PPT Slide row prefix, Orderbook PAT row, Orderbook RoE row
+OV = {'JSW Energy': ('D', 'JSW Energy', 5, 75), 'Torrent Power': ('E', 'Torrent Power', 3, 74), 'Tata Power': ('F', 'Tata Power', 4, 73),
+      'Acme Solar': ('G', 'Acme Solar', 12, None), 'Adani Green': ('H', 'Adani Green', 13, None), 'Adani Power': ('I', 'Adani Power', 14, None),
+      'CESC': ('J', 'CESC', 7, 79), 'NTPC': ('K', 'NTPC Ltd', 6, 72), 'NTPC Green': ('L', 'NTPC Green', 11, None),
+      'NHPC': ('M', 'NHPC', 8, 76), 'SJVN': ('N', 'SJVN', 9, 77), 'Power Grid': ('O', 'Power Grid', 10, 78)}
+OYC = dict(zip(YRS, 'NOPQRS'))
+def srow_of(prefix): return next(r for n, r in srow.items() if n.startswith(prefix))
+D = {}          # unified numbers for overlapping companies
+log = []
+for k, (ccol, pre, prow, rrow) in OV.items():
+    r = srow_of(pre); cmp_ = num(S.cell(r, 3).value); mcap = num(S.cell(r, 4).value); ev = num(S.cell(r, 5).value)
+    sh = mcap / cmp_
+    g = lambda blk, y: num(S.cell(r, B[blk][y]).value) if y in B[blk] else None
+    eb, pat, bv, roe = {}, {}, {}, {}
+    for y in YRS:
+        me, mp = num(O[f'{OYC[y]}{prow + 14}'].value), num(O[f'{OYC[y]}{prow}'].value)
+        est = y not in ('FY25', 'FY26')
+        eb[y] = me / 1000 if (est and me is not None) else g('EBITDA', y)
+        pat[y] = mp / 1000 if (est and mp is not None) else g('PAT', y)
+        if est and me is not None and g('EBITDA', y) and abs(me / 1000 - g('EBITDA', y)) / abs(g('EBITDA', y)) > 0.02: log.append((k, 'EBITDA', y, g('EBITDA', y), me / 1000))
+        if est and mp is not None and g('PAT', y) and abs(mp / 1000 - g('PAT', y)) / max(abs(g('PAT', y)), 0.1) > 0.02: log.append((k, 'PAT', y, g('PAT', y), mp / 1000))
+        bv[y] = g('Book Value', y); roe[y] = g('RoE', y)
+        if rrow and est:
+            v = num(O[f'{OYC[y]}{rrow}'].value) if y in ('FY27E', 'FY28E') else None
+            if v is not None: roe[y] = v
+    # book value FY27E/FY28E consistent with Comps Master P/BV (price implied by its own P/E and model EPS)
+    pe27m = num(C[f'{ccol}59'].value); eps27 = pat['FY27E'] / sh if pat['FY27E'] else None
+    pm = pe27m * eps27 if (pe27m and eps27 and eps27 > 0) else cmp_
+    for y, row in (('FY27E', 63), ('FY28E', 64)):
+        pb = num(C[f'{ccol}{row}'].value)
+        if pb: bv[y] = pm / pb
+    if not rrow:   # RoE from Comparison_1 for companies outside the Orderbook RoE block
+        for y, row in (('FY26', 25), ('FY28E', 26)):
+            v = num(C[f'{ccol}{row}'].value)
+            if v is not None and y != 'FY26': roe[y] = v
+    D[k] = dict(row=r, cmp=cmp_, mcap=mcap, ev=ev, sh=sh, eb=eb, pat=pat, bv=bv, roe=roe, pm=pm)
+
+# ---------- formatting helpers ----------
+def f0(v):
+    if v is None: return 'NA'
+    return f'({abs(v):,.0f})' if v < 0 else f'{v:,.0f}'
+def fx(v, nm_if_neg=True):
+    if v is None: return 'NA'
+    if v < 0: return 'NM' if nm_if_neg else f'({abs(v):.1f}x)'
+    return f'{v:.1f}x'
+def fp(v):
+    if v is None: return 'NA'
+    return f'({abs(v) * 100:.0f}%)' if v < 0 else f'{v * 100:.0f}%'
+def set_text(cell, txt):
+    tf = cell.text_frame; p = tf.paragraphs[0]
+    if p.runs:
+        p.runs[0].text = txt
+        for rr in p.runs[1:]: rr._r.getparent().remove(rr._r)
+    else:
+        p.add_run().text = txt
+    for extra in tf.paragraphs[1:]: extra._p.getparent().remove(extra._p)
+def table(si): return [sh for sh in P.slides[si].shapes if getattr(sh, 'has_table', False)][0].table
+
+# ---------- slides 4-6: from PPT Slide, unified rows for overlapping companies ----------
+def sheet_text(r, c):
+    v = S.cell(r, c).value
+    if v is None: return ''
+    if isinstance(v, str) and v.startswith('#N/A'): return 'NA'
+    return v
+caret_off = []
+# (re)write every numeric cell with sheet values first
+def fmt_by_block(blk, v):
+    if v in ('', None): return ''
+    if isinstance(v, str): return v
+    if blk in ('P/E', 'P/BV'): return 'NM' if v < 0 else f'{v:.1f}x'
+    if blk == 'EV/EBITDA': return f'({abs(v):.1f}x)' if v < 0 else f'{v:.1f}x'
+    if blk in ('RoE', 'PAT CAGR'): return fp(v)
+    return f0(v)
+for si, first_col, ncols in ((3, 2, 22), (4, 26, 25), (5, 53, 22)):
+    t = table(si)
+    for r in range(6, 41):
+        if r not in srow.values() or not S.cell(r, 3).value and si == 3 and not S.cell(r, 4).value: continue
+        for j in range(1, ncols):
+            c = first_col + j; blk = next((b for b, ys in B.items() if c in ys.values()), None)
+            if blk is None: continue
+            v = sheet_text(r, c)
+            if v == '' : continue
+            set_text(t.cell(r - 3, j), fmt_by_block(blk, v))
+# company names and section labels from the sheet (column B / Z / BA of each block)
+for si, first_col in ((3, 2), (4, 26), (5, 53)):
+    t = table(si)
+    for r in range(5, 41):
+        v = S.cell(r, first_col).value
+        if isinstance(v, str) and v.strip() and t.cell(r - 3, 0).text.strip(): set_text(t.cell(r - 3, 0), v.strip())
+# overrides for overlapping companies
+for k, d in D.items():
+    r = d['row']; sh = d['sh']
+    vals = {}
+    for y in YRS:
+        eps = d['pat'][y] / sh if d['pat'][y] is not None else None
+        vals[('EBITDA', y)] = d['eb'][y]; vals[('PAT', y)] = d['pat'][y]; vals[('EPS', y)] = eps
+        vals[('P/E', y)] = (d['cmp'] / eps if eps and eps > 0 else -1) if eps is not None else None
+        vals[('Book Value', y)] = d['bv'][y]
+        vals[('P/BV', y)] = d['cmp'] / d['bv'][y] if d['bv'][y] else None
+        # EV: keep the sheet's year-wise EV (that year's net debt); FY27E/FY28E from Comps Master, moved to today's price
+        sc, se_ = B['EV/EBITDA'].get(y), B['EBITDA'].get(y)
+        smult, seb = num(S.cell(r, sc).value), num(S.cell(r, se_).value)
+        ev_y = smult * seb if (smult is not None and seb) else d['ev']
+        mrow = {'FY27E': 67, 'FY28E': 68}.get(y)
+        if mrow:
+            mm = num(C[f'{OV[k][0]}{mrow}'].value)
+            if mm and d['eb'][y]: ev_y = mm * d['eb'][y] - (d['pm'] - d['cmp']) * sh
+        vals[('EV/EBITDA', y)] = ev_y / d['eb'][y] if d['eb'][y] else None
+        vals[('RoE', y)] = d['roe'][y]
+    p26, p28 = d['pat']['FY26'], d['pat']['FY28E']
+    vals[('PAT CAGR', 'FY26-FY28E')] = ((p28 / p26) ** 0.5 - 1) if (p26 and p28 and p26 > 0 and p28 > 0) else None
+    e28, b28 = vals[('EPS', 'FY28E')], d['bv']['FY28E']
+    for m, key in ((15, '@15x'), (20, '@20x'), (25, '@25x')): vals[('Target Price @ P/E', key)] = e28 * m if e28 else None
+    for m, key in ((2, '@2x'), (3, '@3x'), (4, '@4x')): vals[('Target Price @ P/BV', key)] = b28 * m if b28 else None
+    d['vals'] = vals
+    for si, first_col in ((3, 2), (4, 26), (5, 53)):
+        t = table(si)
+        for (blk, y), v in vals.items():
+            c = B.get(blk, {}).get(y)
+            if c is None or not (first_col <= c < first_col + len(t.columns)): continue
+            if blk in ('P/E',) and v == -1: txt = 'NM'
+            elif blk in ('EPS', 'EBITDA', 'PAT', 'Book Value', 'Target Price @ P/E', 'Target Price @ P/BV'): txt = f0(v)
+            else: txt = fmt_by_block(blk, v) if v is not None else 'NA'
+            set_text(t.cell(r - 3, c - first_col), txt)
+        nm = t.cell(r - 3, 0).text
+        if nm.endswith('^'):
+            set_text(t.cell(r - 3, 0), nm.rstrip('^')); caret_off.append(k) if si == 3 else None
+
+# ---------- slides 1-3: Comparison_1 ----------
+MAP1 = {1: 5, 2: 6, 3: 7, 4: 8, 5: 9, 6: 10, 7: 11, 8: 12, 11: 15, 12: 16, 13: 17, 15: 20, 16: 21, 18: 23, 19: 24, 20: 25, 21: 26, 23: 28, 24: 29, 25: 30, 26: 31, 27: 32, 28: 33, 29: 34}
+MAP2 = {1: 36, 2: 37, 4: 40, 5: 41, 6: 42, 7: 43, 10: 46, 11: 47, 12: 48, 13: 49, 14: 50, 17: 53, 18: 54}
+MAP3 = {2: 59, 3: 60, 6: 63, 7: 64, 10: 67, 11: 68}
+PCT = {7, 8, 15, 16, 18, 19, 20, 21, 23, 28}
+def f1(tr, v, slide):
+    if v is None: return None
+    if isinstance(v, str):
+        if slide == 2 and tr in (10, 11, 12, 13, 14): return '\uf0fc' if v.strip() == 'a' else ('\uf0fb' if v.strip() == 'r' else v)
+        try: v = float(v)
+        except ValueError: return v
+    if slide == 1:
+        if tr in PCT: return fp(v)
+        if tr == 24: return f'{v:.1f} '
+        if tr in (25, 29): return f'{v:.1f}'
+        return f0(v)
+    if slide == 2:
+        if tr in (2, 5, 17): return fp(v)
+        if tr == 4: return f0(v)
+        return f0(v)
+    return f'{v:.1f}x'
+comps12 = list(OV.keys())
+for si, mp in ((0, MAP1), (1, MAP2), (2, MAP3)):
+    t = table(si)
+    for tr, cr in mp.items():
+        for j, k in enumerate(comps12):
+            txt = f1(tr, C[f'{OV[k][0]}{cr}'].value, si + 1)
+            if txt is not None: set_text(t.cell(tr, 2 + j), txt)
+# slide 3 valuations and slide 1 dividend yield at current prices (same numbers as slides 5-6)
+t3 = table(2); t1 = table(0)
+for j, k in enumerate(comps12):
+    v = D[k]['vals']
+    for tr, key in ((2, ('P/E', 'FY27E')), (3, ('P/E', 'FY28E')), (6, ('P/BV', 'FY27E')), (7, ('P/BV', 'FY28E')), (10, ('EV/EBITDA', 'FY27E')), (11, ('EV/EBITDA', 'FY28E'))):
+        x = v[key]; set_text(t3.cell(tr, 2 + j), 'NM' if (x is None or x < 0) else f'{x:.1f}x')
+    dy = num(C[f'{OV[k][0]}28'].value)
+    if dy is not None and D[k]['pm']: set_text(t1.cell(23, 2 + j), fp(dy * D[k]['pm'] / D[k]['cmp']))
+
+# ---------- slide 7: current FY27E / FY28E multiples ----------
+s7 = [sh for sh in P.slides[6].shapes if getattr(sh, 'has_table', False)]
+alias = {'Acme Solar': 'Acme Solar', 'Adani Green': 'Adani Green', 'Adani power': 'Adani Power', 'CESC': 'CESC', 'JSW Energy': 'JSW Energy', 'NHPC': 'NHPC',
+         'NTPC': 'NTPC', 'NTPC Green': 'NTPC Green', 'SJVN': 'SJVN', 'Tata Power': 'Tata Power', 'Torrent Power': 'Torrent Power'}
+avg = {}
+for tb, blk, f in ((s7[0].table, 'P/BV', lambda x: f'{x:.1f}'), (s7[1].table, 'EV/EBITDA', lambda x: f'{x:.0f}')):
+    cols = {6: 'FY27E', 7: 'FY28E'}; acc = {6: [], 7: []}
+    for ri in range(2, len(tb.rows)):
+        nm = tb.cell(ri, 0).text.strip()
+        if nm == 'Average':
+            for c in (6, 7): set_text(tb.cell(ri, c), f(sum(acc[c]) / len(acc[c]))); avg[(blk, cols[c])] = sum(acc[c]) / len(acc[c])
+            continue
+        k = alias.get(nm)
+        if k not in D: continue
+        for c, y in cols.items():
+            x = D[k]['vals'][(blk, y)]
+            if x is not None and x > 0: set_text(tb.cell(ri, c), f(x)); acc[c].append(x)
+head = [sh for sh in P.slides[6].shapes if sh.is_placeholder and sh.has_text_frame and 'P/BV' in sh.text_frame.text][0]
+set_text(head, f"The one-year forward average P/BV multiple for power utilities is now ~{avg[('P/BV', 'FY28E')]:.1f}x, down from a peak of ~3.3x in Mar'25, and average EV/EBITDA has moderated to ~{avg[('EV/EBITDA', 'FY28E')]:.0f}x from a peak of ~15x")
+P.save(OUT)
+json.dump({'log': log, 'caret_off': caret_off, 'avg': {f'{a}|{b}': v for (a, b), v in avg.items()},
+           'price_gap': {k: (round(D[k]['cmp'], 1), round(D[k]['pm'], 1)) for k in D if abs(D[k]['pm'] / D[k]['cmp'] - 1) > 0.02}},
+          open(OUT + '.json', 'w'), indent=1)
+print('saved', OUT, '| estimate overrides', len(log), '| ^ removed', caret_off)
