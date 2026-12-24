@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily theme letter, Thursday 24 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Daily</span>
+<h1>Shipbuilding becomes a watch call; cyber deadlines set, stocks fall</h1>
+<div class="lede"><p><strong>Data as of 24-Dec-2026, 6:50 PM IST.</strong> Prices are today's closes. Read it at the end of the day. Sources are in the notes at the end. Management, broker and press views are opinion. Markets are shut on Friday 25 December, so the next letter is the weekly on Saturday morning.</p>
+<p><strong>Today in one line:</strong> shipbuilding has come up three days running, so it gets a watch call (N6). The RBI has given banks a March deadline for cyber fixes, and big banks are buying more cyber insurance, but our cyber stocks fell again. The Nifty hit a one-month low after US inflation came in hot and Trump moved against offshoring, which supports our "avoid IT" call.</p></div></header>
+<nav class="links"><a href="#1-markets-today">1</a><a href="#2-new-on-radar">2</a><a href="#3-macro-and-policy">3</a><a href="#4-news-on-our-themes">4</a><a href="#5-triggers-today">5</a><a href="#6-our-calls-today">6</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-markets-today">1. Markets today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Today</th>
+<th>Change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,280</td>
+<td>-1.0%</td>
+<td>Lowest close in over a month; 45 of 50 stocks fell</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>17,874</td>
+<td>-0.5%</td>
+<td>Broad selling</td>
+</tr>
+<tr>
+<td>Nifty IT</td>
+<td>31,583</td>
+<td>-2.4%</td>
+<td>Trump memo on offshoring</td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>92.93 per dollar</td>
+<td>-0.1%</td>
+<td>Sharpest weekly fall since mid-September (-0.7%)</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>about $90.7</td>
+<td>-3.5% on Wednesday</td>
+<td>Trump said no military action on Iran for now; Houthis then hit a Riyadh refinery on Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-new-on-radar">2. New on radar</h2>
+<ul>
+<li><strong>Shipbuilding: third sighting, now a watch call (N6).</strong> On 22-Dec Indian Oil said it plans to own large tankers and back Indian yards. On 23-Dec the government named five coastal shipbuilding clusters. Korea's HD KSOE and Mazagon Dock signed MoUs for anchor yards there, but these do not bind anyone yet. On 24-Dec Swan Defence (formerly Reliance Naval) won an order from Norway's Wilson ASA for four cargo ships worth Rs. 751-1,500 crore, and the stock rose 5% on a falling day. The "shipping proxy" group (small navy suppliers such as CFF Fluid Control and Krishna Defence) ranks third of 251.</li>
+<li><strong>Stress test:</strong> on 23-Dec GE Shipping ordered tankers from a Far East yard, not an Indian one. Cochin Shipyard is -2% in a month and Mazagon is +4%. So far the news is plans and MoUs, and the stocks moving are small suppliers. That is why this is Watch, not buy. Basket: Swan Defence, Cochin Shipyard, CFF Fluid Control. New triggers SH1 (Indian owners order at Indian yards) and SH2 (binding cluster deals or more export orders; building).</li>
+<li><strong>Questions for Swan Defence:</strong> what is the exact order value, and what margin do you earn on export ships? How much of the yard is in use today? Who else are you bidding with?</li>
+<li><strong>Cyber: deadlines arrive, prices fall.</strong> The RBI, the Finance Ministry's banking department and NPCI ran workshops over three weeks. Banks and payment firms must upgrade protocols, get outside audits and tighten access by March 2027 (CNBC-TV18, sources, 24-Dec). SBI, Bank of Baroda, ICICI and Axis are seeking more cyber insurance (Economic Times). Banks are ending one-click business payouts. The payments industry body meets in January on OTP and API standards.</li>
+<li><strong>Our stocks:</strong> eMudhra, Quick Heal and TAC each -5.0%, Saksoft -2.2%, iValue -1.8%, TechD +0.6%. Quick Heal is down 22.6% in a week. The basket's lead has fallen from +8.3% on 22-Dec to +3.3%.</li>
+<li><strong>Blunt read:</strong> the policy case is now stronger than at any point since we logged this call on 13-Dec, but the stocks have given back most of their gains. Either the market thinks banks will buy from global vendors, or it had simply run too far. C2 (bank orders to Indian vendors) is the test. We stay at Watch.</li>
+<li><strong>Correction on Bosch:</strong> yesterday we reported a close of Rs. 3,270. Today's data shows Rs. 2,900, which is about flat with the pre-split price, so yesterday's figure looks wrong. That made yesterday's two-wheeler safety return (+0.1% vs benchmark) too high. With the right price it is -3.7% today.</li>
+<li><strong>Data centres:</strong> Anant Raj got exchange approval to move its data-centre business into a separate company. It targets 357 MW by FY32. <strong>Early, needs a management check.</strong> <strong>Questions:</strong> who funds the new company? Are any cloud clients signed? When will it list, if at all? Black Box fell 5.7%.</li>
+<li><strong>Other orders:</strong> Bondada Engineering won a Rs. 5,601 crore BharatNet order in Gujarat, as part of a group of companies. The order is larger than its own market value. Panacea Biotech won a $37.7 million UNICEF vaccine order.</li>
+<li><strong>Interviews:</strong> the interview data failed again today.</li>
+</ul>
+<h2 id="3-macro-and-policy">3. Macro and policy</h2>
+<ul>
+<li><strong>US:</strong> November PCE inflation was 3.8% (expected 3.7%), and the core rate 3.4%. The US 10-year yield is above 5%, and a January Fed hike is still priced in. Trump signed a memo telling his government to measure offshoring and find ways to discourage it. Nasscom pushed back. <strong>For us:</strong> this is the clearest new risk to Indian IT since we set "Avoid" on 4-Dec.</li>
+<li><strong>Drought:</strong> the Centre gave 50 extra days of rural work in Karnataka, Andhra Pradesh, Rajasthan, Telangana and Maharashtra (24-Dec). That confirms the stress behind our caution on small-loan lenders.</li>
+<li><strong>Oil companies:</strong> state fuel retailers lost Rs. 88,153 crore on petrol and diesel in April-November (government reply in Parliament).</li>
+</ul>
+<h2 id="4-news-on-our-themes">4. News on our themes</h2>
+<ul>
+<li><strong>Steady power (Act):</strong> Power Mech -0.3%, Thermax -0.9%, KSB -1.7%, Ratnamani -1.4%.</li>
+<li><strong>Small-loan lenders:</strong> Ujjivan +4.2%, L&amp;T Finance +2.4%, CreditAccess -1.8%, Satin -0.8%.</li>
+<li><strong>Europe+1 (Prepare):</strong> Nelcast -1.6%, Menon -2.7%. Still +19.7% vs benchmark.</li>
+<li><strong>GLP-1:</strong> Shaily +0.4%, OneSource -1.3%.</li>
+<li><strong>Process equipment:</strong> GMM -1.2%, HLE -3.7%. Glass-lined equipment is still the top group.</li>
+<li><strong>Solar:</strong> flat. <strong>Spending (Wait):</strong> Hero -0.4%, Maruti -1.6%.</li>
+</ul>
+<h2 id="5-triggers-today">5. Triggers today</h2>
+<ul>
+<li><strong>Added:</strong> SH1 and SH2 (shipbuilding). We now track 42 triggers.</li>
+<li><strong>Building:</strong> C1 (March deadline), C2 (insurance and payout curbs, no vendor order yet), SH2.</li>
+<li><strong>Notes updated:</strong> L4 (extra rural work days), M1 (US inflation, offshoring memo). The rest did not change.</li>
+</ul>
+<h2 id="6-our-calls-today">6. Our calls today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Return since entry</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top buys: Power Mech, L&amp;T Fin, Ujjivan, Thermax, KSB</td>
+<td>-8.4%, -0.5%, -1.9%, -2.5%, -6.9%</td>
+<td>average -3.1%</td>
+</tr>
+<tr>
+<td>Steady power / Lenders / Europe+1</td>
+<td>-6.0% / -1.7% / +18.9%</td>
+<td>-5.3% / -0.9% / +19.7%</td>
+</tr>
+<tr>
+<td>GLP-1 / Spending (Wait) / AI and IT (Avoid)</td>
+<td>+2.0% / -2.8% / -4.1%</td>
+<td>+2.7% / -1.1% / -2.4%</td>
+</tr>
+<tr>
+<td>Cyber / Data centres / Two-wheeler safety</td>
+<td>+2.1% / +0.7% / -4.6%</td>
+<td>+3.3% / +1.8% / -3.7%</td>
+</tr>
+<tr>
+<td>Process equipment / Solar / Shipbuilding (new)</td>
+<td>-0.2% / +1.2% / 0.0%</td>
+<td>+1.4% / +1.9% / 0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Blunt read:</strong> in two days the cyber and data-centre leads shrank by more than half. The "avoid" and "wait" calls are working as warnings. Steady power is -5.3% vs benchmark and still has no order. The weekly on Saturday will review every call.</p>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Markets: CNBC-TV18 and Zee Business closing reports; Economic Times and Business Standard (rupee); Business Standard and Economic Times (oil, Houthi attacks); all 24-Dec-2026. Prices and industry strength: StockScans.</li>
+<li>Shipbuilding: Business Today (Indian Oil, 22-Dec); Financial Express (clusters, PIB, 23-Dec); Economic Times and CNBC-TV18 (GE Shipping, 23-Dec); BusinessLine, CNBC-TV18 and Business Today (Swan Defence, 24-Dec).</li>
+<li>Cyber: CNBC-TV18 (workshops, Payments Council), Economic Times (cyber insurance, payouts), Zee Business (MeitY consultation), 24-Dec.</li>
+<li>Policy: CNBC-TV18 and Mint (US PCE, yields); Business Standard (Trump memo, Nasscom; drought work days); Economic Times (fuel losses); 24-Dec.</li>
+<li>Companies: CNBC-TV18 (Anant Raj, Bondada); Economic Times (Panacea); 24-Dec. No other news on named stocks.</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>

@@ -140,8 +140,8 @@
   "trigger": "Rabi sowing in drought states",
   "how": "web search agriculture ministry",
   "status": "hit (negative)",
-  "last_change": "2026-12-14",
-  "note": "Wheat sowing down 11.25% at 2.49 crore hectares to 11-Dec-2026 on dry soils after weak monsoon; Rajasthan drought aid. Bad for rural borrowers in drought states."
+  "last_change": "2026-12-24",
+  "note": "24-Dec: Centre gave 50 extra days of rural work in drought-hit Karnataka, AP, Rajasthan, Telangana, Maharashtra (175 days vs 125). Confirms stress; also some income support."
  },
  {
   "id": "L5",
@@ -239,8 +239,8 @@
   "trigger": "RBI policy, CPI (about 12th), GDP, rupee, US Fed",
   "how": "web search",
   "status": "hit",
-  "last_change": "2026-12-21",
-  "note": "21-Dec: markets price 83% chance of a Fed hike on 27-Jan; US PCE on 23-Dec. Rupee 92.42, fourth daily fall. Canara Robeco sees 1-2 more RBI hikes (opinion)."
+  "last_change": "2026-12-24",
+  "note": "24-Dec: US PCE 3.8% (est 3.7%), core 3.4%; US 10-year above 5%; Jan Fed hike still priced. Trump memo to study and discourage offshoring (negative for Indian IT). Rupee 92.93, sharpest weekly fall since September."
  },
  {
   "id": "C1",
@@ -248,8 +248,8 @@
   "trigger": "RBI circular adopting the Q-SAFE quantum-safe plan with binding dates",
   "how": "RBI notifications",
   "status": "building",
-  "last_change": "2026-12-23",
-  "note": "23-Dec: RBI told banks to patch dozens of actively exploited software flaws at once and tighten monitoring of unusual transfers, with penalties for failing (CNBC-TV18). A binding instruction, but not the Q-SAFE quantum plan. Building."
+  "last_change": "2026-12-24",
+  "note": "24-Dec: RBI, DFS and NPCI workshops; banks and non-banks asked to upgrade protocols, get third-party audits and tighten access by March 2027 (CNBC-TV18, sources). Dated, but not Q-SAFE. Building."
  },
  {
   "id": "C2",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-23",
-  "note": "23-Dec: 4th bank alert in Dec (Punjab & Sind Bank attempt, filed 22-Dec, after BoM, BoI, Kotak). Indian Bank took internet banking down for security work. Still no vendor orders disclosed."
+  "last_change": "2026-12-24",
+  "note": "24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
  },
  {
   "id": "C3",
@@ -358,5 +358,23 @@
   "status": "not yet",
   "last_change": "2026-12-21",
   "note": "Jefferies builds in 2 US cents per watt margin cut in FY28; cell capacity above 100 GW by 2H FY28."
+ },
+ {
+  "id": "SH1",
+  "theme": "Shipbuilding",
+  "trigger": "Indian owners (IOC, SCI, GE Shipping) place tanker or carrier orders at Indian yards",
+  "how": "getNews 'shipyard order', filings",
+  "status": "not yet",
+  "last_change": "2026-12-24",
+  "note": "IOC plan to own tankers (22-Dec). GE Shipping ordered in the Far East (23-Dec): the test is whether orders come home."
+ },
+ {
+  "id": "SH2",
+  "theme": "Shipbuilding",
+  "trigger": "Binding deals for the five new shipbuilding clusters, or more export orders to Indian yards",
+  "how": "PIB, getNews",
+  "status": "building",
+  "last_change": "2026-12-24",
+  "note": "HD KSOE and Mazagon MoUs are non-binding (23-Dec). Swan Defence Norway order (24-Dec)."
  }
 ]
