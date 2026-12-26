@@ -712,6 +712,47 @@
     "nifty": 25280.4,
     "smallcap": 17874.45
    }
+  },
+  {
+   "id": "2026-12-N7",
+   "call": "Aerospace parts makers (watch basket)",
+   "kind": "theme",
+   "theme": "Aerospace parts",
+   "stance": "Watch",
+   "tickers": [
+    "PTCIL",
+    "AZAD",
+    "UNIMECH",
+    "BELRISE"
+   ],
+   "entry_date": "2026-12-24",
+   "entry_prices": {
+    "PTCIL": 25465.0,
+    "AZAD": 2784.8,
+    "UNIMECH": 2001.7,
+    "BELRISE": 294.64
+   },
+   "bench": "Nifty Smallcap 250",
+   "entry_nifty": 25280.4,
+   "entry_smallcap": 17874.45,
+   "source": "weekly-2026-12-26",
+   "due_3m": "2027-03-24",
+   "due_6m": "2027-06-24",
+   "check_3m": null,
+   "check_6m": null,
+   "status": "open",
+   "note": "Seen in the 21-Dec daily (Belrise buys Aercal, PTC HAL order) and across the week: PTC titanium order from HAL (21-Dec), PTC Safran LEAP cast parts and BrahMos airframe order (FE 19-Dec), GE Aerospace on India MRO (23-Dec). Filings: 'aerospace' in 350 companies vs 272 a year ago (+15% adjusted). Aerospace names +14% to +24% in a month vs Smallcap +1.2%. Against: Belrise +22.5% in one week; funds net sold PTC and Azad in November. Watch, not buy.",
+   "latest": {
+    "date": "2026-12-24",
+    "prices": {
+     "PTCIL": 25465.0,
+     "AZAD": 2784.8,
+     "UNIMECH": 2001.7,
+     "BELRISE": 294.64
+    },
+    "nifty": 25280.4,
+    "smallcap": 17874.45
+   }
   }
  ]
 }

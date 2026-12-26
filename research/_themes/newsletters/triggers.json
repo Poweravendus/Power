@@ -59,8 +59,8 @@
   "trigger": "New semaglutide approvals for Indian makers (Brazil, Turkey, Middle East, US tentative)",
   "how": "getNews DRREDDY SUNPHARMA ONESOURCE 'semaglutide'",
   "status": "not yet",
-  "last_change": "2026-12-07",
-  "note": "No new semaglutide approval; Dr Reddy's got US approval for two denosumab biosimilars (5-Dec), not GLP-1."
+  "last_change": "2026-12-26",
+  "note": "23-Dec: Anthem says its semaglutide work is 90% done, approval expected soon (CNBC-TV18). Not an approval yet. Filings: GLP-1 37 cos vs 36, flat. No new semaglutide approval; Dr Reddy's got US approval for two denosumab biosimilars (5-Dec), not GLP-1."
  },
  {
   "id": "G2",
@@ -86,8 +86,8 @@
   "trigger": "Shaily new pen line sales from Dec-2026",
   "how": "getNews SHAILY",
   "status": "building",
-  "last_change": "2026-12-18",
-  "note": " 18-Dec: Shaily to set up advanced injector manufacturing in Abu Dhabi with ADIO."
+  "last_change": "2026-12-26",
+  "note": "24-Dec: Shaily sold 20m pens in H1 vs FY27 guidance of about 36m; Abu Dhabi Phase 1 Rs. 350 crore, supply from Q1 FY29 (CNBC-TV18).  18-Dec: Shaily to set up advanced injector manufacturing in Abu Dhabi with ADIO."
  },
  {
   "id": "G5",
@@ -194,8 +194,8 @@
   "trigger": "European contract announcements by Indian engineering, castings, chemicals, auto parts firms",
   "how": "searchDocuments 'European customer', getNews",
   "status": "building",
-  "last_change": "2026-12-21",
-  "note": "21-Dec: Belrise buys Spanish aerostructures maker Aercal for about Rs. 900 crore (EUR 90.8m). Not castings, but first big Indian move into EU supply chain since FTA signing."
+  "last_change": "2026-12-26",
+  "note": "24-Dec: Filatex expects EU deal to give 4% edge in yarn, 8-12% in fabric; Ecosis recycling plant mid-Jan, H&M approved vendor (ET Now). 21-Dec: Belrise buys Spanish aerostructures maker Aercal for about Rs. 900 crore (EUR 90.8m). Not castings, but first big Indian move into EU supply chain since FTA signing."
  },
  {
   "id": "E4",
@@ -221,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "building",
-  "last_change": "2026-12-22",
-  "note": "22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
+  "last_change": "2026-12-26",
+  "note": "24-25 Dec: Brent about $90.6; Iran claims four tankers hit mines near Hormuz (26-Dec), US Treasury calls it false; Vortexa sees flows near pre-war levels. 22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
  },
  {
   "id": "S3",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-24",
-  "note": "24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
+  "last_change": "2026-12-26",
+  "note": "25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
  },
  {
   "id": "C3",
@@ -293,8 +293,8 @@
   "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
   "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
   "status": "hit",
-  "last_change": "2026-12-21",
-  "note": "Hit 18-Dec. 21-Dec CNBC-TV18: Black Box CEO cites $500m and $140m orders from two different hyperscalers (differs from filings: check), may hire 1,000; data-centre share of revenue 20% now, 25-30% by year end."
+  "last_change": "2026-12-26",
+  "note": "23-Dec: Hitachi Energy says data centres are high single digits of its orders; Aeroflex expanding liquid-cooling capacity 30,000 to 40,000 units (CNBC-TV18). Hit 18-Dec. 21-Dec CNBC-TV18: Black Box CEO cites $500m and $140m orders from two different hyperscalers (differs from filings: check), may hire 1,000; data-centre share of revenue 20% now, 25-30% by year end."
  },
  {
   "id": "D2",
@@ -347,8 +347,8 @@
   "trigger": "New rooftop solar scheme or PM Surya Ghar sign-ups reopen (Budget 1-Feb-2027)",
   "how": "getNews 'Surya Ghar', budget",
   "status": "not yet",
-  "last_change": "2026-12-21",
-  "note": "Portal stopped new sign-ups (ET 21-Dec); Jefferies expects a new scheme in Feb budget (opinion)."
+  "last_change": "2026-12-26",
+  "note": "25-Dec: PM Surya Ghar at 0.75 crore homes on 24-Dec; must speed up 12% to reach 1 crore by March (Financial Express). Portal stopped new sign-ups (ET 21-Dec); Jefferies expects a new scheme in Feb budget (opinion)."
  },
  {
   "id": "SO2",
@@ -374,7 +374,25 @@
   "trigger": "Binding deals for the five new shipbuilding clusters, or more export orders to Indian yards",
   "how": "PIB, getNews",
   "status": "building",
-  "last_change": "2026-12-24",
-  "note": "HD KSOE and Mazagon MoUs are non-binding (23-Dec). Swan Defence Norway order (24-Dec)."
+  "last_change": "2026-12-26",
+  "note": "24-Dec: Walchandnagar and Philadelphia Gear (Timken) to bid jointly on naval gearboxes; revenue only after March 2028 (CNBC Awaaz). HD KSOE and Mazagon MoUs are non-binding (23-Dec). Swan Defence Norway order (24-Dec)."
+ },
+ {
+  "id": "AE1",
+  "theme": "Aerospace parts",
+  "trigger": "New export orders from Safran, Airbus, Boeing or engine makers to Indian part makers (PTC, Azad, Unimech, Belrise/Aercal)",
+  "how": "Exchange filings, getNews 'aerospace order'",
+  "status": "building",
+  "last_change": "2026-12-26",
+  "note": "PTC Safran LEAP development order and BrahMos airframe (FE 19-Dec). Need a production-size order."
+ },
+ {
+  "id": "AE2",
+  "theme": "Aerospace parts",
+  "trigger": "HAL outsourcing: order values to private suppliers, and HAL manpower or delivery delays (negative)",
+  "how": "HAL filings and interviews",
+  "status": "building",
+  "last_change": "2026-12-26",
+  "note": "PTC titanium bars order from HAL (21-Dec). Ex-HAL head warns of manpower shortage and AMCA delay (NDTV Profit, 24-Dec)."
  }
 ]

@@ -1,5 +1,15 @@
 [
  {
+  "type": "weekly",
+  "date": "2026-12-26",
+  "id": "weekly-2026-12-26",
+  "title": "Weekly theme letter, week ending 24-Dec-2026",
+  "headline": "Aerospace parts become a watch call; gold-loan stress flagged; top buys still trail",
+  "html": "editions/weekly-2026-12-26.html",
+  "pdf": "pdf/Weekly_2026-12-26.pdf",
+  "md": "research/_themes/newsletters/weekly/2026-12-26.md"
+ },
+ {
   "type": "daily",
   "date": "2026-12-24",
   "id": "daily-2026-12-24",
