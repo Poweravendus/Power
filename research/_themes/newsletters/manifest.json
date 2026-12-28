@@ -1,5 +1,15 @@
 [
  {
+  "type": "daily",
+  "date": "2026-12-28",
+  "id": "daily-2026-12-28",
+  "title": "Daily theme letter, Monday 28 December 2026",
+  "headline": "Three more cyber incidents, one at our own lender; City Union says tech spend may near double",
+  "html": "editions/daily-2026-12-28.html",
+  "pdf": "pdf/Daily_2026-12-28.pdf",
+  "md": "research/_themes/newsletters/daily/2026-12-28.md"
+ },
+ {
   "type": "weekly",
   "date": "2026-12-26",
   "id": "weekly-2026-12-26",

@@ -113,8 +113,8 @@
   "trigger": "Dec and Jan collection rates, Maharashtra and Karnataka",
   "how": "lender updates, MFIN, CRIF; web search",
   "status": "not yet",
-  "last_change": "2026-12-21",
-  "note": "21-Dec: Tata Capital MD (via Motilal) says rural repayment stress from drought shows around March 2027; Maharashtra worst, Karnataka and Telangana watched. Collection data still due."
+  "last_change": "2026-12-28",
+  "note": "28-Dec: CreditAccess Grameen reports a cyber incident; operations stable (CNBC-TV18). City Union says no gold-loan auctions forced by price falls; average LTV 74%. 21-Dec: Tata Capital MD (via Motilal) says rural repayment stress from drought shows around March 2027; Maharashtra worst, Karnataka and Telangana watched. Collection data still due."
  },
  {
   "id": "L2",
@@ -221,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "building",
-  "last_change": "2026-12-26",
-  "note": "24-25 Dec: Brent about $90.6; Iran claims four tankers hit mines near Hormuz (26-Dec), US Treasury calls it false; Vortexa sees flows near pre-war levels. 22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
+  "last_change": "2026-12-28",
+  "note": "28-Dec: Brent about $90-91 (Zee Business, Mint); down 22% from October high of $116. 24-25 Dec: Brent about $90.6; Iran claims four tankers hit mines near Hormuz (26-Dec), US Treasury calls it false; Vortexa sees flows near pre-war levels. 22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
  },
  {
   "id": "S3",
@@ -248,8 +248,8 @@
   "trigger": "RBI circular adopting the Q-SAFE quantum-safe plan with binding dates",
   "how": "RBI notifications",
   "status": "building",
-  "last_change": "2026-12-24",
-  "note": "24-Dec: RBI, DFS and NPCI workshops; banks and non-banks asked to upgrade protocols, get third-party audits and tighten access by March 2027 (CNBC-TV18, sources). Dated, but not Q-SAFE. Building."
+  "last_change": "2026-12-28",
+  "note": "28-Dec: RBI Trend and Progress report says it is examining continuous, technology-based cyber-risk supervision of lenders. Still no Q-SAFE circular. 24-Dec: RBI, DFS and NPCI workshops; banks and non-banks asked to upgrade protocols, get third-party audits and tighten access by March 2027 (CNBC-TV18, sources). Dated, but not Q-SAFE. Building."
  },
  {
   "id": "C2",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-26",
-  "note": "25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
+  "last_change": "2026-12-28",
+  "note": "28-Dec: City Union Bank says tech spend is 10-12% of expenses and may rise to 20% next year, mostly cyber (CNBC-TV18). Axis Bank (27-Dec), Saraswat (27-Dec), CreditAccess (28-Dec) report incidents: 10-11 financial firms in a fortnight. Still no named vendor order. 25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
  },
  {
   "id": "C3",
@@ -293,8 +293,8 @@
   "trigger": "Hyperscaler or data-centre orders to Indian listed vendors (Black Box, Aurionpro, Sterlite, SETL, power and cooling suppliers)",
   "how": "searchDocuments Orders/Contracts 'data centre'; getNews",
   "status": "hit",
-  "last_change": "2026-12-26",
-  "note": "23-Dec: Hitachi Energy says data centres are high single digits of its orders; Aeroflex expanding liquid-cooling capacity 30,000 to 40,000 units (CNBC-TV18). Hit 18-Dec. 21-Dec CNBC-TV18: Black Box CEO cites $500m and $140m orders from two different hyperscalers (differs from filings: check), may hire 1,000; data-centre share of revenue 20% now, 25-30% by year end."
+  "last_change": "2026-12-28",
+  "note": "28-Dec: Anant Raj to file data-centre demerger (Ashok Cloud) with NCLT in 40-50 days; 28 MW today, 357 MW target by 2032; listing hoped for Q1 2027. 23-Dec: Hitachi Energy says data centres are high single digits of its orders; Aeroflex expanding liquid-cooling capacity 30,000 to 40,000 units (CNBC-TV18). Hit 18-Dec. 21-Dec CNBC-TV18: Black Box CEO cites $500m and $140m orders from two different hyperscalers (differs from filings: check), may hire 1,000; data-centre share of revenue 20% now, 25-30% by year end."
  },
  {
   "id": "D2",
