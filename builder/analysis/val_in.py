@@ -38,10 +38,10 @@ def growth_combined(B):
               series=[('1-yr forward P/E, x', g['pel']), ('PAT after minority, % YoY', g['pg'], 'line')], colors=['336699', 'FFC000'], vmin=0, vmax=22),
          dict(base, title='Sector 1-yr Forward EV/EBITDA, x (average of the year), and EBITDA Growth, % YoY (RHS)',
               series=[('1-yr forward EV/EBITDA, x', g['evl']), ('EBITDA, % YoY', g['eg'], 'line')], colors=['336699', '0EAFE2'], vmin=0, vmax=13)],
-        [f"Phases 1–2 (FY17–FY23): PAT grew {cg(pat,16,23):.1f}% and EBITDA {cg(eb,16,23):.1f}% a year, but P/E fell to {pe[21]:.1f}x while capacity was in surplus and rose to {pe[23]:.1f}x as demand recovered",
-         f"Phase 3 (FY24–FY25, shortage): capex rose from Rs{CAPEX[23]:,}bn (FY23) to Rs{CAPEX[25]:,}bn, but new plants were not yet earning; PAT growth slowed to ~8% while P/E reached {pe[25]:.1f}x",
-         f"Phase 4 (FY26–FY27E, demand pause): interest plus depreciation took {di[26]*100:.0f}% of EBITDA; P/E eased to {pe[26]:.1f}x",
-         f"Phase 5 (FY28E–FY30E): EBITDA grows ~{cg(eb,27,30):.0f}% and PAT ~{cg(pat,27,30):.0f}% a year as new plants start; holding {g['pe_now']:.1f}x P/E needs this growth"],
+        [f"Phases 1–2 (FY17–FY23): with spare capacity and low coal PLF, P/E fell to {pe[21]:.1f}x (FY21) despite ~{cg(pat,16,23):.0f}% PAT growth; it rose to {pe[23]:.1f}x as peak demand picked up (+8.8% a year)",
+         f"Phase 3 (FY24–FY25): peak demand hit a record 250GW and spare capacity fell to 67GW; investors paid ahead for new plants' PAT – P/E rose to {pe[25]:.1f}x though PAT growth slowed to ~8%",
+         f"Capex of the 12 listed utilities rose from Rs{CAPEX[23]:,}bn (FY23) to Rs{CAPEX[26]:,}bn (FY26); new plants add interest and depreciation before they add profit",
+         f"Phase 4: FY26 peak demand grew 0.8% and P/E eased to {pe[26]:.1f}x. Phase 5: PAT grows ~{cg(pat,27,30):.0f}% a year to FY30E as these plants start earning"],
         g["SRC"] + "; FY27E–FY30E and capex: Avendus Spark models", layout='2stack')
 
 
