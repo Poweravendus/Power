@@ -38,4 +38,16 @@ B.slide('Sector Valuation', 'Capacity', 'SAMPLE D – ' + head,
           'fmt': '0', 'line_fmt': '0.0"x"', 'colors': ['BFBFBF'], 'line_colors': ['336699', '0EAFE2'],
           'bar_text': [f"{v:.0f}\n(peak {x*100:+.0f}%)" for v, x in zip(spare, eg)],
           'vmin': 0, 'vmax': 160, 'line_min': 0, 'line_max': 21, 'highlight': hl}], com, src, layout='1')
+sg = [None] * len(cats)
+for c in ('FY24', 'FY25', 'FY26', 'FY27YTD'): sg[i[c]] = pk[i[c]]                # solar-hours peak growth (all-day peak = solar-hour peak from FY24)
+com_e = [f"Phase 1 (FY17–FY21): peak demand grew only ~4% a year and P/E fell from {sec[0]:.1f}x to {sec[4]:.1f}x",
+         f"Phase 2 (FY22–FY23): peak demand grew ~6% a year; P/E rose to {sec[6]:.1f}x",
+         f"Phase 3 (FY24–FY25): both peaks jumped in FY24 (solar hours +{pk[i['FY24']]*100:.0f}%, evening +{eg[i['FY24']]*100:.0f}%); in FY25 the daytime peak grew only {pk[i['FY25']]*100:.0f}% but the evening peak still grew {eg[i['FY25']]*100:.0f}% – P/E peaked at {sec[8]:.1f}x",
+         f"Phase 4: in FY26 the evening peak grew only {eg[i['FY26']]*100:.0f}% and the daytime peak fell {abs(pk[i['FY26']])*100:.0f}%; P/E eased to {sec[9]:.1f}x. FY27 so far: evening +{eg[i['FY27YTD']]*100:.0f}%, daytime +{pk[i['FY27YTD']]*100:.0f}%"]
+B.slide('Sector Valuation', 'Capacity', 'SAMPLE E – ' + head,
+        [{'kind': 'barline', 'both_lines': True, 'title': 'Sector 1-yr Forward P/E and EV/EBITDA, x, and Peak Demand Growth in Solar and Non-solar Hours, % YoY (RHS)', 'cats': cats,
+          'series': [('1-yr forward P/E, x', sec), ('1-yr forward EV/EBITDA, x', evx), ('Evening (non-solar) peak growth, % (RHS)', eg, 'line'), ('Solar-hours peak growth, % (RHS)', sg, 'line')],
+          'fmt': '0.0"x"', 'line_fmt': '0%', 'colors': ['336699', '0EAFE2'], 'line_colors': ['C00000', 'FFC000'],
+          'vmin': -8, 'vmax': 21, 'line_min': -0.04, 'line_max': 0.3, 'highlight': hl}], com_e,
+        src.split('. Spare')[0] + '; solar-hours peak = all-day peak from FY24 (afternoon peak), not available separately before FY24', layout='1')
 B.save(); print('ok', [round(x) for x in eve], [round(x*100,1) for x in eg], [round(x) for x in spare])
