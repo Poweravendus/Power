@@ -580,6 +580,13 @@ class Deck:
                 (nm.addprevious(el) if nm is not None else cax.append(el))
         if spec.get('both_lines'):
             self._bars_to_line(ch, spec.get('colors', PALETTE))
+        if spec.get('bar_text'):                       # custom label text on the first bar series, e.g. value + growth
+            s0 = ch.plots[0].series[0]
+            for i, t in enumerate(spec['bar_text']):
+                if t is None: continue
+                dl = s0.points[i].data_label; dl.has_text_frame = True; dl.text_frame.text = t
+                for r_ in dl.text_frame.paragraphs[0].runs: r_.font.size = Pt(7.5); r_.font.color.rgb = RGBColor(0x40, 0x40, 0x40)
+                dl.position = XL_LABEL_POSITION.INSIDE_END
         if spec.get('highlight'):
             self._highlight(slide, ch, spec, (x, y, w, h))
             if spec.get('arrow'): self._arrow(slide, spec, (x, y, w, h), ch.has_legend)

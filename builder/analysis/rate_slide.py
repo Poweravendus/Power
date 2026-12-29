@@ -17,7 +17,7 @@ def rate_sens(B):
     for code, name, col in (('F', 'Fixed-tariff developers', '336699'), ('M', 'Mixed: regulated + competitive', 'FFC000'), ('R', 'Mostly regulated', 'A5A5A5')):
         g.append((name, col, [(round(LEV[n], 2), round(HIT[n], 1), 1, f'{n} {HIT[n]:.0f}%', pos) for n, t, v, p, d, e, pos in C if t == code]))
     h = HIT
-    B.slide('Valuation', 'Capacity',
+    B.slide('Sector Valuation', 'Capacity',
         f"Interest-Rate Sensitivity – a 1% rise in rates cuts FY26 PAT by {h['JSW Energy']:.0f}–{h['Adani Green']:.0f}% for renewables developers, but 0–{h['NTPC']:.0f}% for regulated utilities",
         [dict(kind='bubble', title='Fall in FY26 PAT if Interest Rates Rise 1% vs Net Debt / EBITDA (FY26)', groups=g,
               xtitle='Net debt / EBITDA, FY26 (x)', ytitle='Fall in FY26 PAT for a 1% rate rise (%)', xfmt='0"x"', yfmt='0"%"',

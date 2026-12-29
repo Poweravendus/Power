@@ -14,7 +14,7 @@ class Builder:
         self.wb = openpyxl.Workbook(); self.wb.remove(self.wb.active)
         self.n = 0; self.out_pptx, self.out_xlsx = out_pptx, out_xlsx
 
-    DIVIDERS = {'Demand': 'Power Demand – What is Happening?', 'Demand Drivers': 'Power Demand – What is Driving It?', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
+    DIVIDERS = {'Sector Valuation': 'Sector Valuation – Demand Cycle, Earnings and Interest Rates', 'Demand': 'Power Demand – What is Happening?', 'Demand Drivers': 'Power Demand – What is Driving It?', 'Capacity': 'Installed Capacity & Generation', 'Thermal': 'Thermal Power – Coal & Gas',
                 'Hydro': 'Hydro Power', 'Nuclear': 'Nuclear Power', 'Solar': 'Solar', 'Wind': 'Wind', 'Renewable Auctions': 'Renewable Auctions',
                 'Storage': 'Energy Storage – BESS', 'Manufacturing': 'Solar Manufacturing', 'Transmission': 'Transmission',
                 'Power Markets': 'Power Markets'}

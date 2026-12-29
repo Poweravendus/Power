@@ -17,7 +17,7 @@ _OUT = os.environ.get('DECK_OUT', '/tmp/claude-0/s/825975579187/scratchpad/out/d
 B = Builder(_OUT, _OUT.replace('.pptx', '_data.xlsx'))
 B.import_slides('/home/user/Power/builder/inputs/Cover.pptx', 'Cover page')
 B.import_slides('/home/user/Power/builder/inputs/Comps_Slides.pptx', 'Valuation and key metrics')
-import rate_slide as _RS, val_in as _VI; B._last_section = 'Valuation'; _VI.add(B); _RS.rate_sens(B)
+import rate_slide as _RS, val_in as _VI; _VI.add(B); _RS.rate_sens(B)
 import outlook as _OLs; _OLs.key_matrix(B)
 part12(B)
 from thermal import part_thermal
