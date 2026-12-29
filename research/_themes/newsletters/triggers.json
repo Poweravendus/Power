@@ -140,8 +140,8 @@
   "trigger": "Rabi sowing in drought states",
   "how": "web search agriculture ministry",
   "status": "hit (negative)",
-  "last_change": "2026-12-24",
-  "note": "24-Dec: Centre gave 50 extra days of rural work in drought-hit Karnataka, AP, Rajasthan, Telangana, Maharashtra (175 days vs 125). Confirms stress; also some income support."
+  "last_change": "2026-12-29",
+  "note": "29-Dec: Government tells Lok Sabha very strong El Nino expected to persist through March-May 2027; wheat, mustard, lentils at risk. 24-Dec: Centre gave 50 extra days of rural work in drought-hit Karnataka, AP, Rajasthan, Telangana, Maharashtra (175 days vs 125). Confirms stress; also some income support."
  },
  {
   "id": "L5",
@@ -221,8 +221,8 @@
   "trigger": "Brent crude above $100",
   "how": "daily price",
   "status": "building",
-  "last_change": "2026-12-28",
-  "note": "28-Dec: Brent about $90-91 (Zee Business, Mint); down 22% from October high of $116. 24-25 Dec: Brent about $90.6; Iran claims four tankers hit mines near Hormuz (26-Dec), US Treasury calls it false; Vortexa sees flows near pre-war levels. 22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
+  "last_change": "2026-12-29",
+  "note": "29-Dec: Brent above $91; rupee 93.60, near six-week low. 28-Dec: Brent about $90-91 (Zee Business, Mint); down 22% from October high of $116. 24-25 Dec: Brent about $90.6; Iran claims four tankers hit mines near Hormuz (26-Dec), US Treasury calls it false; Vortexa sees flows near pre-war levels. 22-Dec: Brent about $90; Goldman raised Dec forecast to $105 and sees up to $140 in 2027 if Gulf output stays low (opinion)."
  },
  {
   "id": "S3",
@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-28",
-  "note": "28-Dec: City Union Bank says tech spend is 10-12% of expenses and may rise to 20% next year, mostly cyber (CNBC-TV18). Axis Bank (27-Dec), Saraswat (27-Dec), CreditAccess (28-Dec) report incidents: 10-11 financial firms in a fortnight. Still no named vendor order. 25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
+  "last_change": "2026-12-29",
+  "note": "29-Dec: Government tells Rajya Sabha 384 cyber incidents reported to RBI in 2026, a 4-year high, with Rs. 419 crore losses (1-Jan to 21-Dec). Insurers tightening cyber underwriting for lenders (FE). ET Now: DPDP rules due May 2027, penalties up to Rs. 250 crore. 28-Dec: City Union Bank says tech spend is 10-12% of expenses and may rise to 20% next year, mostly cyber (CNBC-TV18). Axis Bank (27-Dec), Saraswat (27-Dec), CreditAccess (28-Dec) report incidents: 10-11 financial firms in a fortnight. Still no named vendor order. 25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
  },
  {
   "id": "C3",
@@ -392,7 +392,25 @@
   "trigger": "HAL outsourcing: order values to private suppliers, and HAL manpower or delivery delays (negative)",
   "how": "HAL filings and interviews",
   "status": "building",
-  "last_change": "2026-12-26",
-  "note": "PTC titanium bars order from HAL (21-Dec). Ex-HAL head warns of manpower shortage and AMCA delay (NDTV Profit, 24-Dec)."
+  "last_change": "2026-12-29",
+  "note": "29-Dec: Azad Engineering lock-in ends; 1.18 crore shares (20% of equity) free to trade (CNBC-TV18). Explains part of the fall. PTC titanium bars order from HAL (21-Dec). Ex-HAL head warns of manpower shortage and AMCA delay (NDTV Profit, 24-Dec)."
+ },
+ {
+  "id": "BT1",
+  "theme": "Battery materials",
+  "trigger": "Signed customer or offtake contracts for Indian battery materials or cells (Neogen, Himadri, KPI Green, Exide, Amara Raja)",
+  "how": "Filings, getNews 'battery offtake'",
+  "status": "not yet",
+  "last_change": "2026-12-29",
+  "note": "So far plans and capacity only."
+ },
+ {
+  "id": "BT2",
+  "theme": "Battery materials",
+  "trigger": "Plant start dates met: Himadri 2,000 MT anode/LFP plant March 2027; Neogen battery chemicals Rs. 250-300 cr in FY27",
+  "how": "Results Feb and May 2027",
+  "status": "not yet",
+  "last_change": "2026-12-29",
+  "note": "Dates from management interviews (26 and 29 Dec)."
  }
 ]
