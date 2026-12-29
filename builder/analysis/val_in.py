@@ -71,7 +71,7 @@ def growth_combined(B):
          dict(base, title='Sector 1-yr Forward EV/EBITDA, x (average of the year), and EBITDA Growth, % YoY (RHS)',
               series=[('1-yr forward EV/EBITDA, x', g['evl']), ('EBITDA, % YoY', g['eg'], 'line')], colors=['336699', '0EAFE2'], vmin=0, vmax=13)],
         [f"Phases 1–2 (FY17–FY23): with spare capacity and low coal PLF, P/E fell to {pe[21]:.1f}x (FY21) despite ~{cg(pat,16,23):.0f}% PAT growth; it rose to {pe[23]:.1f}x as power demand picked up (+8.8% a year)",
-         f"Phase 3 (FY24–FY25): peak demand hit a record 250GW and spare capacity fell to ~53GW; investors paid ahead for new plants' PAT – P/E rose to {pe[25]:.1f}x though PAT growth slowed to ~8%",
+         f"Phase 3 (FY24–FY25): peak demand hit a record 250GW and spare capacity at the evening peak fell to 67GW; investors paid ahead for new plants' PAT – P/E rose to {pe[25]:.1f}x though PAT growth slowed to ~8%",
          f"Capex of the 12 listed utilities rose from Rs{CAPEX[23]:,}bn (FY23) to Rs{CAPEX[26]:,}bn (FY26); new plants add interest and depreciation before they add profit",
          f"Phase 4: FY26 power demand grew only 0.8% and P/E eased to {pe[26]:.1f}x. Phase 5: PAT grows ~{cg(pat,27,30):.0f}% a year to FY30E as these plants start earning"],
         g["SRC"] + "; FY27E–FY30E and capex: Avendus Spark models", layout='2stack')

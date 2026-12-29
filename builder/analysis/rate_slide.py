@@ -24,7 +24,7 @@ def rate_sens(B):
               xmin=0, xmax=14, xmajor=2, ymin=-5, ymax=45, ymajor=5, scatter=True)],
         [f"A 1% rise in rates cuts FY26 PAT of Adani Green by {h['Adani Green']:.0f}% and ACME by {h['ACME Solar']:.0f}%: 84–94% of their debt is floating-rate, tariffs are fixed and net debt is 7–9x EBITDA",
          f"JSW Energy ({h['JSW Energy']:.0f}%) has ~75% floating-rate debt; NTPC Green ({h['NTPC Green']:.0f}%) is lower than its debt suggests, as about half the extra interest is capitalised",
-         f"Power Grid and NHPC recover interest through CERC tariff (0%); NTPC and Torrent Power ({h['NTPC']:.0f}% each) carry less debt against profit; SJVN and Tata Power figures include regulated debt, so overstate the risk",
+         f"Power Grid and NHPC recover interest through CERC tariff (0%); NTPC and Torrent Power ({h['NTPC']:.0f}% each) carry less debt against profit; NTPC, SJVN and Tata Power figures include regulated plants, so overstate the risk",
          "As new plants start earning, the FY28E hit falls to ~20% for Adani Green, ~17% for ACME and ~10% for NTPC Green"],
-        "Source: Company FY26 annual reports (consolidated interest-rate sensitivity), Avendus Spark Research. Impact = company-disclosed fall in PBT for a 0.5% rise x2, less 25% tax, as % of FY26 PAT; NTPC and NTPC Green exclude interest stated as capitalised",
+        "Source: Company FY26 annual reports (consolidated interest-rate sensitivity), Avendus Spark Research. Impact = company-disclosed fall in PBT for a 0.5% rise x2, less 25% tax, as % of FY26 PAT; NTPC and NTPC Green exclude interest stated as capitalised; Power Grid and NHPC = 0% as they state interest is recovered through CERC tariff",
         layout='1')
