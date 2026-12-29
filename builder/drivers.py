@@ -46,8 +46,8 @@ def part_drivers(B, o):
     grid_sh19 = ind['Grid imports by captive users'][0] / (ind['Grid imports by captive users'][0] + ind['Captive self-generation'][0])
     B.slide('Demand Drivers', 'Demand',
         f"Driver 2: Industry – industrial power use grew {pct(pw,1)} a year in FY22–26, slightly ahead of output ({pct(ou,1)})",
-        [{'kind': 'bar', 'highlight': {'from': 'FY23', 'to': 'FY26E', 'label': f"Last four years: power use up {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:-1] + ['FY26E'],
-          'series': [('IIP growth', ig[8:15]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699']},
+        [{'kind': 'line', 'highlight': {'from': 'FY23', 'to': 'FY26E', 'label': f"Last four years: power use up {pct(pw,1)} a year vs output {pct(ou,1)}"}, 'title': 'Industrial Output (IIP) Growth vs Industrial Electricity Consumption Growth, YoY', 'cats': iyrs[1:-1] + ['FY26E'],
+          'series': [('IIP growth', ig[8:15]), ('Industrial electricity consumption growth', pg)], 'fmt': '0%', 'colors': ['A5A5A5', '336699'], 'label_series': ['Industrial electricity consumption growth'], 'show_vaxis': True},
          {'kind': 'stacked', 'title': 'Industrial Electricity Consumption by Source, bn units', 'cats': iyrs[:-1] + ['FY26E'],
           'series': list(ind.items()), 'colors': ['336699', '0EAFE2', 'A5A5A5'], 'fmt': '#,##0', 'totals': True}],
         [f"FY22–FY26 (post-Covid): industrial power use grew {pct(pw,1)} a year vs {pct(ou,1)} for industrial output",

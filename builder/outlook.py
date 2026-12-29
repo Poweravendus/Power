@@ -334,7 +334,7 @@ def bess_outlook(B):
     cea = {r[1][:4]: r for r in D['bess_cea2'] if r[1] and str(r[1]).startswith('FY')}
     c27, c30 = cea['FY27'][3], cea['FY30'][3]
     B.slide('Storage', 'Renewables',
-        f"BESS Outlook – from {ind[2]:.1f}GWh (FY26) to {ind[3]:.0f}GWh by FY27E and {ind[6]:.0f}GWh by FY30E, ~{ind[6]/c30*100:.0f}% of CEA's {c30:.0f}GWh requirement for FY30",
+        f"BESS Outlook – from {ind[2]:.1f}GWh installed (end-FY26) to {ind[3]:.0f}GWh by FY27E and {ind[6]:.0f}GWh by FY30E, ~{ind[6]/c30*100:.0f}% of CEA's {c30:.0f}GWh requirement for FY30",
         [{'kind': 'stacked', 'title': 'BESS Installed Energy Capacity, GWh (year end)', 'cats': cats,
           'series': [('Tender-linked and merchant', oth), ('Adani Green (own projects)', ad)], 'colors': [NAVY, AMB], 'fmt': '0;-0;;', 'total_fmt': '[&lt;10]0.0;0', 'totals': True, 'label_series': [],
           'highlight': {'from': 'FY28E', 'to': 'FY30E', 'label': 'Awards get built'}},
@@ -677,7 +677,7 @@ def _defpct(d, a): return (d - a) / d   # positive = shortage, negative = surplu
 
 
 def p3_base(B):
-    gl = fys(8, 30); dl = fys(6, 30)
+    gl = fys(16, 30); dl = fys(16, 30)
     g = [mv(13, f) for f in gl]
     nd = [_nsp(f) for f in dl]
     dem = [d for d, _ in nd]; met = [min(d, a) for d, a in nd]; dfc = [_defpct(d, a) for d, a in nd]
@@ -686,16 +686,14 @@ def p3_base(B):
     eg = {f: (mv(38, f) - mv(37, f)) / 1000 for f in FC}
     B.slide('Outlook', 'Demand Supply',
         "Base Case – peak demand grows ~7% a year from FY28E; evenings stay ~1% short to FY28E, then storage brings a surplus",
-        [{'kind': 'bar', 'title': 'Peak Demand Growth, %', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', g)], 'fmt': '0%', 'colors': [NAVY], 'labels': False, 'show_vaxis': True},
-         {'kind': 'bar', 'title': 'India Peak Demand, GW', 'cats': [lab(f) for f in bl],
-          'series': [('Solar hours', [mv(4, f) / 1000 for f in bl]), ('Non-solar hours', [mv(37, f) / 1000 for f in bl])], 'fmt': '0', 'colors': [AMB, NAVY]},
-         {'kind': 'barline', 'title': 'India Peak Demand in Non-solar Hours (all-day peak before FY24), GW; Shortfall, %', 'cats': [lab(f) for f in dl],
+        [{'kind': 'line', 'title': 'Peak Demand Growth, %', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', g)], 'fmt': '0%', 'colors': [NAVY], 'show_vaxis': True},
+         {'kind': 'barline', 'title': 'Evening (Non-solar) Peak Demand vs Demand Met, GW (all-day peak before FY24); Shortfall (+) / Surplus (–), %', 'cats': [lab(f) for f in dl],
           'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Shortfall (+) / surplus (–), % (RHS)', dfc, 'line')],
           'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB], 'line_fmt': '[&lt;0.02]0.0%;0%', 'line_min': -0.6, 'line_max': 0.2, 'labels': False}],
         [f"Peak demand rose ~{mv(13,'FY27')*100:.0f}% in FY27E (271GW in May'26) and the evening peak {(mv(37,'FY27')/mv(37,'FY26')-1)*100:.0f}% ({mv(37,'FY27')/1000:.0f}GW); from FY28E peak demand grows ~7% a year, above the 10-year average of ~{mv(17,'FY26')*100:.0f}%, as cooling, data centres and EVs add evening load",
          f"The evening (non-solar) peak rises from {mv(37,'FY27')/1000:.0f}GW (FY27E) to {mv(37,'FY30')/1000:.0f}GW (FY30E), while evening supply grows from {mv(38,'FY27')/1000:.0f}GW to {mv(38,'FY30')/1000:.0f}GW",
          f"Shortfall at the year's evening peak of {abs(eg['FY27']):.1f}GW ({e['FY27']*100:.1f}%) in FY27E and {abs(eg['FY28']):.1f}GW ({e['FY28']*100:.1f}%) in FY28E; surplus of {eg['FY29']:.1f}GW in FY29E and {eg['FY30']:.0f}GW in FY30E as storage arrives"],
-        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='top2b1',
+        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='2stack',
         note="Demand-supply model (user file) rows 13 (peak growth), 4 (solar-hour peak), 37/38 (non-solar peak demand / evening supply available), 42 (balance). History before FY24 = all-day peak demand and peak met (CEA, rows 4-5). Peak demand met = lower of demand and evening supply; deficit % = (demand - supply) / demand, negative = surplus.")
 
 
@@ -735,34 +733,35 @@ def p3_table(B):
 
 
 def p3_scen(B):
-    gl = fys(8, 30); dl = fys(16, 30)
+    dl = fys(16, 30)
     base27 = mv(37, 'FY27') / 1000
     out = {}
-    for name, g in (('Bull', 0.08), ('Bear', 0.06)):
-        dem, met, dfc, gr = [], [], [], []
-        for f in gl: gr.append(mv(13, f) if int(f[2:]) <= 27 else g)
+    for name, g in (('Bull', 0.08), ('Base', None), ('Bear', 0.06)):
+        gr, dfc = [], []
         for f in dl:
             d, a = _nsp(f)
-            if int(f[2:]) >= 28: d = base27 * (1 + g) ** (int(f[2:]) - 27)
-            dem.append(d); met.append(min(d, a)); dfc.append(_defpct(d, a))
-        out[name] = (gr, dem, met, dfc)
-    bd, bed = out['Bull'][3], out['Bear'][3]
+            if g is not None and int(f[2:]) >= 28: d = base27 * (1 + g) ** (int(f[2:]) - 27)
+            gr.append(mv(13, f) if (g is None or int(f[2:]) <= 27) else g)
+            dfc.append(_defpct(d, a))
+        out[name] = (gr, dfc)
     i = {f: dl.index(f) for f in ('FY28', 'FY29', 'FY30')}
-    def charts(name, g, col):
-        gr, dem, met, dfc = out[name]
-        return [{'kind': 'bar', 'title': f'{name} case – peak demand growth ~{g}% a year from FY28E', 'cats': [lab(f) for f in gl], 'series': [('Peak demand growth', gr)], 'fmt': '0%', 'colors': [col], 'labels': False, 'show_vaxis': True},
-                {'kind': 'barline', 'title': f'{name} case – non-solar peak vs supply, GW; shortfall, %', 'cats': [lab(f) for f in dl],
-                 'series': [('Peak demand, GW', dem), ('Peak demand met, GW', met), ('Shortfall (+) / surplus (–), % (RHS)', dfc, 'line')], 'fmt': '0;-0;;', 'colors': [NAVY, LB, AMB],
-                 'line_fmt': '[&lt;0.02]0.0%;0%', 'line_min': -0.3, 'line_max': 0.15, 'labels': False}]
+    bd, bs, bed = out['Bull'][1], out['Base'][1], out['Bear'][1]
+    hl = {'from': 'FY28E', 'to': 'FY30E', 'label': 'Scenarios'}
+    cats = [lab(f) for f in dl]
     B.slide('Outlook', 'Demand Supply',
         f"Bull and Bear Cases – at ~8% growth evenings stay short through FY29E; at ~6% they swing to a {abs(bed[i['FY30']])*100:.1f}% surplus by FY30E",
-        charts('Bull', 8, GRN) + charts('Bear', 6, GRY),
-        ["Supply is held at the base case in all three; only demand growth from FY28E changes",
-         f"Bull case (~8% a year from FY28E): evening shortfall of {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
-         f"Base case (~7%): shortfall of ~1.4% in FY28E, surplus from FY29E",
-         f"Bear case (~6%): shortfall of only {bed[i['FY28']]*100:.1f}% in FY28E, then surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for merchant and conventional capacity"],
-        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='4grid',
-        note="Scenarios: non-solar peak demand from FY28E = FY27E base (row 37) x (1+g)^n with g = 8% (bull) / 6% (bear); evening supply = base case row 38. History before FY24 = all-day peak and peak met (CEA).")
+        [{'kind': 'line', 'title': 'Peak Demand Growth, % YoY – bull (~8%), base (~7%) and bear (~6%) from FY28E', 'cats': cats,
+          'series': [('Bull case', out['Bull'][0]), ('Base case', out['Base'][0]), ('Bear case', out['Bear'][0])], 'fmt': '0%', 'colors': [GRN, NAVY, GRY],
+          'labels': False, 'show_vaxis': True, 'highlight': hl},
+         {'kind': 'line', 'title': 'Evening (Non-solar) Peak: Shortfall (+) / Surplus (–), % of demand', 'cats': cats,
+          'series': [('Bull case', bd), ('Base case', bs), ('Bear case', bed)], 'fmt': '0.0%', 'colors': [GRN, NAVY, GRY],
+          'labels': False, 'show_vaxis': True, 'highlight': hl}],
+        ["Supply is the same in all three cases; only peak demand growth from FY28E changes",
+         f"Bull (~8% a year): evenings stay short – {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
+         f"Base (~7%): {bs[i['FY28']]*100:.1f}% short in FY28E, then a surplus from FY29E",
+         f"Bear (~6%): only {bed[i['FY28']]*100:.1f}% short in FY28E, then a surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for merchant and conventional capacity"],
+        'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='2stack',
+        note="Scenarios: non-solar peak demand from FY28E = FY27E base (row 37) x (1+g)^n with g = 8% (bull) / 6% (bear); base case = model rows 13, 37-38; evening supply = base case row 38. History before FY24 = all-day peak and peak met (CEA).")
 
 
 # ================================================================== Rebuilds in the user's Dec-25 deck formats (p18, p25, p26, p21, p19, p32) – 22-Dec-2026
@@ -924,7 +923,7 @@ def re_delays(B):
         [{'kind': 'bar', 'title': 'Under-construction Utility RE by Delay vs Scheduled Date, GW', 'cats': list(buckets),
           'series': [('GW', [v / 1000 for v in buckets.values()])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 60},
          {'kind': 'stacked100', 'title': 'Status of Under-construction RE by Developer (% of capacity)', 'cats': [n for n, _ in dv],
-          'series': [('Delayed', [x for _, x in dv]), ('On schedule', [1 - x for _, x in dv])], 'colors': [ORG, LB], 'fmt': '0%;-0%;;'}],
+          'series': [('Delayed', [x for _, x in dv]), ('On schedule', [1 - x for _, x in dv])], 'colors': [AMB, NAVY], 'fmt': '0%;-0%;;'}],
         [f"Of {tot_uc/1000:.0f}GW with both dates in CEA's list, {late/1000:.0f}GW ({late/tot_uc*100:.0f}%) is late; {(buckets['1–2 years']+buckets['>2 years'])/1000:.0f}GW by more than a year",
          f"Most delayed by share: {dv[0][0]} ({dv[0][1]*100:.0f}%), {dv[1][0]} ({dv[1][1]*100:.0f}%) and {dv[2][0]} ({dv[2][1]*100:.0f}%)",
          "Causes cited by developers: grid connectivity, unsigned sale agreements and land"],

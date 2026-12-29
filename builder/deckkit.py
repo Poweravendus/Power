@@ -319,10 +319,13 @@ class Deck:
         for spec, box in zip(charts, boxes):
             if spec is None:
                 continue
+            box = spec.get('box', box)          # optional explicit (x, y, w, h) in slide fractions
             if spec.get('kind') == 'table':
                 self.table(s, spec, box)
             elif spec.get('kind') == 'scatter':
                 self.scatter(s, spec, box)
+            elif spec.get('kind') == 'bubble':
+                self.bubble(s, spec, box)
             else:
                 self.chart(s, spec, box)
         return s
@@ -364,6 +367,46 @@ class Deck:
         if spec.get('ymin') is not None: ch.value_axis.minimum_scale = spec['ymin']
         if spec.get('ymax') is not None: ch.value_axis.maximum_scale = spec['ymax']
         self._normalise_axes(ch)
+        return ch
+
+    def bubble(self, slide, spec, box):
+        """Bubble chart. spec['groups'] = [(series name, colour hex, [(x, y, size, label, pos), ...])]."""
+        from pptx.chart.data import BubbleChartData
+        from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP, XL_LEGEND_POSITION
+        cd = BubbleChartData()
+        for name, _, pts in spec['groups']:
+            se = cd.add_series(name)
+            for x, y, z, _, _ in pts: se.add_data_point(x, y, z)
+        x0, y0, w, h = self.E(*box)
+        ch = slide.shapes.add_chart(XL_CHART_TYPE.BUBBLE, x0, y0, w, h, cd).chart
+        ch.font.size = Pt(8); ch.font.name = 'Calibri'
+        ch.has_title = True; ch.chart_title.text_frame.text = spec['title']
+        r = ch.chart_title.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(9); r.font.bold = True
+        ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.TOP; ch.legend.include_in_layout = False; ch.legend.font.size = Pt(8)
+        pl = ch.plots[0]
+        try: pl.bubble_scale = spec.get('bubble_scale', 60)
+        except Exception: pass
+        pos = {'left': XL_LABEL_POSITION.LEFT, 'above': XL_LABEL_POSITION.ABOVE, 'below': XL_LABEL_POSITION.BELOW, 'right': XL_LABEL_POSITION.RIGHT, 'center': XL_LABEL_POSITION.CENTER}
+        for se, (_, col, pts) in zip(pl.series, spec['groups']):
+            se.format.fill.solid(); se.format.fill.fore_color.rgb = RGBColor.from_string(col)
+            se.format.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            for i, (_, _, _, lab, p) in enumerate(pts):
+                dl = se.points[i].data_label
+                dl.has_text_frame = True; dl.text_frame.text = lab
+                rr = dl.text_frame.paragraphs[0].runs[0]; rr.font.size = Pt(7.5); rr.font.bold = True
+                dl.position = pos.get(p, XL_LABEL_POSITION.RIGHT)
+        for ax, t, f in ((ch.value_axis, spec['ytitle'], spec.get('yfmt', '0')), (ch.category_axis, spec['xtitle'], spec.get('xfmt', '0'))):
+            ax.has_major_gridlines = True
+            ax.major_gridlines.format.line.color.rgb = RGBColor(0xD9, 0xD9, 0xD9); ax.major_gridlines.format.line.width = Pt(0.5)
+            ax.tick_labels.font.size = Pt(8); ax.tick_labels.number_format = f; ax.tick_labels.number_format_is_linked = False
+            ax.tick_label_position = _TLP.LOW
+            ax.has_title = True; ax.axis_title.text_frame.text = t
+            ax.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(8)
+            ax.format.line.color.rgb = RGBColor(0xBF, 0xBF, 0xBF)
+        for ax, a, b, u in ((ch.category_axis, 'xmin', 'xmax', 'xmajor'), (ch.value_axis, 'ymin', 'ymax', 'ymajor')):
+            if spec.get(a) is not None: ax.minimum_scale = spec[a]
+            if spec.get(b) is not None: ax.maximum_scale = spec[b]
+            if spec.get(u): ax.major_unit = spec[u]
         return ch
 
     def chart(self, slide, spec, box):
@@ -470,7 +513,7 @@ class Deck:
         nser = len(spec['series'])
         ch.has_legend = spec.get('legend', nser > 1)
         if ch.has_legend:
-            ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+            ch.legend.position = XL_LEGEND_POSITION.TOP if spec.get('legend_top') else XL_LEGEND_POSITION.BOTTOM
             ch.legend.include_in_layout = False
             ch.legend.font.size = Pt(8)
         if kind in ('bar', 'hbar', 'barline') and spec.get('neg_red', len(bar_series) == 1):
@@ -575,8 +618,8 @@ class Deck:
         from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
         C = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
         legend = ch.has_legend
-        px, py, pw = 0.035, 0.25, 0.93
-        ph = 0.50 if legend else 0.62
+        px, py, pw = 0.035, spec.get('plot_y', 0.25), 0.93
+        ph = spec.get('plot_h', 0.50 if legend else 0.62)
         pa = ch._chartSpace.find('.//' + qn('c:plotArea'))
         old = pa.find(qn('c:layout'))
         if old is not None: pa.remove(old)
@@ -593,8 +636,31 @@ class Deck:
             bx0 = x + px * w + i0 * cw + cw * 0.06
             bx1 = x + px * w + (i1 + 1) * cw - cw * 0.06
             by0 = y + (py - 0.06) * h
-            by1 = y + (py + ph + (0.20 if spec.get('tall_labels') else 0.105)) * h
+            by1 = y + (spec['box_bottom'] if spec.get('box_bottom') else (py + ph + (0.20 if spec.get('tall_labels') else 0.105))) * h
             box = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, int(bx0), int(by0), int(bx1 - bx0), int(by1 - by0))
+            if hl.get('notes'):                      # call-out text inside the box, under the axis labels
+                ny0 = y + (py + ph + 0.075) * h
+                nb = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, int(bx0 + cw * 0.06), int(ny0), int(bx1 - bx0 - cw * 0.12), int(by1 - ny0 - 0.02 * h))
+                if hl.get('notes_plain'):
+                    nb.fill.background()
+                else:
+                    nb.fill.solid(); nb.fill.fore_color.rgb = RGBColor(255, 255, 255)
+                nb.line.fill.background(); nb.shadow.inherit = False
+                tf = nb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.TOP
+                tf.margin_left = tf.margin_right = Pt(4); tf.margin_top = Pt(3); tf.margin_bottom = Pt(2)
+                fs = Pt(hl.get('notes_size', 8))
+                for k, line in enumerate(hl['notes']):
+                    p_ = tf.paragraphs[0] if k == 0 else tf.add_paragraph(); p_.alignment = PP_ALIGN.LEFT; p_.space_after = Pt(2)
+                    if k == 0 and hl.get('notes_head', True):      # heading: what the multiple did
+                        r_ = p_.add_run(); r_.text = line; r_.font.size = fs; r_.font.bold = True; r_.font.color.rgb = RGBColor.from_string('1F3864')
+                        continue
+                    val, lab = (line if isinstance(line, (tuple, list)) else ('', line))
+                    if hl.get('notes_plain'):
+                        r_ = p_.add_run(); r_.text = lab; r_.font.size = fs; r_.font.italic = True; r_.font.color.rgb = RGBColor.from_string('262626')
+                        continue
+                    if val:
+                        r_ = p_.add_run(); r_.text = val + ' '; r_.font.size = fs; r_.font.bold = True; r_.font.color.rgb = RGBColor.from_string('336699')
+                    r_ = p_.add_run(); r_.text = lab; r_.font.size = fs; r_.font.color.rgb = RGBColor.from_string('404040')
             box.fill.background()
             box.line.color.rgb = RGBColor.from_string('1F3864'); box.line.width = Pt(1.25); box.line.dash_style = MSO_LINE.DASH
             box.shadow.inherit = False
@@ -770,10 +836,10 @@ class Deck:
             tb.text_frame.paragraphs[0].alignment = 2
             y = Emu(y + int(0.035 * self.H)); h = Emu(h - int(0.035 * self.H))
         nr, nc = len(rows) + 1, len(header)
-        rh = min(int(h / nr), int(spec.get('max_row', 0.045) * self.H))
+        rh = min(int(h / nr), int(spec.get('max_row', 0.038) * self.H))
         hh = min(rh, int(0.05 * self.H))                    # header never taller than two lines
         if nr > 1 and hh < rh:
-            rh = min(int((h - hh) / (nr - 1)), int(spec.get('max_row', 0.045) * self.H))
+            rh = min(int((h - hh) / (nr - 1)), int(spec.get('max_row', 0.038) * self.H))
         gt = slide.shapes.add_table(nr, nc, x, y, w, Emu(hh + rh * (nr - 1)))
         t = gt.table
         tblPr = t._tbl.tblPr

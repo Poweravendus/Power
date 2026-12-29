@@ -84,22 +84,17 @@ def liquidity(B):
     sep, octo, nov = (next(r for r in DM if r['Month'] == m) for m in ('Sep-26', 'Oct-26', 'Nov-26'))
     rs = lambda r, k: r[k + ' sell bids bn units'] / r[k + ' buy bids bn units']
     B.slide(SEC, ICON,
-        f"Bids Drive Prices – sell bids at {d26['Sell/buy x']:.1f}x buy bids kept FY26 at Rs{d26['Avg price Rs/kWh']:.1f}/kWh; in 8MFY27 buyers outbid sellers ({d27['Sell/buy x']:.2f}x) and prices rose to Rs{d27['Avg price Rs/kWh']:.1f}",
-        [{'kind': 'barline', 'title': 'IEX DAM – Sell Bids / Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['FY'] for r in D],
-          'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in D]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in D], 'line')],
+        f"Bids Drive Prices – sell bids fell to {d27['Sell/buy x']:.2f}x buy bids in 8MFY27 (FY26: {d26['Sell/buy x']:.1f}x) and the price rose to Rs{d27['Avg price Rs/kWh']:.1f}/kWh from Rs{d26['Avg price Rs/kWh']:.1f}",
+        [{'kind': 'barline', 'title': 'IEX DAM – Sell Bids as a Multiple of Buy Bids (x) and Average Price (Rs/kWh, RHS)', 'cats': [r['FY'] for r in D],
+          'series': [('Sell bids / buy bids, x', [r['Sell/buy x'] for r in D]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in D], 'line')],
           'fmt': '0.00', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 7, 'vmin': 0, 'vmax': 2.2},
-         {'kind': 'barline', 'title': 'IEX DAM Monthly: Sell/Buy (x), Price (RHS)', 'cats': [r['Month'] for r in M],
-          'series': [('Sell / buy bids, x', [r['Sell/buy x'] for r in M]), ('Average price, Rs/kWh (RHS)', [r['Avg price Rs/kWh'] for r in M], 'line')],
-          'fmt': '0.0', 'line_fmt': '0.0', 'colors': [NAVY, AMB], 'line_min': 0, 'line_max': 10, 'vmin': 0, 'vmax': 3, 'labels': False, 'line_labels': False, 'show_vaxis': True,
-          'highlight': {'from': 'Sep-26', 'to': 'Oct-26', 'label': f"Sep–Oct'26: Rs{sep['Avg price Rs/kWh']:.1f}/{octo['Avg price Rs/kWh']:.1f}"}},
-         {'kind': 'bar', 'title': 'IEX DAM – Sell Bids / Buy Bids in Solar (09–17h) vs Non-solar Hours, x', 'cats': [r['FY'] for r in D],
+         {'kind': 'bar', 'title': 'Sell Bids as a Multiple of Buy Bids – Solar Hours (09–17h) vs Non-solar Hours, x', 'cats': [r['FY'] for r in D],
           'series': [('Solar hours', [rs(r, 'Solar-hour') for r in D]), ('Non-solar hours', [rs(r, 'Non-solar') for r in D])],
           'fmt': '0.00', 'colors': [AMB, NAVY], 'gap': 60}],
-        [f"Prices follow the sell/buy ratio: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}); FY26 had the most since FY20 ({d26['Sell/buy x']:.1f}x) and the lowest price in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
-         f"Sep–Oct'26 flipped the market: buy bids of {sep['Buy bids MU']/1000:.0f}bn and {octo['Buy bids MU']/1000:.0f}bn units met sell bids of {sep['Sell bids MU']/1000:.0f}bn and {octo['Sell bids MU']/1000:.0f}bn, and prices averaged Rs{sep['Avg price Rs/kWh']:.1f} and Rs{octo['Avg price Rs/kWh']:.1f}/kWh",
-         f"The split is by time of day: in 8MFY27, in solar hours sellers still offer {rs(d27, 'Solar-hour'):.1f}x what buyers want, but outside them only {rs(d27, 'Non-solar'):.2f}x – evenings are short of power",
-         f"Nov'26 eased to {nov['Sell/buy x']:.1f}x as demand cooled"],
-        SRC, layout='top2b1', note="IEX DAM 15-minute block data (dam/market-snapshot): sell/buy = total sell bids / total purchase bids (MWh). Average price = simple average of 15-minute MCPs. Solar hours = 09:00-17:00 blocks.")
+        [f"Price follows the balance of bids: FY23 had the fewest sell bids ({d23['Sell/buy x']:.2f}x buy bids) and the highest price (Rs{d23['Avg price Rs/kWh']:.1f}/kWh); FY26 had the most since FY20 ({d26['Sell/buy x']:.1f}x) and the lowest price in four years (Rs{d26['Avg price Rs/kWh']:.1f})",
+         f"In 8MFY27 buy bids exceeded sell bids ({d27['Sell/buy x']:.2f}x); in Sep–Oct'26 buyers bid for ~3x the power on offer and prices averaged Rs{sep['Avg price Rs/kWh']:.1f} and Rs{octo['Avg price Rs/kWh']:.1f}/kWh",
+         f"The shortage is in the evening: in 8MFY27 sellers offer {rs(d27, 'Solar-hour'):.1f}x what buyers want in solar hours, but only {rs(d27, 'Non-solar'):.2f}x outside them"],
+        SRC, layout='2stack', note="IEX DAM 15-minute block data (dam/market-snapshot): sell/buy = total sell bids / total purchase bids (MWh). Average price = simple average of 15-minute MCPs. Solar hours = 09:00-17:00 blocks.")
 
 
 def cap_blocks(B):

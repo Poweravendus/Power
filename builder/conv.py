@@ -83,7 +83,7 @@ def part_conv(B):
          {'kind': 'bar', 'title': 'Monthly Hydro Generation – FY25 vs FY26 vs FY27, bn units', 'cats': mos,
           'series': [('FY25', fyser(25)), ('FY26', fyser(26)), ('FY27', fyser(27))], 'fmt': '0.0', 'colors': ['A5A5A5', '0EAFE2', '336699'], 'label_series': ['FY27']}],
         [f"India has ~48GW of large hydro and its output follows the monsoon: FY24 (2023 monsoon 94% of normal) fell {pct(-hg[-4],0)}, FY26 (108%) set a record {hv[-2]:.0f}bn units, and 8MFY27 (87%) is down {pct(-hg[-1],0)}",
-         "The 2026 monsoon delivered 759mm against a normal of 869mm; June was ~40% short, and the South, East and Northeast were hit hardest (Karnataka –30%, Andhra –25%, Arunachal –44%)",
+         "The 2026 monsoon gave 759mm vs a normal of 869mm; the South, East and Northeast were hit hardest (Karnataka –30%, Arunachal –44%)",
          "Reservoirs hold 59% of capacity (Dec-26) vs a 75% 10-year normal; southern reservoirs are at 36% of capacity (51% of their normal), so hydro stays weak until the 2027 monsoon",
          "Lower hydro is partly why coal ran at ~69% in 8MFY27 and evening shortages rose (167 days in 8MFY27 vs 96 a year earlier)"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research',

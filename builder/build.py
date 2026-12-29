@@ -78,6 +78,13 @@ class Builder:
                 for pt in ch['points']:
                     for j, v in enumerate(pt): ws.cell(r, j + 1, v)
                     r += 1
+            elif ch.get('kind') == 'bubble':
+                for j, h in enumerate(('Group', 'Company', 'X', 'Y', 'Bubble size')): ws.cell(r, j + 1, h)
+                r += 1
+                for gname, _, pts in ch['groups']:
+                    for x, y, z, lab, _ in pts:
+                        for j, v in enumerate((gname, lab, x, y, z)): ws.cell(r, j + 1, v)
+                        r += 1
             elif ch.get('kind') == 'table':
                 for j, h in enumerate(ch['header']): ws.cell(r, j + 1, h)
                 r += 1
@@ -163,7 +170,7 @@ def part12(B):
           'xtitle': 'Rainfall vs normal (Jun–Nov 2026)', 'ytitle': 'Demand growth, 8MFY27 YoY', 'xmin': -0.40, 'xmax': 0.40, 'xmajor': 0.10, 'ymin': 0, 'ymax': 0.30, 'label_pos': {'West Bengal': 'left', 'Delhi': 'above', 'Chhattisgarh': 'below', 'Haryana': 'left', 'Kerala': 'left'}}],
         [f"Weather moves demand away from the ~5% trend (FY20–26: 4.8% a year): FY26 +{pct(o['base_annual']['g'][-2],1)} (mild, wet year) and 8MFY27 +{pct(o['base_annual']['g'][-1],0)} (heat, failed monsoon, plus a weak base)",
          f"Drought states (rain ≥15% below normal) grew demand {pct(avg(dry),0)} in 8MFY27 vs {pct(avg(wet),0)} for states with above-normal rain – likely as farm pump-sets ran longer",
-         "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; every surplus-rain state – UP, West Bengal, Odisha, Delhi, Chhattisgarh, Uttarakhand – grew below the 12% India average",
+         "Karnataka (–30% rain, +27% demand), Telangana (+22%) and Andhra Pradesh (+18%) lead; all surplus-rain states (UP, West Bengal, Odisha and others) grew below the 12% India average",
          "Southern reservoirs are at 51% of normal (Dec'26), so farm load should stay high into the rabi season – a cyclical, not structural, boost"],
         'Source: Central Electricity Authority, IMD, Central Water Commission, Avendus Spark Research', layout='1',
         note='Rainfall deviation = last 6 months to Dec-26 vs LPA, from Avendus Spark Strategy (Dec-26). Demand growth = Apr-Nov 2026 vs Apr-Nov 2025 (Supply Demand sheet).')

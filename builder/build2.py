@@ -17,6 +17,7 @@ _OUT = os.environ.get('DECK_OUT', '/tmp/claude-0/s/825975579187/scratchpad/out/d
 B = Builder(_OUT, _OUT.replace('.pptx', '_data.xlsx'))
 B.import_slides('/home/user/Power/builder/inputs/Cover.pptx', 'Cover page')
 B.import_slides('/home/user/Power/builder/inputs/Comps_Slides.pptx', 'Valuation and key metrics')
+import rate_slide as _RS, val_in as _VI; B._last_section = 'Valuation'; _VI.add(B); _RS.rate_sens(B)
 import outlook as _OLs; _OLs.key_matrix(B)
 part12(B)
 from thermal import part_thermal
@@ -50,7 +51,7 @@ OL.re_award(B); OL.re_complex(B); OL.re_tariffs(B); OL.re_pipeline(B); OL.re_del
 OL.bess_awards(B); OL.bess_commissioned(B); OL.bess_outlook(B); OL.re_capacity_outlook(B)
 OL.p3_base(B); OL.p3_table(B); OL.cap_additions(B); OL.p3_scen(B); OL.p3_energy(B)
 sys.path.append('/home/user/Power/builder'); import firm_power_slide as FP; FP.firm_power(B)
-import mfg_user_slides as MU; MU.mfg_demand_capacity(B); MU.mfg_dcr_p33(B); REm.part_mfg(B); part_trans(B, header_only=True) if 'header_only' in part_trans.__code__.co_varnames else None; OL.trans_execution(B); OL.trans_tbcb(B); OL.trans_outlook(B); import iex_slides as IX; IX.part_iex(B)
+import mfg_user_slides as MU; MU.mfg_module_tables(B); MU.mfg_dcr_p33(B, wide=True); MU.mfg_players(B); part_trans(B, header_only=True) if 'header_only' in part_trans.__code__.co_varnames else None; OL.trans_execution(B); OL.trans_tbcb(B); OL.trans_outlook(B); import iex_slides as IX; IX.part_iex(B)
 B.save()
 import postfix; print('date runs fixed', postfix.run(B.out_pptx))
 print('slides', B.n)

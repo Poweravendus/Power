@@ -59,7 +59,7 @@ def mfg_players(B):
     _, S = _wb()
     yrs, crow, ct = _top(S, 25, 42); _, irow, it = _top(S, 46, 55, n=10)
     head = ['GW'] + yrs + ['FY30E share']
-    w = [2.4] + [1] * 7 + [1.2]
+    w = [2.6] + [1] * 7 + [1.1]
     B.slide('Manufacturing', 'Renewables',
         f"Cell and Wafer Players – cell capacity grows from {ct[2]:.0f}GW (FY26) to {ct[4]:.0f}GW by FY28E; ingot-wafer capacity is {it[2]:.1f}GW today and {it[6]:.0f}GW by FY30E",
         [{'kind': 'table', 'title': 'Cell Capacity – Top Players, GW (year end)', 'header': head, 'rows': crow, 'widths': w, 'font': 8, 'max_row': 0.05, 'bold_last': True},
@@ -68,12 +68,12 @@ def mfg_players(B):
          f"Cell capacity rises to {ct[6]:.0f}GW by FY30E, led by Reliance (20GW), Waaree (15GW), and Vikram and Avaada (12GW each)",
          "Adani (2GW) is the only operating ingot-wafer maker of scale today; Waaree, Reliance, Tata Power, Premier, Emmvee and Vikram are building",
          "Domestic-cell rules apply to open-access and net-metering projects from Jan'27 – supportive for integrated cell makers"],
-        SRC, layout='2side',
+        SRC, layout='2stack',
         note="Solar_Demand_Supply.xlsx Supply sheet (user model) rows 25-43 (cells) and 46-56 (ingot-wafer); updates logged in its Change_Log sheet (ALMM List-II Rev-15, 26-Nov-2026; company filings). "
              "ALMM-II for open access / net metering: MNRE OM 16-Dec-2026.")
 
 
-def mfg_dcr_p33(B):
+def mfg_dcr_p33(B, wide=False):
     """Dec-25 report page-33 format: DCR demand-supply table + top cell and ingot-wafer players."""
     wb = openpyxl.load_workbook(RECALC, data_only=True); X = wb['DCR Demand Supply']
     v = lambda r, c: X.cell(r, c).value
@@ -109,6 +109,17 @@ def mfg_dcr_p33(B):
     right = prow + [wafer_b[0]] + wrow
     hdr2 = cell_b[0]
     fills2 = {len(prow) - 1: '336699', len(prow): '336699', len(right) - 1: '336699'}
+    if wide:
+        B.slide('Manufacturing', 'Renewables',
+            f"Domestic Cell Demand–Supply – demand jumps to {dem['FY28E']:.0f}GW in FY28E; the shortfall peaks at ~{d['FY28E']:.0f}GW and closes to ~{d['FY30E']:.0f}GW by FY30E",
+            [{'kind': 'table', 'title': 'Domestic Content Requirement (DCR) Cell Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
+              'widths': [3.2, 1, 1, 1, 1, 1, 1], 'font': 9, 'max_row': 0.042, 'bold_rows': tuple(bold), 'fill_rows': fill}],
+            ["Domestic cells (ALMM List-II) are required today for rooftop and PM-KUSUM, and for C&I and utility projects commissioning from FY28E (bids after Jun'26)",
+             f"Shortfall of ~{d['FY27E']:.0f}GW in FY27E and ~{d['FY28E']:.0f}GW in FY28E supports domestic-cell prices; it narrows to ~{d['FY30E']:.0f}GW by FY30E as Reliance, Waaree, Vikram and Avaada ramp up",
+             "Reliance leads both cells and ingot-wafers by FY30E (20GW each)"],
+            SRC, layout='1',
+            note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply'. Non-TOPCon (PERC) capacity per ALMM List-II, held flat. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
+        return
     B.slide('Manufacturing', 'Renewables',
         f"Domestic Cell Demand–Supply – demand jumps to {dem['FY28E']:.0f}GW in FY28E; the shortfall peaks at ~{d['FY28E']:.0f}GW and closes to ~{d['FY30E']:.0f}GW by FY30E",
         [{'kind': 'table', 'title': 'Domestic Content Requirement (DCR) Cell Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
@@ -121,3 +132,42 @@ def mfg_dcr_p33(B):
         SRC, layout='2side',
         note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply' (linked to its Demand and Supply sheets). Non-TOPCon (PERC) capacity per ALMM List-II, held flat. "
              "Rooftop includes residential and C&I rooftop; PM-KUSUM in off-grid. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
+
+
+def mfg_module_tables(B):
+    """Module demand-supply table + top module makers (Dec-25 page-33 style tables)."""
+    D, S = _wb()
+    cats = [D.cell(2, c).value for c in range(4, 14)]
+    keep = cats[1:]                                                   # FY22..FY30E
+    ix = [cats.index(y) for y in keep]
+    f = lambda x: '-' if x is None or abs(x) < 0.05 else (f'{x:.0f}' if abs(x) >= 10 else f'{x:.1f}')
+    R = lambda r: [_row(D, r)[k] for k in ix]
+    rows, bold, fill = [], [], {}
+    def add(lab, vals, b=False, fl=None, fmt=f):
+        rows.append([lab] + [fmt(v) for v in vals]); k = len(rows) - 1
+        if b: bold.append(k)
+        if fl: fill[k] = fl
+    rows.append(['Solar additions – AC'] + [''] * len(keep)); bold.append(0); fill[0] = 'ADC1D6'
+    for lab, r in (('  Utility scale', 10), ('  Rooftop', 11), ('  C&I', 12), ('  Off-grid / KUSUM', 13)): add(lab, R(r))
+    add('Total', R(14), b=True)
+    add('DC/AC conversion factor', R(16), fmt=lambda x: f'{x:.1f}x')
+    add('Module demand – DC (a)', R(23), b=True, fl='ADC1D6')
+    add('Module capacity, year end (b)', R(25), b=True)
+    md, mc = R(23), R(25)
+    add('Capacity / demand (b / a)', [c / d if d else None for c, d in zip(mc, md)], fmt=lambda x: f'{x:.1f}x' if x else '-')
+    add('Surplus capacity (b – a)', [c - d for c, d in zip(mc, md)], b=True, fl='FFC000')
+    yrs, mrow, mt = _top(S, 3, 21, n=8)
+    i = {c: k for k, c in enumerate(keep)}
+    B.slide('Manufacturing', 'Renewables',
+        f"Module Demand–Supply – module capacity of {mc[i['FY27E']]:.0f}GW in FY27E is {mc[i['FY27E']]/md[i['FY27E']]:.1f}x India's need of {md[i['FY27E']]:.0f}GW; the surplus stays above {min(c - d for c, d in zip(mc[i['FY27E']:], md[i['FY27E']:])):.0f}GW to FY30E",
+        [{'kind': 'table', 'title': 'Solar Module Demand–Supply, GW', 'header': ['GW'] + keep, 'rows': rows,
+          'widths': [2.6] + [0.85] * len(keep), 'font': 8, 'max_row': 0.03, 'bold_rows': tuple(bold), 'fill_rows': fill},
+         {'kind': 'table', 'title': 'Module Capacity – Top Players, GW (year end)', 'header': ['GW'] + yrs + ['FY30E share'], 'rows': mrow,
+          'widths': [2.6] + [1] * 7 + [1.1], 'font': 8, 'max_row': 0.03, 'bold_last': True}],
+        [f"Solar additions rise from {R(14)[i['FY26']]:.0f}GW (FY26) to {R(14)[i['FY27E']]:.0f}GW (FY27E) and {R(14)[i['FY30E']]:.0f}GW (FY30E); at 1.4x DC/AC, module demand is {md[i['FY27E']]:.0f}–{md[i['FY30E']]:.0f}GW a year",
+         f"Module capacity rose from {mc[i['FY24']]:.0f}GW (FY24) to {mc[i['FY26']]:.0f}GW (FY26) and reaches {mc[i['FY30E']]:.0f}GW by FY30E – about 3x domestic demand",
+         "Module plants ran at an estimated 35–40% utilisation in Jun'26; the surplus keeps module prices under pressure",
+         f"The top eight makers hold ~{100 - float(mrow[-2][-1].rstrip('%')):.0f}% of FY30E capacity; Waaree is the largest at 24GW"],
+        SRC, layout='2stack',
+        note="Solar_Demand_Supply.xlsx (user model): Demand rows 10-16, 23, 25 (FY27E-FY30E additions linked to India_Power_Demand_Supply_Model.xlsx 'Under Construction Power Plants' rows 224-229); Supply rows 3-22 (module players). "
+             "Module utilisation: Saatvik Green Energy Nov-2026 filing p.3 (industry estimate).")

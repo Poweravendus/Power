@@ -18,7 +18,7 @@ def rate_sens(B):
         f"Interest-Rate Sensitivity – a 1% rise in rates cuts FY26 PAT by {h['JSW Energy']:.0f}–{h['Adani Green']:.0f}% for renewables developers, but 0–{h['NTPC']:.0f}% for regulated utilities",
         [dict(kind='bubble', title='Fall in FY26 PAT if interest rates rise 1% vs Debt/EBITDA (bubble size = total debt)', groups=g,
               xtitle='Debt / EBITDA, FY26 (x)', ytitle='Fall in FY26 PAT for a 1% rate rise (%)', xfmt='0"x"', yfmt='0"%"',
-              xmin=0, xmax=14, xmajor=2, ymin=-5, ymax=45, ymajor=5, bubble_scale=30)],
+              xmin=0, xmax=14, xmajor=2, ymin=-5, ymax=45, ymajor=5, bubble_scale=22)],
         [f"A 1% rise in rates cuts FY26 PAT of Adani Green by {h['Adani Green']:.0f}% and ACME by {h['ACME Solar']:.0f}%: 84–94% of their debt is floating-rate, tariffs are fixed and debt is 9–11x EBITDA",
          f"JSW Energy ({h['JSW Energy']:.0f}%) has ~75% floating-rate debt; NTPC Green ({h['NTPC Green']:.0f}%) is lower than its debt suggests, as about half the extra interest is capitalised",
          f"Power Grid and NHPC recover interest through CERC tariff (0%); NTPC and Torrent Power ({h['NTPC']:.0f}% each) carry less debt against profit; SJVN and Tata Power figures include regulated debt, so overstate the risk",

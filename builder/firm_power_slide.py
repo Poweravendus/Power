@@ -33,7 +33,7 @@ def firm_power(B, path=XLSX):
     bars = [('Solar + 2–4h storage', sol), ('FDRE', fdre), ('RTC renewables', rtc), ('Nuclear (new units)', nuc),
             ('New coal', coal), ('Peak-supply renewables', peak), ('New hydro (Parbati-II)', hyd),
             ('Gas, term LNG (fuel only)', gt), ('Gas, spot LNG (fuel only)', gsp)]
-    cats = [f"{n} ({_rng(v['lo'], v['hi'], 2)})" if v['hi'] - v['lo'] >= 0.05 else n for n, v in bars]
+    cats = [f"{n} ({_rng(v['lo'], v['hi'], 1)})" if v['hi'] - v['lo'] >= 0.05 else n for n, v in bars]
     vals = [v['typ'] for _, v in bars]
 
     b2o, b4o = g('Standalone BESS, 2-hour (FY26)'), g('Standalone BESS, 4-hour (FY26)')
@@ -44,16 +44,15 @@ def firm_power(B, path=XLSX):
 
     B.slide('Outlook', 'Capacity',
         f"Cost of Firm Power – new coal (Rs{coal['lo']:.1f}–{coal['hi']:.1f}/kWh) costs about the same as round-the-clock renewables; gas costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone",
-        [{'kind': 'hbar', 'title': 'Tariff of New Firm Power by Technology, Rs/kWh (renewables: FY26–8MFY27 awards; range in brackets)', 'cats': cats[::-1],
-          'series': [('Rs/kWh', vals[::-1])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 40, 'legend': False},
-         {'kind': 'table', 'title': 'Pumped Storage Is Paid per MW: Signed Tariffs, Rs mn per MW', 'header': ['Contract', 'Hours', 'Tariff, Rs mn/MW', 'Awarded'],
-          'rows': rows, 'widths': [2.6, 0.6, 1.4, 0.9], 'font': 10, 'align': [1, 2, 2, 2], 'max_row': 0.07}],
-        [f"New coal: nine state awards since Mar'25 (~16GW) at Rs{coal['lo']:.2f}–{coal['hi']:.2f}/kWh; ~Rs4.2 is a fixed charge and fuel is passed through, so the cost rises with coal prices",
-         f"Round-the-clock renewables average Rs{rtc['typ']:.1f}/kWh and FDRE Rs{fdre['typ']:.1f} (FY26–8MFY27 awards); peak-supply renewables (incl. solar+storage at Rs5/kWh or more) cost Rs{peak['lo']:.1f}–{peak['hi']:.1f}",
-         f"Nuclear and hydro are not materially cheaper: RAPP 7–8 starts at ~Rs{nuc['lo']:.1f}/kWh, Kudankulam 3–4 is indicated at Rs{nuc['hi']:.1f} and NHPC's Parbati-II at ~Rs{hyd['typ']:.1f}",
-         f"Gas on LNG costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone, vs an average evening day-ahead price of Rs{iex_eve:.2f} on IEX in 8MFY27"],
+        [{'kind': 'hbar', 'title': 'Tariff of New Firm Power by Technology, Rs/kWh (average; range of awards in brackets)', 'cats': cats[::-1],
+          'series': [('Rs/kWh', vals[::-1])], 'fmt': '0.0', 'colors': [NAVY], 'gap': 50, 'legend': False}],
+        [f"New coal: nine state awards since Mar'25 (~16GW) at Rs{coal['lo']:.1f}–{coal['hi']:.1f}/kWh; ~Rs4.2 is a fixed charge and fuel is passed through",
+         f"Round-the-clock renewables average Rs{rtc['typ']:.1f}/kWh and FDRE Rs{fdre['typ']:.1f} (FY26–8MFY27 awards) – about the same as new coal",
+         f"Nuclear (Rs{nuc['lo']:.1f}–{nuc['hi']:.1f}) and new hydro (Parbati-II, ~Rs{hyd['typ']:.1f}) are not cheaper",
+         f"Gas on LNG costs Rs{gt['typ']:.0f}–{gsp['typ']:.0f}/kWh in fuel alone, vs an average evening day-ahead price of Rs{iex_eve:.2f} on IEX in 8MFY27",
+         f"Pumped storage is paid per MW: Rs{pms['typ']:.1f}–{psj['hi']:.1f}mn per MW a year"],
         'Source: CERC, SERCs, SECI, SJVN, company filings, Bloomberg, IEX, media reports, Avendus Spark Research',
-        layout='2stack',
+        layout='1',
         note=("Cost_of_Firm_Power.xlsx (sheets Data, Summary, Sources, Not verified). Coal: capacity-weighted tariff of nine long-term state awards Mar-25 to Oct-26 "
               "(UPPCL 5.383, BSPGCL 6.075, MPPMCL 5.838 Adani / 5.829 Torrent, APDCL 6.30, WBSEDCL Salboni 5.45 / 5.81, MSEDCL 5.30, UPCL 5.746; fixed charge Rs4.16-4.22 where disclosed). "
               "RE: Renewable Bids Master, capacity-weighted discovered tariffs of awards in FY26 and Apr-Nov 26; Solar + ESS awards at >= Rs5/kWh (assured-peak supply) grouped with peak power; RUMSL Morena solar+ESS moved from FDRE to solar + storage. "
