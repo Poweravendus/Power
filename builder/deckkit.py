@@ -571,10 +571,37 @@ class Deck:
             for tag in ('c:tickLblSkip', 'c:tickMarkSkip'):
                 el = etree.Element(qn(tag)); el.set('val', str(spec['tick_skip']))
                 (nm.addprevious(el) if nm is not None else cax.append(el))
+        if spec.get('both_lines'):
+            self._bars_to_line(ch, spec.get('colors', PALETTE))
         if spec.get('highlight'):
             self._highlight(slide, ch, spec, (x, y, w, h))
             if spec.get('arrow'): self._arrow(slide, spec, (x, y, w, h), ch.has_legend)
         return ch
+
+    def _bars_to_line(self, ch, colors):
+        """Turn the bar plot of a barline chart into a line (both series lines, on two axes)."""
+        pa = ch._chartSpace.find('.//' + qn('c:plotArea')); bc = pa.find(qn('c:barChart'))
+        if bc is None: return
+        lc = etree.Element(qn('c:lineChart'))
+        g = etree.SubElement(lc, qn('c:grouping')); g.set('val', 'standard')
+        vc = etree.SubElement(lc, qn('c:varyColors')); vc.set('val', '0')
+        for k, ser in enumerate(bc.findall(qn('c:ser'))):
+            for t in ('c:invertIfNegative', 'c:spPr', 'c:shape'):
+                for e_ in ser.findall(qn(t)): ser.remove(e_)
+            col = colors[k % len(colors)]
+            sp = etree.fromstring(f'<c:spPr xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:ln w="28575" cap="rnd"><a:solidFill><a:srgbClr val="{col}"/></a:solidFill><a:round/></a:ln></c:spPr>')
+            tx = ser.find(qn('c:tx')); (tx if tx is not None else ser.find(qn('c:order'))).addnext(sp)
+            mk = etree.fromstring('<c:marker xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:symbol val="none"/></c:marker>'); sp.addnext(mk)
+            for pos in ser.iter(qn('c:dLblPos')): pos.set('val', 't')
+            sm = etree.SubElement(ser, qn('c:smooth')); sm.set('val', '1')
+            lc.append(ser)
+        dl = bc.find(qn('c:dLbls'))
+        if dl is not None:
+            for pos in dl.iter(qn('c:dLblPos')): pos.set('val', 't')
+            lc.append(dl)
+        m = etree.SubElement(lc, qn('c:marker')); m.set('val', '1')
+        for ax in bc.findall(qn('c:axId')): lc.append(ax)
+        bc.addprevious(lc); pa.remove(bc)
 
     def _arrow(self, slide, spec, frame, legend):
         """Growth arrow from one category to another, above the bars, with its label on top (uses the highlight's fixed plot layout)."""
@@ -662,7 +689,7 @@ class Deck:
                         r_ = p_.add_run(); r_.text = val + ' '; r_.font.size = fs; r_.font.bold = True; r_.font.color.rgb = RGBColor.from_string('336699')
                     r_ = p_.add_run(); r_.text = lab; r_.font.size = fs; r_.font.color.rgb = RGBColor.from_string('404040')
             box.fill.background()
-            box.line.color.rgb = RGBColor.from_string('1F3864'); box.line.width = Pt(1.25); box.line.dash_style = MSO_LINE.DASH
+            box.line.color.rgb = RGBColor.from_string(hl.get('box_col', getattr(self, 'hl_col', '1F3864'))); box.line.width = Pt(hl.get('box_w', getattr(self, 'hl_w', 1.25))); box.line.dash_style = MSO_LINE.DASH
             box.shadow.inherit = False
             lab = hl.get('label')
             if lab:

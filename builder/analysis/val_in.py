@@ -20,11 +20,15 @@ def growth_code():
                   "series=[('1-yr forward EV/EBITDA, x',evl),('EBITDA, % YoY',eg,'line')],colors=['336699','0EAFE2'],line_min=0,line_max=0.30,")
     t = t.replace("title='Sector PAT Growth, % YoY, and 1-yr Forward P/E, x (average of the year)'", "title='Sector 1-yr Forward P/E, x (average of the year), and PAT Growth, % YoY (RHS)'")
     t = t.replace("title='Sector EBITDA Growth, % YoY, and 1-yr Forward EV/EBITDA, x (average of the year)'", "title='Sector 1-yr Forward EV/EBITDA, x (average of the year), and EBITDA Growth, % YoY (RHS)'")
-    assert t.count("line_max=0.30") == 2 and "line_fmt='0%'" in t
+    t = t.replace("colors=['336699','FFC000'],line_min=0,line_max=0.30,", "colors=['336699','FFC000'],vmin=0,vmax=22,line_min=0,line_max=0.6,both_lines=True,")
+    t = t.replace("colors=['336699','0EAFE2'],line_min=0,line_max=0.30,", "colors=['336699','0EAFE2'],vmin=0,vmax=13,line_min=0,line_max=0.6,both_lines=True,")
+    assert t.count("both_lines=True") == 2 and "line_fmt='0%'" in t
     return t
 
 def add(B):
+    B.d.hl_w, B.d.hl_col = 0.5, '8C8C8C'          # lighter phase boxes on the valuation slides
     g = {'B': B, '__name__': 'val_in'}
     exec(compile(_code(V + 'build_cycle.py', keep_slides=1), 'build_cycle', 'exec'), g)
     g = {'B': B, '__name__': 'val_in'}
     exec(compile(growth_code(), 'build_growth', 'exec'), g)
+    del B.d.hl_w, B.d.hl_col
