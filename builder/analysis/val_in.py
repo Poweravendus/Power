@@ -42,7 +42,7 @@ def cycle_slide(B):
     hl = [{'from': a, 'to': b, 'label': f'Phase {k}'} for k, (a, b) in enumerate((('FY17', 'FY21'), ('FY22', 'FY23'), ('FY24', 'FY25'), ('FY26', 'FY27YTD')), 1)]
     lay = {'plot_y': 0.16, 'plot_h': 0.66}
     front = dict(kind='barline', both_lines=True, transparent=True, hl_invisible=True, highlight=hl, cats=cats, title=' ',
-                 series=[('1-yr forward P/E, x', sec), ('1-yr forward EV/EBITDA, x', evx)], fmt='0.0"x"', colors=['336699', '0EAFE2'], vmin=-25, vmax=21, legend=False, **lay)
+                 series=[('1-yr forward P/E, x', sec), ('1-yr forward EV/EBITDA, x', evx)], fmt='0.0"x"', colors=['336699', '0EAFE2'], label_pos=['t', 'b'], vmin=-25, vmax=21, legend=False, **lay)
     back = dict(kind='barline', title='Peak Demand (GW, bars) and Growth (% YoY, amber line), with Sector 1-yr Forward P/E and EV/EBITDA (x, blue)', cats=cats,
                 series=[('Peak demand, GW', pkgw), ('Peak demand growth, % YoY', pk, 'line'), ('1-yr forward P/E, x', [None] * len(cats), 'line'), ('1-yr forward EV/EBITDA, x', [None] * len(cats), 'line')],
                 fmt='0', line_fmt='0%', colors=['BFBFBF'], line_colors=['FFC000', '336699', '0EAFE2'], keep_scale=True, line_label_color='7F6000', line_label_sz=800, line_label_pos='t',

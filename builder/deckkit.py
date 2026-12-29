@@ -581,7 +581,7 @@ class Deck:
                 el = etree.Element(qn(tag)); el.set('val', str(spec['tick_skip']))
                 (nm.addprevious(el) if nm is not None else cax.append(el))
         if spec.get('both_lines'):
-            self._bars_to_line(ch, spec.get('colors', PALETTE))
+            self._bars_to_line(ch, spec.get('colors', PALETTE), spec.get('label_pos'), spec.get('fmt', '#,##0'))
         if spec.get('transparent'):
             self._make_transparent(ch)
         if spec.get('keep_scale'):                     # opt out of chart_polish re-banding (it keys on secondary axis id 50001)
@@ -592,7 +592,7 @@ class Deck:
             for i, t in enumerate(spec['bar_text']):
                 if t is None: continue
                 dl = s0.points[i].data_label; dl.has_text_frame = True; dl.text_frame.text = t
-                for r_ in dl.text_frame.paragraphs[0].runs: r_.font.size = Pt(7.5); r_.font.color.rgb = RGBColor(0x40, 0x40, 0x40)
+                for r_ in dl.text_frame.paragraphs[0].runs: r_.font.size = Pt(8); r_.font.bold = True; r_.font.color.rgb = RGBColor(0x26, 0x26, 0x26)
                 dl.position = XL_LABEL_POSITION.INSIDE_BASE if spec.get('bar_text_base') else XL_LABEL_POSITION.INSIDE_END
         if spec.get('highlight'):
             self._highlight(slide, ch, spec, (x, y, w, h))
@@ -618,7 +618,7 @@ class Deck:
                 d = etree.Element(qn('c:delete')); (ax.find(qn('c:scaling')) if ax.find(qn('c:scaling')) is not None else ax.find(qn('c:axId'))).addnext(d)
             d.set('val', '1')
 
-    def _bars_to_line(self, ch, colors):
+    def _bars_to_line(self, ch, colors, label_pos=None, fmt='#,##0'):
         """Turn the bar plot of a barline chart into a line (both series lines, on two axes)."""
         pa = ch._chartSpace.find('.//' + qn('c:plotArea')); bc = pa.find(qn('c:barChart'))
         if bc is None: return
@@ -633,6 +633,11 @@ class Deck:
             tx = ser.find(qn('c:tx')); (tx if tx is not None else ser.find(qn('c:order'))).addnext(sp)
             mk = etree.fromstring('<c:marker xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:symbol val="none"/></c:marker>'); sp.addnext(mk)
             for pos in ser.iter(qn('c:dLblPos')): pos.set('val', 't')
+            if label_pos and k < len(label_pos) and label_pos[k]:     # per-series label position, e.g. ['t', 'b']
+                for old in ser.findall(qn('c:dLbls')): ser.remove(old)
+                col_ = colors[k % len(colors)]
+                dls = etree.fromstring(f'<c:dLbls xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><c:numFmt formatCode="{fmt.replace(chr(34), "&quot;")}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="750" b="1"><a:solidFill><a:srgbClr val="{"1F3864" if k == 0 else "0A6E8F"}"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="{label_pos[k]}"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
+                ser.find(qn('c:cat')).addprevious(dls)
             sm = etree.SubElement(ser, qn('c:smooth')); sm.set('val', '1')
             lc.append(ser)
         dl = bc.find(qn('c:dLbls'))
