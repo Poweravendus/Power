@@ -7,19 +7,22 @@ C = [('Adani Green', 'F', 412.0, 16.5, 983.7, 107.7, 'left'), ('ACME Solar', 'F'
      ('Torrent Power', 'M', 42.73, 24.2, 137.0, 55.4, 'above'), ('NTPC', 'R', 695.81 - 93.38, 270.5, 2673.0, 552.9, 'below'),
      ('Power Grid', 'R', 0.0, 159.3, 1480.1, 379.8, 'left'), ('NHPC', 'R', 0.0, 37.7, 521.0, 52.4, 'above')]
 HIT = {n: v * 2 * (1 - TAX) / 100 / p * 100 for n, t, v, p, d, e, _ in C}
-LEV = {n: d / e for n, t, v, p, d, e, _ in C}
+# FY26 net debt / EBITDA from each company model (consolidated sheet)
+NDE = {'Adani Green': 8.88, 'ACME Solar': 7.20, 'JSW Energy': 6.64, 'NTPC Green': 11.57, 'Tata Power': 4.29, 'SJVN': 8.83,
+       'Torrent Power': 2.06, 'NTPC': 4.69, 'Power Grid': 3.66, 'NHPC': 9.26}
+LEV = NDE
 
 def rate_sens(B):
     g = []
     for code, name, col in (('F', 'Fixed-tariff developers', '336699'), ('M', 'Mixed: regulated + competitive', 'FFC000'), ('R', 'Mostly regulated', 'A5A5A5')):
-        g.append((name, col, [(round(LEV[n], 2), round(HIT[n], 1), d, f'{n} {HIT[n]:.0f}%', pos) for n, t, v, p, d, e, pos in C if t == code]))
+        g.append((name, col, [(round(LEV[n], 2), round(HIT[n], 1), 1, f'{n} {HIT[n]:.0f}%', pos) for n, t, v, p, d, e, pos in C if t == code]))
     h = HIT
     B.slide('Valuation', 'Capacity',
         f"Interest-Rate Sensitivity – a 1% rise in rates cuts FY26 PAT by {h['JSW Energy']:.0f}–{h['Adani Green']:.0f}% for renewables developers, but 0–{h['NTPC']:.0f}% for regulated utilities",
-        [dict(kind='bubble', title='Fall in FY26 PAT if interest rates rise 1% vs Debt/EBITDA (bubble size = total debt)', groups=g,
-              xtitle='Debt / EBITDA, FY26 (x)', ytitle='Fall in FY26 PAT for a 1% rate rise (%)', xfmt='0"x"', yfmt='0"%"',
-              xmin=0, xmax=14, xmajor=2, ymin=-5, ymax=45, ymajor=5, bubble_scale=22)],
-        [f"A 1% rise in rates cuts FY26 PAT of Adani Green by {h['Adani Green']:.0f}% and ACME by {h['ACME Solar']:.0f}%: 84–94% of their debt is floating-rate, tariffs are fixed and debt is 9–11x EBITDA",
+        [dict(kind='bubble', title='Fall in FY26 PAT if Interest Rates Rise 1% vs Net Debt / EBITDA (FY26)', groups=g,
+              xtitle='Net debt / EBITDA, FY26 (x)', ytitle='Fall in FY26 PAT for a 1% rate rise (%)', xfmt='0"x"', yfmt='0"%"',
+              xmin=0, xmax=14, xmajor=2, ymin=-5, ymax=45, ymajor=5, scatter=True)],
+        [f"A 1% rise in rates cuts FY26 PAT of Adani Green by {h['Adani Green']:.0f}% and ACME by {h['ACME Solar']:.0f}%: 84–94% of their debt is floating-rate, tariffs are fixed and net debt is 7–9x EBITDA",
          f"JSW Energy ({h['JSW Energy']:.0f}%) has ~75% floating-rate debt; NTPC Green ({h['NTPC Green']:.0f}%) is lower than its debt suggests, as about half the extra interest is capitalised",
          f"Power Grid and NHPC recover interest through CERC tariff (0%); NTPC and Torrent Power ({h['NTPC']:.0f}% each) carry less debt against profit; SJVN and Tata Power figures include regulated debt, so overstate the risk",
          "As new plants start earning, the FY28E hit falls to ~20% for Adani Green, ~17% for ACME and ~10% for NTPC Green"],

@@ -371,14 +371,15 @@ class Deck:
 
     def bubble(self, slide, spec, box):
         """Bubble chart. spec['groups'] = [(series name, colour hex, [(x, y, size, label, pos), ...])]."""
-        from pptx.chart.data import BubbleChartData
-        from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP, XL_LEGEND_POSITION
-        cd = BubbleChartData()
+        from pptx.chart.data import BubbleChartData, XyChartData
+        from pptx.enum.chart import XL_TICK_LABEL_POSITION as _TLP, XL_LEGEND_POSITION, XL_MARKER_STYLE
+        sc = spec.get('scatter')                     # plain XY scatter (no size variable)
+        cd = XyChartData() if sc else BubbleChartData()
         for name, _, pts in spec['groups']:
             se = cd.add_series(name)
-            for x, y, z, _, _ in pts: se.add_data_point(x, y, z)
+            for x, y, z, _, _ in pts: (se.add_data_point(x, y) if sc else se.add_data_point(x, y, z))
         x0, y0, w, h = self.E(*box)
-        ch = slide.shapes.add_chart(XL_CHART_TYPE.BUBBLE, x0, y0, w, h, cd).chart
+        ch = slide.shapes.add_chart(XL_CHART_TYPE.XY_SCATTER if sc else XL_CHART_TYPE.BUBBLE, x0, y0, w, h, cd).chart
         ch.font.size = Pt(8); ch.font.name = 'Calibri'
         ch.has_title = True; ch.chart_title.text_frame.text = spec['title']
         r = ch.chart_title.text_frame.paragraphs[0].runs[0]; r.font.size = Pt(9); r.font.bold = True
@@ -388,8 +389,14 @@ class Deck:
         except Exception: pass
         pos = {'left': XL_LABEL_POSITION.LEFT, 'above': XL_LABEL_POSITION.ABOVE, 'below': XL_LABEL_POSITION.BELOW, 'right': XL_LABEL_POSITION.RIGHT, 'center': XL_LABEL_POSITION.CENTER}
         for se, (_, col, pts) in zip(pl.series, spec['groups']):
-            se.format.fill.solid(); se.format.fill.fore_color.rgb = RGBColor.from_string(col)
-            se.format.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            if sc:
+                se.format.line.fill.background()
+                se.marker.style = XL_MARKER_STYLE.CIRCLE; se.marker.size = 11
+                se.marker.format.fill.solid(); se.marker.format.fill.fore_color.rgb = RGBColor.from_string(col)
+                se.marker.format.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            else:
+                se.format.fill.solid(); se.format.fill.fore_color.rgb = RGBColor.from_string(col)
+                se.format.line.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
             for i, (_, _, _, lab, p) in enumerate(pts):
                 dl = se.points[i].data_label
                 dl.has_text_frame = True; dl.text_frame.text = lab
