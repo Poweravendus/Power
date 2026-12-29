@@ -328,6 +328,8 @@ class Deck:
                 self.bubble(s, spec, box)
             else:
                 self.chart(s, spec, box)
+                if spec.get('overlay'):                 # second chart drawn on top, same frame, transparent
+                    self.chart(s, spec['overlay'], box)
         return s
 
     # ---------- charts ----------
@@ -580,17 +582,41 @@ class Deck:
                 (nm.addprevious(el) if nm is not None else cax.append(el))
         if spec.get('both_lines'):
             self._bars_to_line(ch, spec.get('colors', PALETTE))
+        if spec.get('transparent'):
+            self._make_transparent(ch)
+        if spec.get('keep_scale'):                     # opt out of chart_polish re-banding (it keys on secondary axis id 50001)
+            for e in ch._chartSpace.iter(qn('c:axId'), qn('c:crossAx')):
+                if e.get('val') in ('50001', '50002'): e.set('val', '6' + e.get('val'))
         if spec.get('bar_text'):                       # custom label text on the first bar series, e.g. value + growth
             s0 = ch.plots[0].series[0]
             for i, t in enumerate(spec['bar_text']):
                 if t is None: continue
                 dl = s0.points[i].data_label; dl.has_text_frame = True; dl.text_frame.text = t
                 for r_ in dl.text_frame.paragraphs[0].runs: r_.font.size = Pt(7.5); r_.font.color.rgb = RGBColor(0x40, 0x40, 0x40)
-                dl.position = XL_LABEL_POSITION.INSIDE_END
+                dl.position = XL_LABEL_POSITION.INSIDE_BASE if spec.get('bar_text_base') else XL_LABEL_POSITION.INSIDE_END
         if spec.get('highlight'):
             self._highlight(slide, ch, spec, (x, y, w, h))
             if spec.get('arrow'): self._arrow(slide, spec, (x, y, w, h), ch.has_legend)
         return ch
+
+    def _make_transparent(self, ch):
+        """No fill on chart and plot area; axes, tick labels and gridlines hidden (for a chart laid over another)."""
+        A_ = 'http://schemas.openxmlformats.org/drawingml/2006/main'
+        cs = ch._chartSpace
+        for parent in (cs, cs.find('.//' + qn('c:plotArea'))):
+            old = parent.find(qn('c:spPr'))
+            if old is not None: parent.remove(old)
+            sp = etree.fromstring(f'<c:spPr xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="{A_}"><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>')
+            if parent is cs:
+                anchor = cs.find(qn('c:chart')); anchor.addnext(sp)
+            else:
+                ext = parent.find(qn('c:extLst')); (ext.addprevious(sp) if ext is not None else parent.append(sp))
+        for ax in cs.iter(qn('c:valAx'), qn('c:catAx'), qn('c:dateAx')):
+            for g in ax.findall(qn('c:majorGridlines')) + ax.findall(qn('c:minorGridlines')): ax.remove(g)
+            d = ax.find(qn('c:delete'))
+            if d is None:
+                d = etree.Element(qn('c:delete')); (ax.find(qn('c:scaling')) if ax.find(qn('c:scaling')) is not None else ax.find(qn('c:axId'))).addnext(d)
+            d.set('val', '1')
 
     def _bars_to_line(self, ch, colors):
         """Turn the bar plot of a barline chart into a line (both series lines, on two axes)."""
@@ -667,6 +693,7 @@ class Deck:
         pa.insert(0, etree.fromstring(
             f'<c:layout xmlns:c="{C}"><c:manualLayout><c:layoutTarget val="inner"/><c:xMode val="edge"/><c:yMode val="edge"/>'
             f'<c:x val="{px}"/><c:y val="{py}"/><c:w val="{pw}"/><c:h val="{ph}"/></c:manualLayout></c:layout>'))
+        if spec.get('hl_invisible'): return              # overlay chart: same plot layout, no boxes
         x, y, w, h = frame
         cats = [str(c) for c in spec['cats']]; n = len(cats)
         hls = spec['highlight'] if isinstance(spec['highlight'], list) else [spec['highlight']]
@@ -824,7 +851,7 @@ class Deck:
             ser.append(mk)
             if spec.get('line_labels', True):
                 dl = etree.fromstring(
-                    f'<c:dLbls xmlns:c="{C}" xmlns:a="{A}"><c:numFmt formatCode="{lfmt}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="700" b="1"><a:solidFill><a:srgbClr val="1F3864"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="ctr"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
+                    f'<c:dLbls xmlns:c="{C}" xmlns:a="{A}"><c:numFmt formatCode="{lfmt}" sourceLinked="0"/><c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="{spec.get('line_label_sz', 700)}" b="1"><a:solidFill><a:srgbClr val="{spec.get('line_label_color', '1F3864')}"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr><c:dLblPos val="{spec.get('line_label_pos', 'ctr')}"/><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>')
                 ser.append(dl)
             cat = etree.SubElement(ser, qn('c:cat'))
             sr = etree.SubElement(cat, qn('c:strRef')); etree.SubElement(sr, qn('c:f')).text = f"Sheet1!$A$2:$A${len(cats)+1}"
