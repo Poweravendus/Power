@@ -44,7 +44,7 @@ CIC = dict(zip(range(27, 31), ('AD', 'AE', 'AF', 'AG')))
 X3 = add_link(FIN + 'CI_Database.xlsx', 'CI_Database.xlsx', 'Captive', [f'{c}{r}' for r in (46, 47) for c in CIC.values()])
 DBC = {23: 'Z', 24: 'AA', 25: 'AB', 26: 'AC'}
 X4 = add_link(FIN + 'India_Power_Sector_DataBase.xlsx', 'India_Power_Sector_DataBase.xlsx', 'Renewables',
-              [f'{c}{r}' for r in (54, 55, 56, 57) for c in DBC.values()] + ['AC58', 'AC6'] + ['GV55', 'HC55'] + [f'{c}111' for c in ('AA', 'AB', 'AC')])
+              [f'{c}{r}' for r in (54, 55, 56, 57) for c in DBC.values()] + ['AC58', 'AC6'] + ['GV55', 'HC55'] + [f'{c}72' for c in ('V','W','X','Y','Z','AA','AB','AC')] + [f'{c}111' for c in ('AA', 'AB', 'AC')])
 
 for r in range(1, 170):
     for c in range(1, 21):
@@ -100,6 +100,10 @@ for ay in range(19, 34):
     line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{SSH[y-ay-1]}%' for y in range(ay + 1, ay + 4) if y in C})
 last = R[0]
 r_ub = line('Utility solar built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 20}, bold=True)
+HC = dict(zip(range(19, 27), ('V', 'W', 'X', 'Y', 'Z', 'AA', 'AB', 'AC')))
+r_ua = line("Actual utility ground-mounted additions (DB 'Renewables' row 72)", {y: f'={X4}{HC[y]}72' for y in range(19, 27)})
+line('Difference: model less actual', {y: f'={C[y]}{r_ub}-{C[y]}{r_ua}' for y in range(20, 27)})
+line('Cumulative difference from FY20', {y: f'=SUM({C[20]}{R[0]}:{C[y]}{R[0]})' for y in range(20, 27)})
 
 title('Solar Annual Capacity Additions, MW')
 r_cig = line('C&I - Ground Mounted (C&I database: captive solar less rooftop C&I)', {})
