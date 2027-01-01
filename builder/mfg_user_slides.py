@@ -89,11 +89,10 @@ def mfg_dcr_p33(B, wide=False):
     add('Conversion factor (DC/AC)', 14, fmt=lambda x: f'{x:.1f}x')
     add('Total India demand – DC (a)', 20, b=True, fl='ADC1D6')
     rows.append(['Supply – end of year'] + [''] * 6); fill[len(rows) - 1] = 'ADC1D6'; bold.append(len(rows) - 1)
-    add('  TOPCon cells', 23); add('  Non-TOPCon cells', 24); add('Total India supply (b)', 25, b=True)
-    add('Avg TOPCon capacity available', 30); add('Utilisation', 31, fmt=lambda x: f'{x*100:.0f}%')
-    add('Actual TOPCon supply (c)', 32, b=True)
-    add('Net deficit (a – c)', 34, b=True, fl='FFC000')
-    d = {y: v(34, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
+    add('  Cell capacity (year end)', 24); add('  Avg capacity available', 25); add('  Utilisation', 26, fmt=lambda x: f'{x*100:.0f}%')
+    add('Total India supply (b)', 27, b=True)
+    add('Net deficit / (surplus) (a – b)', 29, b=True, fl='FFC000')
+    d = {y: v(29, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
     dem = {y: v(20, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
     # players table (right)
     def block(r0, title):
