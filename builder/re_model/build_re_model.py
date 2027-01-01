@@ -96,7 +96,7 @@ r_se = line('Solar capacity to be built', {y: f'=SUM({C[y]}{r_s1}:{C[y]}{r_s3})'
 blank()
 title('Utility Solar Build-out by Award Year, MW')
 first = R[0] + 1
-for ay in range(19, 33):
+for ay in range(19, 34):
     line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{SSH[y-ay-1]}%' for y in range(ay + 1, ay + 4) if y in C})
 last = R[0]
 r_ub = line('Utility solar built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 20}, bold=True)
@@ -129,7 +129,7 @@ r_we = line('Wind capacity to be built', {y: f'=SUM({C[y]}{r_w1}:{C[y]}{r_w3})' 
 blank()
 title('Utility Wind Build-out by Award Year, MW')
 first = R[0] + 1
-for ay in range(19, 33):
+for ay in range(19, 34):
     line(f'FY{ay} awards', {y: f'={C[ay]}${r_we}*{WSH[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
 last = R[0]
 r_uw = line('Utility wind built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 21}, bold=True)
