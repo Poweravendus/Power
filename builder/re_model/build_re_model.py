@@ -44,7 +44,7 @@ CIC = dict(zip(range(27, 31), ('AD', 'AE', 'AF', 'AG')))
 X3 = add_link(FIN + 'CI_Database.xlsx', 'CI_Database.xlsx', 'Captive', [f'{c}{r}' for r in (46, 47) for c in CIC.values()])
 DBC = {23: 'Z', 24: 'AA', 25: 'AB', 26: 'AC'}
 X4 = add_link(FIN + 'India_Power_Sector_DataBase.xlsx', 'India_Power_Sector_DataBase.xlsx', 'Renewables',
-              [f'{c}{r}' for r in (54, 55, 56, 57) for c in DBC.values()] + ['AC58', 'AC6'] + [f'{c}111' for c in ('AA', 'AB', 'AC')])
+              [f'{c}{r}' for r in (54, 55, 56, 57) for c in DBC.values()] + ['AC58', 'AC6'] + ['GV55', 'HC55'] + [f'{c}111' for c in ('AA', 'AB', 'AC')])
 
 for r in range(1, 170):
     for c in range(1, 21):
@@ -103,8 +103,9 @@ title('Solar Annual Capacity Additions, MW')
 r_cig = line('C&I - Ground Mounted (C&I database: captive solar less rooftop C&I)', {})
 r_ug = line('Utility - Ground Mounted', {y: f'={C[y]}{r_ub}' for y in range(27, 35)})
 r_gt = line('Ground Mounted - total (incl. hybrid solar)', {y: f'=({X4}{DBC[y]}54+{X4}{DBC[y]}56)-({X4}{DBC[y-1]}54+{X4}{DBC[y-1]}56)' for y in (24, 25, 26)})
-r_rr = line('Rooftop (Suryaghar/Residential)', {27: 7000, **{y: 6500 for y in range(28, 35)}}, inp=True)
+r_rr = line('Rooftop (Suryaghar/Residential)', {27: None, **{y: 13000 for y in range(28, 35)}}, inp=True)
 r_rc = line('Rooftop (C&I)', {y: 3000 for y in range(27, 35)}, inp=True)
+x = ws[f'{C[27]}{r_rr}']; x.value = f"=({X4}HC55-{X4}GV55)*12/7-{C[27]}{r_rc}"; x.fill = EST; x.font = F(color='0000FF')
 r_rt = line('Rooftop - total', {**{y: f'={X4}{DBC[y]}55-{X4}{DBC[y-1]}55' for y in (24, 25, 26)}, **{y: f'={C[y]}{r_rr}+{C[y]}{r_rc}' for y in range(27, 35)}})
 r_og = line('OffGrid / KUSUM', {**{y: f'={X4}{DBC[y]}57-{X4}{DBC[y-1]}57' for y in (24, 25, 26)}, **{y: 3000 for y in range(27, 35)}}, inp=True)
 for y in range(27, 35):
