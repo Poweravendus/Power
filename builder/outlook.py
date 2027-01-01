@@ -228,7 +228,7 @@ def re_pipeline(B, RB=None):
          f"Developer dates are optimistic: ~{built27:.0f}GW of utility solar and wind is likely in FY27E against {due27s:.0f}GW due on developer dates (incl. overdue projects)",
          f"{due2:.0f}GW is due in FY27–FY28 on CEA dates – {pct(due2/tot_uc,0)} of the pipeline in two years"],
         'Source: CEA, MNRE, Ministry of Power, company filings, Avendus Spark Research',
-        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). FY27E utility solar and wind: India_RE_Model.xlsx 'RE Model' rows 34 and 72 (award-based); CEA due from its 'CEA UC List' sheet incl. hybrid x1.5.")
+        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). FY27E utility solar and wind: India_RE_Model.xlsx 'RE Model' rows 30 and 65 (utility solar and utility wind built, award-based); CEA due from its 'CEA UC List' sheet incl. hybrid x1.5.")
 
 
 def re_outlook(B):
@@ -663,7 +663,7 @@ def wind_demand(B, RB):
          f"JSW Energy has won the most plain wind capacity since FY21 ({top[0][1]:.1f}GW, ~{top[0][1]*1000/t*100:.0f}%); the rest is spread across many developers",
          f"These awards feed installations two to three years later – the FY24–FY25 awarding peak keeps wind additions at ~{mv(180,'FY27')/1000:.0f}–{max(mv(180,f) for f in ('FY27','FY28','FY29'))/1000:.0f}GW a year in FY27E–FY29E before they ease to ~{mv(180,'FY30')/1000:.0f}GW in FY30E"],
         'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
-        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.5 x contracted MW up to FY25 and 0.3 x after, the wind ratios in India_RE_Model.xlsx 'RE Model' row 49; tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
+        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.5 x contracted MW up to FY25 and 0.3 x after, the wind ratios in India_RE_Model.xlsx 'RE Model' row 45; tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
 
 
 # ================================================================== Part 3 in the user's Dec-25 format (pages 15-17), 22-Dec-2026
@@ -809,7 +809,8 @@ def _award_series():
     bh = D['bess_hist']; sa_sh = sum(bh['6'][4:7]) / sum(bh['12'][4:7])   # standalone share of storage MW awarded, FY25-FY27YTD
     cats = [RB.lab(y) for y in hy]
     est = D['bess_est2']['72']['vals']
-    e_sol, e_cx, e_wnd = [4.5, 5, 5, 5], [15, 20, 25, 30], [2, 2.5, 3, 2.5]
+    ra = D['re_model2']; ef4 = ('FY27', 'FY28', 'FY29', 'FY30')
+    e_sol, e_cx, e_wnd = [ra['award_solar'][f] / 1000 for f in ef4], [ra['award_cx'][f] / 1000 for f in ef4], [ra['award_wind'][f] / 1000 for f in ef4]
     e_st = [est[k] * sa_sh for k in ('FY27E', 'FY28E', 'FY29E', 'FY30E')]
     return cats + ['FY27E', 'FY28E', 'FY29E', 'FY30E'], sol + e_sol, wnd + e_wnd, cx + e_cx, st + e_st, len(hy)
 
@@ -834,17 +835,17 @@ def re_award(B):
     rows.append(['Total'] + [x for y in yrs for x in (f"{tt((y,)):.1f}", '100%')] + [f"{tt(tuple(yrs_all)):.1f}", '100%'])
     i26, i27 = cats.index('FY26'), cats.index('8MFY27')
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Awards – down from ~{max(tot[:nh]):.0f}GW (FY24) to {tot[i26]:.0f}GW (FY26) as ~44GW of awards await buyers; ~{tot[nh]:.0f}–{tot[-1]:.0f}GW a year to FY30E",
+        f"RE Awards – down from ~{max(tot[:nh]):.0f}GW (FY24) to {tot[i26]:.0f}GW (FY26) as ~44GW of awards await buyers; ~{min(tot[nh:]):.0f}–{max(tot[nh:]):.0f}GW a year to FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'Renewable Capacity Awarded, GW', 'cats': cats,
           'series': [('Solar', sol), ('Wind', wnd), ('Complex (hybrid, FDRE, RTC, RE+storage)', cx), ('Standalone storage', st)], 'colors': [AMB, LB, NAVY, GRN], 'fmt': '0;-0;;', 'label_series': ['Solar', 'Complex (hybrid, FDRE, RTC, RE+storage)']},
          {'kind': 'table', 'title': 'Market Share in RE Awards (excl. standalone storage), GW and %', 'header': hdr, 'rows': rows,
           'widths': [1.3] + [0.55, 0.45] * len(yrs) + [0.9, 0.45], 'font': 9, 'align': [1] + [3] * (len(hdr) - 1), 'bold_last': True}],
         [f"Awards peaked at ~{max(tot[:nh]):.0f}GW in FY24; FY26 fell to {tot[i26]:.0f}GW, of which standalone storage was {st[i26]:.1f}GW",
          "~44GW awarded by central agencies (Apr-23 to Sep-25) still has no signed power sale agreement (PSA) with a buying utility (Ministry of Power), which has slowed fresh tendering",
-         f"Awards of ~{tot[nh]:.0f}GW in FY27E rise to ~{tot[-1]:.0f}GW by FY30E as storage-linked tenders scale up",
+         f"Awards stay at ~{min(tot[nh:]):.0f}–{max(tot[nh:]):.0f}GW a year in FY27E–FY30E, above FY26's {tot[i26]:.0f}GW: ~{sol[-1]:.0f}GW solar, ~{wnd[-1]:.0f}GW wind, ~{cx[-1]:.0f}GW complex and ~{min(st[nh:]):.0f}–{max(st[nh:]):.0f}GW standalone storage",
          "JSW Energy (10.6GW) and NTPC (7.7GW) have won the most since FY23; Adani, the largest builder, ranks only fourth (6.6GW)"],
         SRC_BIDS_OL, layout='2stack',
-        note="History: Renewable Bids Master (won bids, FY of LoA); complex = hybrid, hybrid+ESS, FDRE, RTC, peak, solar+ESS (contracted MW); standalone storage = 'Standalone ESS' awards. Estimates: Power DB 'RE Model' new awards (solar G20:J20, complex G21:J21, wind G59:J59); standalone storage = India BESS Database 'BESS Estimates' row 72 (total storage GW awarded) x standalone share of storage awarded in FY25-FY27YTD (Historical Analysis rows 6/12, ~44%).")
+        note="History: Renewable Bids Master (won bids, FY of LoA); complex = hybrid, hybrid+ESS, FDRE, RTC, peak, solar+ESS (contracted MW); standalone storage = 'Standalone ESS' awards. Estimates: India_RE_Model.xlsx 'RE Model' awards H6:K6 (solar), H7:K7 (wind), H8:K8 (complex), FY27E-FY30E; standalone storage = India BESS Database 'BESS Estimates' row 72 (total storage GW awarded) x standalone share of storage awarded in FY25-FY27YTD (Historical Analysis rows 6/12, ~44%).")
 
 
 def re_complex(B):
@@ -947,17 +948,17 @@ def solar_segments(B):
     cap = {k: hist[k][1:] + [hist[k][-1] + sum(add_e[k][:i + 1]) for i in range(4)] for k in rows}
     nm = {'g': 'Utility and C&I ground-mounted (incl. hybrid)', 'r': 'Rooftop', 'k': 'KUSUM / off-grid'}
     B.slide('Solar', 'Renewables',
-        f"Solar Outlook – ~{sum(add[k][4] for k in rows):.0f}GW in FY27E; ground-mounted additions ease after FY28E as awards have slowed, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
+        f"Solar Outlook – ~{sum(add[k][4] for k in rows):.0f}GW in FY27E; ground-mounted additions ease after {lab(ef[max(range(4), key=lambda i: add_e['g'][i])])} as awards have slowed, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity Additions by Segment, GW', 'cats': cats_a,
           'series': [(nm[k], add[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'},
          {'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity by Segment, GW (year end)', 'cats': cats_a,
           'series': [(nm[k], cap[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'}],
         [f"~{sum(add[k][4] for k in rows):.0f}GW in FY27E: 30GW is done in 8MFY27, so ~{sum(add[k][4] for k in rows)-30.3:.0f}GW is needed in Dec–Mar",
          f"Rooftop adds ~{add['r'][4]:.0f}GW in FY27E (FY26: {add_h['r'][-1]:.0f}GW) and ~{add['r'][-1]:.0f}GW a year after",
-         f"Utility and C&I ground-mounted additions go from ~{add['g'][4]:.0f}GW (FY27E) and ~{add['g'][5]:.0f}GW (FY28E) to ~{add['g'][-1]:.0f}GW (FY30E): the FY24–FY25 award wave is built first, then the smaller FY26–FY27 awards",
+         f"Utility and C&I ground-mounted additions are ~{add['g'][4]:.0f}GW in FY27E as the FY24–FY25 award wave is built, then ~{min(add['g'][5:]):.0f}–{max(add['g'][5:]):.0f}GW a year in FY28E–FY30E as the smaller FY26–FY27 awards follow",
          "33GW of awards since Apr-23 still had no buyer agreement in Nov'26 (MNRE, Rajya Sabha) – we assume ~60% of it is never built"],
         'Source: MNRE, Central Electricity Authority, Avendus Spark Research',
-        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: India_RE_Model.xlsx 'RE Model' rows 37+38 (C&I + utility ground), 40+41 (rooftop residential + C&I), 43 (KUSUM). Unsigned PSAs: Rajya Sabha USQ 264 (22-Dec-26).")
+        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: India_RE_Model.xlsx 'RE Model' rows 33+34 (C&I + utility ground), 36+37 (rooftop residential + C&I), 39 (KUSUM). Unsigned PSAs: Rajya Sabha USQ 264 (22-Dec-26).")
 
 
 def re_capacity_outlook(B):
@@ -1216,8 +1217,8 @@ def key_matrix(B):
     ]
     r3 = [
         ('Solar Manufacturing', 'Renewables',
-         ["Module capacity 249GW in FY27E vs ~75GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
-         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~20GW short in FY28E",
+         ["Module capacity 249GW in FY27E vs ~86GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
+         ["Modules oversupplied; domestic cells are in surplus in FY27E and only ~2GW short in FY28E, when the rule covers all projects",
           "Wafers stay the gap: 2.5GW of ingot-wafer capacity at end-FY26"],
          ["Integrated cell makers – Premier, Waaree, Reliance, Vikram, Emmvee", "Negative for stand-alone module makers"]),
         ('Transmission', 'Transmission',
