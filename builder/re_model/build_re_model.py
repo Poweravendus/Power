@@ -70,7 +70,8 @@ def carry(r, start=28, inp=True):
     for y in range(start, 35):
         x = ws[f'{C[y]}{r}']; x.value = f'={C[y-1]}{r}'; x.fill = EST
 def blank(): nxt()
-SH = {25: (0, 50, 50)}   # FY25 awards: most lack a buyer agreement, so none built in year 2
+SSH = (35, 35, 30)   # solar: share built in years 1, 2, 3 after award
+WSH = (33, 33, 34)   # wind: share built in years 2, 3, 4 after award
 ws['B2'] = 'India - Renewable Energy (Solar and Wind) - Capacity Additions Model, MW'; ws['B2'].font = F(bold=True)
 ws['B3'] = ('Source: Renewable_All_Bids_Master.xlsx (won bids by FY of LoA), CI_Database.xlsx (captive), India_Power_Sector_DataBase.xlsx (MNRE history), '
             'Rajya Sabha USQ 264 (22-Dec-26), Avendus Spark Research'); ws['B3'].font = F(italic=True)
@@ -96,9 +97,9 @@ blank()
 title('Utility Solar Build-out by Award Year, MW')
 first = R[0] + 1
 for ay in range(19, 33):
-    line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{SH.get(ay,(33,33,34))[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
+    line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{SSH[y-ay-1]}%' for y in range(ay + 1, ay + 4) if y in C})
 last = R[0]
-r_ub = line('Utility solar built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 21}, bold=True)
+r_ub = line('Utility solar built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 20}, bold=True)
 
 title('Solar Annual Capacity Additions, MW')
 r_cig = line('C&I - Ground Mounted (C&I database: captive solar less rooftop C&I)', {})
@@ -129,7 +130,7 @@ blank()
 title('Utility Wind Build-out by Award Year, MW')
 first = R[0] + 1
 for ay in range(19, 33):
-    line(f'FY{ay} awards', {y: f'={C[ay]}${r_we}*{SH.get(ay,(33,33,34))[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
+    line(f'FY{ay} awards', {y: f'={C[ay]}${r_we}*{WSH[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
 last = R[0]
 r_uw = line('Utility wind built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 21}, bold=True)
 
