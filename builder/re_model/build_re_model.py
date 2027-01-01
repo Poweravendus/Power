@@ -90,10 +90,9 @@ r_s3 = line('Less: awards without a buyer, not built', {24: -4000, 25: -4000, **
 r_se = line('Solar capacity to be built', {y: f'=SUM({C[y]}{r_s1}:{C[y]}{r_s3})' for y in YRS}, bold=True)
 blank()
 title('Utility Solar Build-out by Award Year, MW')
-r_b = [line(f'Share of the year\'s awards built {k} years later', {y: 1 / 3 for y in YRS}, inp=True, fmt=PCT) for k in (2, 3, 4)]
 first = R[0] + 1
 for ay in range(19, 33):
-    line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{C[ay]}${r_b[y-ay-2]}' for y in range(ay + 2, ay + 5) if y in C})
+    line(f'FY{ay} awards', {y: f'={C[ay]}${r_se}*{(33,33,34)[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
 last = R[0]
 r_ub = line('Utility solar built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 21}, bold=True)
 
@@ -123,10 +122,9 @@ r_w3 = line('Less: awards without a buyer, not built', {24: -1000, 25: -1000, **
 r_we = line('Wind capacity to be built', {y: f'=SUM({C[y]}{r_w1}:{C[y]}{r_w3})' for y in YRS}, bold=True)
 blank()
 title('Utility Wind Build-out by Award Year, MW')
-r_wb = [line(f'Share of the year\'s awards built {k} years later', {y: 1 / 3 for y in YRS}, inp=True, fmt=PCT) for k in (2, 3, 4)]
 first = R[0] + 1
 for ay in range(19, 33):
-    line(f'FY{ay} awards', {y: f'={C[ay]}${r_we}*{C[ay]}${r_wb[y-ay-2]}' for y in range(ay + 2, ay + 5) if y in C})
+    line(f'FY{ay} awards', {y: f'={C[ay]}${r_we}*{(33,33,34)[y-ay-2]}%' for y in range(ay + 2, ay + 5) if y in C})
 last = R[0]
 r_uw = line('Utility wind built (model)', {y: f'=SUM({C[y]}{first}:{C[y]}{last})' for y in YRS if y >= 21}, bold=True)
 
