@@ -1,6 +1,16 @@
 [
  {
   "type": "daily",
+  "date": "2027-01-01",
+  "id": "daily-2027-01-01",
+  "title": "Daily theme letter, Friday 1 January 2027",
+  "headline": "Two more bank cyber incidents; copper watch call; cyber basket +14.5%",
+  "html": "editions/daily-2027-01-01.html",
+  "pdf": "pdf/Daily_2027-01-01.pdf",
+  "md": "research/_themes/newsletters/daily/2027-01-01.md"
+ },
+ {
+  "type": "daily",
   "date": "2026-12-31",
   "id": "daily-2026-12-31",
   "title": "Daily theme letter, Thursday 31 December 2026",

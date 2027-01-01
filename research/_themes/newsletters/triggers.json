@@ -257,8 +257,8 @@
   "trigger": "Bank orders for encryption, key management or security operations with Indian vendors",
   "how": "filings, results",
   "status": "building",
-  "last_change": "2026-12-31",
-  "note": "30/31-Dec: Reuters via Business Standard (3 unnamed sources): RBI advisory makes banks run 24+ attack and fraud simulations designed with CERT-In and Finance Ministry, results due within 10 days; shift from voluntary red-teaming. TechD launches a red-teaming product 1-Jan. Karur Vysya Bank suspected attack; Zoho breach. Still no named bank order to an Indian vendor. 30-Dec: City Union CEO (NDTV Profit): IT spend may rise from 12-14% to 18-20%; Jio Payments Bank confirms 19-Dec vendor-system incident; still no named Indian vendor. 29-Dec: Government tells Rajya Sabha 384 cyber incidents reported to RBI in 2026, a 4-year high, with Rs. 419 crore losses (1-Jan to 21-Dec). Insurers tightening cyber underwriting for lenders (FE). ET Now: DPDP rules due May 2027, penalties up to Rs. 250 crore. 28-Dec: City Union Bank says tech spend is 10-12% of expenses and may rise to 20% next year, mostly cyber (CNBC-TV18). Axis Bank (27-Dec), Saraswat (27-Dec), CreditAccess (28-Dec) report incidents: 10-11 financial firms in a fortnight. Still no named vendor order. 25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
+  "last_change": "2027-01-01",
+  "note": "1-Jan: RBI Governor: advisories issued, simulated attacks, periodic audits. FSR: ~30% of private banks/NBFCs rate cyber resilience mature vs 80% of foreign banks; 67% of PSBs \"developing\". New incidents: DCB Bank, Bandhan (28-Dec, Rs. 8.13 cr fraud reported), TJSB; co-op banks urged to suspend digital banking pending review. Still no named vendor order. 30/31-Dec: Reuters via Business Standard (3 unnamed sources): RBI advisory makes banks run 24+ attack and fraud simulations designed with CERT-In and Finance Ministry, results due within 10 days; shift from voluntary red-teaming. TechD launches a red-teaming product 1-Jan. Karur Vysya Bank suspected attack; Zoho breach. Still no named bank order to an Indian vendor. 30-Dec: City Union CEO (NDTV Profit): IT spend may rise from 12-14% to 18-20%; Jio Payments Bank confirms 19-Dec vendor-system incident; still no named Indian vendor. 29-Dec: Government tells Rajya Sabha 384 cyber incidents reported to RBI in 2026, a 4-year high, with Rs. 419 crore losses (1-Jan to 21-Dec). Insurers tightening cyber underwriting for lenders (FE). ET Now: DPDP rules due May 2027, penalties up to Rs. 250 crore. 28-Dec: City Union Bank says tech spend is 10-12% of expenses and may rise to 20% next year, mostly cyber (CNBC-TV18). Axis Bank (27-Dec), Saraswat (27-Dec), CreditAccess (28-Dec) report incidents: 10-11 financial firms in a fortnight. Still no named vendor order. 25-Dec: Zee Business panel cites PNB Rs. 700-800 crore cyber budget FY27 and Kotak doubling to Rs. 600 crore (host figures, unverified); IndusInd calls cyber its biggest challenge (24-Dec); CEA calls for anti-fraud guardrails (25-Dec). Still no named vendor order. 24-Dec: SBI, BoB, ICICI, Axis seeking more cyber insurance (ET/Bloomberg); banks cutting one-click business payouts; Payments Council meets in Jan on OTP and API standards. Spending is coming, but no vendor order disclosed yet."
  },
  {
   "id": "C3",
@@ -419,8 +419,8 @@
   "trigger": "NBFC gold-loan bad loans rise again in Q3 FY27 results (Jan-Feb 2027) or RBI acts on gold-lending practices",
   "how": "Q3 results of Muthoot, Manappuram, IIFL; RBI circulars",
   "status": "building",
-  "last_change": "2026-12-30",
-  "note": "30-Dec: RBI FSR says NBFC gold-loan GNPA nearly doubled to 2.1% in Q2 FY27; 31-90 day overdue 7.8%."
+  "last_change": "2027-01-01",
+  "note": "1-Jan: JPMorgan stays positive on Muthoot despite FSR; RBI says 51% gold-loan AUM growth came mostly from higher gold prices. 30-Dec: RBI FSR says NBFC gold-loan GNPA nearly doubled to 2.1% in Q2 FY27; 31-90 day overdue 7.8%."
  },
  {
   "id": "GL2",
@@ -430,5 +430,23 @@
   "status": "not yet",
   "last_change": "2026-12-30",
   "note": "Gold down about 13% since September (26-Dec weekly)."
+ },
+ {
+  "id": "CU1",
+  "theme": "Copper",
+  "trigger": "LME copper holds above $12,500 a tonne through January 2027",
+  "how": "LME price weekly",
+  "status": "not yet",
+  "last_change": "2027-01-01",
+  "note": "Near $13,000 intraday on 31-Dec after US tariff (FE)."
+ },
+ {
+  "id": "CU2",
+  "theme": "Copper",
+  "trigger": "Q3/Q4 FY27 results show higher copper realisations at Hindustan Copper / Hindalco",
+  "how": "Results Feb and May 2027",
+  "status": "not yet",
+  "last_change": "2027-01-01",
+  "note": ""
  }
 ]

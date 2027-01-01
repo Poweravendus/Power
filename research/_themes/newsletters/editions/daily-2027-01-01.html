@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily theme letter, Friday 1 January 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Daily</span>
+<h1>Two more bank cyber incidents; copper watch call; cyber basket +14.5%</h1>
+<div class="lede"><p><strong>Data as of 1-Jan-2027, 7:00 PM IST.</strong> Prices are today's closes, the first of 2027. Sources are in the notes at the end. Management, broker and press views are opinion.</p>
+<p><strong>Today in one line:</strong> two more lenders, DCB Bank and Bandhan Bank, disclosed cyber incidents. The RBI Governor said the RBI has issued advisories and ran simulated attacks. Our cyber basket hit a new high: 14.5% ahead of its benchmark. The US copper tariff came up for a second day, so it gets a watch call (N10). It is the weakest case yet under our "seen twice" rule, and we say why below.</p></div></header>
+<nav class="links"><a href="#1-markets-today">1</a><a href="#2-new-on-radar">2</a><a href="#3-macro-and-policy">3</a><a href="#4-news-on-our-themes">4</a><a href="#5-triggers-today">5</a><a href="#6-our-calls-today">6</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-markets-today">1. Markets today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Today</th>
+<th>Change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,276</td>
+<td>-0.1%</td>
+<td>Third weekly fall in a row</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>17,650</td>
+<td>+0.1%</td>
+<td>Down 1.3% in the week</td>
+</tr>
+<tr>
+<td>Nifty IT</td>
+<td>31,888</td>
+<td>-0.7%</td>
+<td>IT and PSU banks led the fall</td>
+</tr>
+<tr>
+<td>Rupee</td>
+<td>93.56 per dollar</td>
+<td>-0.1%</td>
+<td>Crude up and a strong dollar</td>
+</tr>
+<tr>
+<td>Brent crude</td>
+<td>$91.3</td>
+<td>+3.8%</td>
+<td>Back above $90 on Middle East tension</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Breadth:</strong> 118 stocks rose 4% or more against 34 that fell that much. 251 are near a 52-week low, against 139 near a high. <strong>Other news:</strong> Indian bonds fell to a two-month low as US Treasury yields rose (Economic Times, 1-Jan). Goldman Sachs raised India to Overweight with a Nifty target of 28,500 (reported on CNBC Awaaz, 1-Jan). Jefferies' end-2027 target is 29,500 and JPMorgan's is 29,000 (Mint, opinion).</p>
+<h2 id="2-new-on-radar">2. New on radar</h2>
+<ul>
+<li><strong>Cyber: more banks, same gap.</strong></li>
+<li>DCB Bank disclosed an incident on 1-Jan and said customer accounts were not affected.</li>
+<li>Bandhan Bank disclosed an incident on 28-Dec. A Rs. 8.13 crore fraud on one customer's account, starting the next day, has been reported to the police (Business Today, 1-Jan).</li>
+<li>Co-operative banks have been advised to suspend digital banking until a security review (BusinessLine, 1-Jan). ICICI Bank's app was down on 31-Dec; no cyber cause was reported.</li>
+<li>RBI Governor Sanjay Malhotra said the RBI has issued advisories, run simulated attacks and audits systems regularly (Business Standard, 1-Jan). This is the first official statement close to the Reuters report on compulsory attack tests.</li>
+<li>The RBI's report also says about 30% of private banks and NBFCs rate their cyber defences as mature, against 80% of foreign banks. 67% of public sector banks call theirs "developing" (CNBC-TV18, 1-Jan).</li>
+<li><strong>Stocks:</strong> eMudhra, TechD and TAC each +5% (upper price limit), iValue +4.5%. Since 11-Dec: TechD +41.7%, iValue +23.1%, eMudhra +16.5%, Quick Heal -4.6%, Saksoft -17.1%. The basket is +14.5% vs benchmark.</li>
+<li><strong>Blunt read:</strong> our best call is now running on price limits, day after day, with no revenue news. C2 (a named bank order to an Indian vendor) is still not hit. On small stocks where the price limit is hit every day, a reversal can be just as sharp. <strong>Proposal for the monthly:</strong> take part profit in TechD, and keep the rest at Watch.</li>
+<li><strong>NEW watch call: copper (N10), seen twice.</strong></li>
+<li>31-Dec: the US imposed a 15% tariff on refined copper from 1-Jan, rising to 30% in 2028. London copper rose as much as 8-16% during the day, to near $13,000 a tonne (FE, CNBC-TV18).</li>
+<li>1-Jan: KEI's chairman said the company is tracking London prices until 10-Jan before deciding on price rises, and that export orders stay strong at about Rs. 990 crore (CNBC-TV18, management).</li>
+<li><strong>Basket:</strong> Hindustan Copper Rs. 373.95, Hindalco Rs. 906, Vedanta Rs. 225.06. <strong>Triggers:</strong> CU1, London copper stays above $12,500 through January; CU2, results show higher copper prices realised.</li>
+<li><strong>Why this is weak:</strong> India exported only $1.12 million of refined copper to the US in 2025 (FE, 1-Jan). The gain is only through world prices. The first-day jump has mostly faded, and Hindustan Copper is -19% in three months.</li>
+<li><strong>Honest note:</strong> our "seen twice = watch call" rule is what opens this call, not our own conviction. Six of the seven Watch calls opened since 14-Dec, before this one, trail their benchmark; data centres is just 0.5% ahead. The monthly on 3-Jan should tighten the rule.</li>
+<li><strong>Early movers (seen once):</strong></li>
+<li>Milky Mist now expects its whey protein plant to bring Rs. 900-1,000 crore of revenue in its first year, against Rs. 250-300 crore planned (Zee Business, management). <strong>Early: needs a management check.</strong> Questions: what price per kg is assumed, and who are the buyers?</li>
+<li>Milestone Gears says EV parts have grown nearly three times in two years, and a new plant will focus on EVs (ET Now). <strong>Story</strong>, still small.</li>
+</ul>
+<h2 id="3-macro-and-policy">3. Macro and policy</h2>
+<ul>
+<li><strong>Autos, December sales:</strong> Hero MotoCorp domestic dispatches +22.1% (FE, 1-Jan) and TVS total sales +27% (CNBC-TV18). Maruti's 1.76 lakh units missed estimates of 1.99 lakh (reported on CNBC Awaaz). Our "Wait" call on spending (Hero, Maruti) is mixed: two-wheelers are strong, cars are weak.</li>
+<li><strong>Gold loans (N9):</strong> JPMorgan stayed positive on Muthoot despite the RBI's warning, and Muthoot rose 2.2% (Moneycontrol, 1-Jan). The RBI said most of the 51% rise in gold-loan assets came from higher gold prices, not more gold pledged. The Avoid basket is +2.3% vs benchmark: <strong>wrong way so far.</strong></li>
+<li><strong>Foreign investors:</strong> SEBI scrapped extra disclosure rules for some foreign investors (Economic Times, 1-Jan). This helps inflows at the margin.</li>
+</ul>
+<h2 id="4-news-on-our-themes">4. News on our themes</h2>
+<ul>
+<li><strong>Steady power:</strong> Ratnamani -5.1%, Thermax -1.3%, Power Mech +0.4%, KSB +0.4%. No order. The 3-Jan test fails.</li>
+<li><strong>Europe+1:</strong> Nelcast +1.7% (now +35.7% since entry), Menon +3.1%.</li>
+<li><strong>Data centres:</strong> SETL +4.8%, Aurionpro +3.1%, Black Box +2.7%. The basket is back to +0.5% vs benchmark.</li>
+</ul>
+<h2 id="5-triggers-today">5. Triggers today</h2>
+<ul>
+<li><strong>Hit:</strong> none. <strong>Added:</strong> CU1 and CU2 (copper), 50 in all.</li>
+<li><strong>Building:</strong> C2 (RBI Governor's comments; DCB and Bandhan incidents), GL1 (JPMorgan view; RBI on why gold-loan assets grew).</li>
+</ul>
+<h2 id="6-our-calls-today">6. Our calls today</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Return since entry</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top buys: Power Mech, L&amp;T Fin, Ujjivan, Thermax, KSB</td>
+<td>-12.7%, +0.6%, -3.1%, -6.3%, -1.5%</td>
+<td>average -2.7%</td>
+</tr>
+<tr>
+<td>Steady power / Lenders / Europe+1</td>
+<td>-7.6% / -1.2% / +22.8%</td>
+<td>-5.6% / +0.8% / +24.7%</td>
+</tr>
+<tr>
+<td>GLP-1 / Spending (Wait) / AI and IT (Avoid)</td>
+<td>+2.7% / -3.3% / -3.1%</td>
+<td>+4.7% / -1.7% / -1.5%</td>
+</tr>
+<tr>
+<td>Cyber / Data centres / Two-wheeler safety</td>
+<td>+12.1% / -1.9% / -2.6%</td>
+<td>+14.5% / +0.5% / -0.5%</td>
+</tr>
+<tr>
+<td>Process equipment / Solar / Shipbuilding</td>
+<td>-5.5% / -2.5% / -5.0%</td>
+<td>-2.7% / -0.6% / -3.7%</td>
+</tr>
+<tr>
+<td>Aerospace / Battery / Gold loans (Avoid) / Copper (new)</td>
+<td>-4.3% / -2.5% / +3.0% / 0.0%</td>
+<td>-3.1% / -1.7% / +2.3% / 0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Blunt read:</strong> two calls are doing the work: Europe+1 (+24.7%) and cyber (+14.5%). The rest are flat to down. Sunday's monthly is a full re-rank, and it should cut more than it adds.</p>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Markets: Zee Business and CNBC-TV18 closing reports; CNBC-TV18 (rupee); Economic Times (bonds, Brent); Mint (2027 targets); CNBC Awaaz (Goldman Sachs); 1-Jan-2027. Prices and breadth: StockScans.</li>
+<li>Cyber: Moneycontrol (DCB Bank), Business Today (Bandhan Bank, co-operative banks), BusinessLine, Business Standard and CNBC-TV18 (RBI Governor, report findings), Mint (ICICI outage); 1-Jan.</li>
+<li>Copper: Financial Express (tariff terms, exports to the US, London prices), CNBC-TV18 (31-Dec); CNBC-TV18 interview (KEI), 1-Jan. Other interviews (StockScans), 1-Jan: Milky Mist (Zee Business), Milestone Gears (ET Now).</li>
+<li>Autos: Financial Express (Hero), CNBC-TV18 (TVS), CNBC Awaaz (Maruti); gold loans: Moneycontrol (JPMorgan); SEBI: Economic Times; all 1-Jan.</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>
