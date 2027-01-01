@@ -32,7 +32,7 @@ def mfg_demand_capacity(B):
           'fmt': '0;-0;;', 'colors': [NAVY, LB, DG, AMB]}],
         [f"Solar additions rise from {tot[i['FY26']]:.0f}GW in FY26 to {tot[i['FY27E']]:.0f}GW in FY27E and {tot[i['FY30E']]:.0f}GW in FY30E; at a 1.4x DC/AC ratio India needs {mdem[i['FY27E']]:.0f}–{mdem[i['FY30E']]:.0f}GW of modules a year",
          f"Module capacity rose from {mcap[i['FY24']]:.0f}GW (FY24) to {mcap[i['FY26']]:.0f}GW (FY26) and reaches {mcap[i['FY30E']]:.0f}GW by FY30E – about 3x domestic demand; module plants ran at an estimated 35–40% utilisation in Jun'26",
-         f"Nameplate cell capacity rises from {ccap[i['FY26']]:.0f}GW (FY26) to {ccap[i['FY27E']]:.0f}GW (FY27E) and {ccap[i['FY28E']]:.0f}GW (FY28E); new lines take 6–12 months to ramp up, so usable supply from newer TOPCon lines (the current high-efficiency cell type) stays short until FY30E (next page)",
+         f"Nameplate cell capacity rises from {ccap[i['FY26']]:.0f}GW (FY26) to {ccap[i['FY27E']]:.0f}GW (FY27E) and {ccap[i['FY28E']]:.0f}GW (FY28E); new lines take 6–12 months to ramp up",
          f"Ingot-wafer capacity is only {wcap[i['FY26']]:.1f}GW today and reaches {wcap[i['FY30E']]:.0f}GW by FY30E – wafers remain the import dependence"],
         SRC, layout='1',
         note="Solar_Demand_Supply.xlsx (user model): Demand rows 10-14 (FY27E-FY30E linked to India_Power_Demand_Supply_Model.xlsx 'Under Construction Power Plants' rows 224-229), "
@@ -73,6 +73,27 @@ def mfg_players(B):
              "ALMM-II for open access / net metering: MNRE OM 16-Dec-2026.")
 
 
+
+def _dcr_head(d, dem):
+    """Headline for the DCR cell slide, written from the sheet's net deficit/(surplus) row."""
+    if d['FY26'] < 0 and d['FY27E'] < 0 and d['FY28E'] > 0 and d['FY30E'] < 0:
+        return (f"Domestic Cell Demand–Supply – cells are in surplus in FY26–FY27E; demand jumps to {dem['FY28E']:.0f}GW in FY28E, leaving a small ~{d['FY28E']:.0f}GW "
+                f"shortfall, then a ~{abs(d['FY29E']):.0f}–{abs(d['FY30E']):.0f}GW surplus in FY29E–FY30E")
+    pk = max(x for x in d.values() if x is not None)
+    return (f"Domestic Cell Demand–Supply – demand jumps to {dem['FY28E']:.0f}GW in FY28E; the shortfall peaks at ~{pk:.0f}GW and "
+            + (f"turns into a ~{abs(d['FY30E']):.0f}GW surplus by FY30E" if d['FY30E'] < 0 else f"closes to ~{d['FY30E']:.0f}GW by FY30E"))
+
+
+def _dcr_comments(d, dem, sup):
+    """Two plain cause-and-effect comments for the DCR cell slide, from the sheet's demand (a), supply (b) and net rows."""
+    def bal(y):
+        return f"~{abs(d[y]):.0f}GW {'short' if d[y] > 0 else 'surplus'}"
+    c1 = (f"Supply exceeds demand in FY27E: {sup['FY27E']:.0f}GW vs {dem['FY27E']:.0f}GW ({bal('FY27E')}); "
+          f"in FY28E, when C&I and utility projects join, demand rises to {dem['FY28E']:.0f}GW against supply of {sup['FY28E']:.0f}GW ({bal('FY28E')})")
+    c2 = (f"As Reliance, Waaree, Vikram and Avaada ramp up, supply rises to {sup['FY30E']:.0f}GW by FY30E against demand of {dem['FY30E']:.0f}GW "
+          f"({bal('FY29E')} in FY29E, {bal('FY30E')} in FY30E)")
+    return [c1, c2]
+
 def mfg_dcr_p33(B, wide=False):
     """Dec-25 report page-33 format: DCR demand-supply table + top cell and ingot-wafer players."""
     wb = openpyxl.load_workbook(RECALC, data_only=True); X = wb['DCR Demand Supply']
@@ -94,6 +115,7 @@ def mfg_dcr_p33(B, wide=False):
     add('Net deficit / (surplus) (a – b)', 29, b=True, fl='FFC000')
     d = {y: v(29, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
     dem = {y: v(20, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
+    sup = {y: v(27, c) for y, c in zip(['FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], cols)}
     # players table (right)
     def block(r0, title):
         out = [[title, 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'Share']]
@@ -110,26 +132,26 @@ def mfg_dcr_p33(B, wide=False):
     fills2 = {len(prow) - 1: '336699', len(prow): '336699', len(right) - 1: '336699'}
     if wide:
         B.slide('Manufacturing', 'Renewables',
-            f"Domestic Cell Demand–Supply – demand jumps to {dem['FY28E']:.0f}GW in FY28E; the shortfall peaks at ~{max(x for x in d.values() if x is not None):.0f}GW and " + (f"turns into a ~{abs(d['FY30E']):.0f}GW surplus by FY30E" if d['FY30E'] < 0 else f"closes to ~{d['FY30E']:.0f}GW by FY30E"),
+            _dcr_head(d, dem),
             [{'kind': 'table', 'title': 'Domestic Content Requirement (DCR) Cell Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
               'widths': [3.2, 1, 1, 1, 1, 1, 1], 'font': 9, 'max_row': 0.042, 'bold_rows': tuple(bold), 'fill_rows': fill}],
             ["Domestic cells (ALMM List-II) are required today for rooftop and PM-KUSUM, and for C&I and utility projects commissioning from FY28E (bids after Jun'26)",
-             ((f"Shortfall of ~{d['FY27E']:.0f}GW in FY27E and ~{d['FY28E']:.0f}GW in FY28E supports domestic-cell prices; " if d['FY27E'] > 0.5 else f"Supply roughly meets demand in FY27E; the shortfall of ~{d['FY28E']:.0f}GW comes in FY28E, when C&I and utility projects must also use domestic cells; ") + (f"it turns into a ~{abs(d['FY30E']):.0f}GW surplus by FY30E as solar additions ease and Reliance, Waaree, Vikram and Avaada ramp up" if d['FY30E'] < 0 else f"it narrows to ~{d['FY30E']:.0f}GW by FY30E as Reliance, Waaree, Vikram and Avaada ramp up")),
+             *_dcr_comments(d, dem, sup),
              "Reliance leads both cells and ingot-wafers by FY30E (20GW each)"],
             SRC, layout='1',
-            note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply'. Non-TOPCon (PERC) capacity per ALMM List-II, held flat. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
+            note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply': demand (a) row 20; supply (b) row 27 = average of opening and closing total cell capacity (rows 23-25, TOPCon and PERC) x 70% utilisation (row 26); net row 29. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
         return
     B.slide('Manufacturing', 'Renewables',
-        f"Domestic Cell Demand–Supply – demand jumps to {dem['FY28E']:.0f}GW in FY28E; the shortfall peaks at ~{max(x for x in d.values() if x is not None):.0f}GW and " + (f"turns into a ~{abs(d['FY30E']):.0f}GW surplus by FY30E" if d['FY30E'] < 0 else f"closes to ~{d['FY30E']:.0f}GW by FY30E"),
+        _dcr_head(d, dem),
         [{'kind': 'table', 'title': 'Domestic Content Requirement (DCR) Cell Demand–Supply, GW', 'header': ['GW', 'FY25', 'FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E'], 'rows': rows,
           'widths': [2.6, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], 'font': 9, 'max_row': 0.045, 'bold_rows': tuple(bold), 'fill_rows': fill},
          {'kind': 'table', 'title': 'Top Cell and Ingot-Wafer Makers, GW (year end; share = FY30E)', 'header': hdr2, 'rows': right,
           'widths': [1.75] + [0.66] * 6 + [0.62], 'font': 8, 'max_row': 0.045, 'bold_rows': (len(prow) - 1, len(prow), len(right) - 1), 'fill_rows': fills2}],
         ["Domestic cells (ALMM List-II) are required today for rooftop and PM-KUSUM, and for C&I and utility projects commissioning from FY28E (bids after Jun'26)",
-         ((f"Shortfall of ~{d['FY27E']:.0f}GW in FY27E and ~{d['FY28E']:.0f}GW in FY28E supports domestic-cell prices; " if d['FY27E'] > 0.5 else f"Supply roughly meets demand in FY27E; the shortfall of ~{d['FY28E']:.0f}GW comes in FY28E, when C&I and utility projects must also use domestic cells; ") + (f"it turns into a ~{abs(d['FY30E']):.0f}GW surplus by FY30E as solar additions ease and Reliance, Waaree, Vikram and Avaada ramp up" if d['FY30E'] < 0 else f"it narrows to ~{d['FY30E']:.0f}GW by FY30E as Reliance, Waaree, Vikram and Avaada ramp up")),
+         *_dcr_comments(d, dem, sup),
          "Reliance leads both cells and ingot-wafers by FY30E (20GW each)"],
         SRC, layout='2side',
-        note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply' (linked to its Demand and Supply sheets). Non-TOPCon (PERC) capacity per ALMM List-II, held flat. "
+        note="Solar_Demand_Supply.xlsx sheet 'DCR Demand Supply' (linked to its Demand and Supply sheets): demand (a) row 20; supply (b) row 27 = average of opening and closing total cell capacity (rows 23-25, TOPCon and PERC) x 70% utilisation (row 26); net row 29. "
              "Rooftop includes residential and C&I rooftop; PM-KUSUM in off-grid. Assumption: ALMM List-II effective for C&I and utility from FY28E.")
 
 
@@ -164,7 +186,7 @@ def mfg_module_tables(B):
          {'kind': 'table', 'title': 'Module Capacity – Top Players, GW (year end)', 'header': ['GW'] + yrs + ['FY30E share'], 'rows': mrow,
           'widths': [2.6] + [1] * 7 + [1.1], 'font': 8, 'max_row': 0.03, 'bold_last': True}],
         [f"Solar additions go from {R(14)[i['FY26']]:.0f}GW (FY26) to {R(14)[i['FY27E']]:.0f}GW (FY27E) and {R(14)[i['FY30E']]:.0f}GW (FY30E); at 1.4x DC/AC, module demand is {min(md[i['FY27E']:]):.0f}–{max(md[i['FY27E']:]):.0f}GW a year",
-         f"Module capacity rose from {mc[i['FY24']]:.0f}GW (FY24) to {mc[i['FY26']]:.0f}GW (FY26) and reaches {mc[i['FY30E']]:.0f}GW by FY30E – about 3x domestic demand",
+         f"Module capacity rose from {mc[i['FY24']]:.0f}GW (FY24) to {mc[i['FY26']]:.0f}GW (FY26) and reaches {mc[i['FY30E']]:.0f}GW by FY30E – {mc[i['FY30E']]/md[i['FY30E']]:.1f}x that year's domestic demand",
          "Module plants ran at an estimated 35–40% utilisation in Jun'26; the surplus keeps module prices under pressure",
          f"The top eight makers hold ~{100 - float(mrow[-2][-1].rstrip('%')):.0f}% of FY30E capacity; Waaree is the largest at 24GW"],
         SRC, layout='2stack',
