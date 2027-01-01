@@ -228,7 +228,7 @@ def re_pipeline(B, RB=None):
          f"Developer dates are optimistic: ~{built27:.0f}GW of utility solar and wind is likely in FY27E against {due27s:.0f}GW due on developer dates (incl. overdue projects)",
          f"{due2:.0f}GW is due in FY27–FY28 on CEA dates – {pct(due2/tot_uc,0)} of the pipeline in two years"],
         'Source: CEA, MNRE, Ministry of Power, company filings, Avendus Spark Research',
-        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). FY27E utility solar and wind: India_RE_Model.xlsx 'RE Model' rows 40 and 79 (award-based); CEA due from its 'CEA UC List' sheet incl. hybrid x1.5.")
+        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). FY27E utility solar and wind: India_RE_Model.xlsx 'RE Model' rows 34 and 72 (award-based); CEA due from its 'CEA UC List' sheet incl. hybrid x1.5.")
 
 
 def re_outlook(B):
@@ -251,7 +251,7 @@ def re_outlook(B):
          f"Outside central/state awards: C&I ground-mounted ~{sv['C&I ground-mounted'][0]:.0f}GW, rooftop ~{sv['Rooftop – residential'][0]+sv['Rooftop – C&I'][0]:.0f}GW and KUSUM ~{sv['KUSUM'][0]:.0f}GW a year",
          f"Wind additions of ~{min(win_add[-4:]):.0f}–{max(win_add[-4:]):.0f}GW a year as FY24–FY25 hybrid and FDRE awards are built",
          f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY30'),0)} by FY30E as large utility plants make up most additions; each 1pt of fleet PLF is worth ~{avg2(122,'FY30')*0.01*8.76/1000:.0f}bn units in FY30E"],
-        SRC_M, note="India_RE_Model.xlsx (award-based: awards built in equal parts 2, 3 and 4 years later; complex awards x1.5 for solar, x0.3 for wind; 65% of the 33,146MW awarded since Apr-23 without a signed PSA (Rajya Sabha USQ 264, 22-Dec-26) assumed lost) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
+        SRC_M, note="India_RE_Model.xlsx (award-based: awards built in equal parts 2, 3 and 4 years later; complex awards x1.5 for solar, x0.5 for wind on FY19-FY25 awards and x0.3 after; ~60% of the 33,146MW awarded since Apr-23 without a signed PSA (Rajya Sabha USQ 264, 22-Dec-26) assumed never built: 25GW solar and 6GW wind taken out of FY24-FY25 awards; awards from FY28E at 5GW solar, 3GW wind, 15GW complex a year) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
 
 
 # ------------------------------------------------------------------ BESS
@@ -647,7 +647,7 @@ def wind_demand(B, RB):
         if r['fy'] is None: continue
         if r['ctype'] == 'Wind': plain[r['fy']] += r['mw'] / 1000
         elif r['ctype'] in ('Hybrid', 'Hybrid + ESS', 'FDRE', 'RTC', 'Peak Power Supply'): cx[r['fy']] += r['mw'] / 1000
-    pw = [plain[y] for y in yrs]; ew = [0.3 * cx[y] for y in yrs]; tw = [a + b for a, b in zip(pw, ew)]
+    pw = [plain[y] for y in yrs]; ew = [(0.5 if y <= 2025 else 0.3) * cx[y] for y in yrs]; tw = [a + b for a, b in zip(pw, ew)]
     s, t = RB.share(lambda r: r['ctype'] == 'Wind', tuple(range(2021, 2028)))
     NM = {'Jsw Energy': 'JSW Energy', 'Sjvn': 'SJVN', 'Nlc': 'NLC', 'Kpi Green Energy': 'KPI Green', 'Renew': 'ReNew'}
     top = [(NM.get(k, k), v / 1000) for k, v in s if k not in ('Others', 'Unattributed')][:8]
@@ -661,9 +661,9 @@ def wind_demand(B, RB):
         [f"Plain wind auctions have stayed at ~1–4GW a year since FY20 ({pw[i26]:.1f}GW in FY26, {pw[i27]:.1f}GW in 8MFY27)",
          f"Most new wind now comes inside hybrid (solar + wind), FDRE (firm and dispatchable RE) and RTC (round-the-clock) awards: ~{ew[i24]:.1f}GW in FY24 and ~{ew[i25]:.1f}GW in FY25, when those tenders peaked, and ~{ew[i27]:.1f}GW in 8MFY27",
          f"JSW Energy has won the most plain wind capacity since FY21 ({top[0][1]:.1f}GW, ~{top[0][1]*1000/t*100:.0f}%); the rest is spread across many developers",
-         f"These awards feed installations two to three years later – the FY24–FY25 awarding peak lifts wind additions from ~{mv(180,'FY27')/1000:.0f}GW (FY27E) to ~{mv(180,'FY30')/1000:.0f}GW (FY30E)"],
+         f"These awards feed installations two to three years later – the FY24–FY25 awarding peak keeps wind additions at ~{mv(180,'FY27')/1000:.0f}–{max(mv(180,f) for f in ('FY27','FY28','FY29'))/1000:.0f}GW a year in FY27E–FY29E before they ease to ~{mv(180,'FY30')/1000:.0f}GW in FY30E"],
         'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
-        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in India_RE_Model.xlsx (Inputs row 13); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
+        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.5 x contracted MW up to FY25 and 0.3 x after, the wind ratios in India_RE_Model.xlsx 'RE Model' row 49; tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
 
 
 # ================================================================== Part 3 in the user's Dec-25 format (pages 15-17), 22-Dec-2026
@@ -955,9 +955,9 @@ def solar_segments(B):
         [f"~{sum(add[k][4] for k in rows):.0f}GW in FY27E: 30GW is done in 8MFY27, so ~{sum(add[k][4] for k in rows)-30.3:.0f}GW is needed in Dec–Mar",
          f"Rooftop adds ~{add['r'][4]:.0f}GW in FY27E (FY26: {add_h['r'][-1]:.0f}GW) and ~{add['r'][-1]:.0f}GW a year after",
          f"Utility and C&I ground-mounted additions go from ~{add['g'][4]:.0f}GW (FY27E) and ~{add['g'][5]:.0f}GW (FY28E) to ~{add['g'][-1]:.0f}GW (FY30E): the FY24–FY25 award wave is built first, then the smaller FY26–FY27 awards",
-         "33GW of awards since Apr-23 still had no buyer agreement in Nov'26 (MNRE, Rajya Sabha) – we assume most of it is not built"],
+         "33GW of awards since Apr-23 still had no buyer agreement in Nov'26 (MNRE, Rajya Sabha) – we assume ~60% of it is never built"],
         'Source: MNRE, Central Electricity Authority, Avendus Spark Research',
-        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: India_RE_Model.xlsx 'RE Model' rows 44+45 (C&I + utility ground), 46+47 (rooftop residential + C&I), 49 (KUSUM). Unsigned PSAs: Rajya Sabha USQ 264 (22-Dec-26).")
+        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: India_RE_Model.xlsx 'RE Model' rows 37+38 (C&I + utility ground), 40+41 (rooftop residential + C&I), 43 (KUSUM). Unsigned PSAs: Rajya Sabha USQ 264 (22-Dec-26).")
 
 
 def re_capacity_outlook(B):
@@ -1201,7 +1201,7 @@ def key_matrix(B):
           "Solar adds energy but no evening capacity"],
          ["Adani Green, NTPC Green, ReNew", "Tata Power (rooftop)", "Waaree, Premier (modules)"]),
         ('Wind', 'Renewables',
-         ["59.8GW installed – ~5% of the 1,164GW potential", "~10GW of wind awarded in FY25 incl. hybrid, FDRE and RTC"],
+         ["59.8GW installed – ~5% of the 1,164GW potential", "~14GW of wind awarded in FY25 incl. hybrid, FDRE and RTC"],
          ["~62% of wind output comes in May–Sep, when solar dips", "Turbine supply (~24GW a year) is not the constraint"],
          ["Suzlon, Inox Wind (turbines)", "JSW Energy (largest plain-wind winner)"]),
         ('RE Auctions & Execution', 'Auctions',

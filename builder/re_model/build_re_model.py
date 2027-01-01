@@ -76,9 +76,12 @@ ws['B3'] = ('Source: Renewable_All_Bids_Master.xlsx (won bids by FY of LoA), CI_
 
 # ---------------- AWARDS ----------------
 title('Capacity Awarded (contracted), MW')
-r_sol = line('Solar', {**{y: f'={X1}{BMC[y]}4*1000' for y in range(19, 27)}, 27: f'={X1}S4*1000*12/8'}, inp=True); carry(r_sol)
-r_win = line('Wind', {**{y: f'={X1}{BMC[y]}5*1000' for y in range(19, 27)}, 27: f'={X1}S5*1000*12/8'}, inp=True); carry(r_win)
-r_cx = line('Hybrid / complex (hybrid, FDRE, RTC, solar + storage)', {**{y: f'={X1}{BMC[y]}6*1000' for y in range(19, 27)}, 27: f'={X1}S6*1000*12/8'}, inp=True); carry(r_cx)
+r_sol = line('Solar', {**{y: f'={X1}{BMC[y]}4*1000' for y in range(19, 27)}, 27: f'={X1}S4*1000*12/8'}, inp=True)
+for y in range(28, 35): ws[f'{C[y]}{r_sol}'] = 5000; ws[f'{C[y]}{r_sol}'].fill = EST; ws[f'{C[y]}{r_sol}'].font = F(color='0000FF')
+r_win = line('Wind', {**{y: f'={X1}{BMC[y]}5*1000' for y in range(19, 27)}, 27: f'={X1}S5*1000*12/8'}, inp=True)
+for y in range(28, 35): ws[f'{C[y]}{r_win}'] = 3000; ws[f'{C[y]}{r_win}'].fill = EST; ws[f'{C[y]}{r_win}'].font = F(color='0000FF')
+r_cx = line('Hybrid / complex (hybrid, FDRE, RTC, solar + storage)', {**{y: f'={X1}{BMC[y]}6*1000' for y in range(19, 27)}, 27: f'={X1}S6*1000*12/8'}, inp=True)
+for y in range(28, 35): ws[f'{C[y]}{r_cx}'] = 15000; ws[f'{C[y]}{r_cx}'].fill = EST; ws[f'{C[y]}{r_cx}'].font = F(color='0000FF')
 
 # ---------------- SOLAR ----------------
 title('Solar Capacity to be Built from Awards, MW')
@@ -86,7 +89,7 @@ r_sf = line('Solar built per MW of complex contracted (x)', {y: 1.5 for y in YRS
 blank()
 r_s1 = line('Solar awards', {y: f'={C[y]}{r_sol}' for y in YRS})
 r_s2 = line('Complex awards x solar oversizing', {y: f'={C[y]}{r_cx}*{C[y]}{r_sf}' for y in YRS})
-r_s3 = line('Less: awards without a buyer, not built', {24: -4000, 25: -4000, **{y: 0 for y in YRS if y not in (24, 25)}}, inp=True)
+r_s3 = line('Less: FY24–FY25 awards assumed never built (~60% of 33GW without a buyer)', {24: -12500, 25: -12500, **{y: 0 for y in YRS if y not in (24, 25)}}, inp=True)
 r_se = line('Solar capacity to be built', {y: f'=SUM({C[y]}{r_s1}:{C[y]}{r_s3})' for y in YRS}, bold=True)
 blank()
 title('Utility Solar Build-out by Award Year, MW')
@@ -118,7 +121,7 @@ r_wf = line('Wind built per MW of complex contracted (x)', {y: (0.5 if y <= 25 e
 blank()
 r_w1 = line('Wind awards', {y: f'={C[y]}{r_win}' for y in YRS})
 r_w2 = line('Complex awards x wind share', {y: f'={C[y]}{r_cx}*{C[y]}{r_wf}' for y in YRS})
-r_w3 = line('Less: awards without a buyer, not built', {24: -1000, 25: -1000, **{y: 0 for y in YRS if y not in (24, 25)}}, inp=True)
+r_w3 = line('Less: FY24–FY25 awards assumed never built (~60% of 33GW without a buyer)', {24: -3000, 25: -3000, **{y: 0 for y in YRS if y not in (24, 25)}}, inp=True)
 r_we = line('Wind capacity to be built', {y: f'=SUM({C[y]}{r_w1}:{C[y]}{r_w3})' for y in YRS}, bold=True)
 blank()
 title('Utility Wind Build-out by Award Year, MW')
