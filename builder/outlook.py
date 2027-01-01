@@ -750,7 +750,7 @@ def p3_scen(B):
     hl = {'from': 'FY28E', 'to': 'FY30E', 'label': 'Scenarios'}
     cats = [lab(f) for f in dl]
     B.slide('Outlook', 'Demand Supply',
-        f"Bull and Bear Cases – at ~8% growth evenings stay short through FY29E; at ~6% they swing to a {abs(bed[i['FY30']])*100:.1f}% surplus by FY30E",
+        f"Bull and Bear Cases – at ~8% growth evenings stay short in FY28E and only balance in FY29E; at ~6% they are in surplus from FY28E, reaching {abs(bed[i['FY30']])*100:.1f}% by FY30E",
         [{'kind': 'line', 'title': 'Peak Demand Growth, % YoY – bull (~8%), base (~7%) and bear (~6%) from FY28E', 'cats': cats,
           'series': [('Bull case', out['Bull'][0]), ('Base case', out['Base'][0]), ('Bear case', out['Bear'][0])], 'fmt': '0%', 'colors': [GRN, NAVY, GRY],
           'labels': False, 'show_vaxis': True, 'highlight': hl},
@@ -758,9 +758,9 @@ def p3_scen(B):
           'series': [('Bull case', bd), ('Base case', bs), ('Bear case', bed)], 'fmt': '0.0%', 'colors': [GRN, NAVY, GRY],
           'labels': False, 'show_vaxis': True, 'highlight': hl}],
         ["Supply is the same in all three cases; only peak demand growth from FY28E changes",
-         f"Bull (~8% a year): evenings stay short – {bd[i['FY28']]*100:.1f}% in FY28E and {bd[i['FY29']]*100:.1f}% in FY29E – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
-         f"Base (~7%): {bs[i['FY28']]*100:.1f}% short in FY28E, then a surplus from FY29E",
-         f"Bear (~6%): only {bed[i['FY28']]*100:.1f}% short in FY28E, then a surplus of {abs(bed[i['FY29']])*100:.1f}% in FY29E and {abs(bed[i['FY30']])*100:.1f}% in FY30E – negative for merchant and conventional capacity"],
+         "Bull (~8% a year): " + ", ".join(f"{abs(bd[i[f]])*100:.1f}% {'short' if bd[i[f]]>0 else 'surplus'} in {f}E" for f in ('FY28','FY29','FY30')) + " – positive for merchant and conventional (coal, gas, hydro, nuclear) capacity",
+         "Base (~7%): " + ", ".join(f"{abs(bs[i[f]])*100:.1f}% {'short' if bs[i[f]]>0 else 'surplus'} in {f}E" for f in ('FY28','FY29','FY30')),
+         "Bear (~6%): " + ", ".join(f"{abs(bed[i[f]])*100:.1f}% {'short' if bed[i[f]]>0 else 'surplus'} in {f}E" for f in ('FY28','FY29','FY30')) + " – negative for merchant and conventional capacity"],
         'Source: Central Electricity Authority, Grid-India, Avendus Spark Research', layout='2stack',
         note="Scenarios: non-solar peak demand from FY28E = FY27E base (row 37) x (1+g)^n with g = 8% (bull) / 6% (bear); base case = model rows 13, 37-38; evening supply = base case row 38. History before FY24 = all-day peak and peak met (CEA).")
 
@@ -1216,8 +1216,8 @@ def key_matrix(B):
     ]
     r3 = [
         ('Solar Manufacturing', 'Renewables',
-         ["Module capacity 249GW in FY27E vs ~68GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
-         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~23GW short in FY28E",
+         ["Module capacity 249GW in FY27E vs ~75GW of demand", "DCR cell sales 2.8x YoY in 8MFY27"],
+         ["Modules oversupplied; if domestic cells apply to all projects from FY28E, cells are ~20GW short in FY28E",
           "Wafers stay the gap: 2.5GW of ingot-wafer capacity at end-FY26"],
          ["Integrated cell makers – Premier, Waaree, Reliance, Vikram, Emmvee", "Negative for stand-alone module makers"]),
         ('Transmission', 'Transmission',
