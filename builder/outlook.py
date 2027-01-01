@@ -212,8 +212,8 @@ def re_pipeline(B, RB=None):
     v = {t: [bt.get(f'{t}|{f}', 0) / 1000 for f in yrs[:-1]] + [sum(bt.get(f'{t}|FY{y}', 0) for y in range(31, 40)) / 1000] for t in ('Solar', 'Hybrid', 'Wind')}
     tot_uc = sum(t[2] for t in ty.values()) / 1000; tot_aw = sum(t[0] for t in ty.values()) / 1000; tot_cm = sum(t[1] for t in ty.values()) / 1000
     due2 = sum(v[t][0] + v[t][1] for t in v)
-    rm = D['re_model']
-    built27 = (rm['29']['FY27'] + rm['68']['FY27']) / 1000; due27s = rm['16']['FY27'] / 1000 + rm['56']['FY27'] / 1000; due27c = sum(v[t][0] for t in v)
+    r2 = D['re_model2']
+    built27 = (r2['util_solar']['FY27'] + r2['util_wind']['FY27']) / 1000; due27s = (r2['cea_solar_due']['FY27'] + r2['cea_wind_due']['FY27']) / 1000; due27c = sum(v[t][0] for t in v)
     st = U['state']; top2 = st[0][1] + st[1][1]
     B.slide('Renewable Auctions', 'Auctions',
         f"RE Pipeline – {tot_uc:.0f}GW of utility RE is under construction; developers expect {due27c:.0f}GW in FY27 ({due27s:.0f}GW incl. overdue), vs ~{built27:.0f}GW in FY27E",
@@ -228,29 +228,30 @@ def re_pipeline(B, RB=None):
          f"Developer dates are optimistic: ~{built27:.0f}GW of utility solar and wind is likely in FY27E against {due27s:.0f}GW due on developer dates (incl. overdue projects)",
          f"{due2:.0f}GW is due in FY27–FY28 on CEA dates – {pct(due2/tot_uc,0)} of the pipeline in two years"],
         'Source: CEA, MNRE, Ministry of Power, company filings, Avendus Spark Research',
-        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). Build rates and oversizing: Power DB 'RE Model' sheet rows 13-30 and 53-69.")
+        note="CEA list excludes C&I/open-access projects. Hybrid = solar-wind hybrid / FDRE / RTC (contracted MW). FY27E utility solar and wind: India_RE_Model.xlsx 'RE Model' rows 40 and 79 (award-based); CEA due from its 'CEA UC List' sheet incl. hybrid x1.5.")
 
 
 def re_outlook(B):
-    rm = D['re_model']
+    rm = D['re_model2']
     yrs = fys(27, 30)
-    seg = [('Utility ground-mounted', '38', AMB), ('C&I ground-mounted', '39', ORG), ('Rooftop – residential', '40', NAVY), ('Rooftop – C&I', '41', LB), ('KUSUM', '42', GRN)]
+    seg = [('Utility ground-mounted', 'util_solar', AMB), ('C&I ground-mounted', 'ci_ground', ORG), ('Rooftop – residential', 'roof_res', NAVY), ('Rooftop – C&I', 'roof_ci', LB), ('KUSUM', 'kusum', GRN)]
     sv = {n: [rm[k][f] / 1000 for f in yrs] for n, k, _ in seg}
+    us = sv['Utility ground-mounted']; pk_i = max(range(4), key=lambda i: us[i])
     hist = {'FY24': 15.0, 'FY25': 23.8, 'FY26': 44.6}
     sol_add = [(mv(181, f) or 0) / 1000 for f in fys(17, 30)]
     win_add = [(mv(180, f) or 0) / 1000 for f in fys(17, 30)]
     s26, s31 = mv(122, 'FY26') / 1000, mv(122, 'FY30') / 1000; w26, w31 = mv(121, 'FY26') / 1000, mv(121, 'FY30') / 1000
     B.slide('Renewable Auctions', 'Auctions',
-        f"RE Outlook – solar from {s26:.0f}GW (FY26) to {s31:.0f}GW and wind from {w26:.0f}GW to {w31:.0f}GW by FY30E; solar additions rise to ~{sol_add[-1]:.0f}GW a year and wind to ~{win_add[-1]:.0f}GW",
+        f"RE Outlook – solar from {s26:.0f}GW (FY26) to {s31:.0f}GW and wind from {w26:.0f}GW to {w31:.0f}GW by FY30E; solar additions peak at ~{max(sol_add[-4:]):.0f}GW and ease to ~{sol_add[-1]:.0f}GW as awards have slowed",
         [{'kind': 'stacked', 'title': 'Solar Capacity Additions by Segment, GW', 'cats': [lab(f) for f in yrs],
           'series': [(n, sv[n]) for n, *_ in seg], 'colors': [c for *_, c in seg], 'fmt': '0', 'totals': True, 'label_series': []},
          {'kind': 'bar', 'title': 'Solar and Wind Capacity Additions, GW', 'cats': [lab(f) for f in fys(17, 30)],
           'series': [('Solar', sol_add), ('Wind', win_add)], 'fmt': '0', 'colors': [AMB, LB], 'gap': 40}],
-        [f"Utility solar additions rise from {sv['Utility ground-mounted'][0]:.0f}GW in FY27E to {sv['Utility ground-mounted'][-1]:.0f}GW in FY30E as the CEA pipeline and newer awards are built",
-         f"Rooftop slows from {sv['Rooftop – residential'][0]:.1f}GW (FY27E, PM Surya Ghar peak) to 5GW a year; C&I ground-mounted holds at 10GW a year and KUSUM tapers",
-         f"Wind additions rise from {win_add[-4]:.1f}GW (FY27E) to ~{win_add[-1]:.0f}GW a year as hybrid and FDRE projects are built",
+        [f"Utility solar is built from awards two to four years earlier: it peaks at ~{us[pk_i]:.0f}GW in {lab(yrs[pk_i])} as the FY24–FY25 award wave is built, then eases to ~{us[-1]:.0f}GW by FY30E as awards fell from ~40–47GW a year to ~15GW",
+         f"Outside central/state awards: C&I ground-mounted ~{sv['C&I ground-mounted'][0]:.0f}GW, rooftop ~{sv['Rooftop – residential'][0]+sv['Rooftop – C&I'][0]:.0f}GW and KUSUM ~{sv['KUSUM'][0]:.0f}GW a year",
+         f"Wind additions of ~{min(win_add[-4:]):.0f}–{max(win_add[-4:]):.0f}GW a year as FY24–FY25 hybrid and FDRE awards are built",
          f"Fleet solar PLF should rise from {pct(mv(202,'FY27'),1)} (FY27E) to ~{pct(mv(202,'FY30'),0)} by FY30E as large utility plants make up most additions; each 1pt of fleet PLF is worth ~{avg2(122,'FY30')*0.01*8.76/1000:.0f}bn units in FY30E"],
-        SRC_M, note="Power DB 'RE Model' (CEA pipeline + awards, build rate 29%-50% solar, 27%-35% wind) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
+        SRC_M, note="India_RE_Model.xlsx (award-based: awards built in equal parts 2, 3 and 4 years later; complex awards x1.5 for solar, x0.3 for wind; 65% of the 33,146MW awarded since Apr-23 without a signed PSA (Rajya Sabha USQ 264, 22-Dec-26) assumed lost) feeding the demand-supply model rows 121-122, 180-181, 202. FY24-FY26 actual additions from MNRE.")
 
 
 # ------------------------------------------------------------------ BESS
@@ -662,7 +663,7 @@ def wind_demand(B, RB):
          f"JSW Energy has won the most plain wind capacity since FY21 ({top[0][1]:.1f}GW, ~{top[0][1]*1000/t*100:.0f}%); the rest is spread across many developers",
          f"These awards feed installations two to three years later – the FY24–FY25 awarding peak lifts wind additions from ~{mv(180,'FY27')/1000:.0f}GW (FY27E) to ~{mv(180,'FY30')/1000:.0f}GW (FY30E)"],
         'Source: SECI, NTPC, NHPC, SJVN, State agencies, Avendus Spark Research',
-        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in the Power DB 'RE Model' (row 55); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
+        note="Renewable Bids Master (won bids, FY of LoA). Wind inside hybrid/FDRE/RTC/peak awards = 0.3 x contracted MW, the wind ratio used in India_RE_Model.xlsx (Inputs row 13); tenders do not state the wind share. Developer share: plain wind ('Wind' complex type) only.")
 
 
 # ================================================================== Part 3 in the user's Dec-25 format (pages 15-17), 22-Dec-2026
@@ -938,25 +939,25 @@ def solar_segments(B):
     for k, rs in rows.items():
         for f in fy:
             hist[k].append(sum((row('Renewables', r)[1][f] or 0) for r in rs) / 1000)
-    rm = D['re_model']; ef = ['FY27', 'FY28', 'FY29', 'FY30']
-    add_e = {'g': [(rm['38'][f] + rm['39'][f]) / 1000 for f in ef], 'r': [(rm['40'][f] + rm['41'][f]) / 1000 for f in ef], 'k': [rm['42'][f] / 1000 for f in ef]}
+    rm = D['re_model2']; ef = ['FY27', 'FY28', 'FY29', 'FY30']
+    add_e = {'g': [(rm['util_solar'][f] + rm['ci_ground'][f]) / 1000 for f in ef], 'r': [(rm['roof_res'][f] + rm['roof_ci'][f]) / 1000 for f in ef], 'k': [rm['kusum'][f] / 1000 for f in ef]}
     add_h = {k: [hist[k][i] - hist[k][i - 1] for i in range(1, len(fy))] for k in rows}
     cats_a = fy[1:] + [lab(f) for f in ef]
     add = {k: add_h[k] + add_e[k] for k in rows}
     cap = {k: hist[k][1:] + [hist[k][-1] + sum(add_e[k][:i + 1]) for i in range(4)] for k in rows}
     nm = {'g': 'Utility and C&I ground-mounted (incl. hybrid)', 'r': 'Rooftop', 'k': 'KUSUM / off-grid'}
     B.slide('Solar', 'Renewables',
-        f"Solar Outlook – ~{sum(add[k][4] for k in rows):.0f}GW in FY27E with rooftop at its peak; utility-scale additions rise from FY28E, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
+        f"Solar Outlook – ~{sum(add[k][4] for k in rows):.0f}GW in FY27E; ground-mounted additions ease after FY28E as awards have slowed, taking solar to ~{sum(cap[k][-1] for k in rows):.0f}GW by FY30E",
         [{'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity Additions by Segment, GW', 'cats': cats_a,
           'series': [(nm[k], add[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'},
          {'kind': 'stacked', 'totals': True, 'title': 'India Solar Capacity by Segment, GW (year end)', 'cats': cats_a,
           'series': [(nm[k], cap[k]) for k in rows], 'colors': [AMB, NAVY, GRN], 'fmt': '0;-0;;'}],
         [f"~{sum(add[k][4] for k in rows):.0f}GW in FY27E: 30GW is done in 8MFY27, so ~{sum(add[k][4] for k in rows)-30.3:.0f}GW is needed in Dec–Mar",
-         f"Rooftop adds ~{add['r'][4]:.0f}GW in FY27E at the PM Surya Ghar peak, then slows to ~{add['r'][-1]:.0f}GW by FY30E",
-         f"Utility and C&I ground-mounted additions rise from ~{add['g'][4]:.0f}GW (FY27E) to ~{add['g'][-1]:.0f}GW (FY30E) as FY24–FY26 awards are built",
-         "Grid connectivity is the main risk to the utility-scale ramp-up"],
+         f"Rooftop adds ~{add['r'][4]:.0f}GW in FY27E (FY26: {add_h['r'][-1]:.0f}GW) and ~{add['r'][-1]:.0f}GW a year after",
+         f"Utility and C&I ground-mounted additions go from ~{add['g'][4]:.0f}GW (FY27E) and ~{add['g'][5]:.0f}GW (FY28E) to ~{add['g'][-1]:.0f}GW (FY30E): the FY24–FY25 award wave is built first, then the smaller FY26–FY27 awards",
+         "33GW of awards since Apr-23 still had no buyer agreement in Nov'26 (MNRE, Rajya Sabha) – we assume most of it is not built"],
         'Source: MNRE, Central Electricity Authority, Avendus Spark Research',
-        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: Power DB 'RE Model' rows 38+39 (utility + C&I ground), 40+41 (rooftop residential + C&I), 42 (KUSUM).")
+        note="History: MNRE category data (DB Renewables rows 54+56 ground-mounted incl. hybrid solar part, 55 rooftop, 57 off-grid/KUSUM). Estimates: India_RE_Model.xlsx 'RE Model' rows 44+45 (C&I + utility ground), 46+47 (rooftop residential + C&I), 49 (KUSUM). Unsigned PSAs: Rajya Sabha USQ 264 (22-Dec-26).")
 
 
 def re_capacity_outlook(B):

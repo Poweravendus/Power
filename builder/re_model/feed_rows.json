@@ -1,0 +1,29 @@
+{
+ "util": 45,
+ "ci": 44,
+ "roof_res": 47,
+ "roof_ci": 48,
+ "kusum": 50,
+ "wind": 86,
+ "solar_total": 51,
+ "util_solar_built": 40,
+ "util_wind_built": 80,
+ "cols": {
+  "FY19": "D",
+  "FY20": "E",
+  "FY21": "F",
+  "FY22": "G",
+  "FY23": "H",
+  "FY24": "I",
+  "FY25": "J",
+  "FY26": "K",
+  "FY27": "L",
+  "FY28": "M",
+  "FY29": "N",
+  "FY30": "O",
+  "FY31": "P",
+  "FY32": "Q",
+  "FY33": "R",
+  "FY34": "S"
+ }
+}
