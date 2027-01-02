@@ -1,5 +1,15 @@
 [
  {
+  "type": "weekly",
+  "date": "2027-01-02",
+  "id": "weekly-2027-01-02",
+  "title": "Weekly theme letter, week ending 1 January 2027",
+  "headline": "Cyber +14.5% on news, not orders; steady power test failed; call rule too loose",
+  "html": "editions/weekly-2027-01-02.html",
+  "pdf": "pdf/Weekly_2027-01-02.pdf",
+  "md": "research/_themes/newsletters/weekly/2027-01-02.md"
+ },
+ {
   "type": "daily",
   "date": "2027-01-01",
   "id": "daily-2027-01-01",

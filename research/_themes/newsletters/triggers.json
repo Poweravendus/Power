@@ -185,8 +185,8 @@
   "trigger": "Monthly exports to EU by category",
   "how": "commerce ministry data, mid-month",
   "status": "not yet",
-  "last_change": null,
-  "note": " 19-Dec filings scan: 'EU FTA' mentioned by 29 companies in 19-Sep to 18-Dec 2026 vs 7 a year earlier (textiles lead: Filatex, Indo Rama, Arvind, Gokaldas)."
+  "last_change": "2027-01-02",
+  "note": "2-Jan weekly: \"EU FTA\" in 28 companies vs 10 a year ago (Filatex, Indo Rama, Arvind, Gokaldas).  19-Dec filings scan: 'EU FTA' mentioned by 29 companies in 19-Sep to 18-Dec 2026 vs 7 a year earlier (textiles lead: Filatex, Indo Rama, Arvind, Gokaldas)."
  },
  {
   "id": "E3",
@@ -211,9 +211,9 @@
   "theme": "Spending",
   "trigger": "Monthly vehicle sales (1st) and FADA retail (early month)",
   "how": "web search, getNews MARUTI HEROMOTOCO",
-  "status": "not yet",
-  "last_change": null,
-  "note": ""
+  "status": "hit (mixed)",
+  "last_change": "2027-01-02",
+  "note": "1-Jan: December sales mixed: Hero domestic +22.1%, TVS +27%, Royal Enfield +49%; Maruti 1.76 lakh vs 1.99 lakh estimate. "
  },
  {
   "id": "S2",
@@ -302,8 +302,8 @@
   "trigger": "Binding contracts behind MoUs (SETL/GScale-Schneider), Indian data-centre capacity and power deals",
   "how": "Company filings, state MoUs, getManagementInterviews",
   "status": "not yet",
-  "last_change": "2026-12-14",
-  "note": "SETL subsidiary GScale: Telangana MoU Rs. 1,000 crore; Schneider MoU non-binding (management, ET Now 14-Dec-2026)."
+  "last_change": "2027-01-02",
+  "note": "2-Jan weekly: \"data centre\" in 355 companies' filings vs 192 a year ago (+61% adjusted); \"hyperscaler\" 107 vs 66 (+41%). SETL subsidiary GScale: Telangana MoU Rs. 1,000 crore; Schneider MoU non-binding (management, ET Now 14-Dec-2026)."
  },
  {
   "id": "R1",
@@ -338,8 +338,8 @@
   "trigger": "Pharma CDMO, peptide and specialty chemical capex announcements (new plants, EU-linked chemical orders)",
   "how": "searchDocuments Press Release 'capex', 'CDMO'; getNews",
   "status": "building",
-  "last_change": "2026-12-22",
-  "note": "22-Dec: Syngene says US BIOSECURE Act is moving enquiries from China to India (CNBC-TV18); Financial Express lists engineering suppliers with pharma/peptide orders up to 60% in a month."
+  "last_change": "2027-01-02",
+  "note": "2-Jan weekly: \"glass lined\" in 17 companies' filings vs 23 a year ago (-36% adjusted); GMM pages up 11 to 26, SETL down 89 to 61. 22-Dec: Syngene says US BIOSECURE Act is moving enquiries from China to India (CNBC-TV18); Financial Express lists engineering suppliers with pharma/peptide orders up to 60% in a month."
  },
  {
   "id": "SO1",

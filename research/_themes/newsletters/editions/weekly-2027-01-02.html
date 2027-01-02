@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly theme letter, week ending 1 January 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly leader page, blunt research memo
+   IDEA: a stage ladder, like a printed league table of themes
+   PICTURE: 15 themes placed on the 5-stage track, pilot highlighted
+   COLOUR and TYPE: white, ink, red tab, slate; Source Serif 4 + Inter
+   LAYOUT: headline, ladder, findings, then pilot sections with section links */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8ecee);--mute:light-dark(#555,#9fb0b8);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a32);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px);border-top:1px solid var(--rule);padding-top:.6em}
+h3{font-size:19px;font-family:'Source Serif 4',Georgia,serif;margin:1.4em 0 .4em}h4{font-size:16px;margin:1.2em 0 .3em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;color:var(--mute)}
+p,li{max-width:76ch}
+a{color:var(--slate)}
+.ladder{background:var(--panel);padding:20px clamp(12px,2.5vw,28px);margin-top:22px}
+.hdr,.tr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,9em);gap:14px;align-items:center}
+.hdr{font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.hdr .st{display:grid;grid-template-columns:repeat(5,1fr);font-size:11.5px;line-height:1.2}.hdr .st span:nth-child(2),.hdr .st span:nth-child(3),.hdr .st span:nth-child(4){text-align:center}.hdr .st span:last-child{text-align:right}
+.tr{padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.tr.pilot .tn{font-weight:600}.tr.pilot .tn::after{content:" (pilot candidate)";color:var(--red);font-weight:400}
+.track{position:relative;height:16px;background:linear-gradient(90deg,var(--rule) 0 0) center/100% 2px no-repeat}
+.track i{position:absolute;top:0;width:16px;height:16px;border-radius:50%;background:var(--slate)}
+.track i.s4,.track i.s5{background:var(--red)}
+.tr.pilot .track i{background:var(--ink);outline:3px solid var(--red)}
+.cr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--panel);font-weight:600}
+nav.links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;background:var(--bg)}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+@media(max-width:600px){.hdr{display:none}.tr{grid-template-columns:1fr;gap:4px}table{font-size:13px}}
+</style>
+<style>.lede p{max-width:72ch}.lede p:last-child{color:var(--ink);font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+main h2{margin-top:1.6em}main h3{font-size:23px;border-top:1px solid var(--rule);padding-top:.8em;margin-top:2em}main h4{font-size:17px;color:var(--slate)}</style></head><body>
+<header class="band"><span class="tab">Weekly</span>
+<h1>Cyber +14.5% on news, not orders; steady power test failed; call rule too loose</h1>
+<div class="lede"><p><strong>Data as of 2-Jan-2027, 9:00 AM IST.</strong> Prices are Friday 1-Jan closes (StockScans). News checked through Saturday morning. Facts carry their date; sources are in the notes at the end. Management and broker views are opinion.</p>
+<p><strong>The week in one line:</strong> the Nifty ended flat for the week, but it closed 2026 down 3.3%, its first yearly fall since 2015. The RBI's half-yearly report (30-Dec) gave us two things: proof of stress in gold lending, and official word that cyber attacks are one of the biggest risks to the banking system. Our cyber basket gained 9.2% in the week and is now 14.5% ahead of its benchmark. It is our second-best call, and it now rests on price-limit moves with no orders. We opened three watch calls (battery materials, gold-loan Avoid, copper). We now say plainly that our rule for opening calls is too loose. Steady power failed its test.</p></div></header>
+<nav class="links"><a href="#1-the-market-this-week">1</a><a href="#2-theme-moves">2</a><a href="#3-new-on-radar-new-signals">3</a><a href="#4-stock-updates-peer-checks-and-why-no-reaction">4</a><a href="#5-trigger-tracker-all-50-triggers">5</a><a href="#6-call-tracker">6</a><a href="#7-next-week-4-to-8-january">7</a><a href="#notes-and-sources">Notes and sources</a></nav>
+<main class="band"><h2 id="1-the-market-this-week">1. The market this week</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>24-Dec</th>
+<th>1-Jan</th>
+<th>Week</th>
+<th>Month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty 50</td>
+<td>25,280</td>
+<td>25,276</td>
+<td>0.0%</td>
+<td>-2.4%</td>
+</tr>
+<tr>
+<td>Nifty Smallcap 250</td>
+<td>17,874</td>
+<td>17,650</td>
+<td>-1.3%</td>
+<td>-2.5%</td>
+</tr>
+<tr>
+<td>Nifty IT</td>
+<td>31,583</td>
+<td>31,888</td>
+<td>+1.0%</td>
+<td>-4.2%</td>
+</tr>
+<tr>
+<td>Nifty Pharma</td>
+<td>31,477</td>
+<td>31,213</td>
+<td>-0.8%</td>
+<td>+5.4%</td>
+</tr>
+<tr>
+<td>Nifty Bank</td>
+<td>62,977</td>
+<td>62,838</td>
+<td>-0.2%</td>
+<td>-2.1%</td>
+</tr>
+<tr>
+<td>Nifty Auto</td>
+<td>27,921</td>
+<td>28,273</td>
+<td>+1.3%</td>
+<td>+0.3%</td>
+</tr>
+<tr>
+<td>Nifty PSU Bank</td>
+<td>9,228</td>
+<td>9,036</td>
+<td>-2.1%</td>
+<td>-6.1%</td>
+</tr>
+<tr>
+<td>Nifty Metal</td>
+<td></td>
+<td>11,208</td>
+<td>-1.8%</td>
+<td>-5.9%</td>
+</tr>
+<tr>
+<td>Brent crude ($)</td>
+<td>about 90.6</td>
+<td>91.3</td>
+<td>higher</td>
+<td></td>
+</tr>
+<tr>
+<td>Rupee (per $)</td>
+<td>92.93</td>
+<td>93.56</td>
+<td>-0.7%</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Breadth (stocks over Rs. 1,000 crore, StockScans, 1-Jan-2027):</strong> 37.0% are above their 200-day average (39.1% a week ago). 251 are near a 52-week low and 139 near a high. <strong>The worst day was Wednesday 30-Dec:</strong> 294 stocks fell 4% or more in one day, against 28 that rose that much. Brokers called it year-end "basket selling" by funds (BusinessLine, 30-Dec). Thursday reversed much of it.</p>
+<p><strong>Flows:</strong> foreign investors bought a net Rs. 6,469 crore in the week, after selling Rs. 13,805 crore the week before. Domestic funds bought only Rs. 10 crore, against Rs. 13,358 crore the week before (Financial Express, 1-Jan). <strong>Over 2026:</strong> foreign investors sold a net Rs. 3.10 lakh crore and domestic funds bought Rs. 6.83 lakh crore (Moneycontrol, 1-Jan). <strong>Why it matters:</strong> domestic buying of small and mid caps stopped this week. That is the money that holds up most of our Watch baskets, and it is the main reason six of them fell.</p>
+<p><strong>Sector strength (StockScans, 1-Jan-2027):</strong> the strongest of 251 groups are CCTV cameras, auto lighting, wealth managers, glass-lined equipment (our N4, down 15.7 points in the week) and online platforms. Only 9 of 251 groups are outperforming, and 186 are underperforming.</p>
+<p><strong>Macro of the week, each with why it matters to us:</strong></p>
+<ul>
+<li><strong>Fed, 30-Dec:</strong> the minutes of the December Fed meeting showed nearly all members expect more rate rises in 2027, and a January rise is widely expected (Business Standard, Mint, 31-Dec). US 10-year yield 5.20%. Indian bonds fell to a two-month low on 1-Jan (Economic Times). <strong>Why it matters:</strong> rates stay high for longer, so foreign money into Indian small caps stays cautious. This hurts our lender calls through funding costs.</li>
+<li><strong>Oil:</strong> Brent ended the week at $91.3 after Houthi strikes on Riyadh (Economic Times, 1-Jan). Our spending risk line (S2) is $100.</li>
+<li><strong>US copper tariff, 31-Dec:</strong> a 15% duty on refined copper from 1-Jan, rising to 30% in 2028. London copper rose as much as 8-16% during the day (FE, CNBC-TV18). See call N10.</li>
+<li><strong>Year-end targets (opinion):</strong> Goldman Sachs moved India to Overweight (Nifty target 28,500). Jefferies' target is 29,500 and JPMorgan's 29,000 for December 2027 (Mint, 1-Jan). UTI AMC expects more sideways movement in mid and small caps (Zee Business, 31-Dec).</li>
+</ul>
+<h2 id="2-theme-moves">2. Theme moves</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Call</th>
+<th>Week</th>
+<th>Since entry</th>
+<th>vs benchmark</th>
+<th>What moved it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steady power supply chain</td>
+<td>Act (<strong>test failed</strong>)</td>
+<td>-1.7%</td>
+<td>-7.6%</td>
+<td>-5.6%</td>
+<td>No orders; Power Mech -12.7%</td>
+</tr>
+<tr>
+<td>GLP-1 exports and devices</td>
+<td>Act selectively</td>
+<td>+1.1%</td>
+<td>+2.7%</td>
+<td>+4.7%</td>
+<td>Shaily holds; OneSource up 4.3%</td>
+</tr>
+<tr>
+<td>Small-loan lenders</td>
+<td>Act on Dec-Jan data</td>
+<td>+0.5%</td>
+<td>-1.2%</td>
+<td>+0.8%</td>
+<td>RBI report: fewer borrowers, late payments down</td>
+</tr>
+<tr>
+<td>Europe+1</td>
+<td>Prepare</td>
+<td>+3.0%</td>
+<td>+22.8%</td>
+<td>+24.7%</td>
+<td>Nelcast +18.8% on 31-Dec, no news</td>
+</tr>
+<tr>
+<td>Spending</td>
+<td>Wait</td>
+<td>-0.6%</td>
+<td>-3.3%</td>
+<td>-1.7%</td>
+<td>Two-wheelers strong, Maruti missed</td>
+</tr>
+<tr>
+<td>AI and IT</td>
+<td>Avoid</td>
+<td>+1.0%</td>
+<td>-3.1%</td>
+<td>-1.5% (in our favour)</td>
+<td>Calm week</td>
+</tr>
+<tr>
+<td>Cybersecurity</td>
+<td>Watch</td>
+<td><strong>+9.2%</strong></td>
+<td>+12.1%</td>
+<td><strong>+14.5%</strong></td>
+<td>RBI report; compulsory attack tests</td>
+</tr>
+<tr>
+<td>Data centres</td>
+<td>Watch</td>
+<td>-2.3%</td>
+<td>-1.9%</td>
+<td>+0.5%</td>
+<td>Filings spreading fast</td>
+</tr>
+<tr>
+<td>Two-wheeler safety</td>
+<td>Watch</td>
+<td>+2.0%</td>
+<td>-2.6%</td>
+<td>-0.5%</td>
+<td>Endurance +10% in the week</td>
+</tr>
+<tr>
+<td>Process equipment</td>
+<td>Watch</td>
+<td>-5.3%</td>
+<td>-5.5%</td>
+<td>-2.7%</td>
+<td>Filings falling (section 3)</td>
+</tr>
+<tr>
+<td>Solar cells</td>
+<td>Watch</td>
+<td>-3.6%</td>
+<td>-2.5%</td>
+<td>-0.6%</td>
+<td>Local-cell rule started 1-Jan</td>
+</tr>
+<tr>
+<td>Shipbuilding</td>
+<td>Watch</td>
+<td>-5.0%</td>
+<td>-5.0%</td>
+<td>-3.7%</td>
+<td>Swan -8.9%</td>
+</tr>
+<tr>
+<td>Aerospace parts</td>
+<td>Watch</td>
+<td>-4.3%</td>
+<td>-4.3%</td>
+<td>-3.1%</td>
+<td>Azad lock-in ended 29-Dec</td>
+</tr>
+<tr>
+<td>Battery materials</td>
+<td>Watch (new 29-Dec)</td>
+<td></td>
+<td>-2.5%</td>
+<td>-1.7%</td>
+<td>Neogen -5.1%</td>
+</tr>
+<tr>
+<td>Gold-loan lenders</td>
+<td><strong>Avoid</strong> (new 30-Dec)</td>
+<td></td>
+<td>+3.0%</td>
+<td>+2.3% (against us)</td>
+<td>JPMorgan defends Muthoot</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>Watch (new 1-Jan)</td>
+<td></td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>Opened at 1-Jan closes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Steady power: the test failed.</strong> On 12-Dec we set the rule: if there was no coal-unit order (P1) or supplier order (P3) by the January monthly, the call drops from Act to Prepare. None came. BHEL won an order from Odisha's state power company on 30-Dec, but none of our four suppliers announced an order. The basket is -7.6%, and Power Mech -12.7%. Power Mech filed notice of an analyst meeting on 31-Dec. <strong>We will cut the call to Prepare in tomorrow's monthly and decide on Power Mech there.</strong> The case itself (India needs more coal and nuclear power) is unchanged. What failed is our timing.</p>
+<p><strong>Europe+1: strong, but on one stock.</strong> Nelcast is now +35.7% since entry and Menon +9.9%. Nelcast jumped 18.8% on 31-Dec with no filing, news or interview that we could find. It has no mutual fund holders. The only real evidence in filings is that "EU FTA" shows up in 28 companies' filings, against 10 a year ago, led by textile firms (Filatex, Indo Rama, Arvind, Gokaldas). <strong>Read:</strong> the stock move is ahead of the evidence. Our rule since 12-Dec: take part profit in Nelcast. We have said this three times; it should now be done.</p>
+<p><strong>Cyber: the best week of the call, for the wrong reason.</strong> Since 11-Dec: TechD +41.7%, iValue +23.1%, eMudhra +16.5%, TAC +12.8%, Quick Heal -4.6%, Saksoft -17.1%.</p>
+<ul>
+<li><strong>For the call:</strong> the RBI named cyber "one of the most significant systemic risks" (30-Dec). Reuters reported compulsory attack simulations (30-Dec). The Governor confirmed advisories and simulated attacks (1-Jan). Six more lenders reported incidents in the week: Axis, Saraswat, CreditAccess, Jio Payments Bank, DCB and Bandhan.</li>
+<li><strong>Against the call:</strong> "cybersecurity" appears in 345 companies' filings, against 304 a year ago. After adjusting for more filings overall, that is <strong>flat (-1%)</strong>. The talk is in the news, not yet in company filings. No bank has named an Indian vendor (C2).</li>
+<li><strong>Verdict:</strong> the price is ahead of the business, as with Nelcast. <strong>For the monthly:</strong> take part profit in TechD and iValue, and keep Watch on the rest. We would move to Prepare only when C2 hits.</li>
+</ul>
+<h2 id="3-new-on-radar-new-signals">3. New on radar (new signals)</h2>
+<h3 id="new-watch-calls-opened-this-week-already-in-the-dailies">New watch calls opened this week (already in the dailies)</h3>
+<ul>
+<li><strong>Battery materials (N8, 29-Dec):</strong> Neogen, Himadri, KPI Green. The second sighting after Neogen on 26-Dec. Plans only, no signed customers. -1.7% vs benchmark. Triggers BT1 (signed customers) and BT2 (plant dates met).</li>
+<li><strong>Gold-loan lenders, Avoid (N9, 30-Dec):</strong> Muthoot, Manappuram, IIFL. The RBI report: non-bank gold-loan bad loans nearly doubled to 2.1%, and 7.8% of loans are 31-90 days overdue. <strong>Against us so far (+2.3%):</strong> JPMorgan stayed positive on Muthoot (1-Jan), and Saxo Bank expects gold to recover in 2027 (opinion). Triggers GL1 and GL2.</li>
+<li><strong>Copper (N10, 1-Jan):</strong> Hindustan Copper, Hindalco, Vedanta. This is the weakest of the three. India sold only $1.12 million of refined copper to the US in 2025 (FE, 1-Jan), so the gain comes only through world prices. Triggers CU1 and CU2.</li>
+</ul>
+<h3 id="our-rule-for-opening-calls-needs-to-change">Our rule for opening calls needs to change</h3>
+<p>Since 14-Dec, the rule has been: a theme seen in two dailies gets a watch call. It has opened nine calls. Their results against their benchmarks:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Opened</th>
+<th>Call</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14-Dec</td>
+<td>Data centres</td>
+<td>+0.5%</td>
+</tr>
+<tr>
+<td>15-Dec</td>
+<td>Two-wheeler safety</td>
+<td>-0.5%</td>
+</tr>
+<tr>
+<td>18-Dec</td>
+<td>Process equipment</td>
+<td>-2.7%</td>
+</tr>
+<tr>
+<td>21-Dec</td>
+<td>Solar cells</td>
+<td>-0.6%</td>
+</tr>
+<tr>
+<td>24-Dec</td>
+<td>Shipbuilding</td>
+<td>-3.7%</td>
+</tr>
+<tr>
+<td>24-Dec</td>
+<td>Aerospace parts</td>
+<td>-3.1%</td>
+</tr>
+<tr>
+<td>29-Dec</td>
+<td>Battery materials</td>
+<td>-1.7%</td>
+</tr>
+<tr>
+<td>30-Dec</td>
+<td>Gold loans (Avoid)</td>
+<td>+2.3% against us</td>
+</tr>
+<tr>
+<td>1-Jan</td>
+<td>Copper</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cyber (11-Dec), which the user flagged on 13-Dec, is the only scan-led call that clearly works. <strong>Blunt read:</strong> two sightings in a week is too easy a bar. A theme that is in the news for two days often has no business case behind it. <strong>Proposal for the monthly (the user's decision):</strong> a theme needs two sightings <strong>plus</strong> at least one of:</p>
+<ul>
+<li>a company filing that names money (an order, a contract, capex);</li>
+<li>filings that mention the theme at a rate at least 20% above a year ago, after adjustment;</li>
+<li>a price group where 3 or more stocks each rose 10% or more, with a known reason.</li>
+</ul>
+<p>Under that rule, copper and battery materials would not have opened. The rule does not mean we miss themes. Seen-once and seen-twice items still appear in every letter, so the user can call managements early.</p>
+<h3 id="open-filings-scan-three-months-to-1-jan-against-the-same-window-a-year-earlier">Open filings scan (three months to 1-Jan, against the same window a year earlier)</h3>
+<p>These are the phrases not run in the 26-Dec weekly, plus three new ones from this week's news. The adjustment divides by the change in companies mentioning "working capital" (5,616 against 4,894, +14.8%).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phrase</th>
+<th>Companies now</th>
+<th>A year ago</th>
+<th>Change, adjusted</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data centre</td>
+<td>355</td>
+<td>192</td>
+<td><strong>+61%</strong></td>
+<td>Powerica, ESDS, Ravita, HD Fire, HFCL, Anant Raj. Fastest spread we have measured</td>
+</tr>
+<tr>
+<td>Hyperscaler</td>
+<td>107</td>
+<td>66</td>
+<td><strong>+41%</strong></td>
+<td>HFCL, Black Box, Sterlite, Sasken, Adani</td>
+</tr>
+<tr>
+<td>Copper tariff</td>
+<td>25</td>
+<td>17</td>
+<td>+28%</td>
+<td>Small base: forgers and transformer makers</td>
+</tr>
+<tr>
+<td>ALMM (local solar rule)</td>
+<td>36</td>
+<td>29</td>
+<td>+8%</td>
+<td>Small solar makers (Emmvee, Solarium, Solex, Alpex)</td>
+</tr>
+<tr>
+<td>Cybersecurity</td>
+<td>345</td>
+<td>304</td>
+<td><strong>-1%</strong></td>
+<td>Flat. TechD (166 pages) and TAC (145) dominate</td>
+</tr>
+<tr>
+<td>Rare earth</td>
+<td>49</td>
+<td>63</td>
+<td>-32%</td>
+<td>Fewer firms; Midwest Energy (REMAGNET) the one to watch</td>
+</tr>
+<tr>
+<td>Glass lined</td>
+<td>17</td>
+<td>23</td>
+<td><strong>-36%</strong></td>
+<td>Falling. GMM pages up (11 to 26), SETL down (89 to 61)</td>
+</tr>
+<tr>
+<td>Post-quantum</td>
+<td>17</td>
+<td>4</td>
+<td>small base</td>
+<td>eMudhra (29 pages), TechD, Valiant, 63 Moons</td>
+</tr>
+<tr>
+<td>EU FTA</td>
+<td>28</td>
+<td>10</td>
+<td>small base</td>
+<td>Textiles lead (Filatex, Indo Rama, Arvind, Gokaldas)</td>
+</tr>
+<tr>
+<td>Red teaming</td>
+<td>16</td>
+<td>5</td>
+<td>small base</td>
+<td>TechD, Tech Mahindra, ROX Hi-Tech, Dynacons</td>
+</tr>
+<tr>
+<td>Anti-lock braking</td>
+<td>5</td>
+<td>3</td>
+<td>small base</td>
+<td>Suprajit, Poojaa Precision</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What it tells us:</strong></p>
+<ul>
+<li><strong>Data centres are spreading in filings faster than any phrase we have measured</strong>, but our N2 basket (Black Box, Aurionpro, SETL) is only +0.5% vs benchmark. The names in the filings are different: Powerica (power backup), ESDS (hosting), HFCL (fibre), Anant Raj (land and buildings). <strong>For the monthly: rebuild N2 around the companies in the filings, starting with HFCL and ESDS.</strong></li>
+<li><strong>Glass-lined equipment is fading in filings</strong> even though the group ranks fourth for price strength. That supports closing or cutting N4.</li>
+<li><strong>Cyber is flat in filings</strong> even though the news is loud (section 2).</li>
+</ul>
+<h3 id="seen-once-this-week-watch-no-call-yet">Seen once this week (watch, no call yet)</h3>
+<ul>
+<li><strong>Whey protein:</strong> Milky Mist now expects its whey plant to bring Rs. 900-1,000 crore of revenue in its first year, against Rs. 250-300 crore planned (Zee Business, 1-Jan, management). Added to the filings phrase list.</li>
+<li><strong>Data-centre cooling:</strong> KRN Heat Exchanger expects data-centre revenue of about Rs. 400 crore this year, up from Rs. 100 crore (NDTV Profit, 31-Dec). Anupam Rasayan is targeting data-centre cooling chemicals (CNBC-TV18, 30-Dec). Both fit a rebuilt N2.</li>
+<li><strong>Electric buses:</strong> Olectra says 3,700 of 5,100 buses bought by state transport in April-September were electric, and expects over 20,000 tenders next year (CNBC-TV18, 30-Dec). <strong>Proven</strong> (order book of about 8,000 buses).</li>
+</ul>
+<h3 id="early-movers-this-week">Early movers this week</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Theme</th>
+<th>What they did</th>
+<th>Tag</th>
+<th>Questions for management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TechD</td>
+<td>Cyber</td>
+<td>Attack-simulation product launches 1-Jan (filing, 30-Dec)</td>
+<td>Early: needs a check</td>
+<td>Bank customers signed? Price per year? Own or licensed?</td>
+</tr>
+<tr>
+<td>HFCL</td>
+<td>Data centres</td>
+<td>36 filing pages on data centres, 30 on hyperscalers</td>
+<td>Early: needs a check</td>
+<td>Share of revenue from data centres? Named customers?</td>
+</tr>
+<tr>
+<td>KRN Heat Exchanger</td>
+<td>Data centres</td>
+<td>Data-centre revenue Rs. 100 crore to about Rs. 400 crore</td>
+<td>Early: needs a check</td>
+<td>Customers? Signed orders vs guidance?</td>
+</tr>
+<tr>
+<td>Anupam Rasayan</td>
+<td>Chips, cooling</td>
+<td>Chip-making and cooling chemicals</td>
+<td>Early: needs a check</td>
+<td>Customer approvals? FY28 revenue?</td>
+</tr>
+<tr>
+<td>Milky Mist</td>
+<td>Protein</td>
+<td>Whey plant revenue guidance tripled</td>
+<td>Early: needs a check</td>
+<td>Price per kg assumed? Buyers?</td>
+</tr>
+<tr>
+<td>Olectra</td>
+<td>Electric buses</td>
+<td>Big tender pipeline</td>
+<td>Proven</td>
+<td>Share of wins; margin on new platform</td>
+</tr>
+<tr>
+<td>Dixon</td>
+<td>Displays</td>
+<td>HKC joint venture fell through; plant on track</td>
+<td>Story</td>
+<td>Customer approvals due January-February</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-stock-updates-peer-checks-and-why-no-reaction">4. Stock updates, peer checks and why-no-reaction</h2>
+<ul>
+<li><strong>Power Mech (-12.7%), why no bounce:</strong> the market fell for three weeks, but Power Mech has also had no order since 4-Dec. Its analyst meeting notice (31-Dec) is the next place to hear about orders.</li>
+<li><strong>KSB (+5.8% this week):</strong> the only steady-power name that rose. We found no news. It is now -1.5% since entry.</li>
+<li><strong>L&amp;T Finance:</strong> -5.5% on 30-Dec (the RBI report day), then +1.2% and +1.2%. We still do not know its gold-loan share. That is the question for the user's call.</li>
+<li><strong>Peer check, cyber:</strong> the names rising are those that sell to banks or large firms (TechD, iValue, TAC, eMudhra). The names falling sell to consumers (Quick Heal) or are IT services (Saksoft). That fits the story: banks are the buyers.</li>
+<li><strong>Peer check, data centres:</strong> the filings point to HFCL, ESDS, Powerica and Anant Raj, none of which we hold. This is the clearest case of our basket being built on the wrong names.</li>
+<li><strong>Peer check, copper:</strong> on 31-Dec wire makers (KEI, Polycab, RR Kabel) rose with copper producers, and AC makers fell (Voltas -4.4%). KEI said it will watch prices until 10-Jan before raising its own (CNBC-TV18, 1-Jan).</li>
+</ul>
+<h2 id="5-trigger-tracker-all-50-triggers">5. Trigger tracker (all 50 triggers)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Theme</th>
+<th>Trigger</th>
+<th>Status</th>
+<th>Last change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Steady power</td>
+<td>BHEL and L&amp;T coal unit orders</td>
+<td>building (L&amp;T buys out MHI)</td>
+<td>22-Dec</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Steady power</td>
+<td>Mahi Banswara nuclear main contract</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Steady power</td>
+<td>Supplier orders: KSB, Thermax, Power Mech, Ratnamani</td>
+<td><strong>not yet: test failed</strong></td>
+<td>2-Jan</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Steady power</td>
+<td>Steel, copper, nickel prices</td>
+<td>not yet (copper jump 31-Dec)</td>
+<td></td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Steady power</td>
+<td>US Section 301 hearings from 25-Jan-2027</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Steady power</td>
+<td>Coal stocks and peak demand</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>G1</td>
+<td>GLP-1</td>
+<td>New semaglutide approvals for Indian makers</td>
+<td>not yet</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>GLP-1</td>
+<td>Dr Reddy's supply after restart</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>GLP-1</td>
+<td>OneSource third cartridge line</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>G4</td>
+<td>GLP-1</td>
+<td>Shaily new pen line sales</td>
+<td>building</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>GLP-1</td>
+<td>Export pricing in Canada and Brazil</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>G6</td>
+<td>GLP-1</td>
+<td>Novo and Lilly price cuts</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Lenders</td>
+<td>December and January collections</td>
+<td>not yet</td>
+<td>28-Dec</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Lenders</td>
+<td>Maharashtra halt order; other states</td>
+<td>not yet</td>
+<td>17-Dec</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Lenders</td>
+<td>RBI decision 3-5 Feb 2027</td>
+<td>not yet</td>
+<td>18-Dec</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Lenders</td>
+<td>Rabi sowing in drought states; El Niño</td>
+<td>hit (negative)</td>
+<td>30-Dec</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Lenders</td>
+<td>Capital raises</td>
+<td>not yet</td>
+<td>11-Dec</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>Lenders</td>
+<td>Ujjivan permanent CEO</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Lenders</td>
+<td>RBI microfinance income cap</td>
+<td>building</td>
+<td>8-Dec</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>Europe+1</td>
+<td>EU deal signing, Parliament vote, start date</td>
+<td>hit (signed 16-Dec)</td>
+<td>17-Dec</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Europe+1</td>
+<td>Monthly exports to the EU</td>
+<td>not yet (filings: 28 firms vs 10)</td>
+<td>2-Jan</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Europe+1</td>
+<td>European contracts for Indian firms</td>
+<td>building</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Europe+1</td>
+<td>EU CBAM changes</td>
+<td>not yet</td>
+<td></td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Spending</td>
+<td>Monthly vehicle sales</td>
+<td><strong>hit, mixed</strong> (Hero +22%, Maruti missed)</td>
+<td>2-Jan</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Spending</td>
+<td>Brent above $100</td>
+<td>building ($91.3)</td>
+<td>29-Dec</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Spending</td>
+<td>Car and two-wheeler price rises</td>
+<td>building</td>
+<td>15-Dec</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Macro</td>
+<td>RBI, inflation, rupee, Fed</td>
+<td>hit (Fed minutes: more rises)</td>
+<td>31-Dec</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Cyber</td>
+<td>RBI quantum-safe circular with binding dates</td>
+<td>building (report urges it; no circular)</td>
+<td>31-Dec</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Cyber</td>
+<td>Bank orders to Indian security vendors</td>
+<td>building (compulsory tests; no vendor named)</td>
+<td>1-Jan</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Cyber</td>
+<td>FY28 Budget money for cyber</td>
+<td>not yet (Budget 1-Feb)</td>
+<td></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Cyber</td>
+<td>eMudhra and TechD growth above 20%</td>
+<td>not yet (results late Jan)</td>
+<td></td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Cyber</td>
+<td>Cyber stocks hold gains, or a big bank attack</td>
+<td>hit (Bank of Maharashtra, 21-Dec)</td>
+<td>21-Dec</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Data centres</td>
+<td>Cloud orders to Indian vendors</td>
+<td>hit (Black Box)</td>
+<td>28-Dec</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Data centres</td>
+<td>Binding contracts behind MoUs</td>
+<td>not yet (filings +61%)</td>
+<td>2-Jan</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Data centres</td>
+<td>Global AI spending pullback (negative)</td>
+<td>building</td>
+<td>21-Dec</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Two-wheeler safety</td>
+<td>Final ABS rule, supplier orders</td>
+<td>building</td>
+<td>22-Dec</td>
+</tr>
+<tr>
+<td>X1</td>
+<td>Process equipment</td>
+<td>Q3 order intake, GMM and HLE</td>
+<td>not yet (February)</td>
+<td>19-Dec</td>
+</tr>
+<tr>
+<td>X2</td>
+<td>Process equipment</td>
+<td>Drug and chemical plant spending</td>
+<td>building, but filings -36%</td>
+<td>2-Jan</td>
+</tr>
+<tr>
+<td>SO1</td>
+<td>Solar cells</td>
+<td>Rooftop scheme or sign-ups reopen</td>
+<td>not yet</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>SO2</td>
+<td>Solar cells</td>
+<td>Cell prices and margins in results</td>
+<td>not yet</td>
+<td>21-Dec</td>
+</tr>
+<tr>
+<td>SH1</td>
+<td>Shipbuilding</td>
+<td>Indian owners order at Indian yards</td>
+<td>not yet</td>
+<td>24-Dec</td>
+</tr>
+<tr>
+<td>SH2</td>
+<td>Shipbuilding</td>
+<td>Binding cluster deals or export orders</td>
+<td>building</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>AE1</td>
+<td>Aerospace</td>
+<td>Production-size export orders</td>
+<td>building</td>
+<td>26-Dec</td>
+</tr>
+<tr>
+<td>AE2</td>
+<td>Aerospace</td>
+<td>HAL orders to private suppliers; delays (negative)</td>
+<td>building (Azad lock-in)</td>
+<td>29-Dec</td>
+</tr>
+<tr>
+<td>BT1</td>
+<td>Battery</td>
+<td>Signed customer contracts</td>
+<td>not yet</td>
+<td>29-Dec</td>
+</tr>
+<tr>
+<td>BT2</td>
+<td>Battery</td>
+<td>Plant dates met (Himadri March 2027)</td>
+<td>not yet</td>
+<td>29-Dec</td>
+</tr>
+<tr>
+<td>GL1</td>
+<td>Gold loans</td>
+<td>Bad loans rise again in Q3 results, or RBI acts</td>
+<td>building</td>
+<td>1-Jan</td>
+</tr>
+<tr>
+<td>GL2</td>
+<td>Gold loans</td>
+<td>Gold falls another 10%</td>
+<td>not yet</td>
+<td>30-Dec</td>
+</tr>
+<tr>
+<td>CU1</td>
+<td>Copper</td>
+<td>London copper above $12,500 through January</td>
+<td>not yet</td>
+<td>1-Jan</td>
+</tr>
+<tr>
+<td>CU2</td>
+<td>Copper</td>
+<td>Results show higher copper prices realised</td>
+<td>not yet</td>
+<td>1-Jan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-call-tracker">6. Call tracker</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Entry</th>
+<th>Return</th>
+<th>vs benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top buys: Power Mech, L&amp;T Fin, Ujjivan, Thermax, KSB</td>
+<td>4-Dec</td>
+<td>-12.7%, +0.6%, -3.1%, -6.3%, -1.5%</td>
+<td>average -2.7%</td>
+</tr>
+<tr>
+<td>Next in line: Ratnamani, Satin, OneSource</td>
+<td>4-Dec</td>
+<td>-9.8%, +2.7%, -4.5%</td>
+<td>-7.8%, +4.7%, -2.6%</td>
+</tr>
+<tr>
+<td>Steady power (Act, test failed)</td>
+<td>4-Dec</td>
+<td>-7.6%</td>
+<td>-5.6%</td>
+</tr>
+<tr>
+<td>GLP-1 (Act selectively)</td>
+<td>4-Dec</td>
+<td>+2.7%</td>
+<td>+4.7%</td>
+</tr>
+<tr>
+<td>Small-loan lenders (Act on data)</td>
+<td>4-Dec</td>
+<td>-1.2%</td>
+<td>+0.8%</td>
+</tr>
+<tr>
+<td>Europe+1 (Prepare)</td>
+<td>4-Dec</td>
+<td>+22.8%</td>
+<td>+24.7%</td>
+</tr>
+<tr>
+<td>Spending (Wait)</td>
+<td>4-Dec</td>
+<td>-3.3%</td>
+<td>-1.7%</td>
+</tr>
+<tr>
+<td>AI and IT (Avoid)</td>
+<td>4-Dec</td>
+<td>-3.1%</td>
+<td>-1.5% (in our favour)</td>
+</tr>
+<tr>
+<td>Cyber (Watch)</td>
+<td>11-Dec</td>
+<td>+12.1%</td>
+<td>+14.5%</td>
+</tr>
+<tr>
+<td>Data centres (Watch)</td>
+<td>14-Dec</td>
+<td>-1.9%</td>
+<td>+0.5%</td>
+</tr>
+<tr>
+<td>Two-wheeler safety (Watch)</td>
+<td>15-Dec</td>
+<td>-2.6%</td>
+<td>-0.5%</td>
+</tr>
+<tr>
+<td>Process equipment (Watch)</td>
+<td>18-Dec</td>
+<td>-5.5%</td>
+<td>-2.7%</td>
+</tr>
+<tr>
+<td>Solar cells (Watch)</td>
+<td>21-Dec</td>
+<td>-2.5%</td>
+<td>-0.6%</td>
+</tr>
+<tr>
+<td>Shipbuilding (Watch)</td>
+<td>24-Dec</td>
+<td>-5.0%</td>
+<td>-3.7%</td>
+</tr>
+<tr>
+<td>Aerospace parts (Watch)</td>
+<td>24-Dec</td>
+<td>-4.3%</td>
+<td>-3.1%</td>
+</tr>
+<tr>
+<td>Battery materials (Watch)</td>
+<td>29-Dec</td>
+<td>-2.5%</td>
+<td>-1.7%</td>
+</tr>
+<tr>
+<td>Gold-loan lenders (Avoid)</td>
+<td>30-Dec</td>
+<td>+3.0%</td>
+<td>+2.3% (against us)</td>
+</tr>
+<tr>
+<td>Copper (Watch)</td>
+<td>1-Jan</td>
+<td>0.0%</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>No 3-month or 6-month check falls due until 4-Mar-2027. <strong>Blunt read, four weeks in:</strong></p>
+<ul>
+<li>Of 24 calls, 9 are ahead of their benchmark, counting the AI and IT Avoid, and four of those by less than 1%.</li>
+<li>Europe+1 and cyber account for nearly all the gains, and both now look stretched.</li>
+<li>The monthly top buys still trail by 2.7%.</li>
+<li>The two lessons: our monthly ranking picked the wrong timing on steady power, and our daily scan opens too many calls. Tomorrow's monthly has to fix both, not just rename calls.</li>
+</ul>
+<h2 id="7-next-week-4-to-8-january">7. Next week (4 to 8 January)</h2>
+<ul>
+<li><strong>Sunday 3-Jan, the January monthly:</strong></li>
+<li>full re-rank from scratch;</li>
+<li>steady power cut to Prepare; a decision on Power Mech and KSB;</li>
+<li>part profits in Nelcast, TechD and iValue;</li>
+<li>a rebuilt data-centre basket;</li>
+<li>review of process equipment and copper;</li>
+<li>the proposed tighter rule for opening calls;</li>
+<li>ranking battery storage and CDMO.</li>
+<li><strong>5-Jan onward:</strong> first December-quarter business updates from banks and lenders (L1 collections).</li>
+<li><strong>10-Jan:</strong> KEI's copper price decision (CU1).</li>
+<li><strong>Watch daily:</strong> any named bank cyber order (C2), any supplier order (P3), Brent (S2), gold (GL2).</li>
+</ul>
+<h2 id="notes-and-sources">Notes and sources</h2>
+<ol>
+<li>Markets: StockScans (prices, breadth, industry strength, filings counts), as of 1-Jan-2027. Flows: Financial Express and Moneycontrol, 1-Jan. Year returns: Mint and Business Standard, 31-Dec. Rupee: CNBC-TV18, 1-Jan. Bonds and Brent: Economic Times, 1-Jan. Year-end targets: Mint, 1-Jan; CNBC Awaaz (Goldman Sachs), 1-Jan; Zee Business (UTI AMC), 31-Dec.</li>
+<li>RBI Financial Stability Report, December 2026, as reported by Financial Express, Moneycontrol, Mint, BusinessLine, Economic Times (30-31 Dec) and CNBC-TV18 (1-Jan). RBI attack tests: Business Standard, Reuters report, 30-Dec. RBI Governor: Business Standard, 1-Jan.</li>
+<li>Fed minutes: Business Standard and Mint, 31-Dec. Copper tariff: Financial Express, CNBC-TV18, Moneycontrol, Mint, 31-Dec to 1-Jan; KEI interview, CNBC-TV18, 1-Jan.</li>
+<li>Cyber incidents: daily letters of 28-Dec to 1-Jan and their sources. Companies and interviews: StockScans management interviews, 29-Dec to 1-Jan (Himadri, KPI Green, Olectra, Anupam Rasayan, Dixon, KRN, Milky Mist, MM Forgings, Capri Global); exchange filings (TechD 30-Dec, Power Mech 31-Dec).</li>
+<li>Autos: Financial Express, CNBC-TV18 and CNBC Awaaz, 1-Jan. Gold loans: Moneycontrol (JPMorgan), 1-Jan; Mint (Saxo Bank), 31-Dec.</li>
+</ol></main>
+<footer class="band note">Source files: research/_themes/monthly/ on branch claude/peaceful-bardeen-pk5tbx (Poweravendus/Power). Data: StockScans, company filings and the linked sources.</footer>
+</body></html>
